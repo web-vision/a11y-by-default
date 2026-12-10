@@ -1,0 +1,320 @@
+.. _extending-the-scan:
+
+====================
+Extending the scan
+====================
+
+Other extensions can extend what the Accessibility module and the summary
+above the page module report, without changing this extension. Three things
+can be added or changed through the PSR-14 event
+:php:`WebVision\A11yByDefault\Event\ModifyScanSettingsEvent`:
+
+*   **Issue providers:** URLs the browser fetches in addition to its own scan.
+    They deliver findings that cannot be found in the rendered HTML, for
+    example a check of the stored records.
+*   **Classification rules:** the decision whether a finding has to be fixed
+    by an editor or a developer, and the hint shown with it.
+*   **Replaced rules:** image checks of this extension that a provider takes
+    over with a check of its own.
+
+After each scan the browser additionally dispatches an event that other
+backend JavaScript can listen to (:ref:`extending-the-scan-browser-event`).
+
+.. _extending-the-scan-event:
+
+The PSR-14 event
+==================
+
+The event is dispatched once per request that prepares a scan: when the
+page module shows the summary and when the Accessibility module is opened.
+It has these methods:
+
+``getPageUid(): int``
+    The page that is going to be scanned. It is ``0`` in the Accessibility
+    module while no page is selected. A listener should then register
+    nothing, because there is nothing to scan.
+
+``getRequest(): ServerRequestInterface``
+    The current backend request, for example to read the backend user or the
+    site.
+
+``addIssueProvider(string $identifier, string $url): void``
+    Registers an issue provider (:ref:`extending-the-scan-providers`). The
+    identifier is shown to the editor if the provider fails. Registering the
+    same identifier again replaces the URL.
+
+``getIssueProviders(): array``
+    The registered providers as ``identifier => url``.
+
+``addClassificationRule(string $ruleId, string $responsibility, string $hint, ?string $developerHint = null): void``
+    Registers a classification rule (:ref:`extending-the-scan-classification`).
+    ``$responsibility`` must be ``editor`` or ``developer``, otherwise an
+    :php:`WebVision\A11yByDefault\Exception\InvalidScanSettingException`
+    (code ``1797005237``) is thrown.
+
+``getClassificationRules(): array``
+    The registered rules.
+
+``replaceRule(string $ruleId, string $providerIdentifier): void``
+    Hands an image check of this extension over to a provider
+    (:ref:`extending-the-scan-replace`). Rules other than the ones listed in
+    :php:`ModifyScanSettingsEvent::REPLACEABLE_RULES` throw an
+    :php:`WebVision\A11yByDefault\Exception\InvalidScanSettingException`
+    (code ``1797005238``). Replacing the same rule again replaces the
+    provider.
+
+``getReplacedRules(): array``
+    The replaced rules as ``rule id => provider identifier``.
+
+.. _extending-the-scan-providers:
+
+Issue providers
+=================
+
+A provider is a URL that returns the findings as JSON. The browser requests
+all providers at the same time as it scans the rendered page, with these
+settings:
+
+*   method ``GET``, header ``Accept: application/json``
+*   credentials of the same origin (``credentials: 'same-origin'``), so the
+    backend session cookie is sent. Use a URL on the backend host, for
+    example one built with the backend ``UriBuilder``.
+*   a timeout of 15 seconds
+
+The provider has to check the access of the backend user itself. An AJAX
+route only requires a logged-in backend user: neither the access to the
+page nor the module access of this extension is checked. For example, call
+:php:`BackendUtility::readPageAccess($pageUid, $backendUser->getPagePermsClause(Permission::PAGE_SHOW))`
+and return an empty array or an error status if the user may not see the
+page.
+
+The browser requests the providers on every view of the page module (the
+summary scans automatically) and on every scan in the Accessibility module.
+The endpoint therefore has to be fast and free of side effects, which is
+what a ``GET`` request has to be anyway.
+
+The response is a JSON array of issues, the same structure the scanning
+engines produce. An empty array means: no findings.
+
+.. code-block:: json
+
+   [
+     {
+       "id": "my-ext/record-title-missing",
+       "impact": "serious",
+       "description": "A record has no title.",
+       "help": "Records need a title",
+       "helpUrl": "https://example.com/help/record-title",
+       "tags": ["my-ext"],
+       "nodes": [
+         {
+           "html": "<h2></h2>",
+           "target": ["#c42 > h2"],
+           "contentElementUid": 42,
+           "dataAvailable": false,
+           "record": { "table": "tx_myext_item", "uid": 7 }
+         }
+       ]
+     }
+   ]
+
+Required fields of an issue:
+
+``id``
+    String. The rule id. It selects the classification rule.
+
+``impact``
+    One of ``minor``, ``moderate``, ``serious``, ``critical``.
+
+``description``, ``help``
+    Strings.
+
+``helpUrl``
+    String, either empty or starting with ``http://`` or ``https://``.
+
+``tags``
+    Array of strings, may be empty.
+
+``nodes``
+    Array of node objects, may be empty. A node has the required fields
+    ``html`` (string) and ``target`` (array of strings). Optional fields:
+
+    ``contentElementUid``
+        Number. The uid of the content element the finding belongs to. See
+        :ref:`extending-the-scan-classification`.
+
+    ``dataAvailable``
+        Boolean. ``true`` if the data needed to fix the finding is not
+        available to the editor (see below).
+
+    ``record``
+        Object with ``table`` (string matching ``[a-z0-9_]+``) and ``uid``
+        (positive integer). The record that holds the finding.
+
+.. important::
+
+   Optional fields must be **omitted**, never sent as ``null``. A ``null``
+   value is invalid.
+
+A provider counts as **failed** if the request fails (network error,
+timeout), the response status is not 2xx, the body is not valid JSON, or
+**any** entry of the array is invalid. In this case none of its issues is
+used. The Accessibility module and the summary above the page module then
+show a notice naming the provider ("Additional checks could not be loaded:
+..."). Neither reports "no problems found" while a provider failed. The
+scan with the other sources continues in every case.
+
+Provider issues are never removed by replaced rules, and they are listed
+together with the findings of the scanning engines in the same severity
+groups.
+
+.. _extending-the-scan-classification:
+
+Classification rules
+======================
+
+A rule decides who has to fix the findings with a given ``id``. It is
+registered for all sources, including engine findings and the image checks
+of this extension.
+
+*   ``$responsibility``: ``editor`` or ``developer``.
+*   ``$hint``: the text shown with the finding. It can be a language label
+    reference (``LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:key``),
+    which the Accessibility module resolves in the language of the backend
+    user, or plain text.
+*   ``$developerHint``: optional. For editor rules, the hint shown instead
+    if the finding turns out to be a developer task.
+
+Rules of this extension cannot be overridden: if a rule is registered with
+the id of a built-in rule, the built-in rule is used.
+
+.. warning::
+
+   Register an **editor** rule for every rule id of your provider that an
+   editor can fix. Findings without a rule show a generic hint and are only
+   listed in the developer view of the Accessibility module. The summary
+   above the page module and the editor view only show findings with an
+   editor rule, so editors never see the findings of a provider without one.
+
+An **editor** rule only leads to an editor finding if a node of the issue
+carries a ``contentElementUid`` and does not have ``dataAvailable: true``.
+The first node with a ``contentElementUid`` is used. Otherwise the finding is
+treated as a developer finding and shows the ``$developerHint`` (or the
+``$hint``). For an editor finding the module shows an edit button:
+
+*   without ``record`` it opens the ``tt_content`` record with the given
+    ``contentElementUid``,
+*   with ``record`` it opens that record, for example an extension's own
+    table.
+
+Without ``record`` the label of the button names the content element uid.
+With a ``record`` of the table ``tt_content`` it names the uid of that record
+in the same way, with a ``record`` of any other table it reads "Edit record".
+In all cases a provider that wants editors to fix its findings has to send a
+``contentElementUid`` with the node, even if ``record`` points elsewhere.
+
+.. _extending-the-scan-replace:
+
+Replacing rules
+=================
+
+An extension that checks images on its own, for example on the stored file
+references, can take over one of the image checks of this extension with
+``replaceRule()``. The replaceable rules are ``a11y-redundant-img-title``,
+``a11y-img-alt-too-short``, ``a11y-img-alt-redundant-prefix`` and
+``a11y-img-alt-filename``. The findings of **axe-core** and **HTML
+CodeSniffer** cannot be replaced.
+
+A replaced rule is only removed from a scan when its provider delivered. If
+the provider fails, the rule reports its findings as usual, so the images are
+never left unchecked. A replacement naming a provider that is not registered
+is ignored. Findings of issue providers are never removed; a provider decides
+on its own what it reports.
+
+.. _extending-the-scan-example:
+
+Example
+=========
+
+The listener registers a provider, a rule for its findings and lets the
+provider take over one image check. The provider URL is an AJAX route of the
+extension, built with the backend ``UriBuilder``.
+
+.. code-block:: php
+   :caption: EXT:my_ext/Classes/EventListener/ExtendA11yScan.php
+
+   <?php
+
+   declare(strict_types=1);
+
+   namespace MyVendor\MyExt\EventListener;
+
+   use TYPO3\CMS\Backend\Routing\UriBuilder;
+   use TYPO3\CMS\Core\Attribute\AsEventListener;
+   use WebVision\A11yByDefault\Event\ModifyScanSettingsEvent;
+
+   #[AsEventListener(identifier: 'my-ext/extend-a11y-scan')]
+   final class ExtendA11yScan
+   {
+       public function __construct(
+           private readonly UriBuilder $uriBuilder,
+       ) {}
+
+       public function __invoke(ModifyScanSettingsEvent $event): void
+       {
+           $event->addIssueProvider(
+               'my-ext',
+               (string)$this->uriBuilder->buildUriFromRoute(
+                   'ajax_my_ext_a11y_issues',
+                   ['pageUid' => $event->getPageUid()],
+               ),
+           );
+
+           $event->addClassificationRule(
+               'my-ext/record-title-missing',
+               'editor',
+               'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:a11y.hint.recordTitleMissing',
+               'LLL:EXT:my_ext/Resources/Private/Language/locallang.xlf:a11y.hint.recordTitleMissing.developer',
+           );
+
+           $event->replaceRule('a11y-img-alt-too-short', 'my-ext');
+       }
+   }
+
+The route has to be registered with the key ``my_ext_a11y_issues`` in
+``Configuration/Backend/AjaxRoutes.php`` of the extension. TYPO3 prefixes the
+keys of this file with ``ajax_``, so the route is addressed as
+``ajax_my_ext_a11y_issues`` with the ``UriBuilder``. Its target has to return
+the JSON described in :ref:`extending-the-scan-providers`.
+
+.. _extending-the-scan-browser-event:
+
+Browser event
+===============
+
+After every successful scan the browser dispatches the
+``a11y-by-default:scan-finished`` event on ``document``, in the
+Accessibility module and in the summary above the page module. The event is
+a ``CustomEvent`` with these ``detail`` properties:
+
+``pageUid``
+    The scanned page.
+
+``result``
+    The scan result with the arrays ``violations``, ``incomplete`` and
+    ``passes``, the scanned ``url`` and ``failedProviders`` (the identifiers
+    of the failed providers). Replaced rules and provider issues are already
+    applied. In the summary the result is the complete one, not reduced to the
+    findings the current backend user may see.
+
+.. code-block:: javascript
+
+   document.addEventListener('a11y-by-default:scan-finished', (event) => {
+     const { pageUid, result } = event.detail;
+     console.info(
+       `Page ${pageUid}: ${result.violations.length} violations`,
+       result.failedProviders,
+     );
+   });
+
+The event is not dispatched if the scan fails.
