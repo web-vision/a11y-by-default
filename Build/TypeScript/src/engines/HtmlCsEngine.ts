@@ -1,6 +1,6 @@
 import { EMPTY_CONTENT_FACTS_INDEX, type ContentFactsIndex } from '../ContentFacts';
 import { resolveContentMatch } from '../matchers';
-import type { AccessibilityIssue, IssueNode, ScanResult } from '../types';
+import type { AccessibilityIssue, EngineResult, IssueNode } from '../types';
 
 interface HtmlCsMessage {
   code: string;
@@ -36,7 +36,7 @@ export class HtmlCsEngine {
     private readonly language = 'en',
   ) {}
 
-  async run(): Promise<ScanResult> {
+  async run(): Promise<EngineResult> {
     await this.injectScript(this.htmlcsJsUrl);
     const messages = await this.executeHtmlCs();
     const violations = this.normalizeMessages(messages, 1);
