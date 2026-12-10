@@ -176,3 +176,9 @@ Unit tests for the TypeScript sources are located in
 
    # Lint JavaScript
    ./Build/Scripts/runTests.sh -s lintJs
+
+.. toctree::
+   :maxdepth: 2
+   :titlesonly:
+
+   ExtendingTheScan
