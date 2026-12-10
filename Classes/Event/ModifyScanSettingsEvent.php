@@ -1,0 +1,115 @@
+<?php
+
+declare(strict_types=1);
+
+namespace WebVision\A11yByDefault\Event;
+
+use Psr\Http\Message\ServerRequestInterface;
+use WebVision\A11yByDefault\Exception\InvalidScanSettingException;
+
+final class ModifyScanSettingsEvent
+{
+    /**
+     * The rule ids of Build/TypeScript/src/checks/ImageRulesCheck.ts; keep both in sync.
+     */
+    public const REPLACEABLE_RULES = [
+        'a11y-redundant-img-title',
+        'a11y-img-alt-too-short',
+        'a11y-img-alt-redundant-prefix',
+        'a11y-img-alt-filename',
+    ];
+
+    /** @var array<string, string> */
+    private array $issueProviders = [];
+
+    /** @var array<string, array{responsibility: string, hint: string, developerHint?: string}> */
+    private array $classificationRules = [];
+
+    /** @var array<string, string> */
+    private array $replacedRules = [];
+
+    public function __construct(
+        private readonly int $pageUid,
+        private readonly ServerRequestInterface $request,
+    ) {}
+
+    public function getPageUid(): int
+    {
+        return $this->pageUid;
+    }
+
+    public function getRequest(): ServerRequestInterface
+    {
+        return $this->request;
+    }
+
+    public function addIssueProvider(string $identifier, string $url): void
+    {
+        $this->issueProviders[$identifier] = $url;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function getIssueProviders(): array
+    {
+        return $this->issueProviders;
+    }
+
+    /**
+     * @throws InvalidScanSettingException if the responsibility is neither "editor" nor "developer"
+     */
+    public function addClassificationRule(
+        string $ruleId,
+        string $responsibility,
+        string $hint,
+        ?string $developerHint = null,
+    ): void {
+        if (!in_array($responsibility, ['editor', 'developer'], true)) {
+            throw new InvalidScanSettingException(
+                sprintf('Responsibility must be "editor" or "developer", "%s" given.', $responsibility),
+                1797005237,
+            );
+        }
+
+        $rule = ['responsibility' => $responsibility, 'hint' => $hint];
+        if ($developerHint !== null) {
+            $rule['developerHint'] = $developerHint;
+        }
+        $this->classificationRules[$ruleId] = $rule;
+    }
+
+    /**
+     * @return array<string, array{responsibility: string, hint: string, developerHint?: string}>
+     */
+    public function getClassificationRules(): array
+    {
+        return $this->classificationRules;
+    }
+
+    /**
+     * The rule is only dropped from a scan when the provider delivered its
+     * issues, so a failing provider never leaves the images unchecked.
+     *
+     * @throws InvalidScanSettingException if the rule is not one of REPLACEABLE_RULES
+     */
+    public function replaceRule(string $ruleId, string $providerIdentifier): void
+    {
+        if (!in_array($ruleId, self::REPLACEABLE_RULES, true)) {
+            throw new InvalidScanSettingException(
+                sprintf('Only the rules %s can be replaced, "%s" given.', implode(', ', self::REPLACEABLE_RULES), $ruleId),
+                1797005238,
+            );
+        }
+
+        $this->replacedRules[$ruleId] = $providerIdentifier;
+    }
+
+    /**
+     * @return array<string, string> rule id => provider identifier
+     */
+    public function getReplacedRules(): array
+    {
+        return $this->replacedRules;
+    }
+}
