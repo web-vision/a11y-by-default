@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Editar o rexistro</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Non se puideron cargar as comprobacións adicionais: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Como solucionar este problema</target>

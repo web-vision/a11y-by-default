@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Datesaz änneren</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Zousätzlech Kontrolle konnten net gelueden ginn: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Wéi een dëst Problem behiewt</target>

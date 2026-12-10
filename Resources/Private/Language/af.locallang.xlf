@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Wysig rekord</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Bykomende kontroles kon nie gelaai word nie: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>So los u hierdie probleem op</target>

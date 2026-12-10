@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>編輯記錄</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>無法載入其他檢查:%s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>如何修復此問題</target>

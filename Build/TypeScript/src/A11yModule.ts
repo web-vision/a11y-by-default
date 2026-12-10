@@ -43,6 +43,9 @@ export class A11yModule {
         const result = await this.scanRunner.run(settings, engine);
         const classifier = new ViolationClassifier(settings.classificationRules);
         new ResultsRenderer(classifier, this.filterController).render(resultsContainer, result);
+        document.dispatchEvent(
+          new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }),
+        );
       } catch (error) {
         StatusView.showError(
           resultsContainer,

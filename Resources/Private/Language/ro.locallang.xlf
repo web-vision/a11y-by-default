@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Editați înregistrarea</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Verificările suplimentare nu au putut fi încărcate: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Cum să remediați această problemă</target>

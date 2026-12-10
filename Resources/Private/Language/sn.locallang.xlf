@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Gadzira rekodhi</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Kuongorora kwakawedzerwa hakuna kukwanisa kutakurwa: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kugadzirisa dambudziko iri sei</target>

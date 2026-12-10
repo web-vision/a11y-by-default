@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Deasaich an clàr</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Cha b' urrainn dhuinn sgrùdaidhean a bharrachd a luchdadh: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Mar a dh'fhuasglas tu an duilgheadas seo</target>

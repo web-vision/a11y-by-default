@@ -265,6 +265,57 @@ describe('initialize', () => {
     expect(document.getElementById('a11y-results')?.querySelector('[data-impact]')).not.toBeNull();
   });
 
+  it('dispatches the scan-finished event once with the page uid and the result', async () => {
+    setupMainDom();
+    mockIframeLoad();
+    const scanResult: ScanResult = { ...EMPTY_RESULT, violations: [makeIssue()] };
+    MockAxeEngine.mockImplementation(() => ({ run: jest.fn().mockResolvedValue(scanResult) }) as unknown as AxeEngine);
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    initialize();
+    await flushPromises();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(listener).toHaveBeenCalledTimes(1);
+    const detail = (listener.mock.calls[0][0] as CustomEvent).detail;
+    expect(detail.pageUid).toBe(42);
+    expect(detail.result.violations).toEqual([makeIssue()]);
+  });
+
+  it('dispatches the scan-finished event after the results are rendered', async () => {
+    setupMainDom();
+    mockIframeLoad();
+    MockAxeEngine.mockImplementation(
+      () =>
+        ({ run: jest.fn().mockResolvedValue({ ...EMPTY_RESULT, violations: [makeIssue()] }) }) as unknown as AxeEngine,
+    );
+    let renderedAtDispatch = false;
+    const listener = (): void => {
+      renderedAtDispatch = document.getElementById('a11y-results')?.querySelector('[data-impact]') !== null;
+    };
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    initialize();
+    await flushPromises();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(renderedAtDispatch).toBe(true);
+  });
+
+  it('does not dispatch the scan-finished event when the scan fails', async () => {
+    setupMainDom();
+    mockIframeLoad();
+    MockAxeEngine.mockImplementation(
+      () => ({ run: jest.fn().mockRejectedValue(new Error('Scan error')) }) as unknown as AxeEngine,
+    );
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    initialize();
+    await flushPromises();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(listener).not.toHaveBeenCalled();
+  });
+
   it('gives the severity toggle its colored button class to match its initial checked state', () => {
     setupMainDom();
     initialize();

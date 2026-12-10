@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Breyta færslu</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Ekki tókst að hlaða viðbótarathugunum: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Hvernig lagfæra á þetta vandamál</target>

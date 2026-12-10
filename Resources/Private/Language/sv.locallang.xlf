@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Redigera post</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Ytterligare kontroller kunde inte läsas in: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Så åtgärdar du problemet</target>

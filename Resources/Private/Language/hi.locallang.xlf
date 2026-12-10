@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>रिकॉर्ड संपादित करें</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>अतिरिक्त जाँचें लोड नहीं की जा सकीं: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>इस समस्या को कैसे ठीक करें</target>

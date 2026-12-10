@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Redakti rikordon</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Pliaj kontroloj ne povis esti ŝargitaj: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kiel solvi ĉi tiun problemon</target>

@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Hindura inyandiko</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Igenzura ryiyongereye ntirishoboye gufungurwa: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Uko iki kibazo cyakemurwa</target>

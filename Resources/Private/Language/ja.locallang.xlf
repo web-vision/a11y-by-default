@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>レコードを編集</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>追加のチェックを読み込めませんでした: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>この問題の修正方法</target>

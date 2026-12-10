@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>ჩანაწერის რედაქტირება</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>დამატებითი შემოწმებების ჩატვირთვა ვერ მოხერხდა: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>როგორ გამოვასწოროთ ეს პრობლემა</target>
