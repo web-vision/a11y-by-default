@@ -151,4 +151,14 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
         $listener($event);
         $this->assertStringContainsString('data-content-facts=', $event->getHeaderContent());
     }
+
+    #[Test]
+    public function headerContainsNoIssueProvidersAndNoReplacedRulesWithoutExtensions(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertStringContainsString('data-issue-providers="{}"', $event->getHeaderContent());
+        $this->assertStringContainsString('data-replaced-rules="{}"', $event->getHeaderContent());
+    }
 }

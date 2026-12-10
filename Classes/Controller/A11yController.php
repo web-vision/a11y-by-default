@@ -22,6 +22,8 @@ use WebVision\A11yByDefault\Service\DeveloperCornerAccessService;
 use WebVision\A11yByDefault\Service\IssueClassificationService;
 use WebVision\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
 use WebVision\A11yByDefault\Service\ScanEngineLocaleService;
+use WebVision\A11yByDefault\Service\ScanExtensionCollector;
+use WebVision\A11yByDefault\Service\ScanExtensions;
 
 #[AsController]
 final class A11yController
@@ -36,6 +38,7 @@ final class A11yController
         private readonly DeveloperCornerAccessService $developerCornerAccessService,
         private readonly ModuleBreadcrumbServiceInterface $moduleBreadcrumbService,
         private readonly ScanEngineLocaleService $scanEngineLocaleService,
+        private readonly ScanExtensionCollector $scanExtensionCollector,
     ) {}
 
     public function index(ServerRequestInterface $request): ResponseInterface
@@ -57,7 +60,8 @@ final class A11yController
         }
 
         $languageService = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
-        $resolvedRules = $this->resolveClassificationRules($languageService);
+        $scanExtensions = $this->scanExtensionCollector->collect($pageUid, $request);
+        $resolvedRules = $this->resolveClassificationRules($scanExtensions, $languageService);
         $contextualEditModuleUrl = $this->buildContextualEditModuleUrl();
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
@@ -79,6 +83,8 @@ final class A11yController
             'previewUri' => $previewUri,
             'contentMetadataJson' => json_encode($contentMetadata, JSON_THROW_ON_ERROR),
             'contentFactsJson' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
+            'issueProvidersJson' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
+            'replacedRulesJson' => json_encode((object)$scanExtensions->replacedRules, JSON_THROW_ON_ERROR),
             'hasDeveloperCornerAccess' => $hasDeveloperCornerAccess,
             'axeLocaleUrl' => $this->scanEngineLocaleService->getAxeLocaleUrl($languageService, $request),
             'htmlCsLanguage' => $this->scanEngineLocaleService->getHtmlCsLanguage($languageService),
@@ -121,10 +127,10 @@ final class A11yController
     /**
      * @return array<string, array{responsibility: string, hint: string, developerHint?: string}>
      */
-    private function resolveClassificationRules(LanguageService $languageService): array
+    private function resolveClassificationRules(ScanExtensions $scanExtensions, LanguageService $languageService): array
     {
         $resolvedRules = [];
-        foreach ($this->classificationService->getClassificationRules() as $ruleId => $rule) {
+        foreach ($scanExtensions->classificationRules as $ruleId => $rule) {
             $resolvedRules[$ruleId] = [
                 'responsibility' => $rule['responsibility'],
                 'hint' => $languageService->sL($rule['hint']),

@@ -12,8 +12,8 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use WebVision\A11yByDefault\Service\ContentFactsService;
 use WebVision\A11yByDefault\Service\DeveloperCornerAccessService;
-use WebVision\A11yByDefault\Service\IssueClassificationService;
 use WebVision\A11yByDefault\Service\PublicResourceUrlServiceInterface;
+use WebVision\A11yByDefault\Service\ScanExtensionCollector;
 
 #[AsEventListener(identifier: 'a11y-by-default/page-layout-header')]
 final class PageLayoutHeaderListener
@@ -23,7 +23,7 @@ final class PageLayoutHeaderListener
         private readonly PageRenderer $pageRenderer,
         private readonly PublicResourceUrlServiceInterface $publicResourceUrlService,
         private readonly ContentFactsService $contentFactsService,
-        private readonly IssueClassificationService $classificationService,
+        private readonly ScanExtensionCollector $scanExtensionCollector,
         private readonly DeveloperCornerAccessService $developerCornerAccessService,
     ) {}
 
@@ -57,7 +57,7 @@ final class PageLayoutHeaderListener
             $request,
         );
         $contentFacts = $this->contentFactsService->getContentFacts($pageId);
-        $classificationRules = $this->classificationService->getClassificationRules();
+        $scanExtensions = $this->scanExtensionCollector->collect($pageId, $request);
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
         return [
@@ -66,7 +66,10 @@ final class PageLayoutHeaderListener
             'data-axe-js-url' => $axeJsUrl,
             'data-module-url' => $moduleUrl,
             'data-content-facts' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
-            'data-classification-rules' => json_encode($classificationRules, JSON_THROW_ON_ERROR),
+            'data-classification-rules' => json_encode($scanExtensions->classificationRules, JSON_THROW_ON_ERROR),
+            // An empty map must stay a JSON object, the scan reads it as a record.
+            'data-issue-providers' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
+            'data-replaced-rules' => json_encode((object)$scanExtensions->replacedRules, JSON_THROW_ON_ERROR),
             'data-has-developer-corner-access' => $hasDeveloperCornerAccess ? '1' : '0',
         ];
     }
