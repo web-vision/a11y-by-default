@@ -34,6 +34,7 @@ function mockTYPO3Lang(): void {
       'module.scanPreviewTitle': 'Accessibility scan preview',
       'module.results.empty': 'No accessibility issues found.',
       'module.results.incomplete': 'Needs review',
+      'module.results.providerFailed': 'Additional checks could not be loaded: %s',
       'module.error.scanFailed': 'The scan could not be completed.',
       'module.filters.severity.critical': 'Critical',
       'module.filters.severity.serious': 'Serious',
@@ -192,6 +193,34 @@ describe('renderSummary', () => {
     renderSummary(container, EMPTY_RESULT, '/module?id=99');
     const link = container.querySelector('a');
     expect(link?.getAttribute('href')).toBe('/module?id=99');
+  });
+
+  it('does not report all clear when a provider failed and nothing was found', () => {
+    renderSummary(container, { ...EMPTY_RESULT, failedProviders: ['vendor'] }, '/module');
+    expect(container.querySelector('.callout-success')).toBeNull();
+    expect(container.querySelector('.callout-warning')).toBeNull();
+    expect(container.textContent).not.toContain('No accessibility issues found.');
+    const notice = container.querySelector('.callout-info');
+    expect(notice?.textContent).toContain('Additional checks could not be loaded: vendor');
+    expect(container.querySelector('a')?.getAttribute('href')).toBe('/module');
+  });
+
+  it('escapes and joins the failed provider identifiers without interpreting replacement patterns', () => {
+    renderSummary(container, { ...EMPTY_RESULT, failedProviders: ['<b>x</b>', 'a$&b'] }, '/module');
+    expect(container.innerHTML).toContain('&lt;b&gt;x&lt;/b&gt;, a$&amp;b');
+    expect(container.querySelector('b')).toBeNull();
+  });
+
+  it('shows the findings and the failed provider notice together', () => {
+    const result: ScanResult = { ...EMPTY_RESULT, violations: [makeIssue('serious')], failedProviders: ['vendor'] };
+    renderSummary(container, result, '/module');
+    expect(container.querySelector('.callout-warning')).not.toBeNull();
+    expect(container.querySelector('.callout-info')?.textContent).toContain('vendor');
+  });
+
+  it('shows no notice when no provider failed', () => {
+    renderSummary(container, { ...EMPTY_RESULT, violations: [makeIssue('serious')] }, '/module');
+    expect(container.querySelector('.callout-info')).toBeNull();
   });
 
   it('renders a warning callout when violations are present', () => {
@@ -451,6 +480,63 @@ describe('runAutoScan', () => {
     );
     await runAutoScan();
     expect(document.querySelectorAll('iframe').length).toBe(0);
+  });
+
+  it('dispatches the unfiltered scan result with the scan-finished event once', async () => {
+    setupAppElement({
+      classificationRules: JSON.stringify({
+        'editor-rule': { responsibility: 'editor', hint: 'Editor hint' },
+        'developer-rule': { responsibility: 'developer', hint: 'Developer hint' },
+      }),
+      hasDeveloperCornerAccess: '0',
+    });
+    MockAxeEngine.mockImplementation(
+      () =>
+        ({
+          run: jest.fn().mockResolvedValue({
+            ...EMPTY_RESULT,
+            violations: [makeIssue('critical', 'editor-rule'), makeIssue('serious', 'developer-rule')],
+          }),
+        }) as unknown as AxeEngine,
+    );
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    await runAutoScan();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(listener).toHaveBeenCalledTimes(1);
+    const detail = (listener.mock.calls[0][0] as CustomEvent).detail;
+    expect(detail.pageUid).toBe(42);
+    expect(detail.result.violations.map((issue: AccessibilityIssue) => issue.id)).toEqual([
+      'editor-rule',
+      'developer-rule',
+    ]);
+  });
+
+  it('dispatches the scan-finished event after the summary is rendered', async () => {
+    setupAppElement();
+    let renderedAtDispatch = false;
+    const listener = (): void => {
+      renderedAtDispatch = document.getElementById('a11y-page-summary-app')?.querySelector('.callout-success') !== null;
+    };
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    await runAutoScan();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(renderedAtDispatch).toBe(true);
+  });
+
+  it('does not dispatch the scan-finished event when the scan fails', async () => {
+    setupAppElement();
+    MockAxeEngine.mockImplementation(
+      () => ({ run: jest.fn().mockRejectedValue(new Error('axe-core crashed')) }) as unknown as AxeEngine,
+    );
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    await runAutoScan();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    expect(listener).not.toHaveBeenCalled();
   });
 
   it('hides developer-only issues from the summary without developer corner access', async () => {

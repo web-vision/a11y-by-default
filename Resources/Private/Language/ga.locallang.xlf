@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Cuir an taifead in eagar</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Níorbh fhéidir seiceálacha breise a luchtú: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Conas an fhadhb seo a réiteach</target>

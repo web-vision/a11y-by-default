@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Uredi zapis</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Dodatne provere nisu mogle biti učitane: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kako da rešite ovaj problem</target>

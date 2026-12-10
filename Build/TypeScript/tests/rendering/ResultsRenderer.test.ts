@@ -24,6 +24,7 @@ function mockTYPO3Lang(): void {
       'module.results.violations': 'Violations',
       'module.results.incomplete': 'Needs review',
       'module.results.empty': 'No accessibility issues found.',
+      'module.results.providerFailed': 'Additional checks could not be loaded: %s',
     },
   };
 }
@@ -71,6 +72,26 @@ describe('ResultsRenderer', () => {
   it('always renders the needs-review info callout, even without incomplete issues', () => {
     makeRenderer().render(container, EMPTY_RESULT);
     expect(container.querySelector('.callout-info')).not.toBeNull();
+  });
+
+  it('lists failed providers in an info callout', () => {
+    const result: ScanResult = { ...EMPTY_RESULT, failedProviders: ['first', 'second'] };
+    makeRenderer().render(container, result);
+    const callouts = Array.from(container.querySelectorAll('.callout-info')).map((el) => el.textContent);
+    expect(callouts).toContain('Additional checks could not be loaded: first, second');
+    expect(container.querySelector('.callout-success')).toBeNull();
+  });
+
+  it('escapes provider identifiers in the failed provider callout', () => {
+    const result: ScanResult = { ...EMPTY_RESULT, failedProviders: ['<img src=x onerror=alert(1)>'] };
+    makeRenderer().render(container, result);
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.innerHTML).toContain('&lt;img src=x onerror=alert(1)&gt;');
+  });
+
+  it('renders no failed provider callout when every provider loaded', () => {
+    makeRenderer().render(container, EMPTY_RESULT);
+    expect(container.textContent).not.toContain('Additional checks could not be loaded');
   });
 
   it('renders the needs-review info callout under its section heading', () => {

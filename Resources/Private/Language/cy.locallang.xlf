@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>Golygu'r cofnod</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Nid oedd modd llwytho gwiriadau ychwanegol: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Sut i ddatrys y broblem hon</target>

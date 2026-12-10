@@ -70,6 +70,10 @@
                 <source>Edit record</source>
                 <target>تحرير السجل</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>تعذّر تحميل عمليات فحص إضافية: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>كيفية إصلاح هذه المشكلة</target>
