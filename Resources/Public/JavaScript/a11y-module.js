@@ -280,18 +280,26 @@ class Typo3Backend {
 }
 
 class ContentElementEditLink {
-    static build(contentElementUid) {
+    static build(contentElementUid, record) {
         const moduleUrl = Typo3Backend.getRecordEditModuleUrl();
         if (moduleUrl === undefined || moduleUrl === '') {
             return '';
         }
-        const label = Html.escape(Typo3Backend.getLabel('module.results.editContentElement').replace('%s', String(contentElementUid)));
+        // A provider that always sends its holding record also sends plain content elements as tt_content
+        // records, so those keep the content element label.
+        const isContentElement = record === undefined || record.table === 'tt_content';
+        // Table and uid of a provider record are validated when the issues are fetched.
+        const [editTable, editUid] = record !== undefined ? [record.table, record.uid] : ['tt_content', contentElementUid];
+        const label = Html.escape(isContentElement
+            ? Typo3Backend.getLabel('module.results.editContentElement').replace('%s', String(editUid))
+            : Typo3Backend.getLabel('module.results.editRecord'));
         const linkClasses = 'btn btn-sm btn-default mb-2 d-inline-block';
+        const editParameter = `edit[${editTable}][${editUid}]=edit`;
         const returnUrl = encodeURIComponent(window.location.href);
-        const editHref = `${moduleUrl}&edit[tt_content][${contentElementUid}]=edit&module=web_a11y_by_default&returnUrl=${returnUrl}`;
+        const editHref = `${moduleUrl}&${editParameter}&module=web_a11y_by_default&returnUrl=${returnUrl}`;
         const contextualModuleUrl = Typo3Backend.getContextualEditModuleUrl();
         if (contextualModuleUrl !== undefined && contextualModuleUrl !== null && contextualModuleUrl !== '') {
-            const contextualHref = `${contextualModuleUrl}&edit[tt_content][${contentElementUid}]=edit&module=web_a11y_by_default&returnUrl=${returnUrl}`;
+            const contextualHref = `${contextualModuleUrl}&${editParameter}&module=web_a11y_by_default&returnUrl=${returnUrl}`;
             return `<typo3-backend-contextual-record-edit-trigger url="${Html.escape(contextualHref)}" edit-url="${Html.escape(editHref)}"
                  class="${linkClasses}">${label}</typo3-backend-contextual-record-edit-trigger>`;
         }
@@ -311,7 +319,7 @@ class IssueCardRenderer {
     render(issue, panelId) {
         const classification = this.classifier.classify(issue);
         const contentElementLink = classification.contentElementUid !== undefined
-            ? ContentElementEditLink.build(classification.contentElementUid)
+            ? ContentElementEditLink.build(classification.contentElementUid, classification.record)
             : '';
         const nodes = issue.nodes
             .map((node) => `<a11y-code-viewer class="mb-1">${Html.escape(node.html)}</a11y-code-viewer>`)
@@ -409,11 +417,17 @@ class ResultsRenderer {
         this.sectionRenderer = new IssueSectionRenderer(new IssueCardRenderer(classifier));
     }
     render(container, result) {
-        const successCallout = result.violations.length === 0 && result.incomplete.length === 0
+        const successCallout = result.violations.length === 0 && result.incomplete.length === 0 && result.failedProviders.length === 0
             ? `<div class="callout callout-success mb-4"><div class="callout-body"><p>${Typo3Backend.getLabel('module.results.empty')}</p></div></div>`
+            : '';
+        // Provider identifiers come from foreign extensions, so they are escaped;
+        // the replacer function keeps `$` sequences in them from being interpreted.
+        const failedProvidersCallout = result.failedProviders.length > 0
+            ? `<div class="callout callout-info mb-4"><div class="callout-body"><p>${Typo3Backend.getLabel('module.results.providerFailed').replace('%s', () => Html.escape(result.failedProviders.join(', ')))}</p></div></div>`
             : '';
         const incompleteInfoCallout = `<div class="callout callout-info mb-3"><div class="callout-body"><p>${Typo3Backend.getLabel('module.results.incomplete.info')}</p></div></div>`;
         container.innerHTML = `
+        ${failedProvidersCallout}
         ${successCallout}
         ${this.sectionRenderer.render(result.violations, 'a11y-violations-heading', Typo3Backend.getLabel('module.results.violations'), 'text-bg-danger', 'a11y-violations-count')}
         <hr class="my-4">
@@ -898,6 +912,104 @@ class HtmlCsEngine {
 }
 HtmlCsEngine.STANDARD = 'WCAG2AA';
 
+const IMPACTS = ['minor', 'moderate', 'serious', 'critical'];
+function isObject(value) {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+function isStringArray(value) {
+    return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+function isRecordReference(value) {
+    return (isObject(value) &&
+        typeof value['table'] === 'string' &&
+        /^[a-z0-9_]+$/.test(value['table']) &&
+        Number.isInteger(value['uid']) &&
+        value['uid'] > 0);
+}
+function isIssueNode(node) {
+    return (isObject(node) &&
+        typeof node['html'] === 'string' &&
+        isStringArray(node['target']) &&
+        (node['contentElementUid'] === undefined || typeof node['contentElementUid'] === 'number') &&
+        (node['dataAvailable'] === undefined || typeof node['dataAvailable'] === 'boolean') &&
+        (node['record'] === undefined || isRecordReference(node['record'])));
+}
+// The renderer escapes these values without guarding their type and links helpUrl,
+// so anything it could choke on or that could inject a script link is rejected here.
+function isIssue(entry) {
+    return (isObject(entry) &&
+        typeof entry['id'] === 'string' &&
+        typeof entry['impact'] === 'string' &&
+        IMPACTS.includes(entry['impact']) &&
+        typeof entry['description'] === 'string' &&
+        typeof entry['help'] === 'string' &&
+        typeof entry['helpUrl'] === 'string' &&
+        (entry['helpUrl'] === '' || /^https?:\/\//.test(entry['helpUrl'])) &&
+        isStringArray(entry['tags']) &&
+        Array.isArray(entry['nodes']) &&
+        entry['nodes'].every(isIssueNode));
+}
+function isIssueList(body) {
+    return Array.isArray(body) && body.every(isIssue);
+}
+class IssueProviderClient {
+    async fetchAll(providers, timeoutMs = 15000) {
+        const identifiers = Object.keys(providers);
+        const outcomes = await Promise.all(identifiers.map((identifier) => this.fetchOne(providers[identifier], timeoutMs)));
+        const result = { issues: [], failed: [] };
+        outcomes.forEach((issues, index) => {
+            if (issues === null) {
+                result.failed.push(identifiers[index]);
+            }
+            else {
+                result.issues.push(...issues);
+            }
+        });
+        return result;
+    }
+    // A broken provider must never break the scan, so every failure collapses to null.
+    async fetchOne(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const response = await fetch(url, {
+                credentials: 'same-origin',
+                headers: { Accept: 'application/json' },
+                signal: controller.signal,
+            });
+            if (!response.ok) {
+                return null;
+            }
+            const body = await response.json();
+            return isIssueList(body) ? body : null;
+        }
+        catch {
+            return null;
+        }
+        finally {
+            window.clearTimeout(timer);
+        }
+    }
+}
+
+// A replaced rule is only dropped when its provider delivered, so a failing provider
+// never leaves the images unchecked. Replacements only reach the own image rules:
+// engine findings and provider issues are kept even when they share a rule id.
+function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
+    const replaced = Object.entries(replacedRules)
+        .filter(([, providerIdentifier]) => !provided.failed.includes(providerIdentifier))
+        .map(([ruleId]) => ruleId);
+    return {
+        ...engineResult,
+        violations: [
+            ...engineResult.violations,
+            ...ownIssues.filter((issue) => !replaced.includes(issue.id)),
+            ...provided.issues,
+        ],
+        failedProviders: provided.failed,
+    };
+}
+
 class ScanRunner {
     async run(settings, engine) {
         const iframe = document.createElement('iframe');
@@ -907,6 +1019,7 @@ class ScanRunner {
         iframe.setAttribute('tabindex', '-1');
         iframe.title = Typo3Backend.getLabel('module.scanPreviewTitle');
         document.body.appendChild(iframe);
+        const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
         try {
             await this.waitForLoad(iframe);
             const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
@@ -915,11 +1028,11 @@ class ScanRunner {
                 : new HtmlCsEngine(iframe, settings.htmlcsJsUrl, contentFactsIndex, settings.htmlcsLanguage);
             const result = await scanEngine.run();
             const iframeDocument = iframe.contentDocument;
-            if (iframeDocument !== null) {
-                const ownIssues = new ImageRulesCheck((key) => Typo3Backend.getLabel(key)).run(iframeDocument, contentFactsIndex);
-                result.violations = [...result.violations, ...ownIssues];
-            }
-            return result;
+            const ownIssues = iframeDocument !== null
+                ? new ImageRulesCheck((key) => Typo3Backend.getLabel(key)).run(iframeDocument, contentFactsIndex)
+                : [];
+            const provided = await providerFetch;
+            return mergeScanSources(result, ownIssues, provided, settings.replacedRules);
         }
         finally {
             iframe.remove();
@@ -956,6 +1069,8 @@ class ModuleSettingsReader {
             htmlcsJsUrl: appEl.dataset['htmlcsJsUrl'] ?? '',
             htmlcsLanguage: appEl.dataset['htmlcsLanguage'] || 'en',
             classificationRules: Typo3Backend.getClassificationRules(),
+            issueProviders: JSON.parse(appEl.dataset['issueProviders'] ?? '{}'),
+            replacedRules: JSON.parse(appEl.dataset['replacedRules'] ?? '{}'),
         };
     }
 }
@@ -976,7 +1091,12 @@ class ViolationClassifier {
         if (match?.contentElementUid === undefined || match.dataAvailable === true) {
             return { responsibility: 'developer', hint: rule.developerHint ?? rule.hint };
         }
-        return { responsibility: 'editor', hint: rule.hint, contentElementUid: match.contentElementUid };
+        return {
+            responsibility: 'editor',
+            hint: rule.hint,
+            contentElementUid: match.contentElementUid,
+            ...(match.record !== undefined ? { record: match.record } : {}),
+        };
     }
 }
 
@@ -1010,6 +1130,7 @@ class A11yModule {
                 const result = await this.scanRunner.run(settings, engine);
                 const classifier = new ViolationClassifier(settings.classificationRules);
                 new ResultsRenderer(classifier, this.filterController).render(resultsContainer, result);
+                document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
             }
             catch (error) {
                 StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.scanFailed'), error instanceof Error ? error.message : '');

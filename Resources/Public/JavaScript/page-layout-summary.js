@@ -401,6 +401,104 @@ class AxeEngine {
     }
 }
 
+const IMPACTS = ['minor', 'moderate', 'serious', 'critical'];
+function isObject(value) {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+function isStringArray(value) {
+    return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+function isRecordReference(value) {
+    return (isObject(value) &&
+        typeof value['table'] === 'string' &&
+        /^[a-z0-9_]+$/.test(value['table']) &&
+        Number.isInteger(value['uid']) &&
+        value['uid'] > 0);
+}
+function isIssueNode(node) {
+    return (isObject(node) &&
+        typeof node['html'] === 'string' &&
+        isStringArray(node['target']) &&
+        (node['contentElementUid'] === undefined || typeof node['contentElementUid'] === 'number') &&
+        (node['dataAvailable'] === undefined || typeof node['dataAvailable'] === 'boolean') &&
+        (node['record'] === undefined || isRecordReference(node['record'])));
+}
+// The renderer escapes these values without guarding their type and links helpUrl,
+// so anything it could choke on or that could inject a script link is rejected here.
+function isIssue(entry) {
+    return (isObject(entry) &&
+        typeof entry['id'] === 'string' &&
+        typeof entry['impact'] === 'string' &&
+        IMPACTS.includes(entry['impact']) &&
+        typeof entry['description'] === 'string' &&
+        typeof entry['help'] === 'string' &&
+        typeof entry['helpUrl'] === 'string' &&
+        (entry['helpUrl'] === '' || /^https?:\/\//.test(entry['helpUrl'])) &&
+        isStringArray(entry['tags']) &&
+        Array.isArray(entry['nodes']) &&
+        entry['nodes'].every(isIssueNode));
+}
+function isIssueList(body) {
+    return Array.isArray(body) && body.every(isIssue);
+}
+class IssueProviderClient {
+    async fetchAll(providers, timeoutMs = 15000) {
+        const identifiers = Object.keys(providers);
+        const outcomes = await Promise.all(identifiers.map((identifier) => this.fetchOne(providers[identifier], timeoutMs)));
+        const result = { issues: [], failed: [] };
+        outcomes.forEach((issues, index) => {
+            if (issues === null) {
+                result.failed.push(identifiers[index]);
+            }
+            else {
+                result.issues.push(...issues);
+            }
+        });
+        return result;
+    }
+    // A broken provider must never break the scan, so every failure collapses to null.
+    async fetchOne(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const response = await fetch(url, {
+                credentials: 'same-origin',
+                headers: { Accept: 'application/json' },
+                signal: controller.signal,
+            });
+            if (!response.ok) {
+                return null;
+            }
+            const body = await response.json();
+            return isIssueList(body) ? body : null;
+        }
+        catch {
+            return null;
+        }
+        finally {
+            window.clearTimeout(timer);
+        }
+    }
+}
+
+// A replaced rule is only dropped when its provider delivered, so a failing provider
+// never leaves the images unchecked. Replacements only reach the own image rules:
+// engine findings and provider issues are kept even when they share a rule id.
+function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
+    const replaced = Object.entries(replacedRules)
+        .filter(([, providerIdentifier]) => !provided.failed.includes(providerIdentifier))
+        .map(([ruleId]) => ruleId);
+    return {
+        ...engineResult,
+        violations: [
+            ...engineResult.violations,
+            ...ownIssues.filter((issue) => !replaced.includes(issue.id)),
+            ...provided.issues,
+        ],
+        failedProviders: provided.failed,
+    };
+}
+
 class ViolationClassifier {
     constructor(rules) {
         this.rules = rules;
@@ -417,7 +515,12 @@ class ViolationClassifier {
         if (match?.contentElementUid === undefined || match.dataAvailable === true) {
             return { responsibility: 'developer', hint: rule.developerHint ?? rule.hint };
         }
-        return { responsibility: 'editor', hint: rule.hint, contentElementUid: match.contentElementUid };
+        return {
+            responsibility: 'editor',
+            hint: rule.hint,
+            contentElementUid: match.contentElementUid,
+            ...(match.record !== undefined ? { record: match.record } : {}),
+        };
     }
 }
 
@@ -434,6 +537,8 @@ function readSettings() {
         contentFacts: JSON.parse(appEl.dataset['contentFacts'] ?? '{}'),
         classificationRules: JSON.parse(appEl.dataset['classificationRules'] ?? '{}'),
         hasDeveloperCornerAccess: appEl.dataset['hasDeveloperCornerAccess'] === '1',
+        issueProviders: JSON.parse(appEl.dataset['issueProviders'] ?? '{}'),
+        replacedRules: JSON.parse(appEl.dataset['replacedRules'] ?? '{}'),
     };
 }
 // Editors without developer corner access must only see issues they can actually
@@ -472,11 +577,25 @@ function countByImpact(issues) {
 function renderSummary(container, result, moduleUrl) {
     const totalViolations = result.violations.length;
     const totalIncomplete = result.incomplete.length;
+    const moduleLink = `<a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>`;
+    const failedMessage = result.failedProviders.length > 0
+        ? lll('module.results.providerFailed').replace('%s', () => escapeHtml(result.failedProviders.join(', ')))
+        : '';
+    const failedNotice = failedMessage !== ''
+        ? `<div class="callout callout-info${totalViolations + totalIncomplete > 0 ? ' mt-2' : ''}">
+            <div class="callout-body d-flex align-items-center gap-3 flex-wrap"><span>${failedMessage}</span>${totalViolations + totalIncomplete === 0 ? moduleLink : ''}</div>
+        </div>`
+        : '';
+    if (totalViolations === 0 && totalIncomplete === 0 && failedNotice !== '') {
+        // A provider that failed to load may have reported problems, so "nothing found" would be a false all-clear.
+        container.innerHTML = failedNotice;
+        return;
+    }
     if (totalViolations === 0 && totalIncomplete === 0) {
         container.innerHTML = `<div class="callout callout-success">
             <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
                 <span>${escapeHtml(lll('module.results.empty'))}</span>
-                <a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>
+                ${moduleLink}
             </div>
         </div>`;
         return;
@@ -498,9 +617,9 @@ function renderSummary(container, result, moduleUrl) {
     container.innerHTML = `<div class="callout callout-warning">
         <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
             <span class="d-flex gap-1 flex-wrap">${violationBadges}${incompleteBadge}</span>
-            <a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>
+            ${moduleLink}
         </div>
-    </div>`;
+    </div>${failedNotice}`;
 }
 async function runAutoScan() {
     const settings = readSettings();
@@ -519,6 +638,7 @@ async function runAutoScan() {
     iframe.setAttribute('tabindex', '-1');
     iframe.title = lll('module.scanPreviewTitle');
     document.body.appendChild(iframe);
+    const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
     try {
         await new Promise((resolve, reject) => {
             const timeout = window.setTimeout(() => reject(new Error('Iframe load timeout after 30s')), 30000);
@@ -535,7 +655,8 @@ async function runAutoScan() {
         const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
         const engineResult = await engine.run();
         const ownIssues = iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
-        const result = { ...engineResult, violations: [...engineResult.violations, ...ownIssues] };
+        const provided = await providerFetch;
+        const result = mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules);
         const classifier = new ViolationClassifier(settings.classificationRules);
         const visibleResult = {
             ...result,
@@ -543,6 +664,8 @@ async function runAutoScan() {
             incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
         };
         renderSummary(container, visibleResult, settings.moduleUrl);
+        // Listeners get the complete result; the access filter only shapes this summary.
+        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
     }
     catch (error) {
         showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
