@@ -79,6 +79,7 @@ export interface Classification {
   responsibility: Responsibility;
   hint: string;
   contentElementUid?: number;
+  record?: { table: string; uid: number };
 }
 
 export interface ModuleSettings {

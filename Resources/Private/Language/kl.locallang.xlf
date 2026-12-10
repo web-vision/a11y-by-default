@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Immikkoortumi assit #%s allanngortit</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Nalunaarusiaq allanngortiguk</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Qanoq ajornartorsiutip taassuma toqqarnissaa</target>

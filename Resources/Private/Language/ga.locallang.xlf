@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Cuir an mhír ábhair #%s in eagar</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Cuir an taifead in eagar</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Conas an fhadhb seo a réiteach</target>

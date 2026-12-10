@@ -15,7 +15,7 @@ export class IssueCardRenderer {
     const classification: Classification = this.classifier.classify(issue);
     const contentElementLink =
       classification.contentElementUid !== undefined
-        ? ContentElementEditLink.build(classification.contentElementUid)
+        ? ContentElementEditLink.build(classification.contentElementUid, classification.record)
         : '';
 
     const nodes = issue.nodes

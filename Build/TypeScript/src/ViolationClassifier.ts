@@ -19,6 +19,11 @@ export class ViolationClassifier {
       return { responsibility: 'developer', hint: rule.developerHint ?? rule.hint };
     }
 
-    return { responsibility: 'editor', hint: rule.hint, contentElementUid: match.contentElementUid };
+    return {
+      responsibility: 'editor',
+      hint: rule.hint,
+      contentElementUid: match.contentElementUid,
+      ...(match.record !== undefined ? { record: match.record } : {}),
+    };
   }
 }

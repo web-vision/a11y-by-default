@@ -20,6 +20,7 @@ function mockTYPO3Lang(): void {
     lang: {
       'module.results.violations': 'Violations',
       'module.results.editContentElement': 'Edit content element #%s',
+      'module.results.editRecord': 'Edit record',
       'module.results.helpLink': 'How to fix this issue',
     },
     settings: {
@@ -87,6 +88,106 @@ describe('IssueCardRenderer', () => {
     });
     const html = renderer.render(issueWithCe, 'panel-1');
     expect(html).toContain('edit[tt_content][5]');
+  });
+
+  it('links to the record of the node instead of the content element when one is given', () => {
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 5, record: { table: 'tx_test_item', uid: 7 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('edit[tx_test_item][7]=edit');
+    expect(html).not.toContain('edit[tt_content]');
+  });
+
+  it('labels a link to a provider record as a record, not as a content element', () => {
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 5, record: { table: 'tx_test_item', uid: 7 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('>Edit record</a>');
+    expect(html).not.toContain('Edit content element');
+  });
+
+  it('labels a tt_content record as a content element with the record uid', () => {
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 101, record: { table: 'tt_content', uid: 101 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('>Edit content element #101</a>');
+    expect(html).toContain('edit[tt_content][101]=edit');
+    expect(html).not.toContain('Edit record');
+  });
+
+  it('uses the uid of a tt_content record, not the contentElementUid, for label and link', () => {
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 5, record: { table: 'tt_content', uid: 9 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('>Edit content element #9</a>');
+    expect(html).toContain('edit[tt_content][9]=edit');
+    expect(html).not.toContain('edit[tt_content][5]');
+    expect(html).not.toContain('Edit record');
+  });
+
+  it('labels the side-panel edit trigger of a provider record as a record', () => {
+    const typo3 = (window as unknown as Record<string, unknown>)['TYPO3'] as {
+      lang: Record<string, string>;
+      settings: { FormEngine: { moduleUrl: string } };
+    };
+    (window as unknown as Record<string, unknown>).TYPO3 = {
+      lang: typo3.lang,
+      settings: {
+        ...typo3.settings,
+        a11yByDefault: { contextualEditModuleUrl: '/typo3/record/edit/contextual?token=sidepaneltoken' },
+      },
+    };
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 5, record: { table: 'tx_test_item', uid: 7 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('url="/typo3/record/edit/contextual?token=sidepaneltoken&amp;edit[tx_test_item][7]=edit');
+    expect(html).toContain('edit-url="/typo3/record/edit?token=abc123token&amp;edit[tx_test_item][7]=edit');
+    expect(html).toContain('>Edit record</typo3-backend-contextual-record-edit-trigger>');
+    expect(html).not.toContain('edit[tt_content]');
+  });
+
+  it('labels the side-panel edit trigger of a tt_content record as a content element', () => {
+    const typo3 = (window as unknown as Record<string, unknown>)['TYPO3'] as {
+      lang: Record<string, string>;
+      settings: { FormEngine: { moduleUrl: string } };
+    };
+    (window as unknown as Record<string, unknown>).TYPO3 = {
+      lang: typo3.lang,
+      settings: {
+        ...typo3.settings,
+        a11yByDefault: { contextualEditModuleUrl: '/typo3/record/edit/contextual?token=sidepaneltoken' },
+      },
+    };
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),
+    );
+    const issue = makeIssue({
+      nodes: [{ html: '<img>', target: ['img'], contentElementUid: 5, record: { table: 'tt_content', uid: 101 } }],
+    });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('edit[tt_content][101]=edit');
+    expect(html).toContain('>Edit content element #101</typo3-backend-contextual-record-edit-trigger>');
+    expect(html).not.toContain('Edit record');
   });
 
   it('builds the edit link from the pre-tokenized FormEngine module URL, not a raw guess', () => {

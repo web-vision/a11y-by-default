@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Editja l-element tal-kontenut #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Editja r-rekord</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kif tissewwa din il-problema</target>

@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Content-element #%s bewerken</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Record bewerken</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Hoe dit probleem op te lossen</target>

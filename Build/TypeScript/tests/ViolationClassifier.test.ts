@@ -60,6 +60,27 @@ describe('ViolationClassifier', () => {
     });
   });
 
+  it('passes the record of the matched node on for an editor rule', () => {
+    const classifier = new ViolationClassifier({ 'link-name': { responsibility: 'editor', hint: 'Add link text.' } });
+    const issue = makeIssue({
+      id: 'link-name',
+      nodes: [
+        {
+          html: '<a href="/"></a>',
+          target: ['a'],
+          contentElementUid: 3,
+          record: { table: 'tx_test_item', uid: 7 },
+        },
+      ],
+    });
+    expect(classifier.classify(issue)).toEqual({
+      responsibility: 'editor',
+      hint: 'Add link text.',
+      contentElementUid: 3,
+      record: { table: 'tx_test_item', uid: 7 },
+    });
+  });
+
   it('downgrades an editor rule to developer using developerHint when no node resolves', () => {
     const classifier = new ViolationClassifier({
       'link-name': { responsibility: 'editor', hint: 'Add link text.', developerHint: 'Fix the template link.' },

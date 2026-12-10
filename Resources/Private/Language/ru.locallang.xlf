@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Редактировать контент-элемент #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Редактировать запись</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Как исправить эту проблему</target>

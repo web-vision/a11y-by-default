@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Hindura igice cy'ibikubiye #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Hindura inyandiko</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Uko iki kibazo cyakemurwa</target>

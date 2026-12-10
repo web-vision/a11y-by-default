@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>კონტენტ-ელემენტის #%s რედაქტირება</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>ჩანაწერის რედაქტირება</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>როგორ გამოვასწოროთ ეს პრობლემა</target>
