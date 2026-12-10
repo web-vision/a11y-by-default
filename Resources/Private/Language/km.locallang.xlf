@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>កែសម្រួលធាតុមាតិកា #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>កែសម្រួលកំណត់ត្រា</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>របៀបដោះស្រាយបញ្ហានេះ</target>

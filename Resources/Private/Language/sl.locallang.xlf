@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>Uredi vsebinski element #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Uredi zapis</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kako odpraviti to težavo</target>

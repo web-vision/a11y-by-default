@@ -66,6 +66,10 @@
                 <source>Edit content element #%s</source>
                 <target>İçerik öğesini düzenle #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Kaydı düzenle</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Bu sorun nasıl giderilir</target>
