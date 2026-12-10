@@ -119,4 +119,15 @@ final class A11yControllerTest extends FunctionalTestCase
 
         $this->assertStringNotContainsString('id="a11y-view-tab-developer"', $body);
     }
+
+    #[Test]
+    public function moduleContainsNoIssueProvidersAndNoReplacedRulesWithoutExtensions(): void
+    {
+        $controller = $this->get(A11yController::class);
+        $response = $controller->index($this->createRequest(1));
+        $body = (string)$response->getBody();
+
+        $this->assertStringContainsString('data-issue-providers="{}"', $body);
+        $this->assertStringContainsString('data-replaced-rules="{}"', $body);
+    }
 }
