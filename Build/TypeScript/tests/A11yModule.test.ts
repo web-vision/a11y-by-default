@@ -9,7 +9,7 @@ import type { AccessibilityIssue, ScanResult } from '../src/types';
 const MockAxeEngine = jest.mocked(AxeEngine);
 const MockHtmlCsEngine = jest.mocked(HtmlCsEngine);
 
-const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '' };
+const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '', failedProviders: [] };
 
 function makeIssue(overrides: Partial<AccessibilityIssue> = {}): AccessibilityIssue {
   return {

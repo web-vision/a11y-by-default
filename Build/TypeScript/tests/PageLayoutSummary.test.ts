@@ -7,7 +7,7 @@ import type { AccessibilityIssue, ClassificationRule, ScanResult } from '../src/
 
 const MockAxeEngine = jest.mocked(AxeEngine);
 
-const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '' };
+const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '', failedProviders: [] };
 
 const TEST_CLASSIFICATION_RULES: Record<string, ClassificationRule> = {
   'test-rule': { responsibility: 'editor', hint: 'Editor hint' },
@@ -117,7 +117,17 @@ describe('readSettings', () => {
       contentFacts: {},
       classificationRules: TEST_CLASSIFICATION_RULES,
       hasDeveloperCornerAccess: false,
+      issueProviders: {},
+      replacedRules: {},
     });
+  });
+
+  it('parses the issue providers and replaced rules', () => {
+    const el = setupAppElement();
+    el.dataset['issueProviders'] = '{"shop":"/shop-issues"}';
+    el.dataset['replacedRules'] = '{"a11y-img-alt-filename":"shop"}';
+    expect(readSettings()?.issueProviders).toEqual({ shop: '/shop-issues' });
+    expect(readSettings()?.replacedRules).toEqual({ 'a11y-img-alt-filename': 'shop' });
   });
 
   it('parses hasDeveloperCornerAccess as a boolean', () => {
@@ -339,6 +349,54 @@ describe('runAutoScan', () => {
     expect(el?.querySelector('.callout-warning')).not.toBeNull();
     expect(el?.textContent).toContain('2× Minor');
     expect(el?.textContent).toContain('1× Serious');
+  });
+
+  describe('with an own rule replaced by a provider', () => {
+    function setupReplacement(providerResponse: {
+      ok: boolean;
+      status: number;
+      json: () => Promise<unknown>;
+    }): HTMLElement {
+      const el = setupAppElement({ hasDeveloperCornerAccess: '1' });
+      el.dataset['issueProviders'] = '{"shop":"/shop-issues"}';
+      el.dataset['replacedRules'] = '{"a11y-img-alt-filename":"shop"}';
+      (global as unknown as Record<string, unknown>).fetch = jest.fn().mockResolvedValue(providerResponse);
+      const origAppend = Node.prototype.appendChild;
+      jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
+        const result = origAppend.call(this, node);
+        if (node instanceof HTMLIFrameElement) {
+          Object.defineProperty(node, 'contentDocument', {
+            value: new DOMParser().parseFromString(
+              '<html><body><img src="b.jpg" alt="IMG_1234"></body></html>',
+              'text/html',
+            ),
+          });
+          queueMicrotask(() => node.dispatchEvent(new Event('load')));
+        }
+        return result;
+      });
+      MockAxeEngine.mockImplementation(
+        () => ({ run: jest.fn().mockResolvedValue(EMPTY_RESULT) }) as unknown as AxeEngine,
+      );
+      return el;
+    }
+
+    it('counts the provider issues instead of the replaced rule', async () => {
+      const el = setupReplacement({
+        ok: true,
+        status: 200,
+        json: async () => [makeIssue('critical', 'shop-rule')],
+      });
+      await runAutoScan();
+      expect(el.textContent).toContain('1× Critical');
+      expect(el.textContent).not.toContain('Serious');
+    });
+
+    it('keeps the replaced rule when the provider fails', async () => {
+      const el = setupReplacement({ ok: false, status: 500, json: async () => ({}) });
+      await runAutoScan();
+      expect(el.textContent).toContain('1× Serious');
+    });
   });
 
   it('renders an error callout when the scan engine throws', async () => {

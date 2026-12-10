@@ -3,6 +3,8 @@ import { ImageRulesCheck } from '../checks/ImageRulesCheck';
 import { buildContentFactsIndex } from '../ContentFacts';
 import { AxeEngine } from '../engines/AxeEngine';
 import { HtmlCsEngine } from '../engines/HtmlCsEngine';
+import { IssueProviderClient } from './IssueProviderClient';
+import { mergeScanSources } from './mergeScanSources';
 import type { ModuleSettings, ScanEngine, ScanResult } from '../types';
 
 export class ScanRunner {
@@ -15,6 +17,7 @@ export class ScanRunner {
     iframe.title = Typo3Backend.getLabel('module.scanPreviewTitle');
 
     document.body.appendChild(iframe);
+    const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
 
     try {
       await this.waitForLoad(iframe);
@@ -27,15 +30,13 @@ export class ScanRunner {
 
       const result = await scanEngine.run();
       const iframeDocument = iframe.contentDocument;
-      if (iframeDocument !== null) {
-        const ownIssues = new ImageRulesCheck((key: string) => Typo3Backend.getLabel(key)).run(
-          iframeDocument,
-          contentFactsIndex,
-        );
-        result.violations = [...result.violations, ...ownIssues];
-      }
+      const ownIssues =
+        iframeDocument !== null
+          ? new ImageRulesCheck((key: string) => Typo3Backend.getLabel(key)).run(iframeDocument, contentFactsIndex)
+          : [];
+      const provided = await providerFetch;
 
-      return result;
+      return mergeScanSources(result, ownIssues, provided, settings.replacedRules);
     } finally {
       iframe.remove();
     }

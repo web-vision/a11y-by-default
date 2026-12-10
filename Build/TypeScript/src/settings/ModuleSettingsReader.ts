@@ -18,6 +18,8 @@ export class ModuleSettingsReader {
       htmlcsJsUrl: appEl.dataset['htmlcsJsUrl'] ?? '',
       htmlcsLanguage: appEl.dataset['htmlcsLanguage'] || 'en',
       classificationRules: Typo3Backend.getClassificationRules(),
+      issueProviders: JSON.parse(appEl.dataset['issueProviders'] ?? '{}') as Record<string, string>,
+      replacedRules: JSON.parse(appEl.dataset['replacedRules'] ?? '{}') as Record<string, string>,
     };
   }
 }

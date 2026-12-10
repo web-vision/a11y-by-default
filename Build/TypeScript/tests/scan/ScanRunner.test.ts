@@ -16,6 +16,8 @@ const settings: ModuleSettings = {
   htmlcsJsUrl: '/htmlcs.js',
   htmlcsLanguage: 'en',
   classificationRules: {},
+  issueProviders: {},
+  replacedRules: {},
 };
 
 const engineViolation = {
@@ -80,5 +82,68 @@ describe('ScanRunner', () => {
     expect(result.violations[1]?.help).toBe('Redundant title');
     expect(result.violations[2]?.help).toBe('Too short');
     expect(document.querySelector('iframe')).toBeNull();
+  });
+
+  describe('with extension points', () => {
+    const providerIssue = {
+      ...engineViolation,
+      id: 'provider-rule',
+      impact: 'serious',
+      helpUrl: 'https://example.com/help',
+    };
+    let fetchMock: jest.Mock;
+
+    beforeEach(() => {
+      fetchMock = jest.fn();
+      (global as unknown as Record<string, unknown>).fetch = fetchMock;
+    });
+
+    function respond(map: Record<string, unknown[] | number>): void {
+      fetchMock.mockImplementation(async (url: string) => {
+        const body = map[url];
+        if (typeof body === 'number') {
+          return { ok: false, status: body, json: async () => ({}) };
+        }
+        return { ok: true, status: 200, json: async () => body };
+      });
+    }
+
+    it('appends provider issues to the violations and reports failed providers', async () => {
+      respond({ '/ok': [providerIssue], '/broken': 500 });
+
+      const result = await new ScanRunner().run(
+        { ...settings, issueProviders: { ok: '/ok', broken: '/broken' } },
+        'axe',
+      );
+
+      expect(result.violations.map((v) => v.id)).toContain('provider-rule');
+      expect(result.failedProviders).toEqual(['broken']);
+    });
+
+    it('sets an empty failedProviders list without providers', async () => {
+      const result = await new ScanRunner().run(settings, 'axe');
+
+      expect(result.failedProviders).toEqual([]);
+    });
+
+    it('drops own rules replaced by a delivering provider and keeps those of a failed one', async () => {
+      respond({ '/ok': [providerIssue], '/broken': 500 });
+
+      const result = await new ScanRunner().run(
+        {
+          ...settings,
+          issueProviders: { ok: '/ok', broken: '/broken' },
+          replacedRules: { 'a11y-img-alt-filename': 'ok', 'a11y-img-alt-too-short': 'broken' },
+        },
+        'axe',
+      );
+
+      expect(result.violations.map((v) => v.id)).toEqual([
+        'image-alt',
+        'a11y-redundant-img-title',
+        'a11y-img-alt-too-short',
+        'provider-rule',
+      ]);
+    });
   });
 });

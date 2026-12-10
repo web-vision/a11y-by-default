@@ -2,6 +2,8 @@ import { Typo3Backend } from './backend/Typo3Backend';
 import { ImageRulesCheck } from './checks/ImageRulesCheck';
 import { buildContentFactsIndex } from './ContentFacts';
 import { AxeEngine } from './engines/AxeEngine';
+import { IssueProviderClient } from './scan/IssueProviderClient';
+import { mergeScanSources } from './scan/mergeScanSources';
 import { ViolationClassifier } from './ViolationClassifier';
 import type { AccessibilityIssue, ClassificationRule, ContentFacts, ScanResult } from './types';
 
@@ -13,6 +15,8 @@ interface SummarySettings {
   contentFacts: ContentFacts;
   classificationRules: Record<string, ClassificationRule>;
   hasDeveloperCornerAccess: boolean;
+  issueProviders: Record<string, string>;
+  replacedRules: Record<string, string>;
 }
 
 export function readSettings(): SummarySettings | null {
@@ -29,6 +33,8 @@ export function readSettings(): SummarySettings | null {
     contentFacts: JSON.parse(appEl.dataset['contentFacts'] ?? '{}') as ContentFacts,
     classificationRules: JSON.parse(appEl.dataset['classificationRules'] ?? '{}') as Record<string, ClassificationRule>,
     hasDeveloperCornerAccess: appEl.dataset['hasDeveloperCornerAccess'] === '1',
+    issueProviders: JSON.parse(appEl.dataset['issueProviders'] ?? '{}') as Record<string, string>,
+    replacedRules: JSON.parse(appEl.dataset['replacedRules'] ?? '{}') as Record<string, string>,
   };
 }
 
@@ -139,6 +145,7 @@ export async function runAutoScan(): Promise<void> {
   iframe.setAttribute('tabindex', '-1');
   iframe.title = lll('module.scanPreviewTitle');
   document.body.appendChild(iframe);
+  const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
 
   try {
     await new Promise<void>((resolve, reject) => {
@@ -166,7 +173,8 @@ export async function runAutoScan(): Promise<void> {
     const engineResult = await engine.run();
     const ownIssues =
       iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
-    const result: ScanResult = { ...engineResult, violations: [...engineResult.violations, ...ownIssues] };
+    const provided = await providerFetch;
+    const result = mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules);
     const classifier = new ViolationClassifier(settings.classificationRules);
     const visibleResult: ScanResult = {
       ...result,

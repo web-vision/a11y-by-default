@@ -3,7 +3,7 @@ import { ResultsRenderer } from '../../src/rendering/ResultsRenderer';
 import { ViolationClassifier } from '../../src/ViolationClassifier';
 import type { AccessibilityIssue, ScanResult } from '../../src/types';
 
-const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '' };
+const EMPTY_RESULT: ScanResult = { violations: [], incomplete: [], passes: [], url: '', failedProviders: [] };
 
 function makeIssue(overrides: Partial<AccessibilityIssue> = {}): AccessibilityIssue {
   return {
