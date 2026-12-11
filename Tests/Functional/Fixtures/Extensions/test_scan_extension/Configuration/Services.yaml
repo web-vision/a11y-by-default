@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  WebVision\A11yByDefault\Tests\Functional\Fixtures\Extensions\test_scan_extension\Classes\:
+    resource: '../Classes/*'

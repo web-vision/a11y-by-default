@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Redaguoti turinio elementą #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Redaguoti įrašą</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Nepavyko įkelti papildomų patikrų: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kaip išspręsti šią problemą</target>

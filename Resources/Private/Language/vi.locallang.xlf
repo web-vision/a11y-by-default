@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Chỉnh sửa phần tử nội dung #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Chỉnh sửa bản ghi</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Không thể tải các kiểm tra bổ sung: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Cách khắc phục sự cố này</target>

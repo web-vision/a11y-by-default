@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Edita l'element de contingut #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Edita el registre</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>No s'han pogut carregar les comprovacions addicionals: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Com solucionar aquest problema</target>

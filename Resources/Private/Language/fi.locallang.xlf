@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Muokkaa sisältöelementtiä #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Muokkaa tietuetta</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Lisätarkistuksia ei voitu ladata: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Näin korjaat tämän ongelman</target>

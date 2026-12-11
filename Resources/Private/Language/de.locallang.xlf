@@ -54,6 +54,10 @@
                 <source>Automated scanning could not determine whether these items pass or fail. Each one needs to be checked manually.</source>
                 <target>Die automatische Prüfung konnte bei diesen Punkten nicht entscheiden, ob sie erfüllt sind. Prüfen Sie jeden Punkt von Hand.</target>
             </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Zusätzliche Prüfungen konnten nicht geladen werden: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.passes">
                 <source>Passes</source>
                 <target>Bestanden</target>
@@ -65,6 +69,10 @@
             <trans-unit id="module.results.editContentElement">
                 <source>Edit content element #%s</source>
                 <target>Inhaltselement #%s bearbeiten</target>
+            </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Datensatz bearbeiten</target>
             </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>

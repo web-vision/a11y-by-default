@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Rediģēt satura elementu #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Rediģēt ierakstu</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Papildu pārbaudes nevarēja ielādēt: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Kā novērst šo problēmu</target>

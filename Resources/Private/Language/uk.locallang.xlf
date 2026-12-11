@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Редагувати контент-елемент #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Редагувати запис</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Не вдалося завантажити додаткові перевірки: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Як виправити цю проблему</target>

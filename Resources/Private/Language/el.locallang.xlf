@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Επεξεργασία στοιχείου περιεχομένου #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Επεξεργασία εγγραφής</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Δεν ήταν δυνατή η φόρτωση πρόσθετων ελέγχων: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Πώς να διορθώσετε αυτό το πρόβλημα</target>

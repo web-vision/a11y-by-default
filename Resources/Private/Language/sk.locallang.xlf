@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Upraviť obsahový element #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Upraviť záznam</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Ďalšie kontroly sa nepodarilo načítať: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Ako tento problém opraviť</target>

@@ -2,6 +2,8 @@ import { Typo3Backend } from './backend/Typo3Backend';
 import { ImageRulesCheck } from './checks/ImageRulesCheck';
 import { buildContentFactsIndex } from './ContentFacts';
 import { AxeEngine } from './engines/AxeEngine';
+import { IssueProviderClient } from './scan/IssueProviderClient';
+import { mergeScanSources } from './scan/mergeScanSources';
 import { ViolationClassifier } from './ViolationClassifier';
 import type { AccessibilityIssue, ClassificationRule, ContentFacts, ScanResult } from './types';
 
@@ -13,6 +15,8 @@ interface SummarySettings {
   contentFacts: ContentFacts;
   classificationRules: Record<string, ClassificationRule>;
   hasDeveloperCornerAccess: boolean;
+  issueProviders: Record<string, string>;
+  replacedRules: Record<string, string>;
 }
 
 export function readSettings(): SummarySettings | null {
@@ -29,6 +33,8 @@ export function readSettings(): SummarySettings | null {
     contentFacts: JSON.parse(appEl.dataset['contentFacts'] ?? '{}') as ContentFacts,
     classificationRules: JSON.parse(appEl.dataset['classificationRules'] ?? '{}') as Record<string, ClassificationRule>,
     hasDeveloperCornerAccess: appEl.dataset['hasDeveloperCornerAccess'] === '1',
+    issueProviders: JSON.parse(appEl.dataset['issueProviders'] ?? '{}') as Record<string, string>,
+    replacedRules: JSON.parse(appEl.dataset['replacedRules'] ?? '{}') as Record<string, string>,
   };
 }
 
@@ -79,12 +85,29 @@ export function countByImpact(issues: ScanResult['violations']): Record<string, 
 export function renderSummary(container: HTMLElement, result: ScanResult, moduleUrl: string): void {
   const totalViolations = result.violations.length;
   const totalIncomplete = result.incomplete.length;
+  const moduleLink = `<a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>`;
+  const failedMessage =
+    result.failedProviders.length > 0
+      ? lll('module.results.providerFailed').replace('%s', () => escapeHtml(result.failedProviders.join(', ')))
+      : '';
+  const failedNotice =
+    failedMessage !== ''
+      ? `<div class="callout callout-info${totalViolations + totalIncomplete > 0 ? ' mt-2' : ''}">
+            <div class="callout-body d-flex align-items-center gap-3 flex-wrap"><span>${failedMessage}</span>${totalViolations + totalIncomplete === 0 ? moduleLink : ''}</div>
+        </div>`
+      : '';
+
+  if (totalViolations === 0 && totalIncomplete === 0 && failedNotice !== '') {
+    // A provider that failed to load may have reported problems, so "nothing found" would be a false all-clear.
+    container.innerHTML = failedNotice;
+    return;
+  }
 
   if (totalViolations === 0 && totalIncomplete === 0) {
     container.innerHTML = `<div class="callout callout-success">
             <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
                 <span>${escapeHtml(lll('module.results.empty'))}</span>
-                <a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>
+                ${moduleLink}
             </div>
         </div>`;
     return;
@@ -114,9 +137,9 @@ export function renderSummary(container: HTMLElement, result: ScanResult, module
   container.innerHTML = `<div class="callout callout-warning">
         <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
             <span class="d-flex gap-1 flex-wrap">${violationBadges}${incompleteBadge}</span>
-            <a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>
+            ${moduleLink}
         </div>
-    </div>`;
+    </div>${failedNotice}`;
 }
 
 export async function runAutoScan(): Promise<void> {
@@ -139,6 +162,7 @@ export async function runAutoScan(): Promise<void> {
   iframe.setAttribute('tabindex', '-1');
   iframe.title = lll('module.scanPreviewTitle');
   document.body.appendChild(iframe);
+  const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
 
   try {
     await new Promise<void>((resolve, reject) => {
@@ -166,7 +190,8 @@ export async function runAutoScan(): Promise<void> {
     const engineResult = await engine.run();
     const ownIssues =
       iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
-    const result: ScanResult = { ...engineResult, violations: [...engineResult.violations, ...ownIssues] };
+    const provided = await providerFetch;
+    const result = mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules);
     const classifier = new ViolationClassifier(settings.classificationRules);
     const visibleResult: ScanResult = {
       ...result,
@@ -174,6 +199,10 @@ export async function runAutoScan(): Promise<void> {
       incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
     };
     renderSummary(container, visibleResult, settings.moduleUrl);
+    // Listeners get the complete result; the access filter only shapes this summary.
+    document.dispatchEvent(
+      new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }),
+    );
   } catch (error) {
     showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
   } finally {

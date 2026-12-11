@@ -21,6 +21,7 @@ export interface IssueNode {
   failureSummary?: string;
   contentElementUid?: number;
   dataAvailable?: boolean;
+  record?: { table: string; uid: number };
 }
 
 export interface HeadingFact {
@@ -69,12 +70,16 @@ export interface ScanResult {
   incomplete: AccessibilityIssue[];
   passes: AccessibilityIssue[];
   url: string;
+  failedProviders: string[];
 }
+
+export type EngineResult = Omit<ScanResult, 'failedProviders'>;
 
 export interface Classification {
   responsibility: Responsibility;
   hint: string;
   contentElementUid?: number;
+  record?: { table: string; uid: number };
 }
 
 export interface ModuleSettings {
@@ -87,4 +92,6 @@ export interface ModuleSettings {
   htmlcsJsUrl: string;
   htmlcsLanguage: string;
   classificationRules: Record<string, ClassificationRule>;
+  issueProviders: Record<string, string>;
+  replacedRules: Record<string, string>;
 }

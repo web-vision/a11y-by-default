@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>Content-element #%s bewerken</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>Record bewerken</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>Aanvullende controles konden niet worden geladen: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>Hoe dit probleem op te lossen</target>

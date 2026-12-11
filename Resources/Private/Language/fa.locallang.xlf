@@ -66,6 +66,14 @@
                 <source>Edit content element #%s</source>
                 <target>ویرایش عنصر محتوا #%s</target>
             </trans-unit>
+            <trans-unit id="module.results.editRecord">
+                <source>Edit record</source>
+                <target>ویرایش رکورد</target>
+            </trans-unit>
+            <trans-unit id="module.results.providerFailed">
+                <source>Additional checks could not be loaded: %s</source>
+                <target>بارگذاری بررسی‌های اضافی ممکن نبود: %s</target>
+            </trans-unit>
             <trans-unit id="module.results.helpLink">
                 <source>How to fix this issue</source>
                 <target>نحوه رفع این مشکل</target>
