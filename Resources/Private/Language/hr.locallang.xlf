@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>Ovaj problem zahtijeva istragu razvojnog programera.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>Prikaži nalaze</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>Sakrij nalaze</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>Provjeri pristupačnost</target>

@@ -1,0 +1,17 @@
+{
+    "name": "web-vision/test-summary-injection",
+    "type": "typo3-cms-extension",
+    "description": "Test fixture that adds a partial to the page summary",
+    "require": {
+        "typo3/cms-core": "^13.4 || ^14.3"
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "test_summary_injection",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": []
+            }
+        }
+    }
+}

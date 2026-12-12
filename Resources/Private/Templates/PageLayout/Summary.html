@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:a11y="http://typo3.org/ns/WebVision/A11yByDefault/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    The summary above the page module. The scan fills [data-a11y-summary-status]
+    and colours the frame. Other extensions add partials to the details through
+    the place "pageLayoutSummary": a listener to ModifyInjectVariablesViewHelperEvent
+    appends partial names to the local variable "summaryPartials".
+</f:comment>
+<div id="a11y-page-summary-app"
+     data-page-uid="{summary.pageUid}"
+     data-preview-uri="{summary.previewUri}"
+     data-axe-js-url="{summary.axeJsUrl}"
+     data-module-url="{summary.moduleUrl}"
+     data-content-facts="{summary.contentFacts}"
+     data-classification-rules="{summary.classificationRules}"
+     data-issue-providers="{summary.issueProviders}"
+     data-replaced-rules="{summary.replacedRules}"
+     data-has-developer-corner-access="{summary.hasDeveloperCornerAccess}">
+    <a11y:injectVariables identifier="pageLayoutSummary">
+        <f:comment>d-block: callouts are flex containers in TYPO3 13.</f:comment>
+        <div class="callout callout-info d-block" data-a11y-summary>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="flex-grow-1" data-a11y-summary-status></div>
+                <f:if condition="{summaryPartials}">
+                    <button type="button"
+                            class="btn btn-sm btn-default"
+                            aria-expanded="false"
+                            aria-controls="a11y-summary-details-{summary.pageUid}"
+                            data-a11y-summary-toggle
+                            data-label-show="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.show')}"
+                            data-label-hide="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.hide')}">
+                        <typo3-backend-icon identifier="actions-chevron-down" size="small" aria-hidden="true"></typo3-backend-icon>
+                        <span data-a11y-summary-toggle-label><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.show" /></span>
+                    </button>
+                </f:if>
+            </div>
+            <f:if condition="{summaryPartials}">
+                <div id="a11y-summary-details-{summary.pageUid}" class="mt-3" data-a11y-summary-details hidden>
+                    <f:for each="{summaryPartials}" as="summaryPartial">
+                        <f:render partial="{summaryPartial}" arguments="{_all}" />
+                    </f:for>
+                </div>
+            </f:if>
+        </div>
+    </a11y:injectVariables>
+</div>
+</html>

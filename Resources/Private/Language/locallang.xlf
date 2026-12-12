@@ -215,6 +215,12 @@
             <trans-unit id="hint.unclassified">
                 <source>This issue requires investigation by a developer.</source>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
             </trans-unit>

@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>تتطلب هذه المشكلة فحصًا من قِبل مطور.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>عرض النتائج</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>إخفاء النتائج</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>فحص إمكانية الوصول</target>

@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>בעיה זו דורשת בירור על ידי מפתח.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>הצג ממצאים</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>הסתר ממצאים</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>בדוק נגישות</target>

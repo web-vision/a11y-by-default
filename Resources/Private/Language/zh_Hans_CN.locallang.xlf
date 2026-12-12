@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>此问题需要开发人员进一步调查。</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>显示结果</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>隐藏结果</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>检查无障碍性</target>
