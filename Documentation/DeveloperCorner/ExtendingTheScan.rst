@@ -19,6 +19,8 @@ can be added or changed through the PSR-14 event
 
 After each scan the browser additionally dispatches an event that other
 backend JavaScript can listen to (:ref:`extending-the-scan-browser-event`).
+Extensions can also add their own content to the summary above the page
+module (:ref:`extending-the-scan-summary`).
 
 .. _extending-the-scan-event:
 
@@ -318,3 +320,108 @@ a ``CustomEvent`` with these ``detail`` properties:
    });
 
 The event is not dispatched if the scan fails.
+
+.. _extending-the-scan-summary:
+
+Adding to the page summary
+============================
+
+The summary above the page module is the Fluid template
+``EXT:a11y_by_default/Resources/Private/Templates/PageLayout/Summary.html``.
+It has a place named ``pageLayoutSummary`` where other extensions add
+partials, for example a list of their own findings. The summary then shows a
+button that expands these partials below its counts; it starts collapsed.
+
+The place is marked with the
+:php:`WebVision\A11yByDefault\ViewHelpers\InjectVariablesViewHelper`, which
+dispatches the PSR-14 event
+:php:`WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent`
+(same ViewHelper and event as in ``web-vision/deepl-base``). A listener adds
+partial names to the local variable ``summaryPartials``, and any variables
+the partials need:
+
+.. code-block:: php
+   :caption: EXT:my_ext/Classes/EventListener/AddA11ySummaryList.php
+
+   <?php
+
+   declare(strict_types=1);
+
+   namespace MyVendor\MyExt\EventListener;
+
+   use TYPO3\CMS\Core\Attribute\AsEventListener;
+   use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
+
+   #[AsEventListener(identifier: 'my-ext/add-a11y-summary-list')]
+   final class AddA11ySummaryList
+   {
+       public function __invoke(ModifyInjectVariablesViewHelperEvent $event): void
+       {
+           if ($event->getIdentifier() !== 'pageLayoutSummary') {
+               return;
+           }
+           $local = $event->getLocalVariableProvider();
+           $partials = $local->get('summaryPartials');
+           $local->add('summaryPartials', [...(is_array($partials) ? $partials : []), 'MyExt/SummaryList']);
+           $local->add('myExtList', ['title' => 'My findings']);
+       }
+   }
+
+The partial gets all variables of the summary, among them ``summary.pageUid``.
+The summary is rendered with the backend view factory, so the partial path is
+added through page TSconfig like any other backend template override:
+
+.. code-block:: typoscript
+   :caption: EXT:my_ext/Configuration/page.tsconfig
+
+   templates.web-vision/a11y-by-default.1797300000 = my-vendor/my-ext:Resources/Private/A11ySummary
+
+The partial then lives in
+``EXT:my_ext/Resources/Private/A11ySummary/Partials/MyExt/SummaryList.html``.
+Use a folder named after the extension, so partials of several extensions do
+not collide.
+
+.. _extending-the-scan-summary-counts:
+
+Counting what the list shows
+------------------------------
+
+Without injected lists the summary counts the scan result. With a list, its
+counts would not match what the list shows, for example when the list leaves
+out developer findings or other languages. The list therefore reports its
+numbers, and the summary shows those instead:
+
+.. code-block:: javascript
+
+   document.dispatchEvent(new CustomEvent('a11y-by-default:summary-counts', {
+     detail: {
+       pageUid: 42,
+       source: 'my-ext',
+       counts: { critical: 0, serious: 1, moderate: 3, minor: 0 },
+       needsReview: 1,
+     },
+   }));
+
+``pageUid``
+    The page of the summary. Reports for other pages are ignored.
+
+``source``
+    A name for the list. The summary shows the sum of all lists; a list that
+    reports again replaces its own numbers. Each list reports only the
+    findings it shows itself: the summary cannot tell whether two lists show
+    the same finding, so a finding reported by both is counted twice.
+
+``counts``
+    Findings per impact, as the list shows them. The keys are ``critical``,
+    ``serious``, ``moderate`` and ``minor``; an impact left out counts as 0.
+
+``needsReview``
+    Findings the list marks for manual review.
+
+Every number is a non-negative integer. A report with an unknown impact or
+another value is ignored, and the summary keeps the numbers it had.
+
+Until the first list reports, the summary shows its own count of the scan
+result. A list reports again whenever its content changes, for example after
+the scan has finished.
+
