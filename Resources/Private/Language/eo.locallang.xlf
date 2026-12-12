@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>Ĉi tiu problemo postulas esploradon de programisto.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>Montri trovaĵojn</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>Kaŝi trovaĵojn</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>Kontroli alireblecon</target>

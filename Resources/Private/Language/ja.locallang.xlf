@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>この問題は開発者による調査が必要です。</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>指摘事項を表示</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>指摘事項を非表示</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>アクセシビリティを確認</target>

@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>Din il-problema teħtieġ investigazzjoni minn żviluppatur.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>Uri s-sejbiet</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>Aħbi s-sejbiet</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>Iċċekkja l-Aċċessibbiltà</target>

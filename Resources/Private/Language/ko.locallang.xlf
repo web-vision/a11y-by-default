@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>이 문제는 개발자의 확인이 필요합니다.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>결과 표시</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>결과 숨기기</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>접근성 검사</target>

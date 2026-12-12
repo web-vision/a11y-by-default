@@ -286,6 +286,14 @@
                 <source>This issue requires investigation by a developer.</source>
                 <target>Me tirotiro e tētahi kaiwhakawhanake tēnei raru.</target>
             </trans-unit>
+            <trans-unit id="pageHint.details.show">
+                <source>Show findings</source>
+                <target>Whakaatuhia ngā kitenga</target>
+            </trans-unit>
+            <trans-unit id="pageHint.details.hide">
+                <source>Hide findings</source>
+                <target>Hunaia ngā kitenga</target>
+            </trans-unit>
             <trans-unit id="pageHint.label">
                 <source>Check Accessibility</source>
                 <target>Arotakehia te Urunga</target>

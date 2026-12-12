@@ -153,6 +153,28 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function headerRendersTheSummaryFrameTheScanFills(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertMatchesRegularExpression(
+            '/<div class="callout callout-info d-block" data-a11y-summary>.*data-a11y-summary-status/s',
+            $event->getHeaderContent(),
+        );
+    }
+
+    #[Test]
+    public function headerHasNoDetailsToggleWithoutInjectedPartials(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertStringNotContainsString('data-a11y-summary-toggle', $event->getHeaderContent());
+        $this->assertStringNotContainsString('data-a11y-summary-details', $event->getHeaderContent());
+    }
+
+    #[Test]
     public function headerContainsNoIssueProvidersAndNoReplacedRulesWithoutExtensions(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);

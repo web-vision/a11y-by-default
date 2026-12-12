@@ -8,6 +8,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
+use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use WebVision\A11yByDefault\Service\ContentFactsService;
@@ -25,6 +26,7 @@ final class PageLayoutHeaderListener
         private readonly ContentFactsService $contentFactsService,
         private readonly ScanExtensionCollector $scanExtensionCollector,
         private readonly DeveloperCornerAccessService $developerCornerAccessService,
+        private readonly BackendViewFactory $backendViewFactory,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -41,14 +43,18 @@ final class PageLayoutHeaderListener
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang.xlf');
 
-        $attributes = $this->buildSummaryAttributes($pageId, $request);
-        $event->addHeaderContent($this->renderSummaryContainerHtml($attributes));
+        // Rendered through the BackendViewFactory, so extensions can add partial
+        // paths for the "pageLayoutSummary" place via page TSconfig
+        // templates.web-vision/a11y-by-default.
+        $view = $this->backendViewFactory->create($request, ['web-vision/a11y-by-default']);
+        $view->assign('summary', $this->buildSummaryVariables($pageId, $request));
+        $event->addHeaderContent($view->render('PageLayout/Summary'));
     }
 
     /**
      * @return array<string, string>
      */
-    private function buildSummaryAttributes(int $pageId, ServerRequestInterface $request): array
+    private function buildSummaryVariables(int $pageId, ServerRequestInterface $request): array
     {
         $moduleUrl = (string)$this->uriBuilder->buildUriFromRoute('web_a11y_by_default', ['id' => $pageId]);
         $previewUri = (string)(PreviewUriBuilder::create($pageId)->buildUri() ?? '');
@@ -61,33 +67,16 @@ final class PageLayoutHeaderListener
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
         return [
-            'data-page-uid' => (string)$pageId,
-            'data-preview-uri' => $previewUri,
-            'data-axe-js-url' => $axeJsUrl,
-            'data-module-url' => $moduleUrl,
-            'data-content-facts' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
-            'data-classification-rules' => json_encode($scanExtensions->classificationRules, JSON_THROW_ON_ERROR),
+            'pageUid' => (string)$pageId,
+            'previewUri' => $previewUri,
+            'axeJsUrl' => $axeJsUrl,
+            'moduleUrl' => $moduleUrl,
+            'contentFacts' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
+            'classificationRules' => json_encode($scanExtensions->classificationRules, JSON_THROW_ON_ERROR),
             // An empty map must stay a JSON object, the scan reads it as a record.
-            'data-issue-providers' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
-            'data-replaced-rules' => json_encode((object)$scanExtensions->replacedRules, JSON_THROW_ON_ERROR),
-            'data-has-developer-corner-access' => $hasDeveloperCornerAccess ? '1' : '0',
+            'issueProviders' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
+            'replacedRules' => json_encode((object)$scanExtensions->replacedRules, JSON_THROW_ON_ERROR),
+            'hasDeveloperCornerAccess' => $hasDeveloperCornerAccess ? '1' : '0',
         ];
-    }
-
-    /**
-     * @param array<string, string> $attributes
-     */
-    private function renderSummaryContainerHtml(array $attributes): string
-    {
-        $attributeMarkup = '';
-        foreach ($attributes as $name => $value) {
-            $attributeMarkup .= sprintf(
-                ' %s="%s"',
-                $name,
-                htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-            );
-        }
-
-        return sprintf('<div id="a11y-page-summary-app"%s></div>', $attributeMarkup);
     }
 }
