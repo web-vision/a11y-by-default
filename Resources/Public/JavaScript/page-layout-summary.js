@@ -401,7 +401,7 @@ class AxeEngine {
     }
 }
 
-const IMPACTS = ['minor', 'moderate', 'serious', 'critical'];
+const IMPACTS$1 = ['minor', 'moderate', 'serious', 'critical'];
 function isObject(value) {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -429,7 +429,7 @@ function isIssue(entry) {
     return (isObject(entry) &&
         typeof entry['id'] === 'string' &&
         typeof entry['impact'] === 'string' &&
-        IMPACTS.includes(entry['impact']) &&
+        IMPACTS$1.includes(entry['impact']) &&
         typeof entry['description'] === 'string' &&
         typeof entry['help'] === 'string' &&
         typeof entry['helpUrl'] === 'string' &&
@@ -551,22 +551,110 @@ function filterForAccess(issues, classifier, hasDeveloperCornerAccess) {
     return issues.filter((issue) => classifier.classify(issue).responsibility === 'editor');
 }
 const lll = (key) => Typo3Backend.getLabel(key);
+const CALLOUT_VARIANTS = ['callout-info', 'callout-success', 'callout-warning', 'callout-danger', 'callout-notice'];
+/**
+ * In the summary frame (PageLayout/Summary.html) the scan only fills the status area
+ * and colours the frame, so partials other extensions injected into the details stay.
+ * Without the frame the container is replaced as a whole.
+ */
+function writeSummary(container, html) {
+    const frame = container.querySelector('[data-a11y-summary]');
+    const status = container.querySelector('[data-a11y-summary-status]');
+    if (frame === null || status === null) {
+        container.innerHTML = html;
+        return;
+    }
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const callouts = [...template.content.querySelectorAll('.callout')];
+    if (callouts.length === 0) {
+        status.innerHTML = html;
+        return;
+    }
+    const variant = [...callouts[0].classList].find((name) => CALLOUT_VARIANTS.includes(name)) ?? 'callout-info';
+    frame.classList.remove(...CALLOUT_VARIANTS);
+    frame.classList.add(variant);
+    status.replaceChildren(...callouts.map((callout) => {
+        const body = callout.querySelector('.callout-body') ?? callout;
+        const part = document.createElement('div');
+        part.className = body.className.replace('callout-body', '').trim();
+        part.innerHTML = body.innerHTML;
+        return part;
+    }));
+}
+/**
+ * The toggle only exists when an extension injected a partial into the details.
+ */
+function bindDetailsToggle(container) {
+    const toggle = container.querySelector('[data-a11y-summary-toggle]');
+    const details = container.querySelector('[data-a11y-summary-details]');
+    if (toggle === null || details === null) {
+        return;
+    }
+    toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        details.hidden = !open;
+        const label = toggle.querySelector('[data-a11y-summary-toggle-label]');
+        if (label !== null) {
+            label.textContent = (open ? toggle.dataset['labelHide'] : toggle.dataset['labelShow']) ?? '';
+        }
+        toggle
+            .querySelector('typo3-backend-icon')
+            ?.setAttribute('identifier', open ? 'actions-chevron-up' : 'actions-chevron-down');
+    });
+}
+const IMPACTS = ['critical', 'serious', 'moderate', 'minor'];
+function isCount(value) {
+    return Number.isInteger(value) && value >= 0;
+}
+/**
+ * The event comes from another extension, so a report is used only when every number
+ * is a non-negative integer and every impact is known; otherwise it is ignored.
+ */
+function readReportedCounts(detail) {
+    if (typeof detail !== 'object' || detail === null) {
+        return null;
+    }
+    const { counts, needsReview } = detail;
+    if (typeof counts !== 'object' || counts === null || Array.isArray(counts) || !isCount(needsReview)) {
+        return null;
+    }
+    const entries = Object.entries(counts);
+    if (!entries.every(([impact, count]) => IMPACTS.includes(impact) && isCount(count))) {
+        return null;
+    }
+    return { counts: Object.fromEntries(entries), needsReview };
+}
+/**
+ * Several injected lists show different findings, so the header shows their sum.
+ */
+function sumReportedCounts(reports) {
+    const sum = { counts: {}, needsReview: 0 };
+    for (const report of reports) {
+        for (const [impact, count] of Object.entries(report.counts)) {
+            sum.counts[impact] = (sum.counts[impact] ?? 0) + count;
+        }
+        sum.needsReview += report.needsReview;
+    }
+    return sum;
+}
 function escapeHtml(str) {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function showLoading(container) {
-    container.innerHTML = `<typo3-backend-progress-bar
+    writeSummary(container, `<typo3-backend-progress-bar
         label="${escapeHtml(lll('module.loading'))}">
-    </typo3-backend-progress-bar>`;
+    </typo3-backend-progress-bar>`);
 }
 function showError(container, message, detail = '') {
     const detailHtml = detail !== '' ? `<p class="small mb-0" lang="en">${escapeHtml(detail)}</p>` : '';
-    container.innerHTML = `<div class="callout callout-danger">
+    writeSummary(container, `<div class="callout callout-danger">
         <div class="callout-body"><p>${escapeHtml(message)}</p>${detailHtml}</div>
-    </div>`;
+    </div>`);
 }
 function countByImpact(issues) {
-    const counts = { critical: 0, serious: 0, moderate: 0, minor: 0 };
+    const counts = Object.fromEntries(IMPACTS.map((impact) => [impact, 0]));
     for (const issue of issues) {
         if (issue.impact in counts) {
             counts[issue.impact]++;
@@ -574,9 +662,10 @@ function countByImpact(issues) {
     }
     return counts;
 }
-function renderSummary(container, result, moduleUrl) {
-    const totalViolations = result.violations.length;
-    const totalIncomplete = result.incomplete.length;
+function renderSummary(container, result, moduleUrl, reported = null) {
+    const counts = reported !== null ? { ...countByImpact([]), ...reported.counts } : countByImpact(result.violations);
+    const totalViolations = Object.values(counts).reduce((sum, count) => sum + count, 0);
+    const totalIncomplete = reported !== null ? reported.needsReview : result.incomplete.length;
     const moduleLink = `<a href="${escapeHtml(moduleUrl)}" class="btn btn-sm btn-default"><typo3-backend-icon identifier="ext-a11y_by_default-check-accessibility" size="small"></typo3-backend-icon> ${escapeHtml(lll('pageHint.label'))}</a>`;
     const failedMessage = result.failedProviders.length > 0
         ? lll('module.results.providerFailed').replace('%s', () => escapeHtml(result.failedProviders.join(', ')))
@@ -588,16 +677,16 @@ function renderSummary(container, result, moduleUrl) {
         : '';
     if (totalViolations === 0 && totalIncomplete === 0 && failedNotice !== '') {
         // A provider that failed to load may have reported problems, so "nothing found" would be a false all-clear.
-        container.innerHTML = failedNotice;
+        writeSummary(container, failedNotice);
         return;
     }
     if (totalViolations === 0 && totalIncomplete === 0) {
-        container.innerHTML = `<div class="callout callout-success">
+        writeSummary(container, `<div class="callout callout-success">
             <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
                 <span>${escapeHtml(lll('module.results.empty'))}</span>
                 ${moduleLink}
             </div>
-        </div>`;
+        </div>`);
         return;
     }
     const badgeMap = {
@@ -606,7 +695,6 @@ function renderSummary(container, result, moduleUrl) {
         moderate: 'text-bg-info',
         minor: 'text-bg-secondary',
     };
-    const counts = countByImpact(result.violations);
     const violationBadges = Object.entries(counts)
         .filter(([, count]) => count > 0)
         .map(([impact, count]) => `<span class="badge ${badgeMap[impact]}">${count}&times; ${escapeHtml(lll(`module.filters.severity.${impact}`))}</span>`)
@@ -614,12 +702,12 @@ function renderSummary(container, result, moduleUrl) {
     const incompleteBadge = totalIncomplete > 0
         ? ` <span class="badge text-bg-secondary">${totalIncomplete}&times; ${escapeHtml(lll('module.results.incomplete'))}</span>`
         : '';
-    container.innerHTML = `<div class="callout callout-warning">
+    writeSummary(container, `<div class="callout callout-warning">
         <div class="callout-body d-flex align-items-center gap-3 flex-wrap">
             <span class="d-flex gap-1 flex-wrap">${violationBadges}${incompleteBadge}</span>
             ${moduleLink}
         </div>
-    </div>${failedNotice}`;
+    </div>${failedNotice}`);
 }
 async function runAutoScan() {
     const settings = readSettings();
@@ -663,7 +751,8 @@ async function runAutoScan() {
             violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
             incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
         };
-        renderSummary(container, visibleResult, settings.moduleUrl);
+        lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
+        renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
         // Listeners get the complete result; the access filter only shapes this summary.
         document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
     }
@@ -674,12 +763,58 @@ async function runAutoScan() {
         iframe.remove();
     }
 }
+let lastSummary = null;
+/**
+ * Keeps the latest report per list: a list that reports again replaces its own numbers.
+ */
+class ReportedCountsCollector {
+    constructor() {
+        this.bySource = new Map();
+    }
+    record(source, report) {
+        this.bySource.set(source, report);
+        return sumReportedCounts(this.bySource.values());
+    }
+}
+// Per page, so a report never leaks into the summary of another page.
+const collectorsByPage = new Map();
+const reportedCountsByPage = new Map();
+/**
+ * Until the first list reports, the header shows its own count of the scan result.
+ */
+function listenForReportedCounts(pageUid) {
+    document.addEventListener('a11y-by-default:summary-counts', (event) => {
+        const detail = event.detail;
+        if (detail === undefined || detail === null || Number(detail.pageUid) !== pageUid) {
+            return;
+        }
+        const report = readReportedCounts(detail);
+        if (report === null) {
+            return;
+        }
+        const collector = collectorsByPage.get(pageUid) ?? new ReportedCountsCollector();
+        collectorsByPage.set(pageUid, collector);
+        const reported = collector.record(String(detail.source ?? ''), report);
+        reportedCountsByPage.set(pageUid, reported);
+        if (lastSummary !== null && lastSummary.pageUid === pageUid) {
+            renderSummary(lastSummary.container, lastSummary.result, lastSummary.moduleUrl, reported);
+        }
+    });
+}
+function initialize() {
+    const container = document.getElementById('a11y-page-summary-app');
+    if (container !== null) {
+        bindDetailsToggle(container);
+        listenForReportedCounts(parseInt(container.dataset['pageUid'] ?? '0', 10));
+    }
+    void runAutoScan();
+}
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', runAutoScan);
+    document.addEventListener('DOMContentLoaded', initialize);
 }
 else {
-    runAutoScan();
+    initialize();
 }
 
-export { countByImpact, filterForAccess, readSettings, renderSummary, runAutoScan };
+export { ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, listenForReportedCounts, readReportedCounts, readSettings, renderSummary, runAutoScan, sumReportedCounts, writeSummary };
 //# sourceMappingURL=page-layout-summary.js.map
