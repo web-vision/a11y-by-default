@@ -83,6 +83,12 @@
             <trans-unit id="recheck.failed">
                 <source>The image data could not be checked again.</source>
             </trans-unit>
+            <trans-unit id="elementHint.one">
+                <source>1 accessibility finding</source>
+            </trans-unit>
+            <trans-unit id="elementHint.many">
+                <source>%d accessibility findings</source>
+            </trans-unit>
             <trans-unit id="list.heading">
                 <source>Image data</source>
             </trans-unit>

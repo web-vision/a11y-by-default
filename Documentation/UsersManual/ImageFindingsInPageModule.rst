@@ -16,6 +16,19 @@ backend users who may open the **Accessibility** module
 #.  Select the edit button of a finding to open the image. The button is only
     there where you may edit the record.
 
+Findings at the content element
+===============================
+
+A content element with findings shows a yellow notice below its preview, for
+example "1 accessibility finding", with a badge per severity. Select the
+notice to open the list of the findings of this element, with the same edit
+buttons as in the summary. Select it again to close the list.
+
+Findings that belong to no content element on the page are only listed in
+the summary. Only users who may open the **Accessibility** module see the
+notices. They appear when the scan has finished and are updated by
+**Check again**.
+
 Check again
 ===========
 

@@ -25,6 +25,8 @@ final class PageModuleSummaryCest
 {
     private const PAGE_WITH_CONTENT = 2;
     private const IMAGE_FINDINGS_READY = 'return document.querySelector("[data-a11y-image-findings]")?.getAttribute("aria-busy") === "false";';
+    // The image element of the fixture page (uid 2) carries the image without alternative text.
+    private const ELEMENT_HINT = '#element-tt_content-2 [data-a11y-element-hint]';
 
     public function adminSeesTheSummaryAboveThePageModule(BackendTester $I): void
     {
@@ -104,6 +106,43 @@ final class PageModuleSummaryCest
         $I->seeElement('[data-a11y-image-findings-recheck][aria-disabled="false"]');
         // The focus has stayed on the button.
         $I->waitForJS('return document.activeElement?.hasAttribute("data-a11y-image-findings-recheck") === true;', 5);
+    }
+
+    public function contentElementWithFindingsShowsACollapsedNotice(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(self::IMAGE_FINDINGS_READY, 90);
+        // The image element of the fixture has an image without alternative text.
+        $I->waitForElement(self::ELEMENT_HINT, 30);
+        $I->seeElement(self::ELEMENT_HINT . ' button[aria-expanded="false"]');
+        $I->dontSeeElement('#element-tt_content-1 [data-a11y-element-hint]');
+        $I->see('accessibility finding', self::ELEMENT_HINT);
+        $I->dontSeeElement(self::ELEMENT_HINT . ' ul li');
+
+        $I->click(self::ELEMENT_HINT . ' button');
+
+        $I->seeElement(self::ELEMENT_HINT . ' button[aria-expanded="true"]');
+        $I->seeElement(self::ELEMENT_HINT . ' ul li');
+    }
+
+    #[Group('axe')]
+    public function noticeAtTheContentElementHasNoAccessibilityViolations(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(self::IMAGE_FINDINGS_READY, 90);
+        $I->waitForElement(self::ELEMENT_HINT, 30);
+        $I->click(self::ELEMENT_HINT . ' button');
+
+        $I->runAxe(self::ELEMENT_HINT);
+    }
+
+    public function editorWithoutModuleSeesNoNoticeAtTheContentElement(BackendTester $I): void
+    {
+        $I->useExistingSession('editorWithoutModule');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '#element-tt_content-2');
+        $I->dontSeeElement('[data-a11y-element-hint]');
     }
 
     public function editorWithModuleSeesTheSummary(BackendTester $I): void

@@ -204,6 +204,32 @@ function renderScanFailed() {
 function statusText(model) {
     return lll$1('list.status').replace('%d', String(model.count));
 }
+/**
+ * The collapsed notice below a content element in the page layout: a count with the severity badges as
+ * disclosure button, the findings of the element in the list it opens. The callout has one colour whatever the
+ * findings are, the severity is carried by the badges alone. The list has no heading, so the heading levels of
+ * the summary (h2, h3) stay as they are.
+ */
+function renderElementHint(group, expanded) {
+    const id = `a11y-element-hint-list-${group.contentElementUid}`;
+    const count = group.findings.length;
+    const title = count === 1 ? lll$1('elementHint.one') : lll$1('elementHint.many').replace('%d', String(count));
+    const counts = new Map();
+    for (const finding of group.findings) {
+        counts.set(finding.impact, (counts.get(finding.impact) ?? 0) + 1);
+    }
+    const badges = [...counts.entries()]
+        .map(([impact, number]) => `<span class="badge ${severityBadgeClass(impact)}">${number}&times; ${Html.escape(lll$1(`module.filters.severity.${impact}`))}</span>`)
+        .join(' ');
+    return `<div class="callout callout-warning d-block mt-2 mb-0" data-a11y-element-hint="${group.contentElementUid}">
+      <button type="button" class="btn btn-sm btn-default d-inline-flex align-items-center gap-2 flex-wrap text-start" aria-expanded="${expanded ? 'true' : 'false'}" aria-controls="${id}" data-a11y-element-hint-toggle>
+        <typo3-backend-icon identifier="${expanded ? 'actions-chevron-up' : 'actions-chevron-down'}" size="small" aria-hidden="true"></typo3-backend-icon>
+        <strong>${Html.escape(title)}</strong>
+        <span class="d-inline-flex gap-1 flex-wrap">${badges}</span>
+      </button>
+      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map(renderFinding).join('')}</ul>
+    </div>`;
+}
 
 const CONTAINER = '[data-a11y-image-findings]';
 function findContainer(pageUid) {
@@ -250,6 +276,51 @@ function announce(container, text) {
         live.textContent = text;
     }
 }
+/**
+ * One notice per content element, appended to the frame the page module draws around every element, whatever
+ * its preview renderer. What the editor opened or focused stays so after the lists are rebuilt.
+ */
+function renderElementHints(model) {
+    const expanded = new Set();
+    let focused = null;
+    document.querySelectorAll('[data-a11y-element-hint]').forEach((hint) => {
+        const uid = hint.dataset['a11yElementHint'] ?? '';
+        if (hint.querySelector('[data-a11y-element-hint-toggle]')?.getAttribute('aria-expanded') === 'true') {
+            expanded.add(uid);
+        }
+        if (hint.contains(document.activeElement)) {
+            focused = uid;
+        }
+        hint.remove();
+    });
+    for (const group of model.groups) {
+        if (group.contentElementUid <= 0) {
+            continue;
+        }
+        const frame = document.querySelector(`#element-tt_content-${group.contentElementUid} .t3-page-ce-element`);
+        if (frame === null) {
+            continue;
+        }
+        const uid = String(group.contentElementUid);
+        frame.insertAdjacentHTML('beforeend', renderElementHint(group, expanded.has(uid)));
+        const hint = frame.querySelector(`[data-a11y-element-hint="${uid}"]`);
+        const toggle = hint?.querySelector('[data-a11y-element-hint-toggle]') ?? null;
+        const list = hint?.querySelector('ul') ?? null;
+        toggle?.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (list !== null) {
+                list.hidden = !open;
+            }
+            toggle
+                .querySelector('typo3-backend-icon')
+                ?.setAttribute('identifier', open ? 'actions-chevron-up' : 'actions-chevron-down');
+        });
+        if (focused === uid) {
+            toggle?.focus();
+        }
+    }
+}
 function onScanFinished(detail) {
     if (detail === undefined || detail === null || detail.result === undefined) {
         return;
@@ -260,6 +331,7 @@ function onScanFinished(detail) {
     }
     const model = buildImageFindingsModel(detail.result);
     fill(container, renderImageFindings(model));
+    renderElementHints(model);
     setRecheckState(container, 'ready');
     if (rechecking) {
         // The summary has written its own status already; the result of the button is said in the region next to it.
@@ -326,5 +398,5 @@ else {
     bindRecheck();
 }
 
-export { onRecheck, onScanFailed, onScanFinished };
+export { onRecheck, onScanFailed, onScanFinished, renderElementHints };
 //# sourceMappingURL=image-findings.js.map

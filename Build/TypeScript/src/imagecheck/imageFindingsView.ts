@@ -71,3 +71,34 @@ export function renderScanFailed(): string {
 export function statusText(model: ImageFindingsModel): string {
   return lll('list.status').replace('%d', String(model.count));
 }
+
+/**
+ * The collapsed notice below a content element in the page layout: a count with the severity badges as
+ * disclosure button, the findings of the element in the list it opens. The callout has one colour whatever the
+ * findings are, the severity is carried by the badges alone. The list has no heading, so the heading levels of
+ * the summary (h2, h3) stay as they are.
+ */
+export function renderElementHint(group: ElementGroup, expanded: boolean): string {
+  const id = `a11y-element-hint-list-${group.contentElementUid}`;
+  const count = group.findings.length;
+  const title = count === 1 ? lll('elementHint.one') : lll('elementHint.many').replace('%d', String(count));
+  const counts = new Map<string, number>();
+  for (const finding of group.findings) {
+    counts.set(finding.impact, (counts.get(finding.impact) ?? 0) + 1);
+  }
+  const badges = [...counts.entries()]
+    .map(
+      ([impact, number]) =>
+        `<span class="badge ${severityBadgeClass(impact)}">${number}&times; ${Html.escape(lll(`module.filters.severity.${impact}`))}</span>`,
+    )
+    .join(' ');
+
+  return `<div class="callout callout-warning d-block mt-2 mb-0" data-a11y-element-hint="${group.contentElementUid}">
+      <button type="button" class="btn btn-sm btn-default d-inline-flex align-items-center gap-2 flex-wrap text-start" aria-expanded="${expanded ? 'true' : 'false'}" aria-controls="${id}" data-a11y-element-hint-toggle>
+        <typo3-backend-icon identifier="${expanded ? 'actions-chevron-up' : 'actions-chevron-down'}" size="small" aria-hidden="true"></typo3-backend-icon>
+        <strong>${Html.escape(title)}</strong>
+        <span class="d-inline-flex gap-1 flex-wrap">${badges}</span>
+      </button>
+      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map(renderFinding).join('')}</ul>
+    </div>`;
+}
