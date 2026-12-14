@@ -37,4 +37,11 @@ defined('TYPO3') or die();
         ];
     }
     // <<< a11y_by_default: findings in the edit forms
+
+    // >>> a11y_by_default: severity colours
+    // The orange of the severity "serious" is used by the module, the page module summary and the edit forms,
+    // so the stylesheet is loaded in the whole backend (Feature #100232, TYPO3 12.3+).
+    $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['a11y_by_default']
+        = 'EXT:a11y_by_default/Resources/Public/Css/severity.css';
+    // <<< a11y_by_default: severity colours
 })();
