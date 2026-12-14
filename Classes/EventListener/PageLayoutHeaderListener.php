@@ -19,6 +19,8 @@ use TYPO3\CMS\Core\Page\PageRenderer;
 #[AsEventListener(identifier: 'a11y-by-default/page-layout-header')]
 final class PageLayoutHeaderListener
 {
+    public const JAVASCRIPT_MODULE = '@fgtclb/a11y-by-default/page-layout-summary.js';
+
     public function __construct(
         private readonly UriBuilder $uriBuilder,
         private readonly PageRenderer $pageRenderer,
@@ -38,7 +40,7 @@ final class PageLayoutHeaderListener
             return;
         }
 
-        $this->pageRenderer->loadJavaScriptModule('@fgtclb/a11y-by-default/page-layout-summary.js');
+        $this->pageRenderer->loadJavaScriptModule(self::JAVASCRIPT_MODULE);
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang.xlf');

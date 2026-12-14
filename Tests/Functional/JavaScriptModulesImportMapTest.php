@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Functional;
 
+use FGTCLB\A11yByDefault\Controller\A11yController;
+use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
@@ -11,7 +13,7 @@ use TYPO3\CMS\Core\Page\ImportMapFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
- * The specifiers are the strings the PHP code hands to loadJavaScriptModule(). A mismatch with
+ * The specifiers are the constants the PHP code hands to loadJavaScriptModule(). A mismatch with
  * Configuration/JavaScriptModules.php only shows up in the browser, so resolve them through the core's import map.
  */
 final class JavaScriptModulesImportMapTest extends FunctionalTestCase
@@ -35,10 +37,10 @@ final class JavaScriptModulesImportMapTest extends FunctionalTestCase
     public static function moduleSpecifierProvider(): \Generator
     {
         yield 'backend module' => [
-            'specifier' => '@fgtclb/a11y-by-default/a11y-module.js',
+            'specifier' => A11yController::JAVASCRIPT_MODULE,
         ];
         yield 'page layout summary' => [
-            'specifier' => '@fgtclb/a11y-by-default/page-layout-summary.js',
+            'specifier' => PageLayoutHeaderListener::JAVASCRIPT_MODULE,
         ];
     }
 }
