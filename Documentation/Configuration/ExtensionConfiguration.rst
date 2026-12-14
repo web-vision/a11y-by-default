@@ -39,7 +39,10 @@ is visible in the backend.
     :Default: 0
 
     Reports file names that do not describe an image, for example names given
-    by a camera.
+    by a camera, in the image checks and with a message after an upload or a
+    rename in the backend. The convention can be adjusted with an event, see
+    :ref:`file-name-convention`. The check of alternative texts that look like
+    a camera file name does not depend on this switch.
 
 .. _extension-configuration-vision:
 

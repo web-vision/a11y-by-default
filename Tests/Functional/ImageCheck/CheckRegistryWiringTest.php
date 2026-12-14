@@ -33,11 +33,22 @@ final class CheckRegistryWiringTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function noFileCheckExistsYet(): void
+    public function theFileNameCheckIsHandedOutOnlyWhileItsSwitchIsOn(): void
     {
-        $subject = $this->get(CheckRegistry::class);
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['a11y_by_default']['features']['fileNameCheck'] = '0';
+        $off = array_map(
+            static fn(CheckInterface $check): string => $check->getIdentifier(),
+            $this->get(CheckRegistry::class)->getChecksForScope(CheckScope::FILE),
+        );
 
-        $this->assertSame([], $subject->getChecksForScope(CheckScope::FILE));
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['a11y_by_default']['features']['fileNameCheck'] = '1';
+        $on = array_map(
+            static fn(CheckInterface $check): string => $check->getIdentifier(),
+            $this->get(CheckRegistry::class)->getChecksForScope(CheckScope::FILE),
+        );
+
+        $this->assertSame([], $off);
+        $this->assertSame(['file-name-convention'], $on);
     }
 
     #[Test]

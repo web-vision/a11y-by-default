@@ -8,6 +8,7 @@ enum FileNameConventionPattern: string
 {
     case CAMERA = 'camera';
     case NUMERIC = 'numeric';
+    case DATE = 'date';
     case HASH = 'hash';
     case GENERIC = 'generic';
 }
