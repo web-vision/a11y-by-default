@@ -1,0 +1,39 @@
+"be_groups"
+,"uid","pid","title","tables_modify","allowed_languages"
+,1,0,"Editors","sys_file_reference,sys_file_metadata",""
+,2,0,"Guests","",""
+,3,0,"Default language editors","sys_file_reference,sys_file_metadata","0"
+
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+,2,0,"editor",0,"1","1,2",0,0
+,3,0,"guest",0,"2","1,2",0,0
+,4,0,"default-language-editor",0,"3","1,2",0,0
+
+"pages"
+,"uid","pid","title","doktype","is_siteroot","deleted","hidden","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody"
+,1,0,"Home",1,1,0,0,1,0,31,0,31
+,2,0,"Restricted",1,0,0,0,1,0,31,0,0
+
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size"
+,1,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259
+,2,0,1,1,"/document.txt","b4ca66c488255df701291127ad4edcfc0382d41d","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","txt","text/plain","document.txt","3d148ed9731de58721eb9ef687c877cd63418bff",14
+
+"sys_file_metadata"
+,"uid","pid","file","sys_language_uid","title","alternative"
+,1,0,1,0,"Image file",""
+,2,0,2,0,"Text file",""
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","sys_language_uid","deleted","hidden"
+,1,1,1,1,"tt_content","assets",1,0,0,0
+,2,1,1,1,"tt_content","assets",2,1,0,0
+,3,2,1,2,"tt_content","assets",1,0,0,0
+,4,1,1,1,"tt_content","assets",3,0,1,0
+,5,1,1,1,"tt_content","assets",4,0,0,1

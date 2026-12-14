@@ -30,4 +30,15 @@ export default [
     },
     plugins,
   },
+  // >>> a11y_by_default: AI alt text
+  {
+    input: 'Build/TypeScript/src/altText/GenerateAltText.ts',
+    output: {
+      file: 'Resources/Public/JavaScript/generate-alt-text.js',
+      format: 'es',
+      sourcemap: true,
+    },
+    plugins,
+  },
+  // <<< a11y_by_default: AI alt text
 ];

@@ -1,0 +1,20 @@
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+
+"pages"
+,"uid","pid","title","doktype","is_siteroot","deleted","hidden"
+,1,0,"Home",1,1,0,0
+
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size"
+,1,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259
+
+"sys_file_metadata"
+,"uid","pid","file","sys_language_uid","title","alternative"
+,1,0,1,0,"Default language",""
+,2,0,1,1,"German translation",""

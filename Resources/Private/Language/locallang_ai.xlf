@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="aiAltText.button">
+                <source>Suggest alt text with AI</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.hint">
+                <source>The suggestion is written by an AI model and is not saved automatically. Check it against the image, correct it and save the record yourself.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.status.working">
+                <source>Generating a suggestion.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.status.inserted">
+                <source>Suggestion inserted into the alternative text field. Review it before you save. Written by {0} ({1}).</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.unknown">
+                <source>An unknown error occurred.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.request">
+                <source>The request failed. Check the extension configuration and the network connection.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.disabled">
+                <source>AI alt text is not switched on.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.invalidRequest">
+                <source>Invalid request.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.accessDenied">
+                <source>Access denied.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.notFound">
+                <source>Record not found.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.notAnImage">
+                <source>This file is not an image.</source>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.generationFailed">
+                <source>The suggestion could not be generated (error {0}). Details are in the system log.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
