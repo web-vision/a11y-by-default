@@ -1,0 +1,9 @@
+"be_groups",,,,
+,"uid","pid","title","groupMods"
+,10,0,"Group with module access","web_a11y_by_default"
+,20,0,"Group without module access","web_layout"
+"be_users",,,,,,
+,"uid","pid","username","password","admin","usergroup"
+,1,0,"admin","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",1,""
+,2,0,"editor-via-group","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"10"
+,3,0,"editor-without-access","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"20"

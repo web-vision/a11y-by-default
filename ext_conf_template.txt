@@ -1,0 +1,50 @@
+#
+# Extension configuration template of a11y_by_default.
+#
+# A change of a feature switch takes effect after clearing all caches, because the TCA is built from it.
+#
+
+# cat=features; type=boolean; label=AI alt text: suggest alt texts with a vision model (configure the provider below)
+features.aiAltText = 0
+
+# cat=features; type=boolean; label=Text contrast check: measure the contrast of text in images on demand (needs the PHP extension GD)
+features.textContrast = 0
+
+# cat=features; type=boolean; label=File name check: report file names that do not describe the image (camera or hash names)
+features.fileNameCheck = 0
+
+# cat=vision; type=options[ollama,openai,anthropic]; label=Vision provider
+provider = ollama
+
+# cat=vision; type=int+; label=HTTP request timeout in seconds
+timeout = 300
+
+# cat=vision; type=text; label=Custom prompt (leave empty to use the default)
+customPrompt =
+
+# cat=vision; type=string; label=Default site identifier (multi-site only: used for the prompt language of sys_file_metadata records, which have no page context; leave empty to use the first configured site)
+defaultSite =
+
+# cat=Ollama; type=string; label=Ollama endpoint URL (e.g. http://localhost:11434)
+ollamaEndpoint =
+
+# cat=Ollama; type=string; label=Ollama model name
+ollamaModel = qwen2.5vl:7b
+
+# cat=OpenAI; type=string; label=OpenAI API key
+openaiApiKey =
+
+# cat=OpenAI; type=string; label=OpenAI model name
+openaiModel = gpt-4o
+
+# cat=Anthropic; type=string; label=Anthropic API key
+anthropicApiKey =
+
+# cat=Anthropic; type=string; label=Anthropic model name
+anthropicModel = claude-sonnet-5-5
+
+# cat=checks; type=int+; label=Suspicious alt text: minimum length (alt texts with fewer characters are reported)
+suspiciousAltTextMinLength = 5
+
+# cat=checks; type=boolean; label=Hide the built-in image rules of the page scan (the image checks of this extension cover them on the data level)
+disableBuiltInImageRules = 1

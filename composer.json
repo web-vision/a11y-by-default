@@ -66,5 +66,11 @@
     },
     "conflict": {
         "web-vision/a11y-by-default": "*"
+    },
+    "suggest": {
+        "ext-gd": "Needed for the text contrast check, which measures the pixels of an image through GD. Without it the switch features.textContrast has no effect",
+        "ext-exif": "Lets the AI alt text read the orientation of JPEG images before they are sent to the vision model",
+        "typo3/cms-fluid-styled-content": "Provides the site set that renders the decorative image flag of an image on the frontend",
+        "fgtclb/file-required-attributes": "Makes the alternative text of an image mandatory in the backend; an image marked as decorative is exempt"
     }
 }
