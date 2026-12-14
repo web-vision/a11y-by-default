@@ -10,8 +10,9 @@ use WebVision\A11yByDefault\ViewHelpers\InjectVariablesViewHelper;
 /**
  * Dispatched by {@see InjectVariablesViewHelper} for every place it marks in a
  * template. Listeners add variables either for the children of that place only
- * (local) or for the rest of the template (global). Same event as in
- * web-vision/deepl-base, so both extensions are extended the same way.
+ * (local) or for the rest of the template (global). Built like its counterpart
+ * in web-vision/deepl-base, but a class of its own: a listener to the event of
+ * web-vision/deepl-base does not receive this one.
  */
 final class ModifyInjectVariablesViewHelperEvent
 {
