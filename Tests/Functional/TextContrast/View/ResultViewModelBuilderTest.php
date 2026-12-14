@@ -194,9 +194,9 @@ final class ResultViewModelBuilderTest extends FunctionalTestCase
         ], CheckSeverity::WARNING));
 
         $this->assertSame('Moderate', $model['severityLabel']);
-        $this->assertSame('info', $model['variant']);
+        $this->assertSame('warning', $model['variant']);
         $this->assertSame(['Moderate', 'Minor'], array_column($model['lines'], 'severityLabel'));
-        $this->assertSame(['info', 'secondary'], array_column($model['lines'], 'variant'));
+        $this->assertSame(['warning', 'secondary'], array_column($model['lines'], 'variant'));
     }
 
     #[Test]
