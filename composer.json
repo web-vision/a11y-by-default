@@ -21,12 +21,19 @@
         "typo3/cms-fluid": "^13.4 || ^14.3"
     },
     "require-dev": {
+        "codeception/codeception": "^5.1.2",
+        "codeception/module-asserts": "^3.0",
+        "codeception/module-webdriver": "^4.0.1",
+        "fgtclb/file-required-attributes": "^3",
         "friendsofphp/php-cs-fixer": "^3.64",
         "phpstan/phpstan": "^2.0",
         "saschaegerer/phpstan-typo3": "^2.0 || ^3.0",
+        "symfony/translation": "^7.4 || ^8.1",
+        "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
+        "typo3/cms-install": "^13.4 || ^14.3",
+        "typo3/cms-workspaces": "^13.4 || ^14.3",
         "typo3/coding-standards": "^0.8",
-        "typo3/testing-framework": "^9.5",
-        "symfony/translation": "^7.4 || ^8.1"
+        "typo3/testing-framework": "^9.5"
     },
     "autoload": {
         "psr-4": {
@@ -46,7 +53,8 @@
         "allow-plugins": {
             "typo3/class-alias-loader": true,
             "typo3/cms-composer-installers": true
-        }
+        },
+        "sort-packages": true
     },
     "scripts": {
         "test:php:unit": "phpunit -c Build/phpunit/UnitTests.xml",
