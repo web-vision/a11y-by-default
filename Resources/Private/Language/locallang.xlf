@@ -93,7 +93,7 @@
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
             </trans-unit>
             <trans-unit id="hint.image-alt">
-                <source>Add an image description (alt text) in the content element editor.</source>
+                <source>Add an image description (alt text) in the content element editor, or switch on "Decorative image" in the image settings if the image only decorates.</source>
             </trans-unit>
             <trans-unit id="hint.image-alt.developer">
                 <source>This image is not linked to editable content, or its alt text is set but not rendered. Check the template's image rendering (developer task).</source>

@@ -73,6 +73,7 @@ final class A11yController
             $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/contextual-record-edit-trigger.js');
         }
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang.xlf');
+        $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf');
         $this->pageRenderer->addInlineSettingArray('a11yByDefault', [
             'classificationRules' => $resolvedRules,
             'contextualEditModuleUrl' => $contextualEditModuleUrl,

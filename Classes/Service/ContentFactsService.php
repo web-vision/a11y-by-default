@@ -27,7 +27,7 @@ final class ContentFactsService
     ) {}
 
     /**
-     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>}>, tables: list<array{cellTexts: list<string>}>}>
+     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>}>
      */
     public function getContentFacts(int $pageUid): array
     {
@@ -181,7 +181,7 @@ final class ContentFactsService
 
     /**
      * @param list<int> $contentUids
-     * @return array<int, list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>}>>
+     * @return array<int, list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>>
      */
     private function getImageFactsGroupedByContentElement(array $contentUids): array
     {
@@ -221,7 +221,7 @@ final class ContentFactsService
     }
 
     /**
-     * @return array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>}|null
+     * @return array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}|null
      */
     private function buildImageFact(int $referenceUid): ?array
     {
@@ -237,6 +237,8 @@ final class ContentFactsService
             'title' => $fileReference->getTitle(),
             'fileName' => $fileReference->getOriginalFile()->getName(),
             'matchers' => $this->getFileMatchers($fileReference->getOriginalFile()),
+            // The flag of the reference itself: the file metadata has none.
+            'isDecorative' => (int)$fileReference->getReferenceProperty('tx_a11ybydefault_decorative') === 1,
         ];
     }
 

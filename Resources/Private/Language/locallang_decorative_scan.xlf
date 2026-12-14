@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="module.results.decorative">
+                <source>Marked as decorative</source>
+            </trans-unit>
+            <trans-unit id="module.results.decorative.countSuffix">
+                <source>images</source>
+            </trans-unit>
+            <trans-unit id="module.results.decorative.info">
+                <source>These images are marked as decorative. The accessibility checks skip them and this list is no finding. Check that none of them carries information; if one does, edit it and switch off "Decorative image".</source>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-decorative-ignored.help">
+                <source>Decorative images must be rendered with an empty alt attribute</source>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-decorative-ignored.description">
+                <source>Ensures an image marked as decorative is rendered with alt="". Otherwise the template ignores the mark and screen readers announce the image.</source>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-decorative-ignored">
+                <source>The image is marked as decorative, but the page renders it with an alternative text or without an alt attribute. The template does not honour the mark (developer task). Add the site set "A11y by default" to the site, or output alt="" for images with the property tx_a11ybydefault_decorative in the image partial.</source>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-alt-empty-not-decorative.help">
+                <source>Images with an empty alt attribute must be marked as decorative</source>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-alt-empty-not-decorative.description">
+                <source>Ensures an image rendered with an empty alt attribute is intentionally decorative. axe-core and HTML CodeSniffer treat alt="" as decorative, so they stay silent on an image where the alternative text is simply missing.</source>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-alt-empty-not-decorative">
+                <source>This image has no alternative text. In the image settings of the content element, describe what the image shows, or switch on "Decorative image" if it only decorates.</source>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-alt-empty-not-decorative.developer">
+                <source>The image has an alternative text in the content element, but the page renders an empty alt attribute, or the same file is used several times with different "Decorative image" settings. Check whether the template discards the alternative text (developer task).</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

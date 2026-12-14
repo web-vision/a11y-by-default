@@ -44,6 +44,7 @@ final class PageLayoutHeaderListener
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang.xlf');
+        $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf');
 
         // Rendered through the BackendViewFactory, so extensions can add partial
         // paths for the "pageLayoutSummary" place via page TSconfig

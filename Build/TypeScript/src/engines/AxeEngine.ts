@@ -1,3 +1,11 @@
+import { Typo3Backend } from '../backend/Typo3Backend';
+import {
+  buildAxeDecorativeConfiguration,
+  describeDecorativeRule,
+  isDecorativeImageRule,
+  type AxeDecorativeConfiguration,
+} from '../checks/DecorativeImageRules';
+import type { LabelResolver } from '../checks/ImageRulesCheck';
 import { EMPTY_CONTENT_FACTS_INDEX, type ContentFactsIndex } from '../ContentFacts';
 import { resolveContentMatch } from '../matchers';
 import type { AccessibilityIssue, EngineResult, IssueNode } from '../types';
@@ -32,7 +40,7 @@ interface AxeRunOptions {
 
 interface AxeWindow extends Window {
   axe?: {
-    configure(spec: { locale: unknown }): void;
+    configure(spec: { locale?: unknown } & Partial<AxeDecorativeConfiguration>): void;
     run(context: Document, options?: AxeRunOptions): Promise<AxeResults>;
   };
 }
@@ -55,11 +63,13 @@ export class AxeEngine {
     private readonly axeJsUrl: string,
     private readonly contentFactsIndex: ContentFactsIndex = EMPTY_CONTENT_FACTS_INDEX,
     private readonly localeUrl = '',
+    private readonly resolveLabel: LabelResolver = (key: string) => Typo3Backend.getLabel(key),
   ) {}
 
   async run(): Promise<EngineResult> {
     await this.injectScript(this.axeJsUrl);
     await this.applyLocale();
+    this.registerDecorativeRules();
     const results = await this.executeAxe();
 
     return {
@@ -105,6 +115,12 @@ export class AxeEngine {
     }
   }
 
+  // The rules about the decorative flag are axe custom rules, so axe reports them like its own.
+  private registerDecorativeRules(): void {
+    const axe = (this.iframe.contentWindow as AxeWindow | null)?.axe;
+    axe?.configure(buildAxeDecorativeConfiguration(this.contentFactsIndex, this.resolveLabel));
+  }
+
   private async executeAxe(): Promise<AxeResults> {
     const iframeWindow = this.iframe.contentWindow as AxeWindow | null;
     if (iframeWindow?.axe === undefined) {
@@ -122,6 +138,8 @@ export class AxeEngine {
       help: result.help,
       helpUrl: result.helpUrl,
       tags: result.tags,
+      // The own rules keep the texts and the severity of the module, whatever the axe build derives from them.
+      ...(isDecorativeImageRule(result.id) ? describeDecorativeRule(result.id, this.resolveLabel) : {}),
       nodes: result.nodes.map((node): IssueNode => this.normalizeNode(result.id, node)),
     }));
   }

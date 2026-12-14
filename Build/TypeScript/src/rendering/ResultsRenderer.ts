@@ -1,3 +1,4 @@
+import { DecorativeImagesRenderer } from './DecorativeImagesRenderer';
 import { IssueCardRenderer } from './IssueCardRenderer';
 import { IssueSectionRenderer } from './IssueSectionRenderer';
 import { Html } from './Html';
@@ -36,7 +37,8 @@ export class ResultsRenderer {
         ${successCallout}
         ${this.sectionRenderer.render(result.violations, 'a11y-violations-heading', Typo3Backend.getLabel('module.results.violations'), 'text-bg-danger', 'a11y-violations-count')}
         <hr class="my-4">
-        ${this.sectionRenderer.render(result.incomplete, 'a11y-incomplete-heading', Typo3Backend.getLabel('module.results.incomplete'), 'text-bg-warning', 'a11y-incomplete-count', incompleteInfoCallout)}`;
+        ${this.sectionRenderer.render(result.incomplete, 'a11y-incomplete-heading', Typo3Backend.getLabel('module.results.incomplete'), 'text-bg-warning', 'a11y-incomplete-count', incompleteInfoCallout)}
+        ${new DecorativeImagesRenderer().render(result.decorativeImages ?? [])}`;
 
     this.filterController.updateFilterCounts(container);
     this.filterController.applyFilters(container);

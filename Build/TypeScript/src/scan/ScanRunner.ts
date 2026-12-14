@@ -1,4 +1,5 @@
 import { Typo3Backend } from '../backend/Typo3Backend';
+import { collectDecorativeImages, DecorativeImageCheck } from '../checks/DecorativeImageRules';
 import { ImageRulesCheck } from '../checks/ImageRulesCheck';
 import { buildContentFactsIndex } from '../ContentFacts';
 import { AxeEngine } from '../engines/AxeEngine';
@@ -30,13 +31,18 @@ export class ScanRunner {
 
       const result = await scanEngine.run();
       const iframeDocument = iframe.contentDocument;
+      const resolveLabel = (key: string): string => Typo3Backend.getLabel(key);
       const ownIssues =
-        iframeDocument !== null
-          ? new ImageRulesCheck((key: string) => Typo3Backend.getLabel(key)).run(iframeDocument, contentFactsIndex)
-          : [];
+        iframeDocument !== null ? new ImageRulesCheck(resolveLabel).run(iframeDocument, contentFactsIndex) : [];
+      // axe carries the decorative rules itself (AxeEngine); HTML CodeSniffer has no custom rules.
+      if (engine === 'htmlcs' && iframeDocument !== null) {
+        ownIssues.push(...new DecorativeImageCheck(resolveLabel).run(iframeDocument, contentFactsIndex));
+      }
       const provided = await providerFetch;
+      const decorativeImages =
+        iframeDocument !== null ? collectDecorativeImages(iframeDocument, contentFactsIndex) : [];
 
-      return mergeScanSources(result, ownIssues, provided, settings.replacedRules);
+      return { ...mergeScanSources(result, ownIssues, provided, settings.replacedRules), decorativeImages };
     } finally {
       iframe.remove();
     }

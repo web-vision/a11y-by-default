@@ -22,6 +22,7 @@ function makeFact(overrides: Partial<ImageEntry> = {}): ImageEntry {
     title: '',
     fileName: 'a.jpg',
     matchers: ['a.jpg'],
+    isDecorative: false,
     contentElementUid: 7,
     ...overrides,
   };
@@ -180,7 +181,9 @@ describe('a11y-img-alt-filename', () => {
   });
 
   it('compares against the stored file name when the src is a processed csm_ name', () => {
-    const index = makeIndex([makeFact({ fileName: 'Team-Photo.jpg', matchers: ['csm_Team-Photo_abc123.jpg'] })]);
+    const index = makeIndex([
+      makeFact({ fileName: 'Team-Photo.jpg', matchers: ['csm_Team-Photo_abc123.jpg'], isDecorative: false }),
+    ]);
     const body = '<img src="/_processed_/0/csm_Team-Photo_abc123.jpg" alt="team-photo.jpg">';
     expect(ids(body, index)).toContain('a11y-img-alt-filename');
     const withoutExt = '<img src="/_processed_/0/csm_Team-Photo_abc123.jpg" alt="team-photo">';
@@ -253,5 +256,19 @@ describe('classification', () => {
     expect(issue?.nodes[0].contentElementUid).toBeUndefined();
     expect(issue?.nodes[0].dataAvailable).toBeUndefined();
     expect(classifier.classify(issue!).responsibility).toBe('developer');
+  });
+});
+
+describe('ImageRulesCheck and decorative images', () => {
+  it('skips an image marked as decorative even when the template renders a bad text', () => {
+    const index = makeIndex([makeFact({ isDecorative: true })]);
+
+    expect(ids('<img src="/a.jpg" alt="IMG_1234" title="IMG_1234">', index)).toEqual([]);
+  });
+
+  it('still checks a file referenced with different flags', () => {
+    const index = makeIndex([makeFact({ isDecorative: true }), makeFact({ contentElementUid: 8 })]);
+
+    expect(ids('<img src="/a.jpg" alt="IMG_1234">', index)).toContain('a11y-img-alt-filename');
   });
 });

@@ -6,6 +6,7 @@ namespace FGTCLB\A11yByDefault\Tests\Unit\Event;
 
 use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use FGTCLB\A11yByDefault\Exception\InvalidScanSettingException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -70,6 +71,22 @@ final class ModifyScanSettingsEventTest extends UnitTestCase
         $this->expectExceptionCode(1797005238);
 
         $this->subject->replaceRule('image-alt', 'foo');
+    }
+
+    #[Test]
+    #[DataProvider('decorativeRuleDataProvider')]
+    public function rejectsReplacingARuleAboutDecorativeImages(string $ruleId): void
+    {
+        $this->expectException(InvalidScanSettingException::class);
+        $this->expectExceptionCode(1797005238);
+
+        $this->subject->replaceRule($ruleId, 'foo');
+    }
+
+    public static function decorativeRuleDataProvider(): \Generator
+    {
+        yield 'template ignores the mark' => ['ruleId' => 'a11y-img-decorative-ignored'];
+        yield 'empty alt on an unmarked image' => ['ruleId' => 'a11y-img-alt-empty-not-decorative'];
     }
 
     #[Test]

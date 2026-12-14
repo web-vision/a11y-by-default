@@ -84,6 +84,60 @@ describe('ScanRunner', () => {
     expect(document.querySelector('iframe')).toBeNull();
   });
 
+  describe('decorative images', () => {
+    const decorativeSettings: ModuleSettings = {
+      ...settings,
+      contentFacts: {
+        5: {
+          headings: [],
+          links: [],
+          tables: [],
+          images: [
+            {
+              hasAltData: false,
+              alternative: '',
+              title: '',
+              fileName: 'a.jpg',
+              matchers: ['a.jpg'],
+              isDecorative: true,
+            },
+          ],
+        },
+      },
+    };
+
+    it('adds the decorative rule as an own check for HTML CodeSniffer, which has no custom rules', async () => {
+      const result = await new ScanRunner().run(decorativeSettings, 'htmlcs');
+
+      expect(result.violations.map((v) => v.id)).toContain('a11y-img-decorative-ignored');
+    });
+
+    it('leaves the decorative rule to axe, which carries it itself', async () => {
+      const result = await new ScanRunner().run(decorativeSettings, 'axe');
+
+      expect(result.violations.map((v) => v.id)).not.toContain('a11y-img-decorative-ignored');
+    });
+
+    it.each<ScanEngine>(['axe', 'htmlcs'])(
+      'lists the decorative images of the page for the %s engine',
+      async (engine) => {
+        const result = await new ScanRunner().run(decorativeSettings, engine);
+
+        expect(result.decorativeImages).toEqual([expect.objectContaining({ contentElementUid: 5, fileName: 'a.jpg' })]);
+      },
+    );
+
+    it('skips the built-in image texts rules for the decorative image', async () => {
+      const result = await new ScanRunner().run(decorativeSettings, 'htmlcs');
+
+      expect(result.violations.map((v) => v.id)).toEqual([
+        'image-alt',
+        'a11y-img-alt-filename',
+        'a11y-img-decorative-ignored',
+      ]);
+    });
+  });
+
   describe('with extension points', () => {
     const providerIssue = {
       ...engineViolation,

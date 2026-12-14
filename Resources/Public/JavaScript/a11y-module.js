@@ -308,6 +308,40 @@ class ContentElementEditLink {
     }
 }
 
+/**
+ * The images marked as decorative, as information: no finding, so the group never changes the result state.
+ * A reviewer sees at a glance whether one of them carries information.
+ */
+class DecorativeImagesRenderer {
+    render(images) {
+        if (images.length === 0) {
+            return '';
+        }
+        const items = images.map((image) => this.renderItem(image)).join('');
+        return `<hr class="my-4">
+    <section class="mb-4" aria-labelledby="a11y-decorative-heading" data-a11y-decorative-images>
+        <h2 id="a11y-decorative-heading" class="h4 mb-3">
+            ${Html.escape(Typo3Backend.getLabel('module.results.decorative'))}
+            <span class="badge text-bg-secondary ms-1" id="a11y-decorative-count">${images.length}<span class="visually-hidden"> ${Html.escape(Typo3Backend.getLabel('module.results.decorative.countSuffix'))}</span></span>
+        </h2>
+        <div class="callout callout-info mb-3"><div class="callout-body"><p>${Html.escape(Typo3Backend.getLabel('module.results.decorative.info'))}</p></div></div>
+        <ul class="list-unstyled d-flex flex-column gap-3">${items}</ul>
+    </section>`;
+    }
+    // The thumbnail's alt text names the file: in this list the image is the subject, so it must not be empty.
+    renderItem(image) {
+        const thumbnail = /^https?:/i.test(image.src)
+            ? `<img src="${Html.escape(image.src)}" alt="${Html.escape(image.fileName)}" width="64" height="64"
+                 class="img-thumbnail object-fit-contain flex-shrink-0">`
+            : '';
+        return `<li class="d-flex align-items-center gap-3">
+            ${thumbnail}
+            <span class="flex-grow-1">${Html.escape(image.fileName)}</span>
+            ${ContentElementEditLink.build(image.contentElementUid)}
+        </li>`;
+    }
+}
+
 // A per-task collapsible panel, TYPO3's own accordion pattern (see core's
 // ContentElement/ElementInformation.html panel-heading/panel-collapse markup).
 // Its header is just the task description — the editor/developer distinction
@@ -442,7 +476,8 @@ class ResultsRenderer {
         ${successCallout}
         ${this.sectionRenderer.render(result.violations, 'a11y-violations-heading', Typo3Backend.getLabel('module.results.violations'), 'text-bg-danger', 'a11y-violations-count')}
         <hr class="my-4">
-        ${this.sectionRenderer.render(result.incomplete, 'a11y-incomplete-heading', Typo3Backend.getLabel('module.results.incomplete'), 'text-bg-warning', 'a11y-incomplete-count', incompleteInfoCallout)}`;
+        ${this.sectionRenderer.render(result.incomplete, 'a11y-incomplete-heading', Typo3Backend.getLabel('module.results.incomplete'), 'text-bg-warning', 'a11y-incomplete-count', incompleteInfoCallout)}
+        ${new DecorativeImagesRenderer().render(result.decorativeImages ?? [])}`;
         this.filterController.updateFilterCounts(container);
         this.filterController.applyFilters(container);
     }
@@ -464,6 +499,166 @@ class StatusView {
     }
 }
 
+function matchImageSource(srcOrHref, index) {
+    const value = srcOrHref.trim();
+    if (value === '') {
+        return undefined;
+    }
+    const matches = index.images.filter((image) => image.matchers.some((matcher) => matcher !== '' && value.includes(matcher)));
+    const match = matches[0];
+    if (match === undefined) {
+        return undefined;
+    }
+    const decorativeCount = matches.filter((image) => image.isDecorative).length;
+    return {
+        contentElementUid: match.contentElementUid,
+        hasAltData: match.hasAltData,
+        alternative: match.alternative,
+        title: match.title,
+        fileName: match.fileName,
+        isDecorative: decorativeCount === matches.length,
+        decorativeConflict: decorativeCount > 0 && decorativeCount < matches.length,
+    };
+}
+
+/**
+ * Builds an absolute child-combinator selector for an element, used where an own check has no axe target.
+ */
+function buildSelector(element) {
+    const parts = [];
+    let current = element;
+    while (current !== null && current.parentElement !== null) {
+        const tag = current.tagName.toLowerCase();
+        const siblings = Array.from(current.parentElement.children);
+        parts.unshift(`${tag}:nth-child(${siblings.indexOf(current) + 1})`);
+        current = current.parentElement;
+    }
+    return ['html', ...parts].join(' > ');
+}
+
+const DECORATIVE_IGNORED_RULE_ID = 'a11y-img-decorative-ignored';
+const ALT_EMPTY_NOT_DECORATIVE_RULE_ID = 'a11y-img-alt-empty-not-decorative';
+const DECORATIVE_IMAGE_RULE_IDS = [
+    DECORATIVE_IGNORED_RULE_ID,
+    ALT_EMPTY_NOT_DECORATIVE_RULE_ID,
+];
+const HELP_URL = 'https://www.w3.org/WAI/tutorials/images/decorative/';
+const DECORATIVE_ROLES = ['presentation', 'none'];
+function isDecorativeImageRule(ruleId) {
+    return DECORATIVE_IMAGE_RULE_IDS.includes(ruleId);
+}
+function describeDecorativeRule(ruleId, resolveLabel) {
+    return {
+        impact: 'serious',
+        description: resolveLabel(`rule.${ruleId}.description`),
+        help: resolveLabel(`rule.${ruleId}.help`),
+        helpUrl: HELP_URL,
+        tags: ['best-practice'],
+    };
+}
+function hasEmptyAlt(img) {
+    const alt = img.getAttribute('alt');
+    return alt !== null && alt.trim() === '';
+}
+function hasPresentationRole(img) {
+    return DECORATIVE_ROLES.includes((img.getAttribute('role') ?? '').trim().toLowerCase());
+}
+/**
+ * The single place that decides what a decorative flag means for a rendered image (the four built-in image
+ * rules skip flagged images). Used by the axe custom rules and by the HTML CodeSniffer path alike.
+ *
+ * Flagged and rendered with a text: the template ignores the flag, a developer matter.
+ * Not flagged and rendered with an empty alt: axe and HTML CodeSniffer both take that as decorative and stay
+ * silent, so the editor has to hear about it. With stored alt text the template discarded it: a developer matter.
+ * An image without a match carries no flag; without any alt attribute axe image-alt reports it as before.
+ */
+function evaluateDecorativeImage(img, match) {
+    if (match === undefined) {
+        return null;
+    }
+    if (match.isDecorative) {
+        return hasEmptyAlt(img) || hasPresentationRole(img)
+            ? null
+            : { ruleId: DECORATIVE_IGNORED_RULE_ID, dataAvailable: true };
+    }
+    if (!hasEmptyAlt(img)) {
+        return null;
+    }
+    return { ruleId: ALT_EMPTY_NOT_DECORATIVE_RULE_ID, dataAvailable: match.hasAltData || match.decorativeConflict };
+}
+function evaluateImageElement(img, index) {
+    return evaluateDecorativeImage(img, matchImageSource(img.getAttribute('src') ?? '', index));
+}
+/**
+ * The same rules as axe custom rules, for axe.configure({ checks, rules }). A check returns true when the
+ * image passes.
+ */
+function buildAxeDecorativeConfiguration(index, resolveLabel) {
+    const checks = [];
+    const rules = [];
+    for (const ruleId of DECORATIVE_IMAGE_RULE_IDS) {
+        const description = describeDecorativeRule(ruleId, resolveLabel);
+        const checkId = `${ruleId}-check`;
+        checks.push({
+            id: checkId,
+            evaluate: (node) => evaluateImageElement(node, index)?.ruleId !== ruleId,
+            metadata: { impact: description.impact, messages: { pass: '', fail: description.help, incomplete: '' } },
+        });
+        rules.push({
+            id: ruleId,
+            selector: 'img',
+            any: [checkId],
+            tags: description.tags,
+            metadata: { description: description.description, help: description.help, helpUrl: description.helpUrl },
+        });
+    }
+    return { checks, rules };
+}
+/**
+ * HTML CodeSniffer has no custom rules, so the module runs as an own check after the engine, like
+ * ImageRulesCheck.
+ */
+class DecorativeImageCheck {
+    constructor(resolveLabel) {
+        this.resolveLabel = resolveLabel;
+    }
+    run(document, index) {
+        const issues = [];
+        document.querySelectorAll('img').forEach((img) => {
+            const match = matchImageSource(img.getAttribute('src') ?? '', index);
+            const verdict = evaluateDecorativeImage(img, match);
+            if (verdict === null || match === undefined) {
+                return;
+            }
+            const node = {
+                html: img.outerHTML,
+                target: [buildSelector(img)],
+                contentElementUid: match.contentElementUid,
+                dataAvailable: verdict.dataAvailable,
+            };
+            issues.push({ id: verdict.ruleId, ...describeDecorativeRule(verdict.ruleId, this.resolveLabel), nodes: [node] });
+        });
+        return issues;
+    }
+}
+/**
+ * The rendered images whose reference is marked as decorative, once per image file.
+ */
+function collectDecorativeImages(document, index) {
+    const images = [];
+    const seen = new Set();
+    document.querySelectorAll('img').forEach((img) => {
+        const match = matchImageSource(img.getAttribute('src') ?? '', index);
+        const src = img.currentSrc !== '' ? img.currentSrc : img.src;
+        if (match === undefined || !match.isDecorative || src === '' || seen.has(src)) {
+            return;
+        }
+        seen.add(src);
+        images.push({ contentElementUid: match.contentElementUid, fileName: match.fileName, src });
+    });
+    return images;
+}
+
 const EMPTY_CONTENT_FACTS_INDEX = { headings: [], links: [], images: [], tables: [] };
 function buildContentFactsIndex(facts) {
     const index = { headings: [], links: [], images: [], tables: [] };
@@ -478,24 +673,6 @@ function buildContentFactsIndex(facts) {
 }
 function normalizeText(text) {
     return text.trim().replace(/\s+/g, ' ').toLowerCase();
-}
-
-function matchImageSource(srcOrHref, index) {
-    const value = srcOrHref.trim();
-    if (value === '') {
-        return undefined;
-    }
-    const match = index.images.find((image) => image.matchers.some((matcher) => matcher !== '' && value.includes(matcher)));
-    if (match === undefined) {
-        return undefined;
-    }
-    return {
-        contentElementUid: match.contentElementUid,
-        hasAltData: match.hasAltData,
-        alternative: match.alternative,
-        title: match.title,
-        fileName: match.fileName,
-    };
 }
 
 const REDUNDANT_IMG_TITLE_RULE_ID = 'a11y-redundant-img-title';
@@ -546,7 +723,7 @@ const IMAGE_RULES$1 = [
  * Own checks (neither axe-core nor HTML CodeSniffer ships them) for the alt and title text of images.
  *
  * One issue is emitted per image and violated rule so each gets its own classification and edit link.
- * Images without alt text are skipped: a missing or empty alt is image-alt's concern or the editor's
+ * Images marked as decorative are skipped. Images without alt text are skipped: a missing or empty alt is image-alt's concern or the editor's
  * decorative choice.
  * ViolationClassifier sends a matched node with dataAvailable !== true to the editor, hence:
  * stored values violate the rule -> dataAvailable false -> editor;
@@ -567,6 +744,11 @@ class ImageRulesCheck {
             const title = img.getAttribute('title') ?? '';
             const src = img.getAttribute('src') ?? '';
             const match = matchImageSource(src, index);
+            // A decorative image is no subject for texts: a template that still renders one is reported by
+            // a11y-img-decorative-ignored.
+            if (match?.isDecorative === true) {
+                return;
+            }
             const renderedFileName = this.fileNameFromSrc(src);
             for (const rule of IMAGE_RULES$1) {
                 const violatedOutput = rule.isViolated(alt, title, renderedFileName) ||
@@ -574,7 +756,7 @@ class ImageRulesCheck {
                 if (!violatedOutput) {
                     continue;
                 }
-                const node = { html: img.outerHTML, target: [this.buildSelector(img)] };
+                const node = { html: img.outerHTML, target: [buildSelector(img)] };
                 if (match !== undefined) {
                     node.contentElementUid = match.contentElementUid;
                     node.dataAvailable = !rule.isViolated(match.alternative, match.title, match.fileName);
@@ -600,17 +782,6 @@ class ImageRulesCheck {
         catch {
             return lastSegment;
         }
-    }
-    buildSelector(element) {
-        const parts = [];
-        let current = element;
-        while (current !== null && current.parentElement !== null) {
-            const tag = current.tagName.toLowerCase();
-            const siblings = Array.from(current.parentElement.children);
-            parts.unshift(`${tag}:nth-child(${siblings.indexOf(current) + 1})`);
-            current = current.parentElement;
-        }
-        return ['html', ...parts].join(' > ');
     }
 }
 
@@ -700,7 +871,18 @@ function resolveHeadingMatch(element, index) {
 function resolveImageMatch(ruleId, element, index) {
     const attribute = ruleId === 'area-alt' ? 'href' : 'src';
     const match = matchImageSource(element.getAttribute(attribute) ?? '', index);
-    return match !== undefined ? { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData } : {};
+    if (match === undefined) {
+        return {};
+    }
+    // A decorative image has no alt text to maintain, so an engine finding on it is not the editor's.
+    return { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData || match.isDecorative };
+}
+function resolveDecorativeImageMatch(element, index) {
+    const match = matchImageSource(element.getAttribute('src') ?? '', index);
+    const verdict = evaluateImageElement(element, index);
+    return match !== undefined && verdict !== null
+        ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable }
+        : {};
 }
 function resolveLinkMatch(element, index) {
     const match = matchLink(element, index);
@@ -726,6 +908,9 @@ function resolveContentMatch(ruleId, element, index) {
     if (IMAGE_RULES.has(ruleId)) {
         return resolveImageMatch(ruleId, element, index);
     }
+    if (isDecorativeImageRule(ruleId)) {
+        return resolveDecorativeImageMatch(element, index);
+    }
     if (LINK_RULES.has(ruleId)) {
         return resolveLinkMatch(element, index);
     }
@@ -747,15 +932,17 @@ const AXE_RUN_OPTIONS = {
     rules: { 'css-orientation-lock': { enabled: false } },
 };
 class AxeEngine {
-    constructor(iframe, axeJsUrl, contentFactsIndex = EMPTY_CONTENT_FACTS_INDEX, localeUrl = '') {
+    constructor(iframe, axeJsUrl, contentFactsIndex = EMPTY_CONTENT_FACTS_INDEX, localeUrl = '', resolveLabel = (key) => Typo3Backend.getLabel(key)) {
         this.iframe = iframe;
         this.axeJsUrl = axeJsUrl;
         this.contentFactsIndex = contentFactsIndex;
         this.localeUrl = localeUrl;
+        this.resolveLabel = resolveLabel;
     }
     async run() {
         await this.injectScript(this.axeJsUrl);
         await this.applyLocale();
+        this.registerDecorativeRules();
         const results = await this.executeAxe();
         return {
             violations: this.normalizeResults(results.violations),
@@ -796,6 +983,11 @@ class AxeEngine {
             // Keep the English messages.
         }
     }
+    // The rules about the decorative flag are axe custom rules, so axe reports them like its own.
+    registerDecorativeRules() {
+        const axe = this.iframe.contentWindow?.axe;
+        axe?.configure(buildAxeDecorativeConfiguration(this.contentFactsIndex, this.resolveLabel));
+    }
     async executeAxe() {
         const iframeWindow = this.iframe.contentWindow;
         if (iframeWindow?.axe === undefined) {
@@ -811,6 +1003,8 @@ class AxeEngine {
             help: result.help,
             helpUrl: result.helpUrl,
             tags: result.tags,
+            // The own rules keep the texts and the severity of the module, whatever the axe build derives from them.
+            ...(isDecorativeImageRule(result.id) ? describeDecorativeRule(result.id, this.resolveLabel) : {}),
             nodes: result.nodes.map((node) => this.normalizeNode(result.id, node)),
         }));
     }
@@ -1039,11 +1233,15 @@ class ScanRunner {
                 : new HtmlCsEngine(iframe, settings.htmlcsJsUrl, contentFactsIndex, settings.htmlcsLanguage);
             const result = await scanEngine.run();
             const iframeDocument = iframe.contentDocument;
-            const ownIssues = iframeDocument !== null
-                ? new ImageRulesCheck((key) => Typo3Backend.getLabel(key)).run(iframeDocument, contentFactsIndex)
-                : [];
+            const resolveLabel = (key) => Typo3Backend.getLabel(key);
+            const ownIssues = iframeDocument !== null ? new ImageRulesCheck(resolveLabel).run(iframeDocument, contentFactsIndex) : [];
+            // axe carries the decorative rules itself (AxeEngine); HTML CodeSniffer has no custom rules.
+            if (engine === 'htmlcs' && iframeDocument !== null) {
+                ownIssues.push(...new DecorativeImageCheck(resolveLabel).run(iframeDocument, contentFactsIndex));
+            }
             const provided = await providerFetch;
-            return mergeScanSources(result, ownIssues, provided, settings.replacedRules);
+            const decorativeImages = iframeDocument !== null ? collectDecorativeImages(iframeDocument, contentFactsIndex) : [];
+            return { ...mergeScanSources(result, ownIssues, provided, settings.replacedRules), decorativeImages };
         }
         finally {
             iframe.remove();

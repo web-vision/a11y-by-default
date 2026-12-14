@@ -110,6 +110,36 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function getContentFactsMarksAReferenceFlaggedAsDecorative(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_decorative_images.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+
+        $this->assertTrue($this->findImageByMatcher($facts[38]['images'], 'photo.webp')['isDecorative']);
+    }
+
+    #[Test]
+    public function getContentFactsDoesNotMarkAReferenceWithoutTheFlagAsDecorative(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_decorative_images.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+
+        $this->assertFalse($this->findImageByMatcher($facts[38]['images'], 'photo-with-alt.webp')['isDecorative']);
+    }
+
+    #[Test]
+    public function getContentFactsKeepsEveryImageUnmarkedWhenNoReferenceIsFlagged(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+
+        $this->assertFalse($this->findImageByMatcher($facts[38]['images'], 'photo.webp')['isDecorative']);
+    }
+
+    #[Test]
     public function getContentFactsMarksImageWithAlternativeAsHavingData(): void
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
@@ -191,8 +221,8 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     }
 
     /**
-     * @param list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>}> $images
-     * @return array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>}
+     * @param list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}> $images
+     * @return array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}
      */
     private function findImageByMatcher(array $images, string $matcher): array
     {

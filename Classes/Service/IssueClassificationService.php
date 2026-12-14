@@ -31,6 +31,10 @@ final class IssueClassificationService
         'meta-viewport' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.meta-viewport'],
         'frame-title' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.frame-title'],
         'scrollable-region-focusable' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.scrollable-region-focusable'],
+        // Decorative images
+        'a11y-img-decorative-ignored' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-decorative-ignored'],
+        'a11y-img-alt-empty-not-decorative' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-alt-empty-not-decorative', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-alt-empty-not-decorative.developer'],
+        // End decorative images
     ];
 
     public function __construct(
