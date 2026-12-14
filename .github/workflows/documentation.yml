@@ -37,7 +37,7 @@ jobs:
           comment-author: 'github-actions[bot]'
 
       - name: "Render documentation"
-        run: "Build/Scripts/runTests.sh -b docker -s renderDocs"
+        run: "Build/Scripts/runTests.sh -b docker -s renderDocumentation"
 
       - uses: actions/upload-artifact@v6
         id: documentation-artifact

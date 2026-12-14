@@ -12,7 +12,8 @@ Upgrade from 1.x to 2.0
 Version 2.0 changes the vendor from :php:`WebVision` to :php:`FGTCLB`. This
 is a clean break: the old names are not kept as aliases. The extension key
 ``a11y_by_default`` stays, and with it every :file:`EXT:a11y_by_default/...`
-path, label reference, route and backend module identifier.
+path, label reference, route and backend module identifier. The changelog
+entry is :ref:`breaking-38`.
 
 What changes for a site
 -----------------------
