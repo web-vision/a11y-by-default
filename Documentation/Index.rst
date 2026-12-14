@@ -48,3 +48,4 @@ a GNU/GPL CMS/Framework available from `www.typo3.org <https://www.typo3.org/>`_
    UsersManual/Index
    Faq/Index
    DeveloperCorner/Index
+   Sponsoring/Index

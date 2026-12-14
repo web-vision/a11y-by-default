@@ -135,6 +135,19 @@ echo '>> Create release based on configuration' ; \
 ```
 
 
+## Sponsoring
+
+The features of version 1.1.0 were sponsored by:
+
+<a href="https://a11y-by-default.de/"><img
+  src="Documentation/Images/Sponsors/a11y-by-default.jpg" alt="a11y by default" height="60"></a>
+&nbsp;&nbsp;
+<a href="https://www.fgtclb.com/"><img
+  src="Documentation/Images/Sponsors/fgtclb.svg" alt="FGTCLB" height="60"></a>
+&nbsp;&nbsp;
+<a href="https://www.fes.de/"><img
+  src="Documentation/Images/Sponsors/fes.svg" alt="Friedrich-Ebert-Stiftung" height="60"></a>
+
 ## Credits
 
 Inspired by the pa11y dashboard layout.
