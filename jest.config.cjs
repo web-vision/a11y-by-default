@@ -7,6 +7,7 @@ module.exports = {
   },
   moduleFileExtensions: ['ts', 'js'],
   moduleNameMapper: {
+    '^@typo3/backend/notification\\.js$': '<rootDir>/Build/TypeScript/tests/__mocks__/typo3Notification.ts',
     '^@codemirror/.*$': '<rootDir>/Build/TypeScript/tests/__mocks__/codemirror.ts',
   },
   clearMocks: true,

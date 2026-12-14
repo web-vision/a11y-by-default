@@ -1,9 +1,12 @@
+import Notification from '@typo3/backend/notification.js';
+
 const CONTAINER = '.t3js-a11y-text-contrast[data-file-uid]';
 const ANALYZE = '.t3js-a11y-text-contrast-analyze';
 const DETAILS = '.t3js-a11y-text-contrast-details';
 const ANALYZE_URL_KEY = 'a11y_by_default_text_contrast_analyze';
 const SHOW_URL_KEY = 'a11y_by_default_text_contrast_show';
 const LIVE_REGION_ID = 'a11y-text-contrast-live';
+const LIVE_REGION = '[data-a11y-text-contrast-live]';
 
 interface Typo3Global {
   lang?: Record<string, string>;
@@ -21,6 +24,7 @@ interface ViewResponse {
 const FALLBACK_LABELS: Record<string, string> = {
   'textContrast.dialog.title': 'Contrast of text in the image',
   'textContrast.button.close': 'Close',
+  'textContrast.button.busy': 'Checking…',
   'textContrast.status.working': 'Checking the contrast of the text in the image.',
   'textContrast.status.done': 'The contrast check is finished.',
   'textContrast.error.unknown': 'The request failed.',
@@ -30,8 +34,11 @@ function typo3(): Typo3Global {
   return ((window as unknown as Record<string, unknown>).TYPO3 as Typo3Global | undefined) ?? {};
 }
 
+// Labels that travelled with the entry that opened the dialog (context menu): its top frame has no label file.
+let carriedLabels: Record<string, string> = {};
+
 function translate(key: string): string {
-  return typo3().lang?.[key] ?? FALLBACK_LABELS[key] ?? key;
+  return carriedLabels[key] ?? typo3().lang?.[key] ?? FALLBACK_LABELS[key] ?? key;
 }
 
 function toElement(html: string): Element | null {
@@ -46,19 +53,33 @@ function url(key: string, parameters: Record<string, string>): string {
 }
 
 /**
- * One polite live region for the whole document. The container that carries the button is replaced with the result,
- * so a region inside it would be gone before a screen reader announces it.
+ * A polite live region, created empty: a region that is created and filled in the same tick is often not announced.
  */
-function announce(message: string): void {
+function createLiveRegion(): HTMLElement {
+  const region = document.createElement('div');
+  region.className = 'visually-hidden';
+  region.setAttribute('role', 'status');
+  region.setAttribute('aria-live', 'polite');
+  region.setAttribute('data-a11y-text-contrast-live', '');
+  return region;
+}
+
+function documentRegion(): HTMLElement {
   let region = document.getElementById(LIVE_REGION_ID);
   if (!region) {
-    region = document.createElement('div');
+    region = createLiveRegion();
     region.id = LIVE_REGION_ID;
-    region.className = 'visually-hidden';
-    region.setAttribute('role', 'status');
-    region.setAttribute('aria-live', 'polite');
     document.body.appendChild(region);
   }
+  return region;
+}
+
+/**
+ * showModal() makes everything outside of the dialog inert, so a region of the document is silent there: inside a
+ * dialog the message goes to the region of that dialog, anywhere else to the one of the document.
+ */
+function announce(message: string, from: Element | null = null): void {
+  const region = from?.closest('dialog')?.querySelector<HTMLElement>(LIVE_REGION) ?? documentRegion();
   region.textContent = message;
 }
 
@@ -104,6 +125,7 @@ export class TextContrastUi {
    * Delegated on the document: the result is rendered by FormEngine and replaced after every check.
    */
   public register(target: Document = document): void {
+    documentRegion();
     target.addEventListener('click', (event) => {
       const element = event.target as Element | null;
       const analyzeButton = element?.closest<HTMLButtonElement>(ANALYZE);
@@ -123,6 +145,14 @@ export class TextContrastUi {
     });
   }
 
+  /**
+   * Labels that came with the entry which opens the dialog, keyed like TYPO3.lang. The context menu needs them
+   * because its dialog lives in the top frame, where the label file is not loaded.
+   */
+  public useLabels(labels: Record<string, string>): void {
+    carriedLabels = { ...labels };
+  }
+
   public async analyze(button: HTMLButtonElement): Promise<void> {
     const container = button.closest<HTMLElement>(CONTAINER);
     // Every click is a billed request, so the button does nothing while a check runs.
@@ -131,9 +161,16 @@ export class TextContrastUi {
     }
 
     const fileUid = container.dataset.fileUid ?? '';
+    // Not `disabled`: a disabled button loses the focus. The class gives the visible state, aria-disabled the
+    // announced one, and the label tells what happens.
+    const label = button.textContent;
     button.setAttribute('aria-busy', 'true');
+    button.setAttribute('aria-disabled', 'true');
+    button.classList.add('disabled');
+    button.textContent = translate('textContrast.button.busy');
+    button.focus();
     container.querySelector('[data-a11y-text-contrast-error]')?.remove();
-    announce(translate('textContrast.status.working'));
+    announce(translate('textContrast.status.working'), button);
 
     try {
       const html = await request(url(ANALYZE_URL_KEY, { fileUid, view: container.dataset.view ?? 'full' }), 'POST');
@@ -146,10 +183,15 @@ export class TextContrastUi {
       replacement.querySelector<HTMLElement>(`${ANALYZE}, ${DETAILS}`)?.focus();
       announce(
         translate('textContrast.status.done') + ' ' + (replacement.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        replacement,
       );
       void this.refreshOthers(fileUid, replacement);
     } catch (error) {
       button.removeAttribute('aria-busy');
+      button.removeAttribute('aria-disabled');
+      button.classList.remove('disabled');
+      button.textContent = label;
+      button.focus();
       const alert = document.createElement('p');
       alert.className = 'text-danger mb-0';
       alert.setAttribute('role', 'alert');
@@ -167,7 +209,8 @@ export class TextContrastUi {
     try {
       html = await request(url(SHOW_URL_KEY, { fileUid, view: 'full' }), 'GET');
     } catch (error) {
-      announce(error instanceof Error ? error.message : translate('textContrast.error.unknown'));
+      // Visible for everyone, and TYPO3's notification container is an alert region of its own.
+      Notification.error(title, error instanceof Error ? error.message : translate('textContrast.error.unknown'));
       return;
     }
 
@@ -181,7 +224,7 @@ export class TextContrastUi {
     close.className = 'btn btn-default mt-3';
     close.textContent = translate('textContrast.button.close');
     close.addEventListener('click', () => dialog.close());
-    dialog.append(content, close);
+    dialog.append(content, close, createLiveRegion());
 
     // The dialog sits in the document of its own, outside what the delegated listener of a form watches.
     dialog.addEventListener('click', (event) => {
