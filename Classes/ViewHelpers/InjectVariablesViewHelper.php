@@ -15,7 +15,8 @@ use WebVision\A11yByDefault\Exception\InvalidInjectionPlaceException;
 /**
  * Marks a named place in a template other extensions can add to: it dispatches
  * {@see ModifyInjectVariablesViewHelperEvent} and renders its children with the
- * variables listeners set. Same ViewHelper as in web-vision/deepl-base.
+ * variables listeners set. Built like its counterpart in web-vision/deepl-base,
+ * but a class of its own, dispatching an event of its own.
  *
  * ```html
  * <a11y:injectVariables identifier="pageLayoutSummary">
