@@ -153,7 +153,7 @@ final class PageCheckServiceTest extends TestCase
     public function aThrowingCheckMarksTheReportIncompleteAndKeepsOtherFindings(): void
     {
         $report = $this->service([
-            $this->check('broken', CheckScope::REFERENCE, new \RuntimeException('boom')),
+            $this->check('broken', CheckScope::REFERENCE, new \RuntimeException('boom', 1797253800)),
             $this->check('bad-check', CheckScope::REFERENCE, CheckSeverity::ERROR),
         ])->check(1, [$this->reference(1, 9)]);
 

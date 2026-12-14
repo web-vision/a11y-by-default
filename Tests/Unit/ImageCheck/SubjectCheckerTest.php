@@ -81,7 +81,7 @@ final class SubjectCheckerTest extends TestCase
     public function marksIncompleteAndKeepsOtherResultsWhenACheckThrows(): void
     {
         $checker = new SubjectChecker(new CheckRegistry([
-            $this->check('broken', CheckScope::REFERENCE, new \RuntimeException('boom')),
+            $this->check('broken', CheckScope::REFERENCE, new \RuntimeException('boom', 1797253801)),
             $this->check('reference-warning', CheckScope::REFERENCE, CheckSeverity::WARNING),
         ]), new NullLogger());
         $incomplete = false;
