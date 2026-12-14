@@ -34,6 +34,7 @@ final class AccessibilityIssueMapper
 {
     public const RULE_ID_PREFIX = 'image-check/';
     public const INCOMPLETE_ISSUE_ID = self::RULE_ID_PREFIX . 'incomplete';
+    public const OTHER_LANGUAGES_ISSUE_ID = self::RULE_ID_PREFIX . 'other-languages';
 
     private const HELP_URL = 'https://www.w3.org/WAI/tutorials/images/';
     private const TAG = 'image-check';
@@ -76,6 +77,44 @@ final class AccessibilityIssueMapper
         }
 
         return $issues;
+    }
+
+    /**
+     * The findings that map() turns into issues, without the marker of an incomplete report.
+     */
+    public function countIssues(PageCheckReport $report): int
+    {
+        return count(array_filter(
+            $report->findings,
+            static fn(PageCheckFinding $finding): bool => $finding->result->severity !== CheckSeverity::OK,
+        ));
+    }
+
+    /**
+     * A marker without nodes that tells the page module summary how many findings the list leaves out because
+     * they are in other languages than the page module shows. It is no finding itself: the summary takes it out
+     * of the scan result before it counts (`note`), and shows its `count` in the footer of the list.
+     *
+     * @return array{id: string, impact: string, description: string, help: string, helpUrl: string, tags: list<string>, nodes: list<never>, note: true, count: int}
+     */
+    public function otherLanguagesIssue(int $count, LanguageService $languageService): array
+    {
+        $description = sprintf(
+            $this->label($languageService, $count === 1 ? 'list.otherLanguages.one' : 'list.otherLanguages.many'),
+            $count,
+        );
+
+        return [
+            'id' => self::OTHER_LANGUAGES_ISSUE_ID,
+            'impact' => 'minor',
+            'description' => $description,
+            'help' => $description,
+            'helpUrl' => '',
+            'tags' => [self::TAG],
+            'nodes' => [],
+            'note' => true,
+            'count' => $count,
+        ];
     }
 
     /**

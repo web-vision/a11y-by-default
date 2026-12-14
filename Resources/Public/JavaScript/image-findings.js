@@ -31,6 +31,7 @@ function severityBadgeClass(impact) {
 /** Same values as `AccessibilityIssueMapper` and `ImageCheckScanSettingsListener` in PHP. */
 const IMAGE_RULE_PREFIX = 'image-check/';
 const INCOMPLETE_ISSUE_ID = 'image-check/incomplete';
+const OTHER_LANGUAGES_ISSUE_ID = 'image-check/other-languages';
 const PROVIDER_IDENTIFIER = 'image-check';
 function severityRank(impact) {
     const rank = SEVERITY_LEVELS.indexOf(impact);
@@ -52,18 +53,24 @@ function toFinding(issue, node) {
     };
 }
 /**
- * Only the findings of the image data. Decorative images are no findings and never reach the scan result as
+ * Only the findings of the image data. The server has limited them to the languages the page module shows, so
+ * there is nothing to filter here. Decorative images are no findings and never reach the scan result as
  * violations, so they count in neither list nor header.
  */
 function buildImageFindingsModel(result) {
     const findings = [];
     let incomplete = false;
+    let otherLanguages = 0;
     for (const issue of result.violations) {
         if (!issue.id.startsWith(IMAGE_RULE_PREFIX)) {
             continue;
         }
         if (issue.id === INCOMPLETE_ISSUE_ID) {
             incomplete = true;
+            continue;
+        }
+        if (issue.id === OTHER_LANGUAGES_ISSUE_ID) {
+            otherLanguages = Number.isInteger(issue.count) && issue.count > 0 ? issue.count : 0;
             continue;
         }
         findings.push(...issue.nodes.map((node) => toFinding(issue, node)));
@@ -81,7 +88,9 @@ function buildImageFindingsModel(result) {
     return {
         groups: [...byElement.values()],
         count: findings.length,
+        severalLanguages: new Set(findings.map((finding) => finding.language)).size > 1,
         incomplete,
+        otherLanguages,
         providerFailed: result.failedProviders.includes(PROVIDER_IDENTIFIER),
     };
 }
@@ -155,19 +164,22 @@ const lll$1 = (key) => Typo3Backend.getLabel(key);
 function severityIcon(impact) {
     return impact === 'minor' ? 'status-dialog-information' : 'status-dialog-warning';
 }
-function renderFinding(finding) {
+function renderFinding(finding, showLanguage) {
     const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
     const hidden = finding.hidden ? ` (${Html.escape(lll$1('panel.hidden'))})` : '';
     const file = finding.fileName !== ''
         ? `<span class="text-body-secondary small d-block">${Html.escape(lll$1('list.file').replace('%s', () => finding.fileName))}</span>`
         : '';
+    const language = showLanguage && finding.language !== ''
+        ? `<span class="text-body-secondary small d-block">${Html.escape(lll$1('list.language').replace('%s', () => finding.language))}</span>`
+        : '';
     return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll$1(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}${language}</span>
       ${editLink}
     </li>`;
 }
-function renderGroup(group) {
+function renderGroup(group, showLanguage) {
     const first = group.findings[0];
     const title = group.contentElementUid > 0 && group.contentElement !== ''
         ? lll$1('list.element').replace('%s', () => group.contentElement)
@@ -175,7 +187,7 @@ function renderGroup(group) {
     const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
     return `<li class="mb-3">
       <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
-      <ul class="list-unstyled mb-0">${group.findings.map(renderFinding).join('')}</ul>
+      <ul class="list-unstyled mb-0">${group.findings.map((finding) => renderFinding(finding, showLanguage)).join('')}</ul>
     </li>`;
 }
 /**
@@ -192,8 +204,22 @@ function renderImageFindings(model) {
     }
     const noticeHtml = notices.map((text) => `<p class="text-danger fw-bold">${Html.escape(text)}</p>`).join('');
     const empty = model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll$1('list.empty'))}</p>` : '';
-    const list = model.groups.length > 0 ? `<ul class="list-unstyled mb-0">${model.groups.map(renderGroup).join('')}</ul>` : '';
+    const list = model.groups.length > 0
+        ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages)).join('')}</ul>`
+        : '';
     return noticeHtml + empty + list;
+}
+/**
+ * What the footer says about the findings the list leaves out because they are in other languages than the page
+ * module shows; empty when there are none.
+ */
+function otherLanguagesText(model) {
+    if (model.otherLanguages <= 0) {
+        return '';
+    }
+    return model.otherLanguages === 1
+        ? lll$1('list.otherLanguages.one')
+        : lll$1('list.otherLanguages.many').replace('%d', String(model.otherLanguages));
 }
 function renderScanFailed() {
     return `<p class="text-danger fw-bold mb-0">${Html.escape(lll$1('list.scanFailed'))}</p>`;
@@ -227,7 +253,7 @@ function renderElementHint(group, expanded) {
         <strong>${Html.escape(title)}</strong>
         <span class="d-inline-flex gap-1 flex-wrap">${badges}</span>
       </button>
-      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map(renderFinding).join('')}</ul>
+      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map((finding) => renderFinding(finding, false)).join('')}</ul>
     </div>`;
 }
 
@@ -245,6 +271,13 @@ function fill(container, html) {
         body.innerHTML = html;
     }
     container.setAttribute('aria-busy', 'false');
+}
+function showOtherLanguages(container, model) {
+    const note = container.querySelector('[data-a11y-image-findings-other-languages]');
+    if (note !== null) {
+        note.textContent = otherLanguagesText(model);
+        note.hidden = model.otherLanguages <= 0;
+    }
 }
 const lll = (key) => Typo3Backend.getLabel(key);
 /** Same value as `ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER` in PHP. */
@@ -331,6 +364,7 @@ function onScanFinished(detail) {
     }
     const model = buildImageFindingsModel(detail.result);
     fill(container, renderImageFindings(model));
+    showOtherLanguages(container, model);
     renderElementHints(model);
     setRecheckState(container, 'ready');
     if (rechecking) {
@@ -364,6 +398,10 @@ function onScanFailed(detail) {
         return;
     }
     fill(container, renderScanFailed());
+    const note = container.querySelector('[data-a11y-image-findings-other-languages]');
+    if (note !== null) {
+        note.hidden = true;
+    }
     setRecheckState(container, 'unavailable');
 }
 /**

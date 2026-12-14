@@ -16,6 +16,33 @@ backend users who may open the **Accessibility** module
 #.  Select the edit button of a finding to open the image. The button is only
     there where you may edit the record.
 
+The language of the page module
+===============================
+
+The summary follows the language the **Page** module shows.
+
+*   In the **Columns** view with a language selected, the findings, the counts,
+    the notices at the content elements and **Check again** cover that
+    language. Content in "all languages" is shown in every view and is always
+    included. The rendered page that is scanned is the page in that language.
+*   In the **Language comparison** view the findings of every language that the
+    view shows are listed. When they are in more than one language, each
+    finding names its language. Only one rendered
+    page is scanned: the one in the first language shown that you may access,
+    which is the default language when it is among them. The findings of the
+    image data cover all languages shown.
+*   Findings in other languages that you may access are not hidden silently.
+    The footer of the list says how many there are, for example "2 more
+    findings in other languages". Only the number is known to the summary, the
+    texts of those findings stay on the server. Switch the language of the page
+    module to see them. Languages you may not access are neither listed nor
+    counted. Where you may access none of the languages the page module shows,
+    the summary is not shown.
+
+The module **Accessibility** has no language selection. It scans the rendered
+page in the default language and lists the image data findings of all
+languages you may access, each labelled with its language.
+
 Findings at the content element
 ===============================
 

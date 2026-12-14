@@ -426,6 +426,36 @@ describe('runAutoScan', () => {
       return el;
     }
 
+    it('does not count the note of a provider, e.g. the findings in other languages', async () => {
+      const el = setupReplacement({
+        ok: true,
+        status: 200,
+        json: async () => [
+          makeIssue('critical', 'shop-rule'),
+          { ...makeIssue('minor', 'shop/other-languages'), nodes: [], note: true, count: 3 },
+        ],
+      });
+      await runAutoScan();
+      expect(el.textContent).toContain('1× Critical');
+      expect(el.textContent).not.toContain('Minor');
+    });
+
+    it('fetches the provider again with the same URL, so a recheck keeps the language limit', async () => {
+      const el = setupReplacement({ ok: true, status: 200, json: async () => [] });
+      el.dataset['issueProviders'] = '{"shop":"/shop-issues?id=42&languages=1"}';
+      await runAutoScan();
+      const fetchMock = (global as unknown as { fetch: jest.Mock }).fetch;
+      fetchMock.mockClear();
+
+      document.dispatchEvent(
+        new CustomEvent('a11y-by-default:recheck-provider', { detail: { pageUid: 42, identifier: 'shop' } }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      expect(fetchMock.mock.calls[0]?.[0]).toBe('/shop-issues?id=42&languages=1');
+    });
+
     it('counts the provider issues instead of the replaced rule', async () => {
       const el = setupReplacement({
         ok: true,

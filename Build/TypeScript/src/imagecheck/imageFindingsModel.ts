@@ -4,6 +4,7 @@ import type { AccessibilityIssue, IssueNode, ScanResult } from '../types';
 /** Same values as `AccessibilityIssueMapper` and `ImageCheckScanSettingsListener` in PHP. */
 export const IMAGE_RULE_PREFIX = 'image-check/';
 export const INCOMPLETE_ISSUE_ID = 'image-check/incomplete';
+export const OTHER_LANGUAGES_ISSUE_ID = 'image-check/other-languages';
 export const PROVIDER_IDENTIFIER = 'image-check';
 
 /** What the list shows of a finding; `AccessibilityIssueMapper` puts it into `node.imageCheck`. */
@@ -39,7 +40,11 @@ export interface ElementGroup {
 export interface ImageFindingsModel {
   groups: ElementGroup[];
   count: number;
+  /** Whether the findings are in more than one language; only then the list names the language of each. */
+  severalLanguages: boolean;
   incomplete: boolean;
+  /** Findings in languages the page module does not show; the server counts them, their texts never arrive. */
+  otherLanguages: number;
   providerFailed: boolean;
 }
 
@@ -65,18 +70,24 @@ function toFinding(issue: AccessibilityIssue, node: IssueNode): ImageFinding {
 }
 
 /**
- * Only the findings of the image data. Decorative images are no findings and never reach the scan result as
+ * Only the findings of the image data. The server has limited them to the languages the page module shows, so
+ * there is nothing to filter here. Decorative images are no findings and never reach the scan result as
  * violations, so they count in neither list nor header.
  */
 export function buildImageFindingsModel(result: ScanResult): ImageFindingsModel {
   const findings: ImageFinding[] = [];
   let incomplete = false;
+  let otherLanguages = 0;
   for (const issue of result.violations) {
     if (!issue.id.startsWith(IMAGE_RULE_PREFIX)) {
       continue;
     }
     if (issue.id === INCOMPLETE_ISSUE_ID) {
       incomplete = true;
+      continue;
+    }
+    if (issue.id === OTHER_LANGUAGES_ISSUE_ID) {
+      otherLanguages = Number.isInteger(issue.count) && (issue.count as number) > 0 ? (issue.count as number) : 0;
       continue;
     }
     findings.push(...issue.nodes.map((node) => toFinding(issue, node)));
@@ -96,7 +107,9 @@ export function buildImageFindingsModel(result: ScanResult): ImageFindingsModel 
   return {
     groups: [...byElement.values()],
     count: findings.length,
+    severalLanguages: new Set(findings.map((finding) => finding.language)).size > 1,
     incomplete,
+    otherLanguages,
     providerFailed: result.failedProviders.includes(PROVIDER_IDENTIFIER),
   };
 }

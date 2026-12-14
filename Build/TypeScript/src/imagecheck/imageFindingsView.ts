@@ -11,22 +11,26 @@ function severityIcon(impact: string): string {
   return impact === 'minor' ? 'status-dialog-information' : 'status-dialog-warning';
 }
 
-function renderFinding(finding: ImageFinding): string {
+function renderFinding(finding: ImageFinding, showLanguage: boolean): string {
   const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
   const hidden = finding.hidden ? ` (${Html.escape(lll('panel.hidden'))})` : '';
   const file =
     finding.fileName !== ''
       ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.file').replace('%s', () => finding.fileName))}</span>`
       : '';
+  const language =
+    showLanguage && finding.language !== ''
+      ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.language').replace('%s', () => finding.language))}</span>`
+      : '';
 
   return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}${language}</span>
       ${editLink}
     </li>`;
 }
 
-function renderGroup(group: ElementGroup): string {
+function renderGroup(group: ElementGroup, showLanguage: boolean): string {
   const first = group.findings[0];
   const title =
     group.contentElementUid > 0 && group.contentElement !== ''
@@ -36,7 +40,7 @@ function renderGroup(group: ElementGroup): string {
 
   return `<li class="mb-3">
       <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
-      <ul class="list-unstyled mb-0">${group.findings.map(renderFinding).join('')}</ul>
+      <ul class="list-unstyled mb-0">${group.findings.map((finding) => renderFinding(finding, showLanguage)).join('')}</ul>
     </li>`;
 }
 
@@ -56,9 +60,24 @@ export function renderImageFindings(model: ImageFindingsModel): string {
   const empty =
     model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll('list.empty'))}</p>` : '';
   const list =
-    model.groups.length > 0 ? `<ul class="list-unstyled mb-0">${model.groups.map(renderGroup).join('')}</ul>` : '';
+    model.groups.length > 0
+      ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages)).join('')}</ul>`
+      : '';
 
   return noticeHtml + empty + list;
+}
+
+/**
+ * What the footer says about the findings the list leaves out because they are in other languages than the page
+ * module shows; empty when there are none.
+ */
+export function otherLanguagesText(model: ImageFindingsModel): string {
+  if (model.otherLanguages <= 0) {
+    return '';
+  }
+  return model.otherLanguages === 1
+    ? lll('list.otherLanguages.one')
+    : lll('list.otherLanguages.many').replace('%d', String(model.otherLanguages));
 }
 
 export function renderScanFailed(): string {
@@ -99,6 +118,6 @@ export function renderElementHint(group: ElementGroup, expanded: boolean): strin
         <strong>${Html.escape(title)}</strong>
         <span class="d-inline-flex gap-1 flex-wrap">${badges}</span>
       </button>
-      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map(renderFinding).join('')}</ul>
+      <ul id="${id}" class="list-unstyled mt-2 mb-0"${expanded ? '' : ' hidden'}>${group.findings.map((finding) => renderFinding(finding, false)).join('')}</ul>
     </div>`;
 }

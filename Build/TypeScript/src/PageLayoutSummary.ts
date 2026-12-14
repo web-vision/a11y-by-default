@@ -294,7 +294,11 @@ function publishResult(settings: SummarySettings, container: HTMLElement, parts:
   const classifier = new ViolationClassifier(settings.classificationRules);
   const visibleResult: ScanResult = {
     ...result,
-    violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
+    violations: filterForAccess(
+      result.violations.filter((issue) => issue.note !== true),
+      classifier,
+      settings.hasDeveloperCornerAccess,
+    ),
     incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
   };
   lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };

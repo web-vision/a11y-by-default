@@ -1,5 +1,11 @@
 import { buildImageFindingsModel } from './imageFindingsModel';
-import { renderElementHint, renderImageFindings, renderScanFailed, statusText } from './imageFindingsView';
+import {
+  otherLanguagesText,
+  renderElementHint,
+  renderImageFindings,
+  renderScanFailed,
+  statusText,
+} from './imageFindingsView';
 import { Typo3Backend } from '../backend/Typo3Backend';
 import type { ImageFindingsModel } from './imageFindingsModel';
 import type { ScanResult } from '../types';
@@ -20,6 +26,14 @@ function fill(container: HTMLElement, html: string): void {
     body.innerHTML = html;
   }
   container.setAttribute('aria-busy', 'false');
+}
+
+function showOtherLanguages(container: HTMLElement, model: ImageFindingsModel): void {
+  const note = container.querySelector<HTMLElement>('[data-a11y-image-findings-other-languages]');
+  if (note !== null) {
+    note.textContent = otherLanguagesText(model);
+    note.hidden = model.otherLanguages <= 0;
+  }
 }
 
 const lll = (key: string): string => Typo3Backend.getLabel(key);
@@ -117,6 +131,7 @@ export function onScanFinished(detail: { pageUid?: number; result?: ScanResult }
   }
   const model = buildImageFindingsModel(detail.result);
   fill(container, renderImageFindings(model));
+  showOtherLanguages(container, model);
   renderElementHints(model);
   setRecheckState(container, 'ready');
 
@@ -156,6 +171,10 @@ export function onScanFailed(detail: { pageUid?: number } | null | undefined): v
     return;
   }
   fill(container, renderScanFailed());
+  const note = container.querySelector<HTMLElement>('[data-a11y-image-findings-other-languages]');
+  if (note !== null) {
+    note.hidden = true;
+  }
   setRecheckState(container, 'unavailable');
 }
 

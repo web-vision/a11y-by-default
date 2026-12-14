@@ -317,6 +317,60 @@ final class PageIssuesControllerTest extends FunctionalTestCase
     }
 
     /**
+     * @return iterable<string, array{mixed, int|null}>
+     */
+    public static function otherLanguageCounts(): iterable
+    {
+        yield 'translation shown' => ['1', 1];
+        yield 'default language shown' => ['0', 1];
+        yield 'both shown' => ['0,1', null];
+        yield 'no limit' => [null, null];
+    }
+
+    /**
+     * Only the number of the findings in the other languages leaves the server; the marker has no nodes, so no
+     * alt text of a hidden language can be in it.
+     */
+    #[Test]
+    #[DataProvider('otherLanguageCounts')]
+    public function countsTheFindingsInTheOtherLanguages(mixed $languages, ?int $expected): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ImageCheck/Database/PageIssuesLanguageScenario.csv');
+        $this->setUpBackendUserWithLanguage(1);
+
+        $this->assertSame($expected, $this->otherLanguagesCount(6, $languages));
+    }
+
+    #[Test]
+    public function doesNotCountFindingsInLanguagesTheUserMayNotAccess(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ImageCheck/Database/PageIssuesLanguageScenario.csv');
+        $this->setUpBackendUserWithLanguage(3);
+
+        // Language 1 is not accessible: it is neither listed nor counted.
+        $this->assertNull($this->otherLanguagesCount(6, '0'));
+        // The default language is the only other one the user may see.
+        $this->assertSame(1, $this->otherLanguagesCount(6, '1'));
+    }
+
+    private function otherLanguagesCount(int $pageId, mixed $languages): ?int
+    {
+        $request = $this->request($pageId);
+        if ($languages !== null) {
+            $request = $request->withQueryParams(['id' => $pageId, 'languages' => $languages]);
+        }
+        $issues = json_decode((string)$this->get(PageIssuesController::class)->issuesAction($request)->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $markers = array_values(array_filter($issues, static fn(array $issue): bool => $issue['id'] === 'image-check/other-languages'));
+        if ($markers === []) {
+            return null;
+        }
+        $this->assertSame([], $markers[0]['nodes']);
+        $this->assertCount(1, $markers);
+
+        return $markers[0]['count'];
+    }
+
+    /**
      * @return list<int>
      */
     private function recordUidsOfIssues(int $pageId, mixed $languages = null): array
