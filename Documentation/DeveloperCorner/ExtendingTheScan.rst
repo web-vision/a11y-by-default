@@ -253,9 +253,9 @@ backend ``UriBuilder``.
 
    namespace MyVendor\MyExt\EventListener;
 
+   use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
    use TYPO3\CMS\Backend\Routing\UriBuilder;
    use TYPO3\CMS\Core\Attribute\AsEventListener;
-   use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 
    #[AsEventListener(identifier: 'my-ext/extend-a11y-scan')]
    final class ExtendA11yScan
@@ -372,8 +372,8 @@ any variables the partials need:
 
    namespace MyVendor\MyExt\EventListener;
 
-   use TYPO3\CMS\Core\Attribute\AsEventListener;
    use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
+   use TYPO3\CMS\Core\Attribute\AsEventListener;
 
    #[AsEventListener(identifier: 'my-ext/add-a11y-summary-list')]
    final class AddA11ySummaryList

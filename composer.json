@@ -63,5 +63,8 @@
                 "providesPackages": []
             }
         }
+    },
+    "conflict": {
+        "web-vision/a11y-by-default": "*"
     }
 }

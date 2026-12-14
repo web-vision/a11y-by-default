@@ -12,9 +12,10 @@ Security updates are provided for the following versions. Versions marked
 unsupported no longer receive security fixes; please upgrade before
 reporting an issue against them.
 
-| Version | Supported          | End of Support |
-|---------|--------------------|----------------|
-| 1.x     | :white_check_mark: | 2029-06-30     |
+| Version | Supported          | End of Support            |
+|---------|--------------------|---------------------------|
+| 2.x     | :white_check_mark: | 2029-06-30                |
+| 1.x     | :x:                | with the release of 2.0.0 |
 
 ## Reporting a Vulnerability
 
@@ -54,15 +55,16 @@ researchers who:
 ## Scope
 
 In scope: the source code, released versions, and the official distribution
-channels of "fgtclb/a11y-by-default":
+channels of "fgtclb/a11y-by-default" (version 2.x):
 
 - TYPO3 Extension Repository (TER) — https://extensions.typo3.org/extension/a11y_by_default
 - Packagist — https://packagist.org/packages/fgtclb/a11y-by-default
 
-Out of scope: third-party dependencies (please report those upstream, but
-feel free to let us know so we can track and update them), and
-vulnerabilities in the host application (TYPO3 core) itself
-unless directly caused by this extension.
+Out of scope: the former package "web-vision/a11y-by-default" (version 1.x),
+which receives no further releases or security fixes; third-party
+dependencies (please report those upstream, but feel free to let us know so
+we can track and update them); and vulnerabilities in the host application
+(TYPO3 core) itself unless directly caused by this extension.
 
 ## Coordinator
 
