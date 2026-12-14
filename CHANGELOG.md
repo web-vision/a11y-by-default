@@ -6,6 +6,9 @@ This release checks the quality of image alternative texts, shows scan findings 
 opens the scan to other extensions: they can add their own findings to the report and their own lists to the page
 module summary.
 
+The features of this release were sponsored by [a11y by default](https://a11y-by-default.de/),
+[FGTCLB](https://www.fgtclb.com/) and the [Friedrich-Ebert-Stiftung](https://www.fes.de/).
+
 ### Features
 
 #### Image text checks
