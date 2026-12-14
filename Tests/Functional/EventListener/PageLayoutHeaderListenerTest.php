@@ -195,6 +195,25 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function imageFindingsHaveTheCheckAgainButtonAndItsLiveRegionFromTheStart(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $content = $event->getHeaderContent();
+
+        // Not usable before the scan has run, but still a focusable button; the live region exists before it speaks.
+        $this->assertMatchesRegularExpression(
+            '/<button type="button"[^>]*aria-disabled="true"[^>]*data-a11y-image-findings-recheck/s',
+            $content,
+        );
+        $this->assertStringContainsString('data-label-idle="Check again"', $content);
+        $this->assertStringContainsString('data-label-busy="Checking…"', $content);
+        $this->assertMatchesRegularExpression('/role="status"[^>]*data-a11y-image-findings-live><\/div>/', $content);
+        $this->assertStringContainsString('The rendered page is checked when you reload the page module.', $content);
+    }
+
+    #[Test]
     public function headerContainsOnlyTheImageCheckProviderAndNoReplacedRulesWithoutExtensions(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);

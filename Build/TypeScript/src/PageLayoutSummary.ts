@@ -4,10 +4,19 @@ import { ImageRulesCheck } from './checks/ImageRulesCheck';
 import { buildContentFactsIndex } from './ContentFacts';
 import { AxeEngine } from './engines/AxeEngine';
 import { IssueProviderClient } from './scan/IssueProviderClient';
+import type { ProviderFetchResult } from './scan/IssueProviderClient';
 import { mergeScanSources } from './scan/mergeScanSources';
+import { replaceProviderIssues } from './scan/replaceProviderIssues';
 import { SEVERITY_LEVELS, severityBadgeClass } from './Severity';
 import { ViolationClassifier } from './ViolationClassifier';
-import type { AccessibilityIssue, ClassificationRule, ContentFacts, ScanResult } from './types';
+import type {
+  AccessibilityIssue,
+  ClassificationRule,
+  ContentFacts,
+  DecorativeImage,
+  EngineResult,
+  ScanResult,
+} from './types';
 
 interface SummarySettings {
   pageUid: number;
@@ -264,6 +273,63 @@ export function renderSummary(
   );
 }
 
+interface ScanParts {
+  engineResult: EngineResult;
+  ownIssues: AccessibilityIssue[];
+  provided: ProviderFetchResult;
+  decorativeImages: DecorativeImage[];
+}
+
+/**
+ * What the last scan found, kept by source so that one provider can be fetched again without a new scan of the
+ * rendered page.
+ */
+let lastParts: ScanParts | null = null;
+
+function publishResult(settings: SummarySettings, container: HTMLElement, parts: ScanParts): void {
+  const result: ScanResult = {
+    ...mergeScanSources(parts.engineResult, parts.ownIssues, parts.provided, settings.replacedRules),
+    decorativeImages: parts.decorativeImages,
+  };
+  const classifier = new ViolationClassifier(settings.classificationRules);
+  const visibleResult: ScanResult = {
+    ...result,
+    violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
+    incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
+  };
+  lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
+  renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
+  // Listeners get the complete result; the access filter only shapes this summary.
+  document.dispatchEvent(
+    new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }),
+  );
+}
+
+/**
+ * Fetches the issues of one provider again and refreshes summary and lists with them. The scan of the rendered
+ * page is not repeated, it needs the page module to be loaded again. Ends with `scan-finished`, or with
+ * `scan-failed` when there is no scan to refresh.
+ */
+export async function recheckProvider(identifier: string, pageUid: number): Promise<void> {
+  const settings = readSettings();
+  const container = document.getElementById('a11y-page-summary-app');
+  const url = settings?.issueProviders[identifier];
+  if (
+    settings === null ||
+    container === null ||
+    settings.pageUid !== pageUid ||
+    url === undefined ||
+    lastParts === null
+  ) {
+    document.dispatchEvent(new CustomEvent('a11y-by-default:scan-failed', { detail: { pageUid } }));
+    return;
+  }
+
+  const fetched = await new IssueProviderClient().fetchAll({ [identifier]: url });
+  lastParts = { ...lastParts, provided: replaceProviderIssues(lastParts.provided, identifier, fetched) };
+  publishResult(settings, container, lastParts);
+}
+
 export async function runAutoScan(): Promise<void> {
   const settings = readSettings();
   if (settings === null || settings.pageUid === 0 || settings.previewUri === '') {
@@ -316,22 +382,9 @@ export async function runAutoScan(): Promise<void> {
     // The summary always scans with axe, which carries the decorative rules itself (AxeEngine).
     const decorativeImages =
       iframe.contentDocument !== null ? collectDecorativeImages(iframe.contentDocument, contentFactsIndex) : [];
-    const result: ScanResult = {
-      ...mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules),
-      decorativeImages,
-    };
-    const classifier = new ViolationClassifier(settings.classificationRules);
-    const visibleResult: ScanResult = {
-      ...result,
-      violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
-      incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
-    };
-    lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
-    renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
-    // Listeners get the complete result; the access filter only shapes this summary.
-    document.dispatchEvent(
-      new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }),
-    );
+    const parts: ScanParts = { engineResult, ownIssues, provided, decorativeImages };
+    lastParts = parts;
+    publishResult(settings, container, parts);
   } catch (error) {
     showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
     // Lists in the details cannot tell a failed scan from a slow one, so they are told.
@@ -382,7 +435,18 @@ export function listenForReportedCounts(pageUid: number): void {
   });
 }
 
+function listenForRechecks(): void {
+  document.addEventListener('a11y-by-default:recheck-provider', (event) => {
+    const detail = (event as CustomEvent<{ pageUid?: number; identifier?: string } | null | undefined>).detail;
+    if (detail === undefined || detail === null || typeof detail.identifier !== 'string') {
+      return;
+    }
+    void recheckProvider(detail.identifier, Number(detail.pageUid));
+  });
+}
+
 function initialize(): void {
+  listenForRechecks();
   const container = document.getElementById('a11y-page-summary-app');
   if (container !== null) {
     bindDetailsToggle(container);

@@ -5,6 +5,7 @@ import {
   bindDetailsToggle,
   listenForReportedCounts,
   readReportedCounts,
+  recheckProvider,
   renderSummary,
   ReportedCountsCollector,
   runAutoScan,
@@ -296,5 +297,85 @@ describe('summary with an injected list', () => {
     );
 
     expect(container.querySelector('[data-a11y-summary-status]')?.textContent).toContain('2× Serious');
+  });
+});
+
+describe('recheckProvider', () => {
+  const imageIssue = (id: string): AccessibilityIssue => ({ ...makeIssue('serious'), id });
+
+  beforeEach(() => {
+    mockTYPO3Lang();
+    const origAppend = Node.prototype.appendChild;
+    jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
+      const appended = origAppend.call(this, node);
+      if (node instanceof HTMLIFrameElement) {
+        queueMicrotask(() => node.dispatchEvent(new Event('load')));
+      }
+      return appended;
+    });
+    MockAxeEngine.mockImplementation(
+      () =>
+        ({
+          run: jest.fn().mockResolvedValue({ ...EMPTY_RESULT, violations: [makeIssue('minor')] }),
+        }) as unknown as AxeEngine,
+    );
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    document.querySelectorAll('iframe').forEach((frame) => frame.remove());
+    delete (window as unknown as Record<string, unknown>)['fetch'];
+  });
+
+  function provide(issues: AccessibilityIssue[] | null): void {
+    (window as unknown as Record<string, unknown>)['fetch'] = jest
+      .fn()
+      .mockResolvedValue(issues === null ? { ok: false } : { ok: true, json: () => Promise.resolve(issues) });
+  }
+
+  it('fetches the provider again, refreshes the summary and reports the new result without a new scan', async () => {
+    const container = setupFrame('91');
+    container.dataset['issueProviders'] = JSON.stringify({ 'image-check': '/ajax/issues?id=91' });
+    provide([imageIssue('image-check/missing-alt-text')]);
+    await runAutoScan();
+    const finished = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', finished);
+    provide([imageIssue('image-check/a'), imageIssue('image-check/b')]);
+
+    await recheckProvider('image-check', 91);
+    document.removeEventListener('a11y-by-default:scan-finished', finished);
+
+    const result = (finished.mock.calls[0]?.[0] as CustomEvent).detail.result as ScanResult;
+    expect(result.violations.map((issue) => issue.id)).toEqual(['test-rule', 'image-check/a', 'image-check/b']);
+    expect(container.querySelector('[data-a11y-summary-status]')?.textContent).toContain('2× Serious');
+    expect(MockAxeEngine).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports a provider that fails now, without the findings of before', async () => {
+    const container = setupFrame('92');
+    container.dataset['issueProviders'] = JSON.stringify({ 'image-check': '/ajax/issues?id=92' });
+    provide([imageIssue('image-check/missing-alt-text')]);
+    await runAutoScan();
+    const finished = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', finished);
+    provide(null);
+
+    await recheckProvider('image-check', 92);
+    document.removeEventListener('a11y-by-default:scan-finished', finished);
+
+    const result = (finished.mock.calls[0]?.[0] as CustomEvent).detail.result as ScanResult;
+    expect(result.failedProviders).toEqual(['image-check']);
+    expect(result.violations.map((issue) => issue.id)).toEqual(['test-rule']);
+  });
+
+  it('answers with scan-failed for an unknown provider', async () => {
+    setupFrame('93');
+    const failed = jest.fn();
+    document.addEventListener('a11y-by-default:scan-failed', failed);
+
+    await recheckProvider('nothing', 93);
+    document.removeEventListener('a11y-by-default:scan-failed', failed);
+
+    expect(failed).toHaveBeenCalledTimes(1);
   });
 });

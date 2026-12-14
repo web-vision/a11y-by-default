@@ -24,6 +24,7 @@ use FGTCLB\A11yByDefault\Tests\Acceptance\Support\BackendTester;
 final class PageModuleSummaryCest
 {
     private const PAGE_WITH_CONTENT = 2;
+    private const IMAGE_FINDINGS_READY = 'return document.querySelector("[data-a11y-image-findings]")?.getAttribute("aria-busy") === "false";';
 
     public function adminSeesTheSummaryAboveThePageModule(BackendTester $I): void
     {
@@ -77,6 +78,32 @@ final class PageModuleSummaryCest
         $I->click('[data-a11y-summary-toggle]');
 
         $I->runAxe('[data-a11y-summary]');
+    }
+
+    public function adminCanCheckTheImageDataAgain(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(self::IMAGE_FINDINGS_READY, 90);
+        $I->click('[data-a11y-summary-toggle]');
+        $I->seeElement('[data-a11y-image-findings-recheck]');
+        $I->see('Check again', '[data-a11y-image-findings-recheck]');
+        // The live region is in the page before the button speaks.
+        $I->seeElementInDOM('[data-a11y-image-findings-live][role="status"]');
+
+        $I->click('[data-a11y-image-findings-recheck]');
+
+        // The result is announced once the data has been fetched again; the list is still there afterwards.
+        $I->waitForJS(
+            'return document.querySelector("[data-a11y-image-findings-live]")?.textContent.trim() !== "";',
+            90,
+        );
+        $I->waitForJS(self::IMAGE_FINDINGS_READY, 90);
+        $I->seeElement('[data-a11y-image-findings] li');
+        $I->see('Check again', '[data-a11y-image-findings-recheck]');
+        $I->seeElement('[data-a11y-image-findings-recheck][aria-disabled="false"]');
+        // The focus has stayed on the button.
+        $I->waitForJS('return document.activeElement?.hasAttribute("data-a11y-image-findings-recheck") === true;', 5);
     }
 
     public function editorWithModuleSeesTheSummary(BackendTester $I): void

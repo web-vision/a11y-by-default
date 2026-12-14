@@ -1,5 +1,6 @@
 import { buildImageFindingsModel } from './imageFindingsModel';
 import { renderImageFindings, renderScanFailed, statusText } from './imageFindingsView';
+import { Typo3Backend } from '../backend/Typo3Backend';
 import type { ScanResult } from '../types';
 
 const CONTAINER = '[data-a11y-image-findings]';
@@ -20,6 +21,42 @@ function fill(container: HTMLElement, html: string): void {
   container.setAttribute('aria-busy', 'false');
 }
 
+const lll = (key: string): string => Typo3Backend.getLabel(key);
+
+/** Same value as `ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER` in PHP. */
+const PROVIDER = 'image-check';
+
+let rechecking = false;
+
+function recheckButton(container: HTMLElement): HTMLButtonElement | null {
+  return container.querySelector<HTMLButtonElement>('[data-a11y-image-findings-recheck]');
+}
+
+/**
+ * A disabled button would lose the focus the moment it is pressed, so it is only marked as disabled and
+ * ignores clicks while it is.
+ */
+function setRecheckState(container: HTMLElement, state: 'ready' | 'busy' | 'unavailable'): void {
+  const button = recheckButton(container);
+  if (button === null) {
+    return;
+  }
+  const inactive = state !== 'ready';
+  button.setAttribute('aria-disabled', inactive ? 'true' : 'false');
+  button.classList.toggle('disabled', inactive);
+  const label = button.querySelector('[data-a11y-image-findings-recheck-label]');
+  if (label !== null) {
+    label.textContent = (state === 'busy' ? button.dataset['labelBusy'] : button.dataset['labelIdle']) ?? '';
+  }
+}
+
+function announce(container: HTMLElement, text: string): void {
+  const live = container.querySelector<HTMLElement>('[data-a11y-image-findings-live]');
+  if (live !== null) {
+    live.textContent = text;
+  }
+}
+
 export function onScanFinished(detail: { pageUid?: number; result?: ScanResult } | null | undefined): void {
   if (detail === undefined || detail === null || detail.result === undefined) {
     return;
@@ -30,6 +67,17 @@ export function onScanFinished(detail: { pageUid?: number; result?: ScanResult }
   }
   const model = buildImageFindingsModel(detail.result);
   fill(container, renderImageFindings(model));
+  setRecheckState(container, 'ready');
+
+  if (rechecking) {
+    // The summary has written its own status already; the result of the button is said in the region next to it.
+    rechecking = false;
+    announce(
+      container,
+      model.providerFailed ? lll('recheck.failed') : lll('recheck.done').replace('%d', String(model.count)),
+    );
+    return;
+  }
 
   // The event comes after the summary has written its status, so this is announced as an addition to it.
   const status = document.querySelector<HTMLElement>('[data-a11y-summary-status]');
@@ -45,10 +93,53 @@ export function onScanFinished(detail: { pageUid?: number; result?: ScanResult }
 
 export function onScanFailed(detail: { pageUid?: number } | null | undefined): void {
   const container = detail === undefined || detail === null ? null : findContainer(detail.pageUid);
+  if (container === null) {
+    return;
+  }
+  if (rechecking) {
+    // The list the editor sees is still the last good one, so it stays.
+    rechecking = false;
+    container.setAttribute('aria-busy', 'false');
+    setRecheckState(container, 'unavailable');
+    announce(container, lll('recheck.failed'));
+    return;
+  }
+  fill(container, renderScanFailed());
+  setRecheckState(container, 'unavailable');
+}
+
+/**
+ * Fetches the image data of the page again. The summary does the work, it owns the scan result, and answers
+ * with the same events as after the scan.
+ */
+export function onRecheck(container: HTMLElement): void {
+  const button = recheckButton(container);
+  if (rechecking || button === null || button.getAttribute('aria-disabled') === 'true') {
+    return;
+  }
+  rechecking = true;
+  container.setAttribute('aria-busy', 'true');
+  setRecheckState(container, 'busy');
+  announce(container, '');
+  document.dispatchEvent(
+    new CustomEvent('a11y-by-default:recheck-provider', {
+      detail: { pageUid: Number(container.dataset['pageUid']), identifier: PROVIDER },
+    }),
+  );
+}
+
+function bindRecheck(): void {
+  const container = document.querySelector<HTMLElement>(CONTAINER);
   if (container !== null) {
-    fill(container, renderScanFailed());
+    recheckButton(container)?.addEventListener('click', () => onRecheck(container));
   }
 }
 
 document.addEventListener('a11y-by-default:scan-finished', (event) => onScanFinished((event as CustomEvent).detail));
 document.addEventListener('a11y-by-default:scan-failed', (event) => onScanFailed((event as CustomEvent).detail));
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bindRecheck);
+} else {
+  bindRecheck();
+}
