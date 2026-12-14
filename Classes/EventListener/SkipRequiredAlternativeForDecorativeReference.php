@@ -5,15 +5,21 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\EventListener;
 
 use FGTCLB\FileRequiredAttributes\Event\PostRequiredFieldCheckEvent;
+use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\HiddenRestriction;
 
 /**
  * Takes the alternative text out of the required columns of an image reference marked as decorative, so
- * fgtclb/file-required-attributes does not hide it. Registered in Configuration/Services.php, and only when
- * that extension and its event exist.
+ * fgtclb/file-required-attributes does not hide it. Registered by attribute, because Services.yaml is loaded
+ * after Services.php and would replace a tagged definition set there. The event class is only named, never
+ * loaded, so the listener is inert where that extension is not installed.
  */
+#[AsEventListener(
+    identifier: 'a11y-by-default/skip-required-alternative-for-decorative-reference',
+    event: PostRequiredFieldCheckEvent::class,
+)]
 final class SkipRequiredAlternativeForDecorativeReference
 {
     public function __construct(
