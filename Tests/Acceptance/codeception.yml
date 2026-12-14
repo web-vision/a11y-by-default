@@ -1,0 +1,14 @@
+# Codeception configuration of the backend acceptance suite. Run it with
+# "Build/Scripts/runTests.sh -s acceptance", see DEVELOPERS.md.
+namespace: FGTCLB\A11yByDefault\Tests\Acceptance\Support
+actor_suffix: Tester
+paths:
+    tests: .
+    output: ../../.Build/acceptance-output
+    data: Fixtures
+    support: Support
+settings:
+    shuffle: false
+    lint: true
+    colors: false
+    memory_limit: 1024M
