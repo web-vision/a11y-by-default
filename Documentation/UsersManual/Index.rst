@@ -32,6 +32,37 @@ visitor with your own access rights, inside your current backend session. You
 can re-run the scan at any time with the **Run Accessibility Scan** button, for
 example after switching the scanning engine.
 
+.. _users-manual-language:
+
+Choosing the language
+=====================
+
+If the page is translated, the top right of the module offers a language
+selection. The module scans the page in the language you select, and lists the
+image data findings of that language. Above the list, the text "Scanned
+language" names it.
+
+*   Only languages the page is translated to, that are enabled in the site and
+    that you may access are offered, besides the default language. A hidden or
+    scheduled translation is offered as well, so you can check it before it
+    goes live. A page without translations has no selection.
+*   The module remembers your selection. If it is no longer available, for
+    example for another page, the module scans the default language.
+*   On TYPO3 14 the selection is shared per page with the **Page**, **List**
+    and **View** modules: selecting a language here, or following the link of
+    the summary above the **Page** module, switches them to that language as
+    well. On TYPO3 13 the module keeps a selection of its own.
+*   Findings in other languages that you may access are not hidden silently.
+    Above the results the module says how many there are, for example "2 more
+    findings in other languages". Select the language to see them.
+*   A translation can show content elements of the default language that are
+    not translated (or whose translation is hidden), depending on the site
+    configuration. Their images are on the scanned page, so their findings are
+    listed for the selected language, with the note "Comes from the default
+    language record, no visible translation exists. Fix it there." The edit
+    button opens the record in the default language. Translate the content
+    element to give the language a text of its own.
+
 .. _users-manual-engines:
 
 Choosing a scanning engine
@@ -204,10 +235,9 @@ Good to know:
     these rules.
 *   Only the ``title`` attribute of the image itself is checked. A ``title``
     on a link that surrounds the image is not compared.
-*   On translated pages, the stored texts are read from all content elements
-    of the page regardless of their language. If the same image is used with
-    different texts in several languages, the attribution to editor or
-    developer can be wrong.
+*   The stored texts are the ones of the scanned language: of its content
+    elements, of content elements in "all languages", and of the content
+    elements of the default language the scanned page shows.
 
 .. _users-manual-developer-corner:
 

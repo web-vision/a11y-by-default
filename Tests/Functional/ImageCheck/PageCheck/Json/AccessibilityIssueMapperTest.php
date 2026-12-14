@@ -183,6 +183,27 @@ YAML, true);
     }
 
     #[Test]
+    public function marksFindingsToBeFixedInTheDefaultLanguageRecord(): void
+    {
+        $issues = $this->get(AccessibilityIssueMapper::class)->map(
+            new PageCheckReport(1, [
+                $this->finding('missing-alt-text', CheckSeverity::ERROR, recordUid: 11, hidden: true),
+                $this->finding('missing-alt-text', CheckSeverity::ERROR, recordUid: 12),
+            ], true, false),
+            $this->languageService(),
+            isFromDefaultLanguage: static fn(CollectedReference $reference): bool => $reference->recordUid === 11,
+        );
+
+        $this->assertStringEndsWith(
+            ' (hidden) (Comes from the default language record, no visible translation exists. Fix it there.)',
+            $issues[0]['description'],
+        );
+        $this->assertTrue($issues[0]['nodes'][0]['imageCheck']['fromDefaultLanguage']);
+        $this->assertStringNotContainsString('default language record', $issues[1]['description']);
+        $this->assertFalse($issues[1]['nodes'][0]['imageCheck']['fromDefaultLanguage']);
+    }
+
+    #[Test]
     public function pointsNodeAtHoldingRecord(): void
     {
         $issues = $this->map([$this->finding('missing-alt-text', CheckSeverity::ERROR, 0, 'tx_testinlineitems_item', 77)]);
@@ -213,6 +234,7 @@ YAML, true);
             'language' => 'German',
             'languageFlag' => 'flags-de',
             'hidden' => true,
+            'fromDefaultLanguage' => false,
             'editable' => false,
             // The mocked reference has no uid.
             'referenceUid' => 0,

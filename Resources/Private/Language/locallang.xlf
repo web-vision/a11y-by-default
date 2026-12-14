@@ -8,6 +8,9 @@
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
             </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+            </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
             </trans-unit>

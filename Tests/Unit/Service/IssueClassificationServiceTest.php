@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Tests\Unit\Service;
 
 use FGTCLB\A11yByDefault\Service\IssueClassificationService;
+use FGTCLB\A11yByDefault\Service\PageContentRecords;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class IssueClassificationServiceTest extends UnitTestCase
@@ -21,7 +23,9 @@ final class IssueClassificationServiceTest extends UnitTestCase
     {
         parent::setUp();
         $this->connectionPoolMock = $this->createMock(ConnectionPool::class);
-        $this->subject = new IssueClassificationService($this->connectionPoolMock);
+        $this->subject = new IssueClassificationService(
+            new PageContentRecords($this->connectionPoolMock, $this->createMock(SiteFinder::class)),
+        );
     }
 
     #[Test]

@@ -18,7 +18,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/pages.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(1);
+        $result = $subject->getPageContentMetadata(1, 0);
 
         $this->assertSame([], $result);
     }
@@ -30,7 +30,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/tt_content.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(1);
+        $result = $subject->getPageContentMetadata(1, 0);
 
         $this->assertCount(1, $result);
         $this->assertSame(42, (int)$result[0]['uid']);
@@ -44,7 +44,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/tt_content_deleted.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(1);
+        $result = $subject->getPageContentMetadata(1, 0);
 
         $this->assertSame([], $result);
     }
@@ -56,7 +56,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/tt_content.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(1);
+        $result = $subject->getPageContentMetadata(1, 0);
 
         $this->assertCount(1, $result);
         $element = $result[0];
@@ -74,7 +74,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/tt_content.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(2);
+        $result = $subject->getPageContentMetadata(2, 0);
 
         $this->assertSame([], $result);
     }
@@ -86,7 +86,7 @@ final class IssueClassificationServiceTest extends FunctionalTestCase
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/tt_content_multiple.csv');
 
         $subject = $this->get(IssueClassificationService::class);
-        $result = $subject->getPageContentMetadata(1);
+        $result = $subject->getPageContentMetadata(1, 0);
 
         $this->assertCount(2, $result);
         $uids = array_map(static fn(array $row) => (int)$row['uid'], $result);

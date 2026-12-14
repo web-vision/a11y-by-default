@@ -45,6 +45,7 @@ function toFinding(issue, node) {
         fileName: display.fileName ?? '',
         language: display.language ?? '',
         hidden: display.hidden === true,
+        fromDefaultLanguage: display.fromDefaultLanguage === true,
         editable: display.editable === true,
         contentElementUid: node.contentElementUid ?? 0,
         contentElement: display.contentElement ?? '',
@@ -167,6 +168,7 @@ function severityIcon(impact) {
 function renderFinding(finding, showLanguage) {
     const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
     const hidden = finding.hidden ? ` (${Html.escape(lll$1('panel.hidden'))})` : '';
+    const fromDefaultLanguage = finding.fromDefaultLanguage ? ` (${Html.escape(lll$1('panel.fromDefaultLanguage'))})` : '';
     const file = finding.fileName !== ''
         ? `<span class="text-body-secondary small d-block">${Html.escape(lll$1('list.file').replace('%s', () => finding.fileName))}</span>`
         : '';
@@ -175,7 +177,7 @@ function renderFinding(finding, showLanguage) {
         : '';
     return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll$1(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}${language}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${file}${language}</span>
       ${editLink}
     </li>`;
 }

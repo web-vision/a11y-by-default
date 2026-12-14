@@ -6,12 +6,14 @@ namespace FGTCLB\A11yByDefault\Tests\Unit\Service;
 
 use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use FGTCLB\A11yByDefault\Service\IssueClassificationService;
+use FGTCLB\A11yByDefault\Service\PageContentRecords;
 use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
 use FGTCLB\A11yByDefault\Service\ScanExtensions;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class ScanExtensionCollectorTest extends UnitTestCase
@@ -21,7 +23,9 @@ final class ScanExtensionCollectorTest extends UnitTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->classificationService = new IssueClassificationService($this->createMock(ConnectionPool::class));
+        $this->classificationService = new IssueClassificationService(
+            new PageContentRecords($this->createMock(ConnectionPool::class), $this->createMock(SiteFinder::class)),
+        );
     }
 
     #[Test]

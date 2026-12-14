@@ -25,6 +25,10 @@ The summary follows the language the **Page** module shows.
     the notices at the content elements and **Check again** cover that
     language. Content in "all languages" is shown in every view and is always
     included. The rendered page that is scanned is the page in that language.
+    Where it shows content elements of the default language that have no
+    visible translation, their findings are listed too, with the note "Comes
+    from the default language record, no visible translation exists. Fix it
+    there."
 *   In the **Language comparison** view the findings of every language that the
     view shows are listed. When they are in more than one language, each
     finding names its language. Only one rendered
@@ -39,9 +43,10 @@ The summary follows the language the **Page** module shows.
     counted. Where you may access none of the languages the page module shows,
     the summary is not shown.
 
-The module **Accessibility** has no language selection. It scans the rendered
-page in the default language and lists the image data findings of all
-languages you may access, each labelled with its language.
+The module **Accessibility** has a language selection of its own, see
+:ref:`users-manual-language`. It scans the rendered page in the language you
+select and lists the image data findings of that language. The link of the
+summary opens it in the language the summary scanned.
 
 Findings at the content element
 ===============================

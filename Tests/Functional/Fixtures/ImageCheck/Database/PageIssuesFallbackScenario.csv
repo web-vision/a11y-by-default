@@ -1,0 +1,26 @@
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","sys_language_uid","l10n_parent"
+,7,1,"Translated with fallback",1,"/fallback",0,1,0,31,0,31,0,0
+,17,7,"Translated with fallback (de)",1,"/fallback-de",0,1,0,31,0,31,1,7
+,27,7,"Translated with fallback (fr)",1,"/fallback-fr",0,1,0,31,0,31,2,7
+,37,7,"Translated with fallback (es)",1,"/fallback-es",0,1,0,31,0,31,3,7
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","sys_language_uid","l18n_parent","hidden"
+,70,7,256,0,"image","Translated teaser",1,0,0,0
+,71,7,256,0,"image","Translated teaser (de)",1,1,70,0
+,72,7,512,0,"image","Untranslated teaser",1,0,0,0
+,73,7,768,0,"image","Teaser with hidden translation",1,0,0,0
+,74,7,768,0,"image","Teaser with hidden translation (de)",1,1,73,1
+,75,7,1024,0,"image","Teaser in all languages",1,-1,0,0
+,76,7,256,0,"image","Translated teaser (fr)",1,2,70,0
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","title","tx_a11ybydefault_decorative","sys_language_uid"
+,70,7,1,70,"tt_content","image",1,"","",0,0
+,71,7,1,71,"tt_content","image",1,"","",0,1
+,72,7,1,72,"tt_content","image",1,"Team at the summer party","Team at the summer party",0,0
+,73,7,1,73,"tt_content","image",1,"","",0,0
+,74,7,1,74,"tt_content","image",1,"","",0,1
+,75,7,1,75,"tt_content","image",1,"","",0,-1
+,76,7,1,76,"tt_content","image",1,"","",0,2

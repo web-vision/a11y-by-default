@@ -13,6 +13,11 @@ use TYPO3\CMS\Core\Resource\FileReference;
  */
 final readonly class CollectedReference
 {
+    /**
+     * @param list<int> $translatedTo for content of the default language: the languages a translation of the content
+     *        element is rendered in, hidden and scheduled translations left out. In any other language of a site
+     *        language with `fallbackType: fallback` the page shows the content element of the default language.
+     */
     public function __construct(
         public FileReference $fileReference,
         public int $contentElementUid,
@@ -23,5 +28,6 @@ final readonly class CollectedReference
         public string $recordTable,
         public int $recordUid,
         public ?string $itemTitle = null,
+        public array $translatedTo = [],
     ) {}
 }

@@ -10,6 +10,10 @@
                 <source>hidden</source>
                 <target>verborgen</target>
             </trans-unit>
+            <trans-unit id="panel.fromDefaultLanguage">
+                <source>Comes from the default language record, no visible translation exists. Fix it there.</source>
+                <target>Stammt aus dem Datensatz der Standardsprache, es gibt keine sichtbare Übersetzung. Dort korrigieren.</target>
+            </trans-unit>
             <trans-unit id="panel.allLanguages">
                 <source>All languages</source>
                 <target>Alle Sprachen</target>

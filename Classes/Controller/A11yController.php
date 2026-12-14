@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Controller;
 
+use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\IssueClassificationService;
@@ -41,6 +42,7 @@ final class A11yController
         private readonly ModuleBreadcrumbServiceInterface $moduleBreadcrumbService,
         private readonly ScanEngineLocaleService $scanEngineLocaleService,
         private readonly ScanExtensionCollector $scanExtensionCollector,
+        private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
     ) {}
 
     public function index(ServerRequestInterface $request): ResponseInterface
@@ -51,13 +53,14 @@ final class A11yController
         $contentMetadata = [];
         $contentFacts = [];
         $pageRecord = false;
+        $languageSelection = null;
 
         if ($pageUid > 0) {
-            $builtUri = PreviewUriBuilder::create($pageUid)->buildUri();
+            $languageSelection = $this->moduleLanguageSelector->resolve($request, $pageUid);
+            $builtUri = PreviewUriBuilder::create($pageUid)->withLanguage($languageSelection->selectedId)->buildUri();
             $previewUri = $builtUri !== null ? (string)$builtUri : '';
-            $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid);
-            // The module scans the default language.
-            $contentFacts = $this->contentFactsService->getContentFacts($pageUid, 0);
+            $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid, $languageSelection->selectedId);
+            $contentFacts = $this->contentFactsService->getContentFacts($pageUid, $languageSelection->selectedId);
             $permsClause = $GLOBALS['BE_USER']->getPagePermsClause(Permission::PAGE_SHOW);
             $pageRecord = BackendUtility::readPageAccess($pageUid, $permsClause);
         }
@@ -82,8 +85,12 @@ final class A11yController
 
         $moduleTemplate = $this->moduleTemplateFactory->create($request);
         $this->setModuleTitleAndMetaInformation($moduleTemplate, $languageService, $pageRecord);
+        if ($languageSelection !== null && $languageSelection->hasChoice()) {
+            $this->moduleLanguageSelector->addToDocHeader($moduleTemplate, $languageSelection, $pageUid, $languageService);
+        }
         $moduleTemplate->assignMultiple([
             'pageUid' => $pageUid,
+            'scannedLanguage' => $languageSelection?->selected()->title ?? '',
             'previewUri' => $previewUri,
             'contentMetadataJson' => json_encode($contentMetadata, JSON_THROW_ON_ERROR),
             'contentFactsJson' => json_encode($contentFacts, JSON_THROW_ON_ERROR),

@@ -15,6 +15,7 @@ interface ImageCheckDisplay {
   message?: string;
   language?: string;
   hidden?: boolean;
+  fromDefaultLanguage?: boolean;
   editable?: boolean;
 }
 
@@ -24,6 +25,8 @@ export interface ImageFinding {
   fileName: string;
   language: string;
   hidden: boolean;
+  /** A record of the default language the translation shows in its place, so the fix belongs there. */
+  fromDefaultLanguage: boolean;
   editable: boolean;
   contentElementUid: number;
   contentElement: string;
@@ -61,6 +64,7 @@ function toFinding(issue: AccessibilityIssue, node: IssueNode): ImageFinding {
     fileName: display.fileName ?? '',
     language: display.language ?? '',
     hidden: display.hidden === true,
+    fromDefaultLanguage: display.fromDefaultLanguage === true,
     editable: display.editable === true,
     contentElementUid: node.contentElementUid ?? 0,
     contentElement: display.contentElement ?? '',

@@ -8,6 +8,9 @@
             <trans-unit id="panel.hidden">
                 <source>hidden</source>
             </trans-unit>
+            <trans-unit id="panel.fromDefaultLanguage">
+                <source>Comes from the default language record, no visible translation exists. Fix it there.</source>
+            </trans-unit>
             <trans-unit id="panel.allLanguages">
                 <source>All languages</source>
             </trans-unit>
