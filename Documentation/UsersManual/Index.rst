@@ -253,3 +253,4 @@ before a page can officially be certified as accessible. See
 
    DecorativeImages
    AiAltText
+   FindingsInEditForms
