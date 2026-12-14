@@ -82,3 +82,4 @@ detail on how the two engines differ.
 
    ExtensionConfiguration
    AiAltText
+   DecorativeImageSiteSets

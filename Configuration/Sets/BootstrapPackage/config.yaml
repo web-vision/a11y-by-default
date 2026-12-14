@@ -1,0 +1,4 @@
+name: fgtclb/a11y-by-default-bootstrap-package
+label: 'A11y by default: decorative images (Bootstrap Package)'
+optionalDependencies:
+  - bootstrap-package/content-elements
