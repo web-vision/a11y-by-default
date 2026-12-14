@@ -14,6 +14,12 @@ export class ViolationClassifier {
       return { responsibility: 'developer', hint: rule.hint };
     }
 
+    // A finding without nodes cannot be attributed to a template, so the rule's own responsibility decides
+    // (e.g. the image check's "incomplete" marker, which an editor has to see).
+    if (violation.nodes.length === 0) {
+      return { responsibility: 'editor', hint: rule.hint };
+    }
+
     const match = violation.nodes.find((node) => node.contentElementUid !== undefined);
     if (match?.contentElementUid === undefined || match.dataAvailable === true) {
       return { responsibility: 'developer', hint: rule.developerHint ?? rule.hint };
