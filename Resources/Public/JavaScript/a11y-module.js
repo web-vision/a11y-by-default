@@ -499,12 +499,33 @@ class StatusView {
     }
 }
 
+/**
+ * The file name a src or href points to: the last path segment without query and fragment, URL-decoded.
+ *
+ * The matchers of an image are complete file names, the original and every processed file
+ * (`csm_<basename>_<hash>.<ext>`, `preview_<basename>_<hash>.<ext>`), so only the whole last segment may match.
+ * A substring would let `a.jpg` match `data.jpg` and `bg.jpg` match `logo-bg.jpg`.
+ */
+function extractFileName(srcOrHref) {
+    const path = srcOrHref.split('#')[0].split('?')[0];
+    const segment = path.substring(path.lastIndexOf('/') + 1);
+    try {
+        return decodeURIComponent(segment);
+    }
+    catch {
+        return segment;
+    }
+}
 function matchImageSource(srcOrHref, index) {
     const value = srcOrHref.trim();
     if (value === '') {
         return undefined;
     }
-    const matches = index.images.filter((image) => image.matchers.some((matcher) => matcher !== '' && value.includes(matcher)));
+    const fileName = extractFileName(value);
+    if (fileName === '') {
+        return undefined;
+    }
+    const matches = index.images.filter((image) => image.matchers.some((matcher) => matcher !== '' && matcher === fileName));
     const match = matches[0];
     if (match === undefined) {
         return undefined;
