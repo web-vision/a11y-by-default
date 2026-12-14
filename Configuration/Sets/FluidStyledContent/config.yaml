@@ -1,0 +1,4 @@
+name: fgtclb/a11y-by-default
+label: 'A11y by default: decorative images (fluid_styled_content)'
+optionalDependencies:
+  - typo3/fluid-styled-content

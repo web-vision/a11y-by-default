@@ -1,0 +1,88 @@
+.. _configuration-decorative-site-sets:
+
+===============================
+Site sets for decorative images
+===============================
+
+The toggle **Decorative image** only stores the editor's decision. A site
+set makes the website use it: an image marked as decorative is output with an
+empty ``alt`` attribute, and without ``title`` and ``aria-hidden``. A site
+without one of the sets renders its images as before.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 30 35
+
+   *   - Site set
+       - For
+       - Overrides the partial
+   *   - ``fgtclb/a11y-by-default``
+       - fluid_styled_content
+       - ``Media/Rendering/Image``
+   *   - ``fgtclb/a11y-by-default-bootstrap-package``
+       - Bootstrap Package
+         (15.0 and 16.x, TYPO3 13.4 and 14.3)
+       - ``Media/Rendering/Image``
+
+Adding a set
+============
+
+1.  Open the site configuration in **Site Management > Sites**.
+2.  On the tab **Sets**, add the set that fits the site.
+3.  Save and clear the caches.
+
+The extension only suggests fluid_styled_content and Bootstrap Package, so it
+does not install them. A set for an extension that is not installed has no
+effect.
+
+Both sets add their partial path to :typoscript:`lib.contentElement.partialRootPaths`
+with a high index, so they replace the partial of the system extension or of
+the Bootstrap Package and keep working next to the other sets of the site.
+
+.. code-block:: typoscript
+
+   lib.contentElement {
+       partialRootPaths.1767360479 = EXT:a11y_by_default/Resources/Private/Partials/Frontend/FluidStyledContent/
+   }
+
+Sites with their own image partial
+==================================
+
+A site that renders images with its own partial has to output the flag
+itself. The column is ``tx_a11ybydefault_decorative`` of the file reference:
+
+.. code-block:: html
+
+   <f:if condition="{file.properties.tx_a11ybydefault_decorative}">
+       <f:then>
+           <f:image image="{file}" alt="" width="{dimensions.width}" height="{dimensions.height}" />
+       </f:then>
+       <f:else>
+           <f:media file="{file}" alt="{file.alternative}" title="{file.title}"
+                    width="{dimensions.width}" height="{dimensions.height}" />
+       </f:else>
+   </f:if>
+
+Use ``f:image`` for the decorative branch. ``f:media`` treats an empty
+``alt`` as not given and falls back to the alternative text of the file
+metadata, so the image would be announced after all. The scan reports a site
+that ignores the flag, see :ref:`developer-decorative-rules`.
+
+Alternative text required by file-required-attributes
+=====================================================
+
+If `fgtclb/file-required-attributes <https://github.com/fgtclb/typo3-file-required-attributes>`__
+is installed and requires the ``alternative`` of images, it hides a file
+reference without an alternative text. This extension takes the alternative
+text out of the required columns of a reference that is marked as decorative,
+so such a reference stays visible. Nothing has to be configured.
+
+*   The toggle is read from the data that is saved. When a save leaves the
+    toggle out, for example an import, the list module or a command line
+    call, the stored value is read. That needs a version of
+    file-required-attributes that tells the id of the reference with its
+    event (``PostRequiredFieldCheckEvent::getRecordId()``). Without it, such a
+    save counts as not decorative.
+*   The metadata of the file has no toggle. When ``alternative`` is required
+    for images, the metadata of a file that is only used decoratively still
+    need an alternative text.
