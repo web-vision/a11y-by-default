@@ -35,4 +35,19 @@ final class CheckRegistry
 
         return $matching;
     }
+
+    /**
+     * Finds a check by identifier regardless of its enabled state, so the finding of a rule that has been switched
+     * off since can still be described.
+     */
+    public function findCheck(string $identifier): ?CheckInterface
+    {
+        foreach ($this->checks as $check) {
+            if ($check->getIdentifier() === $identifier) {
+                return $check;
+            }
+        }
+
+        return null;
+    }
 }

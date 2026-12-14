@@ -102,7 +102,8 @@ the tag ``a11y_by_default.image_check`` to the service.
     in the JSON route and of the label keys ``finding.<identifier>`` and
     ``issue.help.<identifier>`` in
     ``EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf``.
-    A check without these labels is shown with a generic text.
+    A check without these labels is shown with a generic text. A check of
+    another extension brings its own labels, see below.
 
 ``getScope()``
     :php:`CheckScope::REFERENCE` for a rule that judges one use of an image
@@ -127,6 +128,45 @@ the tag ``a11y_by_default.image_check`` to the service.
 A check that throws does not stop the others: the exception is logged, and
 the result of the page is marked as incomplete, so the page never appears
 clean because a check failed.
+
+Labels of a check of another extension
+--------------------------------------
+
+A check implements the optional interface
+:php:`FGTCLB\A11yByDefault\ImageCheck\LabelReferenceProviderInterface` to ship
+its own labels. The method ``getLabelReferencePrefix()`` returns the prefix of
+the label references of the check, including the trailing colon. The key is
+appended and the result is handed unchanged to
+:php:`TYPO3\CMS\Core\Localization\LanguageService::sL()`. Two forms work:
+
+.. code-block:: php
+
+   final class TinyImageCheck implements CheckInterface, LabelReferenceProviderInterface
+   {
+       // ... see above
+
+       public function getLabelReferencePrefix(): string
+       {
+           // File reference, all supported TYPO3 versions
+           return 'LLL:EXT:my_extension/Resources/Private/Language/locallang_imagecheck.xlf:';
+
+           // Translation domain, TYPO3 14 only: the file
+           // EXT:my_extension/Resources/Private/Language/imagecheck.xlf
+           return 'my_extension.imagecheck:';
+       }
+   }
+
+The translation domain form (``<extension key>.<domain>:``) is available since
+TYPO3 14.0 and is not resolved on TYPO3 13. A check that has to run on both
+versions uses the ``LLL:EXT:`` form.
+
+The resource contains the keys ``finding.my-tiny-image`` (the text of a
+finding) and ``issue.help.my-tiny-image`` (the help text of the rule). Both are
+looked up there first. A key that does not resolve there is taken from
+``EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf``,
+which finally leads to the generic texts. Without the interface, the labels
+of the check can only be added by overriding that file through
+``$GLOBALS['TYPO3_CONF_VARS']['SYS']['locallangXMLOverride']``.
 
 .. _image-checks-event:
 

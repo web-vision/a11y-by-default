@@ -1,0 +1,23 @@
+{
+    "name": "fgtclb/test-image-check",
+    "type": "typo3-cms-extension",
+    "description": "Functional test fixture: an image check living in another extension, with its own label file.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "typo3/cms-core": "^13.4 || ^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "FGTCLB\\TestImageCheck\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "test_image_check",
+            "version": "1.0.0",
+            "Package": {
+                "providesPackages": {}
+            }
+        }
+    }
+}
