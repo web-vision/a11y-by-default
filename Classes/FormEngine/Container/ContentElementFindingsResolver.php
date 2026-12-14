@@ -15,6 +15,10 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
  * tabs. Inline children (file references, nested elements), new records and users without access to the
  * accessibility module keep the core containers: for them the form looks as without this extension.
  *
+ * Known limitation: the containers are subclasses of the core ones, so for users with access to the module they
+ * replace a container that another extension registered for the same render type (nodeRegistry or XCLASS).
+ * @todo Wrap the container that FormEngine would have resolved instead of extending the core class.
+ *
  * FormEngine creates the resolver per node and sets its data, so the service must not be shared.
  */
 #[Autoconfigure(public: true, shared: false)]
