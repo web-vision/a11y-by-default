@@ -1,4 +1,11 @@
-import { SEVERITY_LEVELS, isSeverity, severityBadgeClass, severityColor, severityPanelClass } from '../src/Severity';
+import {
+  SEVERITY_LEVELS,
+  isSeverity,
+  severityBadgeClass,
+  severityButtonClass,
+  severityColor,
+  severityPanelClass,
+} from '../src/Severity';
 
 describe('Severity', () => {
   it('lists the levels worst first', () => {
@@ -7,8 +14,8 @@ describe('Severity', () => {
 
   it.each([
     ['critical', 'text-bg-danger'],
-    ['serious', 'text-bg-warning'],
-    ['moderate', 'text-bg-info'],
+    ['serious', 'a11y-severity-serious'],
+    ['moderate', 'text-bg-warning'],
     ['minor', 'text-bg-secondary'],
   ])('maps %s to the badge class %s', (impact, badgeClass) => {
     expect(severityBadgeClass(impact)).toBe(badgeClass);
@@ -16,11 +23,20 @@ describe('Severity', () => {
 
   it.each([
     ['critical', 'panel-danger'],
-    ['serious', 'panel-warning'],
-    ['moderate', 'panel-info'],
+    ['serious', 'a11y-severity-serious'],
+    ['moderate', 'panel-warning'],
     ['minor', 'panel-secondary'],
   ])('maps %s to the panel class %s', (impact, panelClass) => {
     expect(severityPanelClass(impact)).toBe(panelClass);
+  });
+
+  it.each([
+    ['critical', 'btn-danger'],
+    ['serious', 'a11y-severity-serious'],
+    ['moderate', 'btn-warning'],
+    ['minor', 'btn-secondary'],
+  ])('maps %s to the button class %s', (impact, buttonClass) => {
+    expect(severityButtonClass(impact)).toBe(buttonClass);
   });
 
   it('falls back to secondary for an unknown impact', () => {

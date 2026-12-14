@@ -387,13 +387,18 @@ class IssueCardRenderer {
 
 const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
 /**
- * Bootstrap contextual color per impact; the badge class and the panel
- * variant of an impact are both derived from it.
+ * Color per impact, red to grey: critical red, serious orange, moderate yellow, minor grey. The core has no
+ * orange, so `serious` is the extension's own variant (`Resources/Public/Css/severity.css`, contrast
+ * documented there). The badge, panel and button class of an impact are derived from it.
+ *
+ * Other places that carry severity colours: `FindingPresentation.php` (PHP counterpart) and the severity filter
+ * buttons in `Resources/Private/Templates/A11y/Index.html`, which hard-code the button classes and must follow
+ * this mapping.
  */
 const SEVERITY_COLORS = {
     critical: 'danger',
-    serious: 'warning',
-    moderate: 'info',
+    serious: 'a11y-severity-serious',
+    moderate: 'warning',
     minor: 'secondary',
 };
 function isSeverity(impact) {
@@ -402,8 +407,12 @@ function isSeverity(impact) {
 function severityColor(impact) {
     return isSeverity(impact) ? SEVERITY_COLORS[impact] : 'secondary';
 }
+function isCustomColor(color) {
+    return color.startsWith('a11y-');
+}
 function severityPanelClass(impact) {
-    return `panel-${severityColor(impact)}`;
+    const color = severityColor(impact);
+    return isCustomColor(color) ? color : `panel-${color}`;
 }
 
 class IssueSectionRenderer {

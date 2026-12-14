@@ -4,6 +4,7 @@
 <f:layout name="Module" />
 
 <f:section name="Content">
+    <main id="a11y-main">
     <div class="callout callout-notice mb-3">
         <div class="callout-body">
             <p><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:module.auditDisclaimer" /></p>
@@ -108,14 +109,14 @@
 
                     <input class="btn-check a11y-filter-severity" type="checkbox" autocomplete="off"
                            id="a11y-filter-severity-serious" value="serious" checked="checked">
-                    <label class="btn btn-sm btn-warning" for="a11y-filter-severity-serious" data-btn-class="btn-warning">
+                    <label class="btn btn-sm a11y-severity-serious" for="a11y-filter-severity-serious" data-btn-class="a11y-severity-serious">
                         <f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:module.filters.severity.serious" />
                         <span class="badge text-bg-light ms-1" data-severity-count="serious">0</span>
                     </label>
 
                     <input class="btn-check a11y-filter-severity" type="checkbox" autocomplete="off"
                            id="a11y-filter-severity-moderate" value="moderate" checked="checked">
-                    <label class="btn btn-sm btn-info" for="a11y-filter-severity-moderate" data-btn-class="btn-info">
+                    <label class="btn btn-sm btn-warning" for="a11y-filter-severity-moderate" data-btn-class="btn-warning">
                         <f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:module.filters.severity.moderate" />
                         <span class="badge text-bg-light ms-1" data-severity-count="moderate">0</span>
                     </label>
@@ -136,6 +137,7 @@
             </div>
         </f:else>
     </f:if>
+    </main>
 </f:section>
 
 </html>
