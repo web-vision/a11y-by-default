@@ -1,0 +1,49 @@
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot"
+,1,0,"Root",1,"/",1
+
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size","missing"
+,1,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,0
+,2,0,1,2,"/translated.jpg","0000000000000000000000000000000000000002","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","translated.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,0
+,3,0,1,2,"/untranslated.jpg","0000000000000000000000000000000000000003","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","untranslated.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,0
+
+"sys_file_metadata"
+,"uid","pid","file","sys_language_uid","l10n_parent","title","alternative"
+,1,0,1,0,0,"Dummy","ALT FROM METADATA"
+,2,0,1,1,1,"Dummy",""
+,3,0,2,0,0,"Translated",""
+,4,0,2,1,3,"Translated","Translated alt"
+,5,0,3,0,0,"Untranslated","ALT FROM METADATA"
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","sys_language_uid","l18n_parent"
+,1,1,256,0,"image","Decorative",1,0,0
+,2,1,512,0,"image","Metadata fallback",1,0,0
+,3,1,768,0,"image","Empty alt",1,0,0
+,4,1,1024,0,"image","Alt equals title",1,0,0
+,5,1,1280,0,"image","Translated, metadata translation empty",1,1,2
+,6,1,1536,0,"image","Translated, metadata translated",1,1,3
+,7,1,1792,0,"image","Translated, no metadata translation",1,1,4
+,8,1,2048,0,"image","Decorative with a telling alt",1,0,0
+,9,1,2304,0,"image","Camera file name as alt",1,0,0
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","title","tx_a11ybydefault_decorative"
+,1,1,1,1,"tt_content","image",1,"","",1
+,2,1,1,2,"tt_content","image",1,\NULL,"",0
+,3,1,1,3,"tt_content","image",1,"","",0
+,4,1,1,4,"tt_content","image",1,"Team meeting","team meeting",0
+,5,1,1,5,"tt_content","image",1,\NULL,"",0
+,6,1,2,6,"tt_content","image",1,\NULL,"",0
+,7,1,3,7,"tt_content","image",1,\NULL,"",0
+,8,1,1,8,"tt_content","image",1,"IMG_4711","IMG_4711",1
+,9,1,1,9,"tt_content","image",1,"IMG_4711","",0

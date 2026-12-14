@@ -1,0 +1,57 @@
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot"
+,1,0,"Root",1,"/",1
+,2,1,"Other",1,"/other",0
+
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size","missing"
+,1,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,0
+,2,0,1,1,"/document.txt","b4ca66c488255df701291127ad4edcfc0382d41d","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","txt","text/plain","document.txt","3d148ed9731de58721eb9ef687c877cd63418bff",14,0
+,3,0,1,2,"/gone.jpg","0000000000000000000000000000000000000003","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","gone.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,1
+
+"sys_file_metadata"
+,"uid","pid","file","sys_language_uid","title","alternative"
+,1,0,1,0,"Dummy","ALT FROM METADATA"
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","assets","sys_language_uid","l18n_parent","hidden","deleted","tx_testinlineitems_items","t3ver_wsid","t3ver_oid","t3ver_state","tx_testinlineitems_nested","tx_testinlineitems_parent"
+,10,1,256,0,"image","Visible image",1,0,0,0,0,0,0,0,0,0,0,0
+,11,1,512,0,"textmedia","Hidden textmedia",0,1,0,0,1,0,0,0,0,0,0,0
+,12,1,768,0,"image","Deleted image",1,0,0,0,0,1,0,0,0,0,0,0
+,13,1,1024,0,"text","Carousel",0,0,0,0,0,0,2,0,0,0,1,0
+,14,1,256,0,"image","Translated image",1,0,1,10,0,0,0,0,0,0,0,0
+,15,1,1280,0,"image","All languages image",1,0,-1,0,0,0,0,0,0,0,0,0
+,16,1,1536,0,"image","Document and missing file",2,0,0,0,0,0,0,0,0,0,0,0
+,17,1,1792,0,"image","Nested in carousel",1,0,0,0,0,0,0,0,0,0,0,13
+,20,2,256,0,"image","Other page",1,0,0,0,0,0,0,0,0,0,0,0
+,30,2,512,0,"text","Moved carousel",0,0,0,0,0,0,1,0,0,0,0,0
+,31,1,2048,0,"text","Moved carousel",0,0,0,0,0,0,1,1,30,4,0,0
+
+"tx_testinlineitems_item"
+,"uid","pid","tt_content","sorting","header","image","sys_language_uid","hidden","deleted"
+,1,1,13,1,"Slide 1",1,0,0,0
+,2,1,13,2,"Slide 2",1,0,1,0
+,3,2,30,1,"Moved slide",1,0,0,0
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","sys_language_uid","alternative","tx_a11ybydefault_decorative","hidden","deleted"
+,1,1,1,10,"tt_content","image",1,0,"Visible alt",0,0,0
+,2,1,1,11,"tt_content","assets",1,0,"",0,0,0
+,3,1,1,12,"tt_content","image",1,0,"",0,0,0
+,4,1,1,1,"tx_testinlineitems_item","image",1,0,"",0,0,0
+,5,1,1,2,"tx_testinlineitems_item","image",1,0,"",0,0,0
+,6,1,1,14,"tt_content","image",1,1,"",0,0,0
+,7,1,1,15,"tt_content","image",1,-1,\NULL,0,0,0
+,8,1,2,16,"tt_content","image",1,0,"",0,0,0
+,9,1,3,16,"tt_content","image",2,0,"",0,0,0
+,10,2,1,20,"tt_content","image",1,0,"",0,0,0
+,11,2,1,3,"tx_testinlineitems_item","image",1,0,"",0,0,0
+,12,1,1,17,"tt_content","image",1,0,"Nested alt",0,0,0

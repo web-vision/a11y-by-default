@@ -1,0 +1,33 @@
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"be_groups"
+,"uid","pid","title","tables_modify","groupMods"
+,1,0,"Editors","tt_content","web_a11y_by_default"
+,5,0,"Editors without module access","tt_content",""
+
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+,2,0,"editor",0,"1","1",0,0
+,4,0,"editor-without-module",0,"5","1",0,0
+
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","TSconfig"
+,1,0,"Root",1,"/",1,1,0,31,0,31,""
+,2,0,"Restricted",1,"/restricted",1,1,0,31,0,0,""
+,4,1,"Empty",1,"/empty",0,1,0,31,0,31,""
+,8,1,"Unreadable in mount",1,"/unreadable-in-mount",0,1,0,31,0,0,""
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size","missing"
+,1,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,0
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image"
+,1,1,256,0,"image","Teaser",1
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","tx_a11ybydefault_decorative"
+,1,1,1,1,"tt_content","image",1,"",0

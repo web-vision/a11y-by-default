@@ -1,0 +1,17 @@
+"be_groups"
+,"uid","pid","title","tables_modify","allowed_languages"
+,1,0,"Editors","tt_content",""
+,2,0,"No content edit","",""
+,3,0,"German only","tt_content","1"
+
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,1,0,"admin",1,"","",0,0
+,2,0,"editor",0,"1","1",0,0
+,3,0,"reader",0,"2","1",0,0
+,4,0,"german-editor",0,"3","1",0,0
+
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody"
+,1,0,"Root",1,"/",1,1,0,31,0,31
+,2,1,"No content edit",1,"/no-content-edit",0,1,0,31,0,15
