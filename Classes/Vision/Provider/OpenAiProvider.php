@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Vision\Provider;
 
 use FGTCLB\A11yByDefault\Configuration\FeatureToggles;
-use FGTCLB\A11yByDefault\Exception\VisionAnswerTruncatedException;
-use FGTCLB\A11yByDefault\Exception\VisionRefusedException;
 use FGTCLB\A11yByDefault\Vision\ImageDescriptionResult;
 use FGTCLB\A11yByDefault\Vision\StructuredOutputProviderInterface;
 use FGTCLB\A11yByDefault\Vision\StructuredVisionResult;
@@ -25,6 +23,12 @@ final class OpenAiProvider implements VisionProviderInterface, StructuredOutputP
      * `max_completion_tokens`, because `max_tokens` is deprecated and rejected by the o-series models.
      */
     private const MAX_OUTPUT_TOKENS = 300;
+
+    /**
+     * `max_completion_tokens` of a reasoning model also counts the hidden reasoning, so 300 can be spent before any
+     * text appears. Together with a low `reasoning_effort` this leaves room, like Anthropic's ceiling does.
+     */
+    private const REASONING_MAX_OUTPUT_TOKENS = 4000;
     private const STRUCTURED_MAX_OUTPUT_TOKENS = 16000;
 
     /**
@@ -49,7 +53,10 @@ final class OpenAiProvider implements VisionProviderInterface, StructuredOutputP
         ];
 
         // Reasoning models (o1/o3/o4/gpt-5) answer any temperature but their default with HTTP 400.
-        if (!$this->isReasoningModel($model)) {
+        if ($this->isReasoningModel($model)) {
+            $requestBody['max_completion_tokens'] = self::REASONING_MAX_OUTPUT_TOKENS;
+            $requestBody['reasoning_effort'] = 'low';
+        } else {
             $requestBody['temperature'] = self::TEMPERATURE;
         }
 
@@ -57,9 +64,11 @@ final class OpenAiProvider implements VisionProviderInterface, StructuredOutputP
             $this->post($requestBody + $this->messages($prompt, $mimeType, $imageData)),
             self::LABEL,
         );
+        $choice = $body['choices'][0] ?? [];
+        $this->assertCompleteAnswer($choice);
 
         return new ImageDescriptionResult(
-            description: $this->decoder->requireDescription($body['choices'][0]['message']['content'] ?? null, self::LABEL),
+            description: $this->decoder->requireDescription($choice['message']['content'] ?? null, self::LABEL),
             provider: $this->getProviderName(),
             model: $model,
             durationMs: $this->elapsedMsSince($start),
@@ -96,12 +105,7 @@ final class OpenAiProvider implements VisionProviderInterface, StructuredOutputP
         );
         $choice = $body['choices'][0] ?? [];
 
-        if (($choice['message']['refusal'] ?? null) !== null) {
-            throw new VisionRefusedException('OpenAI API refused to answer.', 1797253382);
-        }
-        if (($choice['finish_reason'] ?? null) === 'length') {
-            throw new VisionAnswerTruncatedException('OpenAI API answer was cut off at the token limit.', 1797253383);
-        }
+        $this->assertCompleteAnswer($choice);
 
         return new StructuredVisionResult(
             data: $this->decoder->decodeStructuredJson($choice['message']['content'] ?? null, self::LABEL),
@@ -161,7 +165,21 @@ final class OpenAiProvider implements VisionProviderInterface, StructuredOutputP
                     'Authorization' => 'Bearer ' . $settings->openaiApiKey,
                 ],
                 'timeout' => $settings->timeout,
+                // Guzzle throws on 4xx/5xx by default, so the decoder would never see the 429/529 it retries on.
+                'http_errors' => false,
             ],
+        );
+    }
+
+    /**
+     * @param array<mixed> $choice
+     */
+    private function assertCompleteAnswer(array $choice): void
+    {
+        $this->decoder->assertAnswerComplete(
+            ($choice['message']['refusal'] ?? null) !== null,
+            ($choice['finish_reason'] ?? null) === 'length',
+            self::LABEL,
         );
     }
 

@@ -169,6 +169,8 @@ final class AnthropicProvider implements VisionProviderInterface, StructuredOutp
                     'anthropic-version' => self::API_VERSION,
                 ],
                 'timeout' => $settings->timeout,
+                // Guzzle throws on 4xx/5xx by default, so the decoder would never see the 429/529 it retries on.
+                'http_errors' => false,
             ],
         );
     }
