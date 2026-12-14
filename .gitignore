@@ -23,3 +23,6 @@ Resources/Public/JavaScript/*.js.map
 
 var/
 Documentation-GENERATED-temp/
+
+# Codeception
+Tests/Acceptance/Support/_generated/

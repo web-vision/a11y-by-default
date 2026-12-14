@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the TYPO3 extension "a11y_by_default".
+ *
+ * It is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU General Public License, either version 2
+ * of the License, or any later version.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE.txt file that was distributed with this source code.
+ */
+
+namespace FGTCLB\A11yByDefault\Tests\Acceptance\Backend;
+
+use Codeception\Attribute\Group;
+use FGTCLB\A11yByDefault\Tests\Acceptance\Support\BackendTester;
+
+/**
+ * The summary the extension adds above the page module.
+ */
+final class PageModuleSummaryCest
+{
+    private const PAGE_WITH_CONTENT = 2;
+
+    public function adminSeesTheSummaryAboveThePageModule(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+
+        // The scan fills the status once it has run against the rendered page.
+        $I->waitForJS(
+            'return document.querySelector("[data-a11y-summary-status]").textContent.trim() !== "";',
+            90,
+        );
+        $I->seeElement('[data-a11y-summary] a[href*="a11y-by-default"]');
+    }
+
+    #[Group('axe')]
+    public function summaryHasNoAccessibilityViolations(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(
+            'return document.querySelector("[data-a11y-summary-status]").textContent.trim() !== "";',
+            90,
+        );
+
+        $I->runAxe('[data-a11y-summary]');
+    }
+}

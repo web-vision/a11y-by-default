@@ -225,6 +225,7 @@ Usage: \$0 [options] [file]
 Options:
     -s <...>
         Specifies the test suite to run
+            - acceptance: backend acceptance tests (Codeception, headless Chrome)
             - buildJs: build javascript assets
             - cgl: check and fix all php files
             - checkBom: check UTF-8 files do not contain BOM
@@ -239,6 +240,8 @@ Options:
             - composerUpdate: temporarily require typo3/minimal:^<t> to pin
               the resolved TYPO3 core version, then restore composer.json
             - functional: functional tests
+            - functionalNoGd: functional tests marked with the group "no-gd", run
+              with a PHP that has the extension GD unloaded
             - lintJs: javascript/typescript linting
             - lintPhp: PHP linting
             - npmInstall: "npm ci", use after initial clone
@@ -261,7 +264,7 @@ Options:
         PHP minor version (default: 8.2)
 
     -a <mysqli|pdo_mysql>
-        Only with -s functional
+        Only with -s functional or -s acceptance
         Specifies to use another driver, following combinations are available:
             - mysql
                 - mysqli (default)
@@ -271,7 +274,7 @@ Options:
                 - pdo_mysql
 
     -d <sqlite|mariadb|mysql|postgres>
-        Only with -s functional
+        Only with -s functional or -s acceptance
         Specifies on which DBMS tests are performed
             - sqlite: (default): use sqlite
             - mariadb: use mariadb
@@ -312,6 +315,12 @@ Examples:
 
     # Run functional tests on postgres
     ./Build/Scripts/runTests.sh -s functional -d postgres
+
+    # Run the acceptance tests against TYPO3 v14, on PHP 8.3 and MariaDB
+    ./Build/Scripts/runTests.sh -t 14 -p 8.3 -s acceptance -d mariadb
+
+    # Run only one Cest or one test of it, arguments are passed to codecept run
+    ./Build/Scripts/runTests.sh -s acceptance -- Backend/LoginCest.php:loginAsAdmin
 
     # Run composer install
     ./Build/Scripts/runTests.sh -s composerInstall
@@ -476,6 +485,8 @@ fi
 IMAGE_PHP="ghcr.io/typo3/core-testing-$(echo "php${PHP_VERSION}" | sed -e 's/\.//'):$(getPhpImageVersion $PHP_VERSION)"
 
 IMAGE_NODEJS="ghcr.io/typo3/core-testing-nodejs24:1.1"
+IMAGE_APACHE="ghcr.io/typo3/core-testing-apache24:1.7"
+IMAGE_SELENIUM="docker.io/selenium/standalone-chrome:4.43.0"
 IMAGE_MARIADB="docker.io/mariadb:${DBMS_VERSION}"
 IMAGE_MYSQL="docker.io/mysql:${DBMS_VERSION}"
 IMAGE_POSTGRES="docker.io/postgres:${DBMS_VERSION}-alpine"
@@ -532,6 +543,46 @@ fi
 
 # Suite execution
 case ${TEST_SUITE} in
+    acceptance)
+        # The test instance is created below .Build/Web/typo3temp/var/tests/acceptance
+        # by the Codeception extension of the suite. Apache and php-fpm serve it from
+        # the very same path (the project root is mounted at its host path), headless
+        # Chrome in its own container browses it as "http://web/". The database
+        # container lives next to them, the suite sets up the instance in it.
+        ACCEPTANCE_DB_PARAMS=""
+        case ${DBMS} in
+            mariadb)
+                ${CONTAINER_BIN} run --rm ${CI_PARAMS} --name mariadb-ac-${SUFFIX} --network ${NETWORK} -d -e MYSQL_ROOT_PASSWORD=funcp --tmpfs /var/lib/mysql/:rw,noexec,nosuid ${IMAGE_MARIADB} >/dev/null
+                waitFor mariadb-ac-${SUFFIX} 3306
+                ACCEPTANCE_DB_PARAMS="-e typo3DatabaseDriver=${DATABASE_DRIVER} -e typo3DatabaseName=acceptance -e typo3DatabaseUsername=root -e typo3DatabaseHost=mariadb-ac-${SUFFIX} -e typo3DatabasePassword=funcp"
+                ;;
+            mysql)
+                ${CONTAINER_BIN} run --rm ${CI_PARAMS} --name mysql-ac-${SUFFIX} --network ${NETWORK} -d -e MYSQL_ROOT_PASSWORD=funcp --tmpfs /var/lib/mysql/:rw,noexec,nosuid ${IMAGE_MYSQL} >/dev/null
+                waitFor mysql-ac-${SUFFIX} 3306
+                ACCEPTANCE_DB_PARAMS="-e typo3DatabaseDriver=${DATABASE_DRIVER} -e typo3DatabaseName=acceptance -e typo3DatabaseUsername=root -e typo3DatabaseHost=mysql-ac-${SUFFIX} -e typo3DatabasePassword=funcp"
+                ;;
+            postgres)
+                ${CONTAINER_BIN} run --rm ${CI_PARAMS} --name postgres-ac-${SUFFIX} --network ${NETWORK} -d -e POSTGRES_PASSWORD=funcp -e POSTGRES_USER=funcu --tmpfs /var/lib/postgresql/data:rw,noexec,nosuid ${IMAGE_POSTGRES} >/dev/null
+                waitFor postgres-ac-${SUFFIX} 5432
+                ACCEPTANCE_DB_PARAMS="-e typo3DatabaseDriver=pdo_pgsql -e typo3DatabaseName=acceptance -e typo3DatabaseUsername=funcu -e typo3DatabaseHost=postgres-ac-${SUFFIX} -e typo3DatabasePassword=funcp"
+                ;;
+            sqlite)
+                # Not a tmpfs: the file is shared between this container and php-fpm.
+                ACCEPTANCE_DB_PARAMS="-e typo3DatabaseDriver=pdo_sqlite"
+                ;;
+        esac
+        mkdir -p "${CORE_ROOT}/.Build/Web/typo3temp/var/tests/acceptance" "${CORE_ROOT}/.Build/acceptance-output"
+        ACCEPTANCE_INSTANCE="${CORE_ROOT}/.Build/Web/typo3temp/var/tests/acceptance"
+        ${CONTAINER_BIN} run --rm ${CI_PARAMS} -d --name ac-phpfpm-${SUFFIX} --network ${NETWORK} --network-alias phpfpm ${USERSET} -v ${CORE_ROOT}:${CORE_ROOT} -e TYPO3_PATH_ROOT=${ACCEPTANCE_INSTANCE} -e TYPO3_PATH_APP=${ACCEPTANCE_INSTANCE} -e TYPO3_CONTEXT=Testing ${IMAGE_PHP} php-fpm -R ${PHP_FPM_OPTIONS} >/dev/null
+        ${CONTAINER_BIN} run --rm ${CI_PARAMS} -d --name ac-web-${SUFFIX} --network ${NETWORK} --network-alias web -v ${CORE_ROOT}:${CORE_ROOT} -e APACHE_RUN_USER=#${HOST_UID} -e APACHE_RUN_SERVERNAME=web -e APACHE_RUN_DOCROOT=${ACCEPTANCE_INSTANCE} -e PHPFPM_HOST=phpfpm -e PHPFPM_PORT=9000 ${IMAGE_APACHE} >/dev/null
+        ${CONTAINER_BIN} run --rm ${CI_PARAMS} -d --name ac-chrome-${SUFFIX} --network ${NETWORK} --network-alias chrome --tmpfs /dev/shm:rw,nosuid,nodev,noexec ${IMAGE_SELENIUM} >/dev/null
+        waitFor phpfpm 9000
+        waitFor web 80
+        waitFor chrome 4444
+        COMMAND="rm -rf ${CORE_ROOT}/.Build/acceptance-output/* && .Build/bin/codecept build -c Tests/Acceptance/codeception.yml && .Build/bin/codecept run Backend -c Tests/Acceptance/codeception.yml --no-colors $*"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name acceptance-${SUFFIX} ${XDEBUG_MODE} -e XDEBUG_CONFIG="${XDEBUG_CONFIG}" -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${ACCEPTANCE_DB_PARAMS} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
+        SUITE_EXIT_CODE=$?
+        ;;
     buildJs)
         COMMAND=(npm run build)
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name buildJs-${SUFFIX} -e npm_config_cache=.Build/.cache/npm ${IMAGE_NODEJS} "${COMMAND[@]}"
@@ -613,7 +664,7 @@ case ${TEST_SUITE} in
         ;;
     functional)
         PHPUNIT_CONFIG_FILE="Build/phpunit/FunctionalTests.xml"
-        COMMAND=(.Build/bin/phpunit -c ${PHPUNIT_CONFIG_FILE} --exclude-group not-core-${CORE_VERSION} "$@")
+        COMMAND=(.Build/bin/phpunit -c ${PHPUNIT_CONFIG_FILE} --exclude-group not-core-${CORE_VERSION} --exclude-group no-gd "$@")
         case ${DBMS} in
             mariadb)
                 ${CONTAINER_BIN} run --rm ${CI_PARAMS} --name mariadb-func-${SUFFIX} --network ${NETWORK} -d -e MYSQL_ROOT_PASSWORD=funcp --tmpfs /var/lib/mysql/:rw,noexec,nosuid ${IMAGE_MARIADB} >/dev/null
@@ -647,6 +698,16 @@ case ${TEST_SUITE} in
                 SUITE_EXIT_CODE=$?
                 ;;
         esac
+        ;;
+    functionalNoGd)
+        # The php images ship GD as a shared extension loaded from its own ini file.
+        # A copy of the ini directory without that file gives the same PHP without GD,
+        # so the DI container and the backend are proven to load without it.
+        mkdir -p "${CORE_ROOT}/.Build/Web/typo3temp/var/tests/functional-sqlite-dbs/"
+        COMMAND="mkdir -p /tmp/php-ini-no-gd && cp /usr/local/etc/php/conf.d/*.ini /tmp/php-ini-no-gd/ && rm /tmp/php-ini-no-gd/docker-php-ext-gd.ini && PHP_INI_SCAN_DIR=/tmp/php-ini-no-gd php -m | grep -qx gd && echo 'GD is still loaded' && exit 1; PHP_INI_SCAN_DIR=/tmp/php-ini-no-gd .Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml --group no-gd --exclude-group not-core-${CORE_VERSION} $*"
+        CONTAINERPARAMS="-e typo3DatabaseDriver=pdo_sqlite --tmpfs ${CORE_ROOT}/.Build/Web/typo3temp/var/tests/functional-sqlite-dbs/:${TMPFS_MOUNT_OPTIONS}"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name functional-no-gd-${SUFFIX} ${XDEBUG_MODE} -e XDEBUG_CONFIG="${XDEBUG_CONFIG}" -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${CONTAINERPARAMS} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
+        SUITE_EXIT_CODE=$?
         ;;
     lintJs)
         if [ -n "${CGLCHECK_DRY_RUN}" ]; then

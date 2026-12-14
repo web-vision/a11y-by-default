@@ -1,0 +1,31 @@
+# The backend suite: a TYPO3 instance is built from the fixtures, php-fpm and
+# Apache serve it as "http://web/", headless Chrome ("chrome") browses it.
+actor: BackendTester
+extensions:
+    enabled:
+        - FGTCLB\A11yByDefault\Tests\Acceptance\Support\Extension\BackendEnvironment
+modules:
+    enabled:
+        - WebDriver:
+            url: http://web:80/
+            browser: chrome
+            host: chrome
+            port: 4444
+            window_size: 1920x1080
+            wait: 1
+            capabilities:
+                'goog:chromeOptions':
+                    args: ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--disable-extensions', '--lang=en-US']
+                    prefs:
+                        intl.accept_languages: en-US
+        - Asserts
+        - TYPO3\TestingFramework\Core\Acceptance\Helper\Acceptance
+        - TYPO3\TestingFramework\Core\Acceptance\Helper\Login:
+            # Role => session identifier, the identifiers are created for the be_users of
+            # Fixtures/BackendEnvironment.csv by Support/Extension/BackendEnvironment.php.
+            sessions:
+                admin: 'a11y-acceptance-session-admin'
+                editorWithModule: 'a11y-acceptance-session-editor-with-module'
+                editorWithoutModule: 'a11y-acceptance-session-editor-without-module'
+        - FGTCLB\A11yByDefault\Tests\Acceptance\Support\Helper\Axe
+        - FGTCLB\A11yByDefault\Tests\Acceptance\Support\Helper\BackendNavigation

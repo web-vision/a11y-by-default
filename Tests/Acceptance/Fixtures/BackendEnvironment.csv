@@ -1,0 +1,48 @@
+"pages",,,,,,,,,,,,,,
+,"uid","pid","title","slug","doktype","is_siteroot","sorting","perms_userid","perms_user","perms_groupid","perms_group","perms_everybody","deleted","hidden"
+,1,0,"Acceptance site","/",1,1,256,1,31,0,0,31,0,0
+,2,1,"Page with content","/page-with-content",1,0,256,1,31,0,0,31,0,0
+,3,1,"Empty page","/empty-page",1,0,512,1,31,0,0,31,0,0
+,4,2,"Subpage","/page-with-content/subpage",1,0,256,1,31,0,0,31,0,0
+"sys_template",,,,,,,,
+,"uid","pid","title","root","clear","constants","config","sorting"
+,1,1,"Acceptance site",1,3,"","@import 'EXT:fluid_styled_content/Configuration/TypoScript/setup.typoscript'
+page = PAGE
+page.10 < styles.content.get
+",256
+"be_groups",,,,,,,,
+,"uid","pid","title","groupMods","db_mountpoints","tables_select","tables_modify","explicit_allowdeny"
+,1,0,"Editors with a11y module","web_layout,web_a11y_by_default","1","pages,tt_content,sys_file_reference","pages,tt_content,sys_file_reference",""
+,2,0,"Editors without a11y module","web_layout","1","pages,tt_content,sys_file_reference","pages,tt_content,sys_file_reference",""
+"be_users",,,,,,,,,,
+,"uid","pid","username","password","admin","usergroup","disable","deleted","lang","realName"
+,1,0,"admin","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",1,"",0,0,"default","Admin"
+,2,0,"editor-with-module","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"1",0,0,"default","Editor with module"
+,3,0,"editor-without-module","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"2",0,0,"default","Editor without module"
+"sys_file_storage",,,,,,,,,,,
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?>
+<T3FlexForms>
+    <data>
+        <sheet index=""sDEF"">
+            <language index=""lDEF"">
+                <field index=""basePath""><value index=""vDEF"">fileadmin/</value></field>
+                <field index=""pathType""><value index=""vDEF"">relative</value></field>
+                <field index=""caseSensitive""><value index=""vDEF"">1</value></field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>",1,1,1,1,1
+"sys_file",,,,,,,,,,,,,,
+,"uid","pid","storage","identifier","identifier_hash","folder_hash","name","extension","mime_type","type","size","sha1","creation_date","modification_date"
+,1,0,1,"/a11y-example.jpg","24dd365d6101c4592c41b429d8721fbfdd7db4a2","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","a11y-example.jpg","jpg","image/jpeg",2,3007,"a9745886f7f8d9ea018a1232c2d5152fc02b111c",1700000000,1700000000
+"sys_file_metadata",,,,,,,,
+,"uid","pid","file","width","height","title","alternative","description"
+,1,0,1,480,320,"","",""
+"tt_content",,,,,,,,,,
+,"uid","pid","CType","header","header_layout","bodytext","image","sorting","colPos","sys_language_uid"
+,1,2,"text","Welcome to the acceptance page",2,"<p>This page is the fixture of the acceptance suite. It carries a text element and an image element.</p>",0,256,0,0
+,2,2,"image","Image without alternative text",2,"",1,512,0,0
+"sys_file_reference",,,,,,,
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign"
+,1,2,1,2,"tt_content","image",256

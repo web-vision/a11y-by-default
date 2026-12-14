@@ -74,6 +74,39 @@ The extension includes functional and unit tests for both PHP and JavaScript.
 ./Build/Scripts/runTests.sh -s lintJs
 ```
 
+#### Acceptance tests
+
+The backend acceptance suite (Codeception with `typo3/testing-framework`) drives a headless Chrome through a TYPO3
+backend built from fixtures. Everything runs in containers (Apache, php-fpm, Chrome and the database), nothing is
+needed on the host except docker or podman. Install the dependencies for the TYPO3 version first:
+
+```bash
+./Build/Scripts/runTests.sh -t 13 -s composerUpdate
+./Build/Scripts/runTests.sh -t 13 -s acceptance
+```
+
+The usual options apply: `-t 13|14` for the TYPO3 version, `-p` for the PHP version and
+`-d sqlite|mariadb|mysql|postgres` for the database (default `sqlite`). Arguments after `--` go to `codecept run`, for example
+`./Build/Scripts/runTests.sh -s acceptance -- Backend/LoginCest.php:adminLogsIn`. Screenshots and HTML dumps of a
+failed test are written to `.Build/acceptance-output/`.
+
+The suite lives in `Tests/Acceptance/`:
+
+* `Fixtures/` holds the database fixture (page tree, content elements, an admin and an editor group with and one
+  without access to the module `web_a11y_by_default`, plus a user in each), the site configuration and the example
+  image.
+* `Backend/` holds the tests. `$I->useExistingSession('admin' | 'editorWithModule' | 'editorWithoutModule')` logs a
+  fixture user in.
+* `Support/Helper/Axe.php` provides `$I->runAxe('<css selector>')`: it runs the bundled axe-core inside the page under
+  test and fails on every violation. A rule can be allowed per call, with a reason, so the allow-list shows what is
+  still open.
+
+Without the PHP extension GD the extension must still load. This is checked with a PHP that has GD unloaded:
+
+```bash
+./Build/Scripts/runTests.sh -s functionalNoGd
+```
+
 ## Create a release (maintainers only)
 
 Prerequisites:
