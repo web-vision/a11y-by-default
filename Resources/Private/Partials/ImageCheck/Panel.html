@@ -6,8 +6,14 @@
 </f:comment>
 <div data-a11y-image-findings
      data-page-uid="{summary.pageUid}"
+     data-language="{summary.language}"
+     data-group-heading-level="{summary.subHeadingLevel}"
      aria-busy="true">
-    <h2 class="h6"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:list.heading" /></h2>
+    <f:comment>In a language column the heading follows the heading of the column header.</f:comment>
+    <f:if condition="{summary.headingLevel} == 3">
+        <f:then><h3 class="h6"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:list.heading" /></h3></f:then>
+        <f:else><h2 class="h6"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:list.heading" /></h2></f:else>
+    </f:if>
     <div data-a11y-image-findings-body></div>
     <div class="d-flex align-items-center gap-3 flex-wrap mt-3" data-a11y-image-findings-footer>
         <f:comment>
@@ -22,12 +28,18 @@
                 data-label-busy="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.busy')}">
             <typo3-backend-icon identifier="actions-refresh" size="small" aria-hidden="true"></typo3-backend-icon>
             <span data-a11y-image-findings-recheck-label><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.label" /></span>
+            <f:if condition="{summary.languageTitle}">
+                <span class="visually-hidden">({summary.languageTitle})</span>
+            </f:if>
         </button>
         <span class="small text-body-secondary"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.note" /></span>
-        <f:comment>
-            The number of findings in other languages than the page module shows, filled by image-findings.js.
-        </f:comment>
-        <span class="small text-body-secondary" data-a11y-image-findings-other-languages hidden></span>
+        <f:if condition="{summary.language} == ''">
+            <f:comment>
+                The number of findings in other languages than the page module shows, filled by image-findings.js.
+                The language comparison view has one such note for all its columns, above the page.
+            </f:comment>
+            <span class="small text-body-secondary" data-a11y-image-findings-other-languages hidden></span>
+        </f:if>
         <div class="visually-hidden" role="status" data-a11y-image-findings-live></div>
     </div>
 </div>

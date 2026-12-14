@@ -31,7 +31,7 @@ function renderFinding(finding: ImageFinding, showLanguage: boolean): string {
     </li>`;
 }
 
-function renderGroup(group: ElementGroup, showLanguage: boolean): string {
+function renderGroup(group: ElementGroup, showLanguage: boolean, headingLevel: number): string {
   const first = group.findings[0];
   const title =
     group.contentElementUid > 0 && group.contentElement !== ''
@@ -40,7 +40,7 @@ function renderGroup(group: ElementGroup, showLanguage: boolean): string {
   const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
 
   return `<li class="mb-3">
-      <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
+      <h${headingLevel} class="h6">${Html.escape(title)}${Html.escape(item)}</h${headingLevel}>
       <ul class="list-unstyled mb-0">${group.findings.map((finding) => renderFinding(finding, showLanguage)).join('')}</ul>
     </li>`;
 }
@@ -48,8 +48,10 @@ function renderGroup(group: ElementGroup, showLanguage: boolean): string {
 /**
  * The failure notices come first: a list that hides them next to some findings would make the page look
  * better than it is.
+ *
+ * @param groupHeadingLevel the level below the heading of the list, which is deeper in a language column
  */
-export function renderImageFindings(model: ImageFindingsModel): string {
+export function renderImageFindings(model: ImageFindingsModel, groupHeadingLevel = 3): string {
   const notices: string[] = [];
   if (model.providerFailed) {
     notices.push(lll('list.loadFailed'));
@@ -62,7 +64,7 @@ export function renderImageFindings(model: ImageFindingsModel): string {
     model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll('list.empty'))}</p>` : '';
   const list =
     model.groups.length > 0
-      ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages)).join('')}</ul>`
+      ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages, groupHeadingLevel)).join('')}</ul>`
       : '';
 
   return noticeHtml + empty + list;
@@ -96,7 +98,7 @@ export function statusText(model: ImageFindingsModel): string {
  * The collapsed notice below a content element in the page layout: a count with the severity badges as
  * disclosure button, the findings of the element in the list it opens. The callout has one colour whatever the
  * findings are, the severity is carried by the badges alone. The list has no heading, so the heading levels of
- * the summary (h2, h3) stay as they are.
+ * the summaries stay as they are.
  */
 export function renderElementHint(group: ElementGroup, expanded: boolean): string {
   const id = `a11y-element-hint-list-${group.contentElementUid}`;

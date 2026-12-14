@@ -1,0 +1,63 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:a11y="http://typo3.org/ns/FGTCLB/A11yByDefault/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    One summary of the page module: the one above the page, or the one of a language
+    column in the language comparison view. The scan fills [data-a11y-summary-status]
+    and colours the frame. Other extensions add partials to the details through
+    the place "pageLayoutSummary": a listener to ModifyInjectVariablesViewHelperEvent
+    appends partial names to the local variable "summaryPartials".
+</f:comment>
+<div id="{summary.elementId}"
+     data-a11y-page-summary
+     data-page-uid="{summary.pageUid}"
+     data-language="{summary.language}"
+     data-language-title="{summary.languageTitle}"
+     data-preview-uri="{summary.previewUri}"
+     data-axe-js-url="{summary.axeJsUrl}"
+     data-module-url="{summary.moduleUrl}"
+     data-content-facts="{summary.contentFacts}"
+     data-classification-rules="{summary.classificationRules}"
+     data-issue-providers="{summary.issueProviders}"
+     data-replaced-rules="{summary.replacedRules}"
+     data-has-developer-corner-access="{summary.hasDeveloperCornerAccess}">
+    <f:if condition="{summary.languageTitle}">
+        <f:comment>
+            Names the language while the summary is not in its column; page-layout-summary.js
+            hides it there, where the column header names the language.
+        </f:comment>
+        <h2 class="h6" data-a11y-summary-language>{summary.languageTitle}</h2>
+    </f:if>
+    <a11y:injectVariables identifier="pageLayoutSummary">
+        <f:comment>d-block: callouts are flex containers in TYPO3 13.</f:comment>
+        <div class="callout callout-info d-block" data-a11y-summary>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div class="flex-grow-1" role="status" data-a11y-summary-status></div>
+                <f:if condition="{summaryPartials}">
+                    <button type="button"
+                            class="btn btn-sm btn-default"
+                            aria-expanded="false"
+                            aria-controls="{summary.detailsId}"
+                            data-a11y-summary-toggle
+                            data-label-show="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.show')}"
+                            data-label-hide="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.hide')}">
+                        <typo3-backend-icon identifier="actions-chevron-down" size="small" aria-hidden="true"></typo3-backend-icon>
+                        <span data-a11y-summary-toggle-label><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:pageHint.details.show" /></span>
+                        <f:if condition="{summary.languageTitle}">
+                            <f:comment>Tells the buttons of several columns apart where the column is not seen.</f:comment>
+                            <span class="visually-hidden">({summary.languageTitle})</span>
+                        </f:if>
+                    </button>
+                </f:if>
+            </div>
+            <f:if condition="{summaryPartials}">
+                <div id="{summary.detailsId}" class="mt-3" data-a11y-summary-details hidden>
+                    <f:for each="{summaryPartials}" as="summaryPartial">
+                        <f:render partial="{summaryPartial}" arguments="{_all}" />
+                    </f:for>
+                </div>
+            </f:if>
+        </div>
+    </a11y:injectVariables>
+</div>
+</html>

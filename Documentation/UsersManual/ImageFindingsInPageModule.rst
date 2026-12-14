@@ -21,20 +21,14 @@ The language of the page module
 
 The summary follows the language the **Page** module shows.
 
-*   In the **Columns** view with a language selected, the findings, the counts,
-    the notices at the content elements and **Check again** cover that
-    language. Content in "all languages" is shown in every view and is always
-    included. The rendered page that is scanned is the page in that language.
-    Where it shows content elements of the default language that have no
-    visible translation, their findings are listed too, with the note "Comes
-    from the default language record, no visible translation exists. Fix it
-    there."
-*   In the **Language comparison** view the findings of every language that the
-    view shows are listed. When they are in more than one language, each
-    finding names its language. Only one rendered
-    page is scanned: the one in the first language shown that you may access,
-    which is the default language when it is among them. The findings of the
-    image data cover all languages shown.
+*   In the **Columns** view there is one summary above the page. With a
+    language selected, the findings, the counts, the notices at the content
+    elements and **Check again** cover that language. Content in "all
+    languages" is shown in every view and is always included. The rendered
+    page that is scanned is the page in that language. Where it shows content
+    elements of the default language that have no visible translation, their
+    findings are listed too, with the note "Comes from the default language
+    record, no visible translation exists. Fix it there."
 *   Findings in other languages that you may access are not hidden silently.
     The footer of the list says how many there are, for example "2 more
     findings in other languages". Only the number is known to the summary, the
@@ -47,6 +41,40 @@ The module **Accessibility** has a language selection of its own, see
 :ref:`users-manual-language`. It scans the rendered page in the language you
 select and lists the image data findings of that language. The link of the
 summary opens it in the language the summary scanned.
+
+.. _users-manual-image-findings-comparison-view:
+
+The language comparison view
+============================
+
+In the **Language comparison** view there is no summary above the page. Every
+language column has a summary of its own, in the header of the column below
+the language and the buttons of the page module.
+
+#.  Switch the **Page** module to **Language comparison** and select the
+    languages to compare.
+#.  Read the summary of a column: it counts the findings of that language.
+#.  Select **Show findings** in a column to open its list, and **Check again**
+    in that list to fetch the image data of that language again.
+
+Good to know:
+
+*   A column covers its language only: the rendered page in that language and
+    the image data of that language. Content in "all languages" is part of
+    every column; its notice at the content element is shown once.
+*   The pages of the columns are scanned one after the other. A column that
+    waits for its turn shows the progress bar.
+*   A language you may not access has no summary. The page module can still
+    show its column, for example the default language as a reference for your
+    translation; nothing about its findings is loaded then.
+*   Findings in languages that exist on the page but have no column are counted
+    in one line above the columns, for example "2 more findings in other
+    languages". The line is only there when there are such findings. Add the
+    language to the comparison to see them.
+*   A screen reader hears the language together with the status of a column,
+    for example "German: No accessibility issues found."
+*   If a summary cannot be placed in its column, it is shown above the page
+    with the language as its heading.
 
 Findings at the content element
 ===============================

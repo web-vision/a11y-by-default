@@ -372,11 +372,58 @@ final class PageIssuesControllerTest extends FunctionalTestCase
         $this->assertSame(1, $this->otherLanguagesCount(6, '1'));
     }
 
-    private function otherLanguagesCount(int $pageId, mixed $languages): ?int
+    /**
+     * @return iterable<string, array{string, mixed, int|null}>
+     */
+    public static function otherLanguageCountsOfAColumn(): iterable
+    {
+        // The comparison view lists each language in its own column: what the other column shows is no finding
+        // "in another language".
+        yield 'the other column is shown too' => ['1', '0,1', null];
+        yield 'only this column is shown' => ['1', '1', 1];
+        yield 'invalid entries dropped' => ['1', 'abc,0,1', null];
+        yield 'nothing valid counts against the listed languages' => ['1', 'abc', 1];
+        yield 'array counts against the listed languages' => ['1', ['0', '1'], 1];
+    }
+
+    #[Test]
+    #[DataProvider('otherLanguageCountsOfAColumn')]
+    public function countsOnlyTheFindingsOutsideTheShownLanguagesAsOther(string $languages, mixed $shown, ?int $expected): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ImageCheck/Database/PageIssuesLanguageScenario.csv');
+        $this->setUpBackendUserWithLanguage(1);
+
+        $this->assertSame($expected, $this->otherLanguagesCount(6, $languages, $shown));
+        // The list itself stays limited to the languages of the column.
+        $request = $this->request(6)->withQueryParams(['id' => 6, 'languages' => $languages, 'shown' => $shown]);
+        $issues = json_decode((string)$this->get(PageIssuesController::class)->issuesAction($request)->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $uids = [];
+        foreach ($issues as $issue) {
+            foreach ($issue['nodes'] as $node) {
+                $uids[] = $node['record']['uid'];
+            }
+        }
+        sort($uids);
+        $this->assertSame([61, 62], $uids);
+    }
+
+    #[Test]
+    public function doesNotCountFindingsOfAShownLanguageTheUserMayNotAccess(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ImageCheck/Database/PageIssuesLanguageScenario.csv');
+        $this->setUpBackendUserWithLanguage(3);
+
+        $this->assertNull($this->otherLanguagesCount(6, '0', '0,1'));
+    }
+
+    private function otherLanguagesCount(int $pageId, mixed $languages, mixed $shown = null): ?int
     {
         $request = $this->request($pageId);
         if ($languages !== null) {
             $request = $request->withQueryParams(['id' => $pageId, 'languages' => $languages]);
+        }
+        if ($shown !== null) {
+            $request = $request->withQueryParams([...$request->getQueryParams(), 'shown' => $shown]);
         }
         $issues = json_decode((string)$this->get(PageIssuesController::class)->issuesAction($request)->getBody(), true, 512, JSON_THROW_ON_ERROR);
         $markers = array_values(array_filter($issues, static fn(array $issue): bool => $issue['id'] === 'image-check/other-languages'));

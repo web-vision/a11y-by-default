@@ -584,6 +584,34 @@ class AxeEngine {
     }
 }
 
+/**
+ * The header cell of a language column in the language comparison view of the page module. TYPO3 13.4 and 14.3
+ * draw it with the same class and attribute, and the drag and drop of the page module reads the language of a
+ * column from the same cell.
+ */
+function findColumnHeader(language) {
+    return document.querySelector(`.t3-page-column-lang-name[data-language-uid="${language}"]`);
+}
+/**
+ * Moves the summary of a language into the header of its column, below what the page module shows there.
+ * Without the column (changed markup, a view built by another extension) the summary stays where it was
+ * rendered, above the page, and keeps the heading that names its language.
+ */
+function placeInColumn(summary, language) {
+    const header = findColumnHeader(language);
+    if (header === null) {
+        return false;
+    }
+    if (summary.parentElement !== header) {
+        header.append(summary);
+    }
+    summary.classList.add('mt-2');
+    summary.dataset['a11yInColumn'] = '';
+    // The column header names the language already.
+    summary.querySelector('[data-a11y-summary-language]')?.setAttribute('hidden', '');
+    return true;
+}
+
 const IMPACTS$1 = ['minor', 'moderate', 'serious', 'critical'];
 function isObject(value) {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -794,12 +822,27 @@ class ViolationClassifier {
     }
 }
 
-function readSettings() {
-    const appEl = document.getElementById('a11y-page-summary-app');
+const SUMMARY = '#a11y-page-summary-app, [data-a11y-page-summary]';
+/**
+ * Every summary of the page module: the one above the page, or one per language column of the language
+ * comparison view.
+ */
+function summaryElements() {
+    return [...document.querySelectorAll(SUMMARY)];
+}
+function readLanguage(value) {
+    return value !== undefined && /^\d+$/.test(value) ? parseInt(value, 10) : null;
+}
+/**
+ * @param appEl the summary to read; without it the first summary of the page
+ */
+function readSettings(appEl = summaryElements()[0] ?? null) {
     if (appEl === null) {
         return null;
     }
     return {
+        language: readLanguage(appEl.dataset['language']),
+        languageTitle: appEl.dataset['languageTitle'] ?? '',
         pageUid: parseInt(appEl.dataset['pageUid'] ?? '0', 10),
         previewUri: appEl.dataset['previewUri'] ?? '',
         axeJsUrl: appEl.dataset['axeJsUrl'] ?? '',
@@ -834,6 +877,18 @@ function writeSummary(container, html) {
         container.innerHTML = html;
         return;
     }
+    writeStatus(frame, status, html);
+    // Several summaries speak through status regions of their own, so each says which language it is about.
+    const languageTitle = container.dataset['languageTitle'] ?? '';
+    if (languageTitle !== '') {
+        const prefix = document.createElement('span');
+        prefix.className = 'visually-hidden';
+        prefix.dataset['a11ySummaryStatusLanguage'] = '';
+        prefix.textContent = `${languageTitle}: `;
+        status.prepend(prefix);
+    }
+}
+function writeStatus(frame, status, html) {
     const template = document.createElement('template');
     template.innerHTML = html;
     const callouts = [...template.content.querySelectorAll('.callout')];
@@ -974,102 +1029,6 @@ function renderSummary(container, result, moduleUrl, reported = null) {
     </div>${failedNotice}`);
 }
 /**
- * What the last scan found, kept by source so that one provider can be fetched again without a new scan of the
- * rendered page.
- */
-let lastParts = null;
-function publishResult(settings, container, parts) {
-    const result = {
-        ...mergeScanSources(parts.engineResult, parts.ownIssues, parts.provided, settings.replacedRules),
-        decorativeImages: parts.decorativeImages,
-    };
-    const classifier = new ViolationClassifier(settings.classificationRules);
-    const visibleResult = {
-        ...result,
-        violations: filterForAccess(result.violations.filter((issue) => issue.note !== true), classifier, settings.hasDeveloperCornerAccess),
-        incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
-    };
-    lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
-    renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
-    // Listeners get the complete result; the access filter only shapes this summary.
-    document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
-}
-/**
- * Fetches the issues of one provider again and refreshes summary and lists with them. The scan of the rendered
- * page is not repeated, it needs the page module to be loaded again. Ends with `scan-finished`, or with
- * `scan-failed` when there is no scan to refresh.
- */
-async function recheckProvider(identifier, pageUid) {
-    const settings = readSettings();
-    const container = document.getElementById('a11y-page-summary-app');
-    const url = settings?.issueProviders[identifier];
-    if (settings === null ||
-        container === null ||
-        settings.pageUid !== pageUid ||
-        url === undefined ||
-        lastParts === null) {
-        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-failed', { detail: { pageUid } }));
-        return;
-    }
-    const fetched = await new IssueProviderClient().fetchAll({ [identifier]: url });
-    lastParts = { ...lastParts, provided: replaceProviderIssues(lastParts.provided, identifier, fetched) };
-    publishResult(settings, container, lastParts);
-}
-async function runAutoScan() {
-    const settings = readSettings();
-    if (settings === null || settings.pageUid === 0 || settings.previewUri === '') {
-        return;
-    }
-    const container = document.getElementById('a11y-page-summary-app');
-    if (container === null) {
-        return;
-    }
-    showLoading(container);
-    const iframe = document.createElement('iframe');
-    iframe.src = settings.previewUri;
-    iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.setAttribute('tabindex', '-1');
-    iframe.title = lll('module.scanPreviewTitle');
-    document.body.appendChild(iframe);
-    const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
-    try {
-        await new Promise((resolve, reject) => {
-            const timeout = window.setTimeout(() => reject(new Error('Iframe load timeout after 30s')), 30000);
-            iframe.addEventListener('load', () => {
-                window.clearTimeout(timeout);
-                resolve();
-            }, { once: true });
-            iframe.addEventListener('error', () => {
-                window.clearTimeout(timeout);
-                reject(new Error('Iframe failed to load'));
-            }, { once: true });
-        });
-        if (iframe.contentDocument !== null) {
-            removeCorePreviewNotice(iframe.contentDocument);
-        }
-        const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
-        const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
-        const engineResult = await engine.run();
-        const ownIssues = iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
-        const provided = await providerFetch;
-        // The summary always scans with axe, which carries the decorative rules itself (AxeEngine).
-        const decorativeImages = iframe.contentDocument !== null ? collectDecorativeImages(iframe.contentDocument, contentFactsIndex) : [];
-        const parts = { engineResult, ownIssues, provided, decorativeImages };
-        lastParts = parts;
-        publishResult(settings, container, parts);
-    }
-    catch (error) {
-        showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
-        // Lists in the details cannot tell a failed scan from a slow one, so they are told.
-        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-failed', { detail: { pageUid: settings.pageUid } }));
-    }
-    finally {
-        iframe.remove();
-    }
-}
-let lastSummary = null;
-/**
  * Keeps the latest report per list: a list that reports again replaces its own numbers.
  */
 class ReportedCountsCollector {
@@ -1081,29 +1040,217 @@ class ReportedCountsCollector {
         return sumReportedCounts(this.bySource.values());
     }
 }
-// Per page, so a report never leaks into the summary of another page.
-const collectorsByPage = new Map();
-const reportedCountsByPage = new Map();
+function scopeOf(settings) {
+    return settings.language === null
+        ? { pageUid: settings.pageUid }
+        : { pageUid: settings.pageUid, language: settings.language };
+}
+function isInScope(settings, pageUid, language) {
+    if (Number(pageUid) !== settings.pageUid) {
+        return false;
+    }
+    return language === undefined || language === null
+        ? settings.language === null
+        : Number(language) === settings.language;
+}
+function dispatch(name, detail) {
+    document.dispatchEvent(new CustomEvent(`a11y-by-default:${name}`, { detail }));
+}
 /**
- * Until the first list reports, the header shows its own count of the scan result.
+ * One summary with the scan behind it. The state is kept per summary, so the columns of the language comparison
+ * view neither share a scan result nor the counts their lists report.
  */
-function listenForReportedCounts(pageUid) {
+class PageSummary {
+    constructor(container) {
+        this.container = container;
+        /**
+         * What the last scan found, kept by source so that one provider can be fetched again without a new scan of
+         * the rendered page.
+         */
+        this.parts = null;
+        this.shown = null;
+        this.reported = null;
+        this.collector = new ReportedCountsCollector();
+    }
+    /** Read on every use: the attributes are the single source, also when a test or an extension changes them. */
+    settings() {
+        return readSettings(this.container);
+    }
+    canScan() {
+        const settings = this.settings();
+        return settings !== null && settings.pageUid !== 0 && settings.previewUri !== '';
+    }
+    showLoading() {
+        showLoading(this.container);
+    }
+    /**
+     * Until the first list reports, the header shows its own count of the scan result.
+     */
+    report(source, report) {
+        this.reported = this.collector.record(source, report);
+        const settings = this.settings();
+        if (this.shown !== null && settings !== null) {
+            renderSummary(this.container, this.shown, settings.moduleUrl, this.reported);
+        }
+    }
+    async scan() {
+        const settings = this.settings();
+        if (settings === null || !this.canScan()) {
+            return;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = settings.previewUri;
+        iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.setAttribute('tabindex', '-1');
+        iframe.title = lll('module.scanPreviewTitle');
+        document.body.appendChild(iframe);
+        const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
+        try {
+            await new Promise((resolve, reject) => {
+                const timeout = window.setTimeout(() => reject(new Error('Iframe load timeout after 30s')), 30000);
+                iframe.addEventListener('load', () => {
+                    window.clearTimeout(timeout);
+                    resolve();
+                }, { once: true });
+                iframe.addEventListener('error', () => {
+                    window.clearTimeout(timeout);
+                    reject(new Error('Iframe failed to load'));
+                }, { once: true });
+            });
+            if (iframe.contentDocument !== null) {
+                removeCorePreviewNotice(iframe.contentDocument);
+            }
+            const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
+            const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
+            const engineResult = await engine.run();
+            const ownIssues = iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
+            const provided = await providerFetch;
+            // The summary always scans with axe, which carries the decorative rules itself (AxeEngine).
+            const decorativeImages = iframe.contentDocument !== null ? collectDecorativeImages(iframe.contentDocument, contentFactsIndex) : [];
+            this.parts = { engineResult, ownIssues, provided, decorativeImages };
+            this.publish(settings, this.parts);
+        }
+        catch (error) {
+            showError(this.container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+            // Lists in the details cannot tell a failed scan from a slow one, so they are told.
+            dispatch('scan-failed', scopeOf(settings));
+        }
+        finally {
+            iframe.remove();
+        }
+    }
+    /**
+     * Fetches the issues of one provider again and refreshes summary and lists with them. The scan of the
+     * rendered page is not repeated, it needs the page module to be loaded again. Ends with `scan-finished`, or
+     * with `scan-failed` when there is no scan to refresh.
+     */
+    async recheck(identifier) {
+        const settings = this.settings();
+        if (settings === null) {
+            return;
+        }
+        const url = settings.issueProviders[identifier];
+        if (url === undefined || this.parts === null) {
+            dispatch('scan-failed', scopeOf(settings));
+            return;
+        }
+        const fetched = await new IssueProviderClient().fetchAll({ [identifier]: url });
+        this.parts = { ...this.parts, provided: replaceProviderIssues(this.parts.provided, identifier, fetched) };
+        this.publish(settings, this.parts);
+    }
+    publish(settings, parts) {
+        const result = {
+            ...mergeScanSources(parts.engineResult, parts.ownIssues, parts.provided, settings.replacedRules),
+            decorativeImages: parts.decorativeImages,
+        };
+        const classifier = new ViolationClassifier(settings.classificationRules);
+        this.shown = {
+            ...result,
+            violations: filterForAccess(result.violations.filter((issue) => issue.note !== true), classifier, settings.hasDeveloperCornerAccess),
+            incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
+        };
+        renderSummary(this.container, this.shown, settings.moduleUrl, this.reported);
+        // Listeners get the complete result; the access filter only shapes this summary.
+        dispatch('scan-finished', { ...scopeOf(settings), result });
+    }
+}
+// Per element, so the state of a summary ends with its element.
+const summaries = new WeakMap();
+function summaryOf(container) {
+    const summary = summaries.get(container) ?? new PageSummary(container);
+    summaries.set(container, summary);
+    return summary;
+}
+/**
+ * The summary of a page and, in the language comparison view, of a language column. Without a language it is
+ * the one summary above the page.
+ */
+function findSummary(pageUid, language = null) {
+    for (const container of summaryElements()) {
+        const settings = readSettings(container);
+        if (settings !== null && isInScope(settings, pageUid, language)) {
+            return summaryOf(container);
+        }
+    }
+    return null;
+}
+/**
+ * Fetches the issues of one provider again for the summary of the page, in the language comparison view for the
+ * summary of the given language column. Answers with `scan-failed` when there is no such summary.
+ */
+async function recheckProvider(identifier, pageUid, language = null) {
+    const summary = findSummary(pageUid, language);
+    if (summary === null) {
+        dispatch('scan-failed', language === null ? { pageUid } : { pageUid, language });
+        return;
+    }
+    await summary.recheck(identifier);
+}
+/**
+ * Moves the summaries of the language comparison view into their columns. One that finds no column stays above
+ * the page.
+ */
+function placeColumnSummaries() {
+    for (const container of summaryElements()) {
+        const language = readLanguage(container.dataset['language']);
+        if (language !== null) {
+            placeInColumn(container, language);
+        }
+    }
+}
+/**
+ * Scans every summary of the page module. The scans of several language columns run one after the other: each
+ * renders the page in a hidden frame and runs the engine in it, which several at once would only slow down.
+ */
+async function runAutoScan() {
+    const scannable = summaryElements()
+        .map((container) => summaryOf(container))
+        .filter((summary) => summary.canScan());
+    // All of them say that they are waiting, also the ones whose scan starts later.
+    scannable.forEach((summary) => summary.showLoading());
+    for (const summary of scannable) {
+        await summary.scan();
+    }
+}
+/**
+ * Lets the lists in the details report what they show, see {@link ReportedCounts}. A list in a language column
+ * names the language of its summary in the event.
+ *
+ * @param pageUid only reports for this page; without it the reports for every summary of the document
+ */
+function listenForReportedCounts(pageUid = null) {
     document.addEventListener('a11y-by-default:summary-counts', (event) => {
-        const detail = event.detail;
-        if (detail === undefined || detail === null || Number(detail.pageUid) !== pageUid) {
+        const detail = event
+            .detail;
+        if (detail === undefined || detail === null || (pageUid !== null && Number(detail.pageUid) !== pageUid)) {
             return;
         }
         const report = readReportedCounts(detail);
         if (report === null) {
             return;
         }
-        const collector = collectorsByPage.get(pageUid) ?? new ReportedCountsCollector();
-        collectorsByPage.set(pageUid, collector);
-        const reported = collector.record(String(detail.source ?? ''), report);
-        reportedCountsByPage.set(pageUid, reported);
-        if (lastSummary !== null && lastSummary.pageUid === pageUid) {
-            renderSummary(lastSummary.container, lastSummary.result, lastSummary.moduleUrl, reported);
-        }
+        findSummary(detail.pageUid, detail.language)?.report(String(detail.source ?? ''), report);
     });
 }
 function listenForRechecks() {
@@ -1112,16 +1259,15 @@ function listenForRechecks() {
         if (detail === undefined || detail === null || typeof detail.identifier !== 'string') {
             return;
         }
-        void recheckProvider(detail.identifier, Number(detail.pageUid));
+        const language = detail.language === undefined || detail.language === null ? null : Number(detail.language);
+        void recheckProvider(detail.identifier, Number(detail.pageUid), language);
     });
 }
 function initialize() {
     listenForRechecks();
-    const container = document.getElementById('a11y-page-summary-app');
-    if (container !== null) {
-        bindDetailsToggle(container);
-        listenForReportedCounts(parseInt(container.dataset['pageUid'] ?? '0', 10));
-    }
+    listenForReportedCounts();
+    placeColumnSummaries();
+    summaryElements().forEach((container) => bindDetailsToggle(container));
     void runAutoScan();
 }
 if (document.readyState === 'loading') {
@@ -1131,5 +1277,5 @@ else {
     initialize();
 }
 
-export { ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, listenForReportedCounts, readReportedCounts, readSettings, recheckProvider, renderSummary, runAutoScan, sumReportedCounts, writeSummary };
+export { PageSummary, ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, findSummary, listenForReportedCounts, placeColumnSummaries, readReportedCounts, readSettings, recheckProvider, renderSummary, runAutoScan, sumReportedCounts, summaryElements, writeSummary };
 //# sourceMappingURL=page-layout-summary.js.map

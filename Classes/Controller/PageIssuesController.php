@@ -42,6 +42,7 @@ final class PageIssuesController
             $this->getBackendUser(),
             $element !== null ? (int)$element : null,
             $this->requestedLanguages($queryParams['languages'] ?? null),
+            $this->requestedLanguages($queryParams['shown'] ?? null),
         );
 
         return $issues === null
@@ -53,6 +54,10 @@ final class PageIssuesController
      * `?languages=0,1` limits the list to the languages the page module shows; records in "all languages" (-1)
      * are shown in every view and always stay. Entries that are no language uid are dropped rather than read as 0,
      * and a parameter without any valid entry does not limit the list.
+     *
+     * `?shown=0,1` is read the same way. It names the languages the view shows in all its lists, where the
+     * requested list is one of several (a language column of the comparison view), and only moves the line
+     * between listed and "other" findings for the count; it never adds a finding to the list.
      *
      * @return list<int>|null null for every language
      */

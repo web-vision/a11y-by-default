@@ -181,22 +181,24 @@ function renderFinding(finding, showLanguage) {
       ${editLink}
     </li>`;
 }
-function renderGroup(group, showLanguage) {
+function renderGroup(group, showLanguage, headingLevel) {
     const first = group.findings[0];
     const title = group.contentElementUid > 0 && group.contentElement !== ''
         ? lll$1('list.element').replace('%s', () => group.contentElement)
         : lll$1('list.element.other');
     const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
     return `<li class="mb-3">
-      <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
+      <h${headingLevel} class="h6">${Html.escape(title)}${Html.escape(item)}</h${headingLevel}>
       <ul class="list-unstyled mb-0">${group.findings.map((finding) => renderFinding(finding, showLanguage)).join('')}</ul>
     </li>`;
 }
 /**
  * The failure notices come first: a list that hides them next to some findings would make the page look
  * better than it is.
+ *
+ * @param groupHeadingLevel the level below the heading of the list, which is deeper in a language column
  */
-function renderImageFindings(model) {
+function renderImageFindings(model, groupHeadingLevel = 3) {
     const notices = [];
     if (model.providerFailed) {
         notices.push(lll$1('list.loadFailed'));
@@ -207,7 +209,7 @@ function renderImageFindings(model) {
     const noticeHtml = notices.map((text) => `<p class="text-danger fw-bold">${Html.escape(text)}</p>`).join('');
     const empty = model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll$1('list.empty'))}</p>` : '';
     const list = model.groups.length > 0
-        ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages)).join('')}</ul>`
+        ? `<ul class="list-unstyled mb-0">${model.groups.map((group) => renderGroup(group, model.severalLanguages, groupHeadingLevel)).join('')}</ul>`
         : '';
     return noticeHtml + empty + list;
 }
@@ -236,7 +238,7 @@ function statusText(model) {
  * The collapsed notice below a content element in the page layout: a count with the severity badges as
  * disclosure button, the findings of the element in the list it opens. The callout has one colour whatever the
  * findings are, the severity is carried by the badges alone. The list has no heading, so the heading levels of
- * the summary (h2, h3) stay as they are.
+ * the summaries stay as they are.
  */
 function renderElementHint(group, expanded) {
     const id = `a11y-element-hint-list-${group.contentElementUid}`;
@@ -260,12 +262,27 @@ function renderElementHint(group, expanded) {
 }
 
 const CONTAINER = '[data-a11y-image-findings]';
-function findContainer(pageUid) {
-    const container = document.querySelector(CONTAINER);
-    if (container === null || Number(container.dataset['pageUid']) !== Number(pageUid)) {
-        return null;
+/** The language of the column a list belongs to; null for the one list above the page. */
+function languageOf(container) {
+    const language = container.dataset['language'];
+    return language !== undefined && /^\d+$/.test(language) ? parseInt(language, 10) : null;
+}
+/**
+ * The list a scan is about: the one of the page and, in the language comparison view, of the language column
+ * whose summary scanned.
+ */
+function findContainer(pageUid, language) {
+    const wanted = language === undefined || language === null ? null : Number(language);
+    for (const container of document.querySelectorAll(CONTAINER)) {
+        if (Number(container.dataset['pageUid']) === Number(pageUid) && languageOf(container) === wanted) {
+            return container;
+        }
     }
-    return container;
+    return null;
+}
+function groupHeadingLevel(container) {
+    const level = Number(container.dataset['groupHeadingLevel']);
+    return Number.isInteger(level) && level >= 2 && level <= 6 ? level : 3;
 }
 function fill(container, html) {
     const body = container.querySelector('[data-a11y-image-findings-body]');
@@ -274,8 +291,19 @@ function fill(container, html) {
     }
     container.setAttribute('aria-busy', 'false');
 }
+/**
+ * The list above the page has the note in its footer. The lists of the language columns share one above the
+ * page: the server counts against all columns, so every column gets the same number.
+ */
+function otherLanguagesNote(container) {
+    const selector = '[data-a11y-image-findings-other-languages]';
+    return (container.querySelector(selector) ??
+        (languageOf(container) !== null
+            ? document.querySelector(`${selector}[data-page-uid="${Number(container.dataset['pageUid'])}"]`)
+            : null));
+}
 function showOtherLanguages(container, model) {
-    const note = container.querySelector('[data-a11y-image-findings-other-languages]');
+    const note = otherLanguagesNote(container);
     if (note !== null) {
         note.textContent = otherLanguagesText(model);
         note.hidden = model.otherLanguages <= 0;
@@ -284,7 +312,8 @@ function showOtherLanguages(container, model) {
 const lll = (key) => Typo3Backend.getLabel(key);
 /** Same value as `ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER` in PHP. */
 const PROVIDER = 'image-check';
-let rechecking = false;
+// Per list: the columns of the language comparison view are checked again independently.
+const rechecking = new WeakSet();
 function recheckButton(container) {
     return container.querySelector('[data-a11y-image-findings-recheck]');
 }
@@ -314,11 +343,17 @@ function announce(container, text) {
 /**
  * One notice per content element, appended to the frame the page module draws around every element, whatever
  * its preview renderer. What the editor opened or focused stays so after the lists are rebuilt.
+ *
+ * @param scope names the list the notices belong to, the language of its column in the language comparison view
  */
-function renderElementHints(model) {
+function renderElementHints(model, scope = '') {
     const expanded = new Set();
     let focused = null;
     document.querySelectorAll('[data-a11y-element-hint]').forEach((hint) => {
+        // Each list owns the notices it added; the ones of another language column stay.
+        if ((hint.dataset['a11yElementHintScope'] ?? '') !== scope) {
+            return;
+        }
         const uid = hint.dataset['a11yElementHint'] ?? '';
         if (hint.querySelector('[data-a11y-element-hint-toggle]')?.getAttribute('aria-expanded') === 'true') {
             expanded.add(uid);
@@ -333,12 +368,16 @@ function renderElementHints(model) {
             continue;
         }
         const frame = document.querySelector(`#element-tt_content-${group.contentElementUid} .t3-page-ce-element`);
-        if (frame === null) {
+        const uid = String(group.contentElementUid);
+        // An element in "all languages" has its findings in the list of every column, but one notice.
+        if (frame === null || frame.querySelector(`[data-a11y-element-hint="${uid}"]`) !== null) {
             continue;
         }
-        const uid = String(group.contentElementUid);
         frame.insertAdjacentHTML('beforeend', renderElementHint(group, expanded.has(uid)));
         const hint = frame.querySelector(`[data-a11y-element-hint="${uid}"]`);
+        if (hint !== null) {
+            hint.dataset['a11yElementHintScope'] = scope;
+        }
         const toggle = hint?.querySelector('[data-a11y-element-hint-toggle]') ?? null;
         const list = hint?.querySelector('ul') ?? null;
         toggle?.addEventListener('click', () => {
@@ -360,23 +399,23 @@ function onScanFinished(detail) {
     if (detail === undefined || detail === null || detail.result === undefined) {
         return;
     }
-    const container = findContainer(detail.pageUid);
+    const container = findContainer(detail.pageUid, detail.language);
     if (container === null) {
         return;
     }
     const model = buildImageFindingsModel(detail.result);
-    fill(container, renderImageFindings(model));
+    fill(container, renderImageFindings(model, groupHeadingLevel(container)));
     showOtherLanguages(container, model);
-    renderElementHints(model);
+    renderElementHints(model, container.dataset['language'] ?? '');
     setRecheckState(container, 'ready');
-    if (rechecking) {
+    if (rechecking.delete(container)) {
         // The summary has written its own status already; the result of the button is said in the region next to it.
-        rechecking = false;
         announce(container, model.providerFailed ? lll('recheck.failed') : lll('recheck.done').replace('%d', String(model.count)));
         return;
     }
     // The event comes after the summary has written its status, so this is announced as an addition to it.
-    const status = document.querySelector('[data-a11y-summary-status]');
+    const status = container.closest('[data-a11y-summary]')?.querySelector('[data-a11y-summary-status]') ??
+        document.querySelector('[data-a11y-summary-status]');
     if (status !== null) {
         status.querySelector('[data-a11y-image-findings-status]')?.remove();
         const announcement = document.createElement('span');
@@ -387,13 +426,12 @@ function onScanFinished(detail) {
     }
 }
 function onScanFailed(detail) {
-    const container = detail === undefined || detail === null ? null : findContainer(detail.pageUid);
+    const container = detail === undefined || detail === null ? null : findContainer(detail.pageUid, detail.language);
     if (container === null) {
         return;
     }
-    if (rechecking) {
+    if (rechecking.delete(container)) {
         // The list the editor sees is still the last good one, so it stays.
-        rechecking = false;
         container.setAttribute('aria-busy', 'false');
         setRecheckState(container, 'unavailable');
         announce(container, lll('recheck.failed'));
@@ -406,28 +444,31 @@ function onScanFailed(detail) {
     }
     setRecheckState(container, 'unavailable');
 }
+function languageDetail(container) {
+    const language = languageOf(container);
+    return language === null ? {} : { language };
+}
 /**
  * Fetches the image data of the page again. The summary does the work, it owns the scan result, and answers
  * with the same events as after the scan.
  */
 function onRecheck(container) {
     const button = recheckButton(container);
-    if (rechecking || button === null || button.getAttribute('aria-disabled') === 'true') {
+    if (rechecking.has(container) || button === null || button.getAttribute('aria-disabled') === 'true') {
         return;
     }
-    rechecking = true;
+    rechecking.add(container);
     container.setAttribute('aria-busy', 'true');
     setRecheckState(container, 'busy');
     announce(container, '');
     document.dispatchEvent(new CustomEvent('a11y-by-default:recheck-provider', {
-        detail: { pageUid: Number(container.dataset['pageUid']), identifier: PROVIDER },
+        detail: { pageUid: Number(container.dataset['pageUid']), ...languageDetail(container), identifier: PROVIDER },
     }));
 }
 function bindRecheck() {
-    const container = document.querySelector(CONTAINER);
-    if (container !== null) {
+    document.querySelectorAll(CONTAINER).forEach((container) => {
         recheckButton(container)?.addEventListener('click', () => onRecheck(container));
-    }
+    });
 }
 document.addEventListener('a11y-by-default:scan-finished', (event) => onScanFinished(event.detail));
 document.addEventListener('a11y-by-default:scan-failed', (event) => onScanFailed(event.detail));

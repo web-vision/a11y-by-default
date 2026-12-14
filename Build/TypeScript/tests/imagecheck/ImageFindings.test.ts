@@ -309,8 +309,10 @@ describe('check again', () => {
     expect(container().querySelector('[data-a11y-image-findings-live]')?.textContent).toBe(
       'Checked again. Image findings: 1',
     );
-    // Not announced a second time in the status of the summary.
-    expect(document.querySelector('[data-a11y-image-findings-status]')).toBeNull();
+    // Not announced a second time in the status of the summary: what is there is the announcement of the first
+    // scan, which the summary replaces together with its status.
+    expect(document.querySelectorAll('[data-a11y-image-findings-status]')).toHaveLength(1);
+    expect(document.querySelector('[data-a11y-image-findings-status]')?.textContent).toBe('Image findings: 0');
   });
 
   it('says so when the data could not be fetched', () => {

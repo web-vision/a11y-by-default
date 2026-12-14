@@ -44,6 +44,37 @@ final class PageModuleLanguages implements PageModuleLanguagesInterface
         return in_array(0, $selected, true) ? $selected : [0, ...$selected];
     }
 
+    public function comparisonColumns(ServerRequestInterface $request): ?array
+    {
+        $moduleData = $request->getAttribute('moduleData');
+        $pageContext = $request->getAttribute('pageContext');
+        if (
+            !$moduleData instanceof ModuleData
+            || $moduleData->getModuleIdentifier() !== self::PAGE_MODULE
+            || !$pageContext instanceof PageContext
+            || !$this->isComparisonView($moduleData, $pageContext)
+        ) {
+            return null;
+        }
+
+        // The default language always has the first column; a selected translation has one where the page is
+        // translated.
+        $columns = [0];
+        foreach ($pageContext->selectedLanguageIds as $selected) {
+            $selected = (int)$selected;
+            if ($selected > 0 && isset($pageContext->languageInformation->existingTranslations[$selected])) {
+                $columns[] = $selected;
+            }
+        }
+
+        return $columns;
+    }
+
+    public function comparisonColumnHeadingLevel(): int
+    {
+        return 1;
+    }
+
     /**
      * The same rule as the page module: the stored preference counts only where the page has translations and
      * TSconfig does not blind the view; the stored value itself is left as it is.

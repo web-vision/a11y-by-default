@@ -35,10 +35,17 @@ final class PageIssueListBuilder
      *        user may access, see {@see AccessibilityIssueMapper::otherLanguagesIssue()}. A language with
      *        `fallbackType: fallback` also shows the default language content elements without a visible
      *        translation in it; their findings are listed for it, marked as to be fixed in the default language.
+     * @param list<int>|null $shownLanguages the languages the view shows in all its lists, where this list is one
+     *        of several; findings in them do not count as "in other languages". Null for the languages of this list.
      * @return list<array<string, mixed>>|null null when the user may not see the report of the page
      */
-    public function build(int $pageId, BackendUserAuthentication $backendUser, ?int $contentElementUid, ?array $languages): ?array
-    {
+    public function build(
+        int $pageId,
+        BackendUserAuthentication $backendUser,
+        ?int $contentElementUid,
+        ?array $languages,
+        ?array $shownLanguages = null,
+    ): ?array {
         $outcome = $this->reportBuilder->build($pageId, $backendUser, $contentElementUid);
         if ($outcome->report === null) {
             return null;
@@ -65,7 +72,15 @@ final class PageIssueListBuilder
         );
 
         // Only the number leaves the server for the languages the list does not show, never their alt texts.
-        $others = $this->issueMapper->countIssues($accessible) - $this->issueMapper->countIssues($shown);
+        $inView = $languages === null || $shownLanguages === null
+            ? $shown
+            : $accessible->withReferencesFilteredBy(
+                static fn(CollectedReference $reference): bool => $reference->languageUid === -1
+                    || in_array($reference->languageUid, $languages, true)
+                    || in_array($reference->languageUid, $shownLanguages, true)
+                    || $isFromDefaultLanguage($reference),
+            );
+        $others = $this->issueMapper->countIssues($accessible) - $this->issueMapper->countIssues($inView);
         if ($languages !== null && $others > 0) {
             $issues[] = $this->issueMapper->otherLanguagesIssue($others, $languageService);
         }
