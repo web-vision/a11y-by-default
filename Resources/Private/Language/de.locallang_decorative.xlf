@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z" product-name="a11y_by_default">
+        <body>
+            <trans-unit id="sys_file_reference.tx_a11ybydefault_decorative">
+                <source>Decorative image</source>
+                <target>Dekoratives Bild</target>
+            </trans-unit>
+            <trans-unit id="sys_file_reference.tx_a11ybydefault_decorative.description">
+                <source>The image only decorates and carries no information. Screen readers skip it, so no alternative text is needed.</source>
+                <target>Das Bild dient nur der Gestaltung und enthält keine Information. Screenreader überspringen es, deshalb ist kein alternativer Text nötig.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
