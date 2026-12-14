@@ -351,16 +351,27 @@ class IssueCardRenderer {
     }
 }
 
-// The same color family as the severity filter buttons (btn-danger/warning/
-// info/secondary), applied here via TYPO3's panel-* variants so the group
-// header background/text/caret pick up the matching theme-aware colors.
+const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
+/**
+ * Bootstrap contextual color per impact; the badge class and the panel
+ * variant of an impact are both derived from it.
+ */
 const SEVERITY_COLORS = {
     critical: 'danger',
     serious: 'warning',
     moderate: 'info',
     minor: 'secondary',
 };
-const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
+function isSeverity(impact) {
+    return SEVERITY_LEVELS.includes(impact);
+}
+function severityColor(impact) {
+    return isSeverity(impact) ? SEVERITY_COLORS[impact] : 'secondary';
+}
+function severityPanelClass(impact) {
+    return `panel-${severityColor(impact)}`;
+}
+
 class IssueSectionRenderer {
     constructor(cardRenderer) {
         this.cardRenderer = cardRenderer;
@@ -407,7 +418,7 @@ class IssueSectionRenderer {
     </div>`;
     }
     severityPanelClass(impact) {
-        return `panel-${SEVERITY_COLORS[impact] ?? 'secondary'}`;
+        return severityPanelClass(impact);
     }
 }
 

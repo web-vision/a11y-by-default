@@ -499,6 +499,27 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     };
 }
 
+const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
+/**
+ * Bootstrap contextual color per impact; the badge class and the panel
+ * variant of an impact are both derived from it.
+ */
+const SEVERITY_COLORS = {
+    critical: 'danger',
+    serious: 'warning',
+    moderate: 'info',
+    minor: 'secondary',
+};
+function isSeverity(impact) {
+    return SEVERITY_LEVELS.includes(impact);
+}
+function severityColor(impact) {
+    return isSeverity(impact) ? SEVERITY_COLORS[impact] : 'secondary';
+}
+function severityBadgeClass(impact) {
+    return `text-bg-${severityColor(impact)}`;
+}
+
 class ViolationClassifier {
     constructor(rules) {
         this.rules = rules;
@@ -604,7 +625,7 @@ function bindDetailsToggle(container) {
             ?.setAttribute('identifier', open ? 'actions-chevron-up' : 'actions-chevron-down');
     });
 }
-const IMPACTS = ['critical', 'serious', 'moderate', 'minor'];
+const IMPACTS = SEVERITY_LEVELS;
 function isCount(value) {
     return Number.isInteger(value) && value >= 0;
 }
@@ -689,15 +710,9 @@ function renderSummary(container, result, moduleUrl, reported = null) {
         </div>`);
         return;
     }
-    const badgeMap = {
-        critical: 'text-bg-danger',
-        serious: 'text-bg-warning',
-        moderate: 'text-bg-info',
-        minor: 'text-bg-secondary',
-    };
     const violationBadges = Object.entries(counts)
         .filter(([, count]) => count > 0)
-        .map(([impact, count]) => `<span class="badge ${badgeMap[impact]}">${count}&times; ${escapeHtml(lll(`module.filters.severity.${impact}`))}</span>`)
+        .map(([impact, count]) => `<span class="badge ${severityBadgeClass(impact)}">${count}&times; ${escapeHtml(lll(`module.filters.severity.${impact}`))}</span>`)
         .join(' ');
     const incompleteBadge = totalIncomplete > 0
         ? ` <span class="badge text-bg-secondary">${totalIncomplete}&times; ${escapeHtml(lll('module.results.incomplete'))}</span>`
