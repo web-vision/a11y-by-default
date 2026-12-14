@@ -7,10 +7,10 @@
 
 - **Product name:** A11y by default - Accessibility Checker
 - **Type:** TYPO3 Extension
-- **Extension key / package:** a11y_by_default (fgtclb/a11y-by-default)
+- **Extension key / package:** a11y_by_default (web-vision/a11y-by-default)
 - **Version:** 1.1.0 (initial issuance of this declaration)
 - **Valid for:** version 1.1.0 and subsequent releases, until superseded by a new declaration issued for a later substantial modification (Art. 3(30) CRA)
-- **Distribution channels:** TYPO3 Extension Repository (TER) — https://extensions.typo3.org/extension/a11y_by_default; Packagist — https://packagist.org/packages/fgtclb/a11y-by-default
+- **Distribution channels:** TYPO3 Extension Repository (TER) — https://extensions.typo3.org/extension/a11y_by_default; Packagist — https://packagist.org/packages/web-vision/a11y-by-default
 
 ## 2. Manufacturer
 

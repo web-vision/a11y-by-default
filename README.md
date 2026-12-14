@@ -3,17 +3,17 @@
 Accessibility checker backend module for TYPO3 using axe-core and HTML CodeSniffer.
 
 
-|                  | URL                                                             |
-|------------------|-----------------------------------------------------------------|
-| **Repository:**  | https://github.com/web-vision/a11y-by-default                   |
+|                  | URL                                                         |
+|------------------|-------------------------------------------------------------|
+| **Repository:**  | https://github.com/web-vision/a11y-by-default               |
 | **Read online:** | https://docs.typo3.org/p/fgtclb/a11y-by-default/main/en-us/ |
-| **TER:**         | https://extensions.typo3.org/extension/a11y_by_default/         |
+| **TER:**         | https://extensions.typo3.org/extension/a11y_by_default/     |
 
 ## Compatibility
 
 | Branch | Version | TYPO3     | PHP                                          |
 |--------|---------|-----------|----------------------------------------------|
-| main   | 1.x-dev | v13 + v14 | 8.2, 8.3, 8.4, 8.5                           |
+| main   | 2.x-dev | v13 + v14 | 8.2, 8.3, 8.4, 8.5                           |
 
 ## What it does
 
@@ -155,9 +155,10 @@ Developed by Markus Hofmann (web-vision GmbH).
 
 ## Supported Versions
 
-| Version | Supported          | End of Support |
-|---------|--------------------|----------------|
-| 1.x     | :white_check_mark: | 2029-06-30     |
+| Version | Supported          | End of Support            |
+|---------|--------------------|---------------------------|
+| 2.x     | :white_check_mark: | 2029-06-30                |
+| 1.x     | :x:                | with the release of 2.0.0 |
 
 ## Security
 

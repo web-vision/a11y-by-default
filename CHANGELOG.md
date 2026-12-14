@@ -12,7 +12,9 @@ This is a clean break, no class aliases are provided. See the upgrade section of
   test namespace. Listeners for `ModifyScanSettingsEvent` and `ModifyInjectVariablesViewHelperEvent` have to import
   the new namespace.
 - The Composer package `web-vision/a11y-by-default` is now `fgtclb/a11y-by-default`. The old package is abandoned
-  and receives no further releases.
+  and receives no further releases or security fixes; version 1.x is not supported any longer. The new package
+  declares a Composer conflict with the old one, so extensions requiring `web-vision/a11y-by-default` have to
+  require `fgtclb/a11y-by-default:^2` instead.
 - The JavaScript import prefix `@web-vision/a11y-by-default/` is now `@fgtclb/a11y-by-default/`.
 - The Fluid ViewHelper namespace `http://typo3.org/ns/WebVision/A11yByDefault/ViewHelpers` is now
   `http://typo3.org/ns/FGTCLB/A11yByDefault/ViewHelpers`. Overridden summary templates have to use it.
