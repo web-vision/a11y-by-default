@@ -36,6 +36,13 @@ added by ``fluid_styled_content``. It is derived from the actual database
 content, so classification keeps working with custom or third-party content
 rendering.
 
+A link without matching text is correlated through its ``href``. Both the
+rendered ``href`` and the one stored in the content element are resolved to
+absolute URLs and compared as a whole, including query and fragment; only a
+trailing slash of the path is ignored. Links stored as ``t3://`` references
+or legacy page ids are not compared by ``href``, because their rendered URL is
+only known to the frontend.
+
 The image text checks (``a11y-img-alt-*``, ``a11y-redundant-img-title``) are
 part of the extension itself rather than of a scanning engine. They run on
 the rendered preview after the selected engine has finished and check
