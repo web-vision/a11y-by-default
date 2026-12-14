@@ -252,3 +252,4 @@ before a page can officially be certified as accessible. See
    :hidden:
 
    DecorativeImages
+   AiAltText

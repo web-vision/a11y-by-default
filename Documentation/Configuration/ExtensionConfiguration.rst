@@ -46,7 +46,9 @@ is visible in the backend.
 Vision provider
 ===============
 
-These settings only matter when ``features.aiAltText`` is on.
+These settings only matter when ``features.aiAltText`` is on. The setup, the
+data protection notes and the command are described in
+:ref:`configuration-ai-alt-text`.
 
 ..  confval:: provider
     :name: confval-provider

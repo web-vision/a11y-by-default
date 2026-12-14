@@ -81,3 +81,4 @@ detail on how the two engines differ.
    :hidden:
 
    ExtensionConfiguration
+   AiAltText
