@@ -11,10 +11,10 @@ This section describes the available configuration options for the Accessibility
 Extension Configuration
 =======================
 
-There are no global settings in the **Extension Configuration**
-(**Admin Tools > Settings > Extension Configuration**). The extension works
-out of the box once it is activated and the module has been made accessible to
-the relevant backend users (see :ref:`installation-next-steps`).
+The extension works out of the box once it is activated and the module has
+been made accessible to the relevant backend users (see
+:ref:`installation-next-steps`). The optional features are switched on in the
+**Extension Configuration**; see :ref:`extension-configuration-settings`.
 
 .. _user-group-settings:
 
@@ -76,3 +76,8 @@ of the Accessibility module, next to the **Run Accessibility Scan** button:
 The choice only applies to the current scan; the dropdown resets to axe-core
 the next time the module is opened. See :ref:`users-manual-engines` for more
 detail on how the two engines differ.
+
+.. toctree::
+   :hidden:
+
+   ExtensionConfiguration
