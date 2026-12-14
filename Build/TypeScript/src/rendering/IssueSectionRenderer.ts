@@ -1,19 +1,8 @@
 import { Html } from './Html';
 import { IssueCardRenderer } from './IssueCardRenderer';
 import { Typo3Backend } from '../backend/Typo3Backend';
+import { SEVERITY_LEVELS, severityPanelClass } from '../Severity';
 import type { AccessibilityIssue } from '../types';
-
-// The same color family as the severity filter buttons (btn-danger/warning/
-// info/secondary), applied here via TYPO3's panel-* variants so the group
-// header background/text/caret pick up the matching theme-aware colors.
-const SEVERITY_COLORS: Record<string, string> = {
-  critical: 'danger',
-  serious: 'warning',
-  moderate: 'info',
-  minor: 'secondary',
-};
-
-const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'] as const;
 
 export class IssueSectionRenderer {
   constructor(private readonly cardRenderer: IssueCardRenderer) {}
@@ -79,6 +68,6 @@ export class IssueSectionRenderer {
   }
 
   private severityPanelClass(impact: string): string {
-    return `panel-${SEVERITY_COLORS[impact] ?? 'secondary'}`;
+    return severityPanelClass(impact);
   }
 }

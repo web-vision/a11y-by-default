@@ -4,6 +4,7 @@ import { buildContentFactsIndex } from './ContentFacts';
 import { AxeEngine } from './engines/AxeEngine';
 import { IssueProviderClient } from './scan/IssueProviderClient';
 import { mergeScanSources } from './scan/mergeScanSources';
+import { SEVERITY_LEVELS, severityBadgeClass } from './Severity';
 import { ViolationClassifier } from './ViolationClassifier';
 import type { AccessibilityIssue, ClassificationRule, ContentFacts, ScanResult } from './types';
 
@@ -126,7 +127,7 @@ export interface ReportedCounts {
   needsReview: number;
 }
 
-const IMPACTS = ['critical', 'serious', 'moderate', 'minor'];
+const IMPACTS: readonly string[] = SEVERITY_LEVELS;
 
 function isCount(value: unknown): value is number {
   return Number.isInteger(value) && (value as number) >= 0;
@@ -238,18 +239,11 @@ export function renderSummary(
     return;
   }
 
-  const badgeMap: Record<string, string> = {
-    critical: 'text-bg-danger',
-    serious: 'text-bg-warning',
-    moderate: 'text-bg-info',
-    minor: 'text-bg-secondary',
-  };
-
   const violationBadges = Object.entries(counts)
     .filter(([, count]) => count > 0)
     .map(
       ([impact, count]) =>
-        `<span class="badge ${badgeMap[impact]}">${count}&times; ${escapeHtml(lll(`module.filters.severity.${impact}`))}</span>`,
+        `<span class="badge ${severityBadgeClass(impact)}">${count}&times; ${escapeHtml(lll(`module.filters.severity.${impact}`))}</span>`,
     )
     .join(' ');
 
