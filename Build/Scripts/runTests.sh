@@ -243,7 +243,7 @@ Options:
             - lintPhp: PHP linting
             - npmInstall: "npm ci", use after initial clone
             - phpstan: phpstan analyze
-            - renderDocs: render documentation using the PHP-based renderer
+            - renderDocumentation: render documentation using the PHP-based renderer
             - unit: PHP unit tests (default)
             - update: same as -u, pull/prune ghcr.io/typo3/core-testing-* images
             - composer: "composer" command dispatcher, to execute various composer commands
@@ -678,9 +678,9 @@ case ${TEST_SUITE} in
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name phpstan-${SUFFIX} -e COMPOSER_CACHE_DIR=.Build/.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} "${COMMAND[@]}"
         SUITE_EXIT_CODE=$?
         ;;
-    renderDocs)
-        COMMAND=(--config=Documentation --no-progress)
-        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name renderDocs-${SUFFIX} ${IMAGE_RSTRENDERING} "${COMMAND[@]}"
+    renderDocumentation)
+        COMMAND=(--config=Documentation --no-progress --fail-on-log)
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name renderDocumentation-${SUFFIX} ${IMAGE_RSTRENDERING} "${COMMAND[@]}"
         SUITE_EXIT_CODE=$?
         ;;
     unit)
