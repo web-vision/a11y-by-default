@@ -43,8 +43,9 @@ final class ModuleCest
     }
 
     /**
-     * axe-core on the surface of the extension, without an allow-list (plan 4.7). The
-     * docheader above it belongs to the core and is not part of the check.
+     * axe-core on the whole module page, without an allow-list (plan 4.7). Only the
+     * docheader belongs to the core and is excluded; the whole body stays in scope so that the landmark rules
+     * (region) can fail.
      */
     #[Group('axe')]
     public function moduleHasNoAccessibilityViolations(BackendTester $I): void
@@ -53,7 +54,7 @@ final class ModuleCest
         $I->openModule('web_a11y_by_default', self::PAGE_WITH_CONTENT, '#a11y-app');
         $this->waitForFinishedScan($I, 1);
 
-        $I->runAxe('#a11y-main');
+        $I->runAxe('body', exclude: ['.module-docheader']);
     }
 
     /**
