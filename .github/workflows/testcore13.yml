@@ -47,6 +47,9 @@ jobs:
       - name: "Validate XLIFF files"
         run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s checkIntegrityXliff"
 
+      - name: "Validate documentation structure"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s checkRst"
+
       - name: "Run PHPStan"
         run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s phpstan"
 
@@ -94,3 +97,51 @@ jobs:
 
       - name: "Functional PostgresSQL 10"
         run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s functional -d postgres"
+
+  functional-without-gd:
+    name: functional tests without GD with core v13
+    runs-on: ubuntu-22.04
+    needs: code-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '8.2' ]
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      - name: "Prepare dependencies for TYPO3 v13"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s composerUpdate"
+
+      - name: "Functional tests in PHP without the extension GD"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s functionalNoGd"
+
+  acceptance:
+    name: acceptance tests with core v13
+    runs-on: ubuntu-22.04
+    needs: code-quality
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '8.2', '8.5' ]
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v4
+
+      - name: "Prepare dependencies for TYPO3 v13"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s composerUpdate"
+
+      - name: "Acceptance SQLite"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s acceptance -d sqlite"
+
+      - name: "Acceptance MariaDB 10.5"
+        run: "Build/Scripts/runTests.sh -b docker -t 13 -p ${{ matrix.php-version }} -s acceptance -d mariadb -i 10.5"
+
+      - name: "Upload screenshots and HTML of failed acceptance tests"
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: acceptance-output-core13-php${{ matrix.php-version }}
+          path: .Build/acceptance-output/
+          if-no-files-found: ignore
+          retention-days: 5
