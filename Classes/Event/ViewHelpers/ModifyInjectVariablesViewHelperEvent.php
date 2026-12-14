@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Event\ViewHelpers;
+namespace FGTCLB\A11yByDefault\Event\ViewHelpers;
 
+use FGTCLB\A11yByDefault\ViewHelpers\InjectVariablesViewHelper;
 use TYPO3Fluid\Fluid\Core\Variables\VariableProviderInterface;
-use WebVision\A11yByDefault\ViewHelpers\InjectVariablesViewHelper;
 
 /**
  * Dispatched by {@see InjectVariablesViewHelper} for every place it marks in a

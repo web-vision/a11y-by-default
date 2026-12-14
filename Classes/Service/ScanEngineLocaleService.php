@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Service;
+namespace FGTCLB\A11yByDefault\Service;
 
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Localization\LanguageService;

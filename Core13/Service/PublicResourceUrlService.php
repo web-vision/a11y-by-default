@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Core13\Service;
+namespace FGTCLB\A11yByDefault\Core13\Service;
 
+use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use TYPO3\CMS\Core\Utility\PathUtility;
-use WebVision\A11yByDefault\Service\PublicResourceUrlServiceInterface;
 
 #[AsAlias(PublicResourceUrlServiceInterface::class)]
 final class PublicResourceUrlService implements PublicResourceUrlServiceInterface

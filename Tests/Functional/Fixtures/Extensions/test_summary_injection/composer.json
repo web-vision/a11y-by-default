@@ -1,5 +1,5 @@
 {
-    "name": "web-vision/test-summary-injection",
+    "name": "fgtclb/test-summary-injection",
     "type": "typo3-cms-extension",
     "description": "Test fixture that adds a partial to the page summary",
     "require": {

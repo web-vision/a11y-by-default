@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Unit\Event;
+namespace FGTCLB\A11yByDefault\Tests\Unit\Event;
 
+use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
+use FGTCLB\A11yByDefault\Exception\InvalidScanSettingException;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
-use WebVision\A11yByDefault\Event\ModifyScanSettingsEvent;
-use WebVision\A11yByDefault\Exception\InvalidScanSettingException;
 
 final class ModifyScanSettingsEventTest extends UnitTestCase
 {

@@ -1,9 +1,9 @@
 {
-    "name": "web-vision/a11y-by-default",
+    "name": "fgtclb/a11y-by-default",
     "description": "Accessibility checker backend module for TYPO3 using axe-core and HTML CodeSniffer",
     "homepage": "https://github.com/web-vision/a11y-by-default",
     "support": {
-        "docs": "https://docs.typo3.org/p/web-vision/a11y-by-default/main/en-us/"
+        "docs": "https://docs.typo3.org/p/fgtclb/a11y-by-default/main/en-us/"
     },
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
@@ -30,14 +30,14 @@
     },
     "autoload": {
         "psr-4": {
-            "WebVision\\A11yByDefault\\": "Classes/",
-            "WebVision\\A11yByDefault\\Core13\\": "Core13/",
-            "WebVision\\A11yByDefault\\Core14\\": "Core14/"
+            "FGTCLB\\A11yByDefault\\": "Classes/",
+            "FGTCLB\\A11yByDefault\\Core13\\": "Core13/",
+            "FGTCLB\\A11yByDefault\\Core14\\": "Core14/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "WebVision\\A11yByDefault\\Tests\\": "Tests/"
+            "FGTCLB\\A11yByDefault\\Tests\\": "Tests/"
         }
     },
     "config": {

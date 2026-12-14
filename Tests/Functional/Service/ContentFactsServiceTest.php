@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\Service;
+namespace FGTCLB\A11yByDefault\Tests\Functional\Service;
 
+use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
-use WebVision\A11yByDefault\Service\ContentFactsService;
 
 final class ContentFactsServiceTest extends FunctionalTestCase
 {

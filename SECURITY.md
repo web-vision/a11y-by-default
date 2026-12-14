@@ -1,6 +1,6 @@
 # Security Policy
 
-This product ("web-vision/a11y-by-default") is developed and maintained by web-vision GmbH.
+This product ("fgtclb/a11y-by-default") is developed and maintained by web-vision GmbH.
 As a manufacturer of a product with digital elements under the EU Cyber
 Resilience Act (Regulation (EU) 2024/2847), we are committed to identifying,
 assessing, and remediating security vulnerabilities in this product in a
@@ -54,10 +54,10 @@ researchers who:
 ## Scope
 
 In scope: the source code, released versions, and the official distribution
-channels of "web-vision/a11y-by-default":
+channels of "fgtclb/a11y-by-default":
 
 - TYPO3 Extension Repository (TER) — https://extensions.typo3.org/extension/a11y_by_default
-- Packagist — https://packagist.org/packages/web-vision/a11y-by-default
+- Packagist — https://packagist.org/packages/fgtclb/a11y-by-default
 
 Out of scope: third-party dependencies (please report those upstream, but
 feel free to let us know so we can track and update them), and

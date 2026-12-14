@@ -1,5 +1,5 @@
 {
-    "name": "web-vision/test-scan-extension",
+    "name": "fgtclb/test-scan-extension",
     "type": "typo3-cms-extension",
     "description": "Test fixture that feeds the scan extension points",
     "require": {

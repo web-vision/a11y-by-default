@@ -14,7 +14,7 @@ A11y by default
     a11y_by_default
 
 :Package name:
-    web-vision/a11y-by-default
+    fgtclb/a11y-by-default
 
 :Version:
     |release|
@@ -47,5 +47,6 @@ a GNU/GPL CMS/Framework available from `www.typo3.org <https://www.typo3.org/>`_
    Configuration/Index
    UsersManual/Index
    Faq/Index
+   Upgrade/Index
    DeveloperCorner/Index
    Sponsoring/Index

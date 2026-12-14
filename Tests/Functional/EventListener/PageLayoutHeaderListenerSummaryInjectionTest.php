@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\EventListener;
+namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
+use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
@@ -16,11 +17,10 @@ use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
-use WebVision\A11yByDefault\EventListener\PageLayoutHeaderListener;
 
 /**
  * The fixture extension adds a partial to the "pageLayoutSummary" place and
- * makes it resolvable through page TSconfig templates.web-vision/a11y-by-default,
+ * makes it resolvable through page TSconfig templates.fgtclb/a11y-by-default,
  * the way an extension integrates its own list into the summary.
  */
 final class PageLayoutHeaderListenerSummaryInjectionTest extends FunctionalTestCase
@@ -41,7 +41,7 @@ final class PageLayoutHeaderListenerSummaryInjectionTest extends FunctionalTestC
             'web_a11y_by_default',
             new Route('/module/web/a11y-by-default', [
                 '_identifier' => 'web_a11y_by_default',
-                'packageName' => 'web-vision/a11y-by-default',
+                'packageName' => 'fgtclb/a11y-by-default',
             ])
         );
     }

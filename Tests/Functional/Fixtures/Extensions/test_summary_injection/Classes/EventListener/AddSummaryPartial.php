@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\Fixtures\Extensions\test_summary_injection\Classes\EventListener;
+namespace FGTCLB\A11yByDefault\Tests\Functional\Fixtures\Extensions\test_summary_injection\Classes\EventListener;
 
+use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
-use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
 
 #[AsEventListener(identifier: 'test-summary-injection/add-summary-partial')]
 final class AddSummaryPartial

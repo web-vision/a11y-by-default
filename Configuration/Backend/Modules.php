@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use WebVision\A11yByDefault\Controller\A11yController;
+use FGTCLB\A11yByDefault\Controller\A11yController;
 
 return [
     'web_a11y_by_default' => [

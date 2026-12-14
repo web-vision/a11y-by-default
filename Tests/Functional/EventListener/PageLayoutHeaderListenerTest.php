@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\EventListener;
+namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
+use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
@@ -16,7 +17,6 @@ use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
-use WebVision\A11yByDefault\EventListener\PageLayoutHeaderListener;
 
 final class PageLayoutHeaderListenerTest extends FunctionalTestCase
 {
@@ -32,7 +32,7 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
             'web_a11y_by_default',
             new Route('/module/web/a11y-by-default', [
                 '_identifier' => 'web_a11y_by_default',
-                'packageName' => 'web-vision/a11y-by-default',
+                'packageName' => 'fgtclb/a11y-by-default',
             ])
         );
     }
@@ -44,7 +44,7 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     {
         $route = new Route('/module/web/a11y-by-default', [
             '_identifier' => 'web_a11y_by_default',
-            'packageName' => 'web-vision/a11y-by-default',
+            'packageName' => 'fgtclb/a11y-by-default',
         ]);
         $request = (new ServerRequest('https://example.com/'))
             ->withQueryParams($queryParams)

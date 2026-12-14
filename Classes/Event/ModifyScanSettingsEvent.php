@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Event;
+namespace FGTCLB\A11yByDefault\Event;
 
+use FGTCLB\A11yByDefault\Exception\InvalidScanSettingException;
 use Psr\Http\Message\ServerRequestInterface;
-use WebVision\A11yByDefault\Exception\InvalidScanSettingException;
 
 final class ModifyScanSettingsEvent
 {
