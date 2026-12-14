@@ -27,8 +27,10 @@ module (:ref:`extending-the-scan-summary`).
 The PSR-14 event
 ==================
 
-The event is dispatched once per request that prepares a scan: when the
-page module shows the summary and when the Accessibility module is opened.
+The event is dispatched once per scan that a request prepares: when the
+page module shows the summary and when the Accessibility module is opened. In
+the language comparison view of the page module every language column has a
+summary and a scan of its own, so the event is dispatched once per column.
 It has these methods:
 
 ``getPageUid(): int``
@@ -39,6 +41,17 @@ It has these methods:
 ``getRequest(): ServerRequestInterface``
     The current backend request, for example to read the backend user or the
     site.
+
+``getLanguage(): ?int``
+    The language of the column in the language comparison view of the page
+    module. A provider then delivers only the issues of this language and of
+    records in "all languages" (``-1``), for example by putting the language
+    into its URL. It is ``null`` everywhere else.
+
+``getLanguagesInView(): array``
+    The languages of all columns of the language comparison view that have a
+    summary, the one of :php:`getLanguage()` among them. Empty where
+    :php:`getLanguage()` is ``null``.
 
 ``addIssueProvider(string $identifier, string $url): void``
     Registers an issue provider (:ref:`extending-the-scan-providers`). The
@@ -331,6 +344,11 @@ a ``CustomEvent`` with these ``detail`` properties:
 ``pageUid``
     The scanned page.
 
+``language``
+    Only in the language comparison view of the page module, where every
+    language column is scanned on its own: the language of the column. The
+    property is missing everywhere else.
+
 ``result``
     The scan result with the arrays ``violations``, ``incomplete`` and
     ``passes``, the scanned ``url`` and ``failedProviders`` (the identifiers
@@ -356,7 +374,10 @@ Adding to the page summary
 ============================
 
 The summary above the page module is the Fluid template
-``EXT:a11y_by_default/Resources/Private/Templates/PageLayout/Summary.html``.
+``EXT:a11y_by_default/Resources/Private/Templates/PageLayout/Summary.html``,
+the summaries of the language comparison view are
+``PageLayout/ColumnSummaries.html``. Both render the partial
+``PageLayout/SummaryBlock.html`` per summary.
 It has a place named ``pageLayoutSummary`` where other extensions add
 partials, for example a list of their own findings. The summary then shows a
 button that expands these partials below its counts; it starts collapsed.
@@ -414,6 +435,29 @@ any variables the partials need:
    }
 
 The partial gets all variables of the summary, among them ``summary.pageUid``.
+
+In the language comparison view the page module has one summary per language
+column, and the place is rendered once in each. These variables keep a partial
+correct there:
+
+``summary.language``
+    The language of the column, an empty string in the summary above the
+    page. Put it into the markup next to the page, so the script of the list
+    knows which scan result belongs to it.
+
+``summary.detailsId``
+    The id of the details the partial is rendered into. It is unique per
+    summary and a good prefix for ids of the partial.
+
+``summary.headingLevel`` and ``summary.subHeadingLevel``
+    The level of the heading of a list and of the headings below it, ``2``
+    and ``3`` above the page. In a column they follow the heading TYPO3 puts
+    into the header of the column, which differs between TYPO3 13.4 and 14.3.
+
+A summary is moved into the header of its column in the browser, which is
+inside the form of the page module. A partial must therefore not contain a
+form of its own, and its buttons need ``type="button"``.
+
 The summary is rendered with the backend view factory, so the partial path is
 added through page TSconfig like any other backend template override:
 
@@ -450,6 +494,12 @@ numbers, and the summary shows those instead:
 
 ``pageUid``
     The page of the summary. Reports for other pages are ignored.
+
+``language``
+    The language of the summary the list is in (``summary.language``), in the
+    language comparison view of the page module. Leave it out for the summary
+    above the page. A report that names no language is ignored by the
+    summaries of the columns, which then keep their own count.
 
 ``source``
     A name for the list. The summary shows the sum of all lists; a list that

@@ -36,6 +36,17 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function getContentFactsCoversOneLanguageAndTheContentInAllLanguages(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/Backend/ComparisonColumns.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(2, 1);
+        ksort($facts);
+
+        $this->assertSame([11, 12], array_keys($facts));
+    }
+
+    #[Test]
     public function getContentFactsExtractsHeaderFieldAsHeading(): void
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');

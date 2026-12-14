@@ -43,4 +43,28 @@ final class ImageCheckScanSettingsListenerTest extends FunctionalTestCase
             $event->getReplacedRules(),
         );
     }
+
+    #[Test]
+    public function limitsTheProviderToTheLanguageOfTheScanAndNamesTheLanguagesOfTheView(): void
+    {
+        $event = new ModifyScanSettingsEvent(1, new ServerRequest('https://example.com/'), 1, [0, 1]);
+
+        $this->get(EventDispatcherInterface::class)->dispatch($event);
+
+        $url = urldecode($event->getIssueProviders()[ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER]);
+        $this->assertMatchesRegularExpression('#[?&]languages=1(&|$)#', $url);
+        $this->assertMatchesRegularExpression('#[?&]shown=0,1(&|$)#', $url);
+    }
+
+    #[Test]
+    public function limitsNothingWithoutALanguageOfTheScanOutsideTheBackendViews(): void
+    {
+        $event = new ModifyScanSettingsEvent(1, new ServerRequest('https://example.com/'));
+
+        $this->get(EventDispatcherInterface::class)->dispatch($event);
+
+        $url = $event->getIssueProviders()[ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER];
+        $this->assertStringNotContainsString('languages=', $url);
+        $this->assertStringNotContainsString('shown=', $url);
+    }
 }

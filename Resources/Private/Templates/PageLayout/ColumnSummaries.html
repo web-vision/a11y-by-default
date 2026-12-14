@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    The summaries of the language comparison view, one per language column.
+    page-layout-summary.js moves each into the header of its column. A summary whose
+    column it does not find stays here, above the page.
+</f:comment>
+<div data-a11y-column-summaries data-page-uid="{pageUid}">
+    <f:comment>
+        The number of findings in languages no column shows, filled by image-findings.js.
+        It belongs to the view as a whole, so it is not repeated in every column.
+    </f:comment>
+    <p class="small text-body-secondary" data-a11y-image-findings-other-languages data-page-uid="{pageUid}" hidden></p>
+    <f:for each="{summaries}" as="summary">
+        <f:render partial="PageLayout/SummaryBlock" arguments="{summary: summary}" />
+    </f:for>
+</div>
+</html>

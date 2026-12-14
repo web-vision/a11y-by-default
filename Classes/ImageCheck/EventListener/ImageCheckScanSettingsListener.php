@@ -21,7 +21,8 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
  *
  * In the page module and in the accessibility module the URL carries the languages the view shows, so the list,
  * its counts and the button "Check again" (which fetches this URL again) stay within them. Elsewhere the findings
- * of all languages are listed, each labelled with its language.
+ * of all languages are listed, each labelled with its language. A scan of one language column of the language
+ * comparison view gets the findings of that language, and the languages of all columns as `shown`.
  */
 #[AsEventListener(identifier: 'a11y-by-default/image-check-scan-settings')]
 final class ImageCheckScanSettingsListener
@@ -37,9 +38,16 @@ final class ImageCheckScanSettingsListener
     public function __invoke(ModifyScanSettingsEvent $event): void
     {
         $parameters = ['id' => $event->getPageUid()];
-        $languages = $this->viewLanguages->visible($event->getRequest());
-        if ($languages !== null) {
-            $parameters['languages'] = implode(',', $languages);
+        $language = $event->getLanguage();
+        if ($language !== null) {
+            $parameters['languages'] = (string)$language;
+            // What the other columns of the view list is no finding "in another language".
+            $parameters['shown'] = implode(',', $event->getLanguagesInView() ?: [$language]);
+        } else {
+            $languages = $this->viewLanguages->visible($event->getRequest());
+            if ($languages !== null) {
+                $parameters['languages'] = implode(',', $languages);
+            }
         }
 
         $event->addIssueProvider(

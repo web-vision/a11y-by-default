@@ -88,9 +88,11 @@ YAML, true);
     {
         yield 'default language' => [false, 0, 'languages=0', 'http://localhost/translated'];
         yield 'translation' => [false, 1, 'languages=1', 'http://localhost/de/translated'];
-        // Several languages are listed, but one page is scanned: the first of them.
-        yield 'comparison view' => [true, [0, 1], 'languages=0,1', 'http://localhost/translated'];
-        yield 'comparison view, translation selected alone' => [true, [1], 'languages=0,1', 'http://localhost/translated'];
+        // Every language column has a summary of its own; the first is the one of the default language. What the
+        // other columns show is told apart from "other languages" by the parameter "shown". The columns
+        // themselves are covered by PageLayoutHeaderListenerComparisonColumnsTest.
+        yield 'comparison view' => [true, [0, 1], 'languages=0&shown=0,1', 'http://localhost/translated'];
+        yield 'comparison view, translation selected alone' => [true, [1], 'languages=0&shown=0,1', 'http://localhost/translated'];
     }
 
     /**

@@ -28,14 +28,16 @@ final class BackendNavigation extends Module
     /**
      * Open the module for the page and switch into the module frame, so the
      * following steps and runAxe() act on the module content.
+     *
+     * @param string $parameters further request parameters as a query string, e.g. the view of the page module
      */
-    public function openModule(string $moduleIdentifier, int $pageId, string $waitForSelector = 'body'): void
+    public function openModule(string $moduleIdentifier, int $pageId, string $waitForSelector = 'body', string $parameters = ''): void
     {
         $webDriver = $this->getWebDriver();
         $webDriver->switchToIFrame();
         $webDriver->executeJS(
             'TYPO3.ModuleMenu.App.showModule(arguments[0], arguments[1]);',
-            [$moduleIdentifier, 'id=' . $pageId],
+            [$moduleIdentifier, 'id=' . $pageId . ($parameters !== '' ? '&' . $parameters : '')],
         );
         $webDriver->waitForElement('iframe[name="list_frame"]', 30);
         $webDriver->switchToIFrame('list_frame');

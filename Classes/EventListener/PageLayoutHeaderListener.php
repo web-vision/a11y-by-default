@@ -12,17 +12,22 @@ use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
 use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
+use FGTCLB\A11yByDefault\Service\ScanExtensions;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Page\PageRenderer;
+use TYPO3\CMS\Core\Site\Entity\SiteInterface;
 
 #[AsEventListener(identifier: 'a11y-by-default/page-layout-header')]
 final class PageLayoutHeaderListener
 {
     public const JAVASCRIPT_MODULE = '@fgtclb/a11y-by-default/page-layout-summary.js';
+
+    private const ELEMENT_ID = 'a11y-page-summary-app';
+    private const ABOVE_THE_PAGE = 'page';
 
     public function __construct(
         private readonly PageRenderer $pageRenderer,
@@ -53,11 +58,8 @@ final class PageLayoutHeaderListener
             return;
         }
 
-        // One rendered page is scanned, the one of the language the page module shows. Where it shows several (the
-        // language comparison view) that is the first of them the user may access, the default language when it is
-        // among them. Without such a language there is nothing the user may see.
-        $scanLanguage = $this->findScanLanguage($request, $backendUser);
-        if ($scanLanguage === null) {
+        $summaries = $this->buildSummaries($pageId, $request, $backendUser);
+        if ($summaries === []) {
             return;
         }
 
@@ -71,14 +73,76 @@ final class PageLayoutHeaderListener
         // paths for the "pageLayoutSummary" place via page TSconfig
         // templates.fgtclb/a11y-by-default.
         $view = $this->backendViewFactory->create($request, ['fgtclb/a11y-by-default']);
-        $view->assign('summary', $this->buildSummaryVariables($pageId, $scanLanguage, $request));
-        $event->addHeaderContent($view->render('PageLayout/Summary'));
+        if (isset($summaries[self::ABOVE_THE_PAGE])) {
+            $view->assign('summary', $summaries[self::ABOVE_THE_PAGE]);
+            $event->addHeaderContent($view->render('PageLayout/Summary'));
+            return;
+        }
+
+        $view->assignMultiple(['pageUid' => $pageId, 'summaries' => $summaries]);
+        $event->addHeaderContent($view->render('PageLayout/ColumnSummaries'));
+    }
+
+    /**
+     * One summary above the page, or one per language column of the language comparison view. A column of a
+     * language the backend user may not access gets none, so nothing of that language reaches the browser.
+     *
+     * @return array<int|string, array<string, string>> keyed by the language of the column, or by ABOVE_THE_PAGE
+     */
+    private function buildSummaries(int $pageId, ServerRequestInterface $request, BackendUserAuthentication $backendUser): array
+    {
+        $columns = $this->pageModuleLanguages->comparisonColumns($request);
+        if ($columns === null) {
+            // One rendered page is scanned, the one of the language the page module shows. Without a language the
+            // user may access there is nothing the user may see.
+            $scanLanguage = $this->findScanLanguage($request, $backendUser);
+            if ($scanLanguage === null) {
+                return [];
+            }
+            $scanExtensions = $this->scanExtensionCollector->collect($pageId, $request);
+
+            return [
+                self::ABOVE_THE_PAGE => [
+                    ...$this->buildSummaryVariables($pageId, $request, $scanLanguage, $scanExtensions),
+                    'elementId' => self::ELEMENT_ID,
+                    'detailsId' => 'a11y-summary-details-' . $pageId,
+                    'language' => '',
+                    'languageTitle' => '',
+                    'contentFacts' => json_encode($this->contentFactsService->getContentFacts($pageId, $scanLanguage), JSON_THROW_ON_ERROR),
+                    'headingLevel' => '2',
+                    'subHeadingLevel' => '3',
+                ],
+            ];
+        }
+
+        $site = $request->getAttribute('site');
+        $languages = array_values(array_filter(
+            $columns,
+            static fn(int $language): bool => $backendUser->checkLanguageAccess($language),
+        ));
+        $headingLevel = $this->pageModuleLanguages->comparisonColumnHeadingLevel() + 1;
+        $summaries = [];
+        foreach ($languages as $language) {
+            $scanExtensions = $this->scanExtensionCollector->collect($pageId, $request, $language, $languages);
+            $summaries[$language] = [
+                ...$this->buildSummaryVariables($pageId, $request, $language, $scanExtensions),
+                'elementId' => self::ELEMENT_ID . '-l' . $language,
+                'detailsId' => 'a11y-summary-details-' . $pageId . '-l' . $language,
+                'language' => (string)$language,
+                'languageTitle' => $site instanceof SiteInterface ? $this->languageTitle($site, $language) : (string)$language,
+                'contentFacts' => json_encode($this->contentFactsService->getContentFacts($pageId, $language), JSON_THROW_ON_ERROR),
+                'headingLevel' => (string)$headingLevel,
+                'subHeadingLevel' => (string)($headingLevel + 1),
+            ];
+        }
+
+        return $summaries;
     }
 
     /**
      * @return array<string, string>
      */
-    private function buildSummaryVariables(int $pageId, int $scanLanguage, ServerRequestInterface $request): array
+    private function buildSummaryVariables(int $pageId, ServerRequestInterface $request, int $scanLanguage, ScanExtensions $scanExtensions): array
     {
         // The module opens in the scanned language, so it lists the findings the summary counted.
         $moduleUrl = (string)$this->moduleLanguageSelector->moduleUri($pageId, $scanLanguage);
@@ -87,8 +151,6 @@ final class PageLayoutHeaderListener
             'EXT:a11y_by_default/Resources/Public/JavaScript/Vendor/axe.min.js',
             $request,
         );
-        $contentFacts = $this->contentFactsService->getContentFacts($pageId, $scanLanguage);
-        $scanExtensions = $this->scanExtensionCollector->collect($pageId, $request);
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
         return [
@@ -96,7 +158,6 @@ final class PageLayoutHeaderListener
             'previewUri' => $previewUri,
             'axeJsUrl' => $axeJsUrl,
             'moduleUrl' => $moduleUrl,
-            'contentFacts' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
             'classificationRules' => json_encode($scanExtensions->classificationRules, JSON_THROW_ON_ERROR),
             // An empty map must stay a JSON object, the scan reads it as a record.
             'issueProviders' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
@@ -114,5 +175,14 @@ final class PageLayoutHeaderListener
         }
 
         return null;
+    }
+
+    private function languageTitle(SiteInterface $site, int $language): string
+    {
+        try {
+            return $site->getLanguageById($language)->getTitle();
+        } catch (\InvalidArgumentException) {
+            return (string)$language;
+        }
     }
 }

@@ -28,9 +28,15 @@ final class ModifyScanSettingsEvent
     /** @var array<string, string> */
     private array $replacedRules = [];
 
+    /**
+     * @param int|null $language the one language the scan covers, where the caller scans one language of several
+     * @param list<int> $languagesInView the languages the view shows next to each other, the scanned one among them
+     */
     public function __construct(
         private readonly int $pageUid,
         private readonly ServerRequestInterface $request,
+        private readonly ?int $language = null,
+        private readonly array $languagesInView = [],
     ) {}
 
     public function getPageUid(): int
@@ -41,6 +47,28 @@ final class ModifyScanSettingsEvent
     public function getRequest(): ServerRequestInterface
     {
         return $this->request;
+    }
+
+    /**
+     * The language the scan is limited to: the language of the column in the language comparison view of the page
+     * module, where every column has a scan of its own. A provider then delivers the issues of this language and
+     * of records in "all languages" (-1) only.
+     *
+     * @return int|null null where the scan follows the language selection of the backend view as a whole
+     */
+    public function getLanguage(): ?int
+    {
+        return $this->language;
+    }
+
+    /**
+     * The languages of all scans the view shows next to each other; empty without {@see self::getLanguage()}.
+     *
+     * @return list<int>
+     */
+    public function getLanguagesInView(): array
+    {
+        return $this->languagesInView;
     }
 
     public function addIssueProvider(string $identifier, string $url): void

@@ -39,7 +39,8 @@ TYPO3 13.4 keeps the selection in the module data of the page module, TYPO3
 difference, with one implementation per core version.
 
 The module **Accessibility** has a language selection of its own, see
-:ref:`feature-57`.
+:ref:`feature-57`. The language comparison view has a summary per language
+column, see :ref:`feature-63`.
 
 Impact
 ======

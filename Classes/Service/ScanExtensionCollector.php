@@ -15,9 +15,13 @@ final class ScanExtensionCollector
         private readonly IssueClassificationService $issueClassificationService,
     ) {}
 
-    public function collect(int $pageUid, ServerRequestInterface $request): ScanExtensions
+    /**
+     * @param int|null $language the one language the scan covers, see {@see ModifyScanSettingsEvent::getLanguage()}
+     * @param list<int> $languagesInView the languages the view shows next to each other
+     */
+    public function collect(int $pageUid, ServerRequestInterface $request, ?int $language = null, array $languagesInView = []): ScanExtensions
     {
-        $event = new ModifyScanSettingsEvent($pageUid, $request);
+        $event = new ModifyScanSettingsEvent($pageUid, $request, $language, $languagesInView);
         $this->eventDispatcher->dispatch($event);
         $issueProviders = $event->getIssueProviders();
 

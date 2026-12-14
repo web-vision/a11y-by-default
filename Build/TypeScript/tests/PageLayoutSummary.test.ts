@@ -120,6 +120,9 @@ describe('readSettings', () => {
       hasDeveloperCornerAccess: false,
       issueProviders: {},
       replacedRules: {},
+      // The one summary above the page belongs to no language column.
+      language: null,
+      languageTitle: '',
     });
   });
 

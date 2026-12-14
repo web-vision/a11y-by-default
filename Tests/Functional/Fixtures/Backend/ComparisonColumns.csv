@@ -1,0 +1,22 @@
+"be_users",,,,,,
+,"uid","pid","username","password","admin","usergroup"
+,1,0,"admin","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",1,""
+,6,0,"editor-default-language-only","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"40"
+,7,0,"editor-german-only","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"41"
+"be_groups",,,,,,
+,"uid","pid","title","groupMods","allowed_languages","db_mountpoints"
+,40,0,"Default language only","web_layout,web_a11y_by_default","0","1"
+,41,0,"German only","web_layout,web_a11y_by_default","1","1"
+"pages",,,,,,,,,,,,,
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","sys_language_uid","l10n_parent"
+,1,0,"Root",1,"/",1,1,0,31,0,31,0,0
+,2,1,"Translated",1,"/translated",0,1,0,31,0,31,0,0
+,3,2,"Translated (de)",1,"/translated-de",0,1,0,31,0,31,1,2
+,4,2,"Translated (fr)",1,"/translated-fr",0,1,0,31,0,31,2,2
+,5,1,"Not translated",1,"/not-translated",0,1,0,31,0,31,0,0
+"tt_content",,,,,
+,"uid","pid","CType","header","sys_language_uid"
+,10,2,"text","English headline",0
+,11,2,"text","Deutsche Ueberschrift",1
+,12,2,"text","Shared headline",-1
+,13,2,"text","Titre francais",2
