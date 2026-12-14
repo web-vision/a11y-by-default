@@ -88,8 +88,9 @@ The command
 ===========
 
 The command writes alternative texts into the file metadata of all images that
-have none, through the DataHandler, so the changes appear in the history and
-respect workspaces.
+have none, through the DataHandler, so the changes appear in the history. It
+works on the live workspace only: versions of the file metadata in a workspace
+are not touched, and files that are marked as missing are skipped.
 
 .. code-block:: bash
 
