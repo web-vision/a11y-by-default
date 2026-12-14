@@ -52,4 +52,33 @@ export default [
     plugins,
   },
   // <<< a11y_by_default: AI alt text
+  // >>> a11y_by_default: text contrast
+  {
+    input: 'Build/TypeScript/src/textContrast/TextContrast.ts',
+    output: {
+      file: 'Resources/Public/JavaScript/text-contrast.js',
+      format: 'es',
+      sourcemap: true,
+    },
+    plugins,
+  },
+  {
+    input: 'Build/TypeScript/src/textContrast/TextContrastContextMenu.ts',
+    output: {
+      file: 'Resources/Public/JavaScript/text-contrast-context-menu.js',
+      format: 'es',
+      sourcemap: true,
+    },
+    plugins,
+  },
+  {
+    input: 'Build/TypeScript/src/textContrast/TextContrastFileList.ts',
+    output: {
+      file: 'Resources/Public/JavaScript/text-contrast-file-list.js',
+      format: 'es',
+      sourcemap: true,
+    },
+    plugins,
+  },
+  // <<< a11y_by_default: text contrast
 ];
