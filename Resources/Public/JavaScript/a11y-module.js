@@ -1133,17 +1133,29 @@ class A11yModule {
             StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.noPreview'));
             return;
         }
+        // The state of the scan as an attribute: the button is enabled before the first scan has started, so it does
+        // not tell a finished scan from one that has not begun. The run counts up, so a second scan can be told apart.
+        const app = document.getElementById('a11y-app');
+        let scanRun = 0;
+        const markScan = (state) => {
+            app?.setAttribute('data-scan-run', String(scanRun));
+            app?.setAttribute('data-scan-state', state);
+        };
         const executeScan = async () => {
             const engine = (engineSelect?.value ?? 'axe');
             scanButton.setAttribute('disabled', 'disabled');
+            scanRun++;
+            markScan('running');
             StatusView.showLoading(resultsContainer);
             try {
                 const result = await this.scanRunner.run(settings, engine);
                 const classifier = new ViolationClassifier(settings.classificationRules);
                 new ResultsRenderer(classifier, this.filterController).render(resultsContainer, result);
+                markScan('done');
                 document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
             }
             catch (error) {
+                markScan('failed');
                 StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.scanFailed'), error instanceof Error ? error.message : '');
             }
             finally {

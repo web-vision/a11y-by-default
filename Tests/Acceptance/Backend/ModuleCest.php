@@ -44,14 +44,15 @@ final class ModuleCest
         $I->useExistingSession('admin');
         $I->openModule('web_a11y_by_default', self::PAGE_WITH_CONTENT, '#a11y-app');
 
-        // The module scans on load, the button is disabled while the scan runs.
-        $I->waitForJS('return document.getElementById("a11y-scan-button").disabled === false;', 90);
-        $I->seeElement('#a11y-results *');
+        // The module scans on load.
+        $this->waitForFinishedScan($I, 1);
+        $I->dontSeeElement('#a11y-results typo3-backend-progress-bar');
+        $I->dontSeeElement('#a11y-results .callout-danger');
 
         // And it scans again on request.
         $I->click('#a11y-scan-button');
-        $I->waitForJS('return document.getElementById("a11y-scan-button").disabled === false;', 90);
-        $I->seeElement('#a11y-results *');
+        $this->waitForFinishedScan($I, 2);
+        $I->dontSeeElement('#a11y-results typo3-backend-progress-bar');
         $I->dontSeeElement('#a11y-results .callout-danger');
     }
 
@@ -65,8 +66,21 @@ final class ModuleCest
     {
         $I->useExistingSession('admin');
         $I->openModule('web_a11y_by_default', self::PAGE_WITH_CONTENT, '#a11y-app');
-        $I->waitForJS('return document.getElementById("a11y-scan-button").disabled === false;', 90);
+        $this->waitForFinishedScan($I, 1);
 
         $I->runAxe('body', self::KNOWN_VIOLATIONS);
+    }
+
+    /**
+     * The scan button is enabled before the module script has started the first scan, so it cannot tell whether a
+     * scan has finished. The module marks the state and the number of the run on its root element instead.
+     */
+    private function waitForFinishedScan(BackendTester $I, int $run): void
+    {
+        $I->waitForJS(
+            'const app = document.getElementById("a11y-app");'
+            . 'return app !== null && app.dataset.scanState === "done" && app.dataset.scanRun === "' . $run . '";',
+            90
+        );
     }
 }
