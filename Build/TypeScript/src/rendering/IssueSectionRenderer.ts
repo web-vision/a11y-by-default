@@ -49,7 +49,7 @@ export class IssueSectionRenderer {
     const items = issues.map((issue, index) => this.cardRenderer.render(issue, `${groupId}-issue-${index}`)).join('');
 
     return `<div class="panel ${this.severityPanelClass(level)} mb-2" data-severity-group="${level}">
-        <div class="panel-heading" role="tab">
+        <div class="panel-heading">
             <div class="panel-heading-row">
                 <button class="panel-button" type="button" data-bs-toggle="collapse"
                         data-bs-target="#${groupId}" aria-controls="${groupId}" aria-expanded="true">
@@ -59,7 +59,7 @@ export class IssueSectionRenderer {
                 </button>
             </div>
         </div>
-        <div id="${groupId}" class="panel-collapse collapse show" role="tabpanel">
+        <div id="${groupId}" class="panel-collapse collapse show">
             <div class="panel-body p-0">
                 ${items}
             </div>

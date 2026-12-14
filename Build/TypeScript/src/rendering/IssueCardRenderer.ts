@@ -23,7 +23,7 @@ export class IssueCardRenderer {
       .join('');
 
     return `<div class="panel panel-default mb-1" data-impact="${Html.escape(issue.impact)}" data-responsibility="${Html.escape(classification.responsibility)}">
-        <div class="panel-heading" role="tab">
+        <div class="panel-heading">
             <div class="panel-heading-row">
                 <button class="panel-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#${panelId}" aria-controls="${panelId}" aria-expanded="false">
@@ -32,7 +32,7 @@ export class IssueCardRenderer {
                 </button>
             </div>
         </div>
-        <div id="${panelId}" class="panel-collapse collapse" role="tabpanel">
+        <div id="${panelId}" class="panel-collapse collapse">
             <div class="panel-body">
                 <p class="card-text">${Html.escape(issue.description)}</p>
                 <p class="card-text text-body-secondary small">${Html.escape(classification.hint)}</p>

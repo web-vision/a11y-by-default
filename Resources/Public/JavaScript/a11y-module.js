@@ -359,7 +359,7 @@ class IssueCardRenderer {
             .map((node) => `<a11y-code-viewer class="mb-1">${Html.escape(node.html)}</a11y-code-viewer>`)
             .join('');
         return `<div class="panel panel-default mb-1" data-impact="${Html.escape(issue.impact)}" data-responsibility="${Html.escape(classification.responsibility)}">
-        <div class="panel-heading" role="tab">
+        <div class="panel-heading">
             <div class="panel-heading-row">
                 <button class="panel-button collapsed" type="button" data-bs-toggle="collapse"
                         data-bs-target="#${panelId}" aria-controls="${panelId}" aria-expanded="false">
@@ -368,7 +368,7 @@ class IssueCardRenderer {
                 </button>
             </div>
         </div>
-        <div id="${panelId}" class="panel-collapse collapse" role="tabpanel">
+        <div id="${panelId}" class="panel-collapse collapse">
             <div class="panel-body">
                 <p class="card-text">${Html.escape(issue.description)}</p>
                 <p class="card-text text-body-secondary small">${Html.escape(classification.hint)}</p>
@@ -434,7 +434,7 @@ class IssueSectionRenderer {
         }
         const items = issues.map((issue, index) => this.cardRenderer.render(issue, `${groupId}-issue-${index}`)).join('');
         return `<div class="panel ${this.severityPanelClass(level)} mb-2" data-severity-group="${level}">
-        <div class="panel-heading" role="tab">
+        <div class="panel-heading">
             <div class="panel-heading-row">
                 <button class="panel-button" type="button" data-bs-toggle="collapse"
                         data-bs-target="#${groupId}" aria-controls="${groupId}" aria-expanded="true">
@@ -444,7 +444,7 @@ class IssueSectionRenderer {
                 </button>
             </div>
         </div>
-        <div id="${groupId}" class="panel-collapse collapse show" role="tabpanel">
+        <div id="${groupId}" class="panel-collapse collapse show">
             <div class="panel-body p-0">
                 ${items}
             </div>
