@@ -31,6 +31,12 @@ The JavaScript is built from TypeScript, a build has to be added to the pipeline
 
 The data must not be saved to the database. Instead, on calling a page in the backend, the report is generated fresh.
 
+One narrow exception: the table `tx_a11ybydefault_text_contrast` (text contrast, `features.textContrast`). It holds no
+stored scan report but one measured value per file. The value is bound to the file by its hash and modification time and
+is invalid as soon as the file changes. A cache is no replacement, because it does not survive "flush all caches", which
+runs with nearly every deployment, and every result was paid for with a vision request. Rows of deleted files are
+removed. Nothing else is persisted.
+
 #### Fetch the data
 
 The scan runs client-side in the user's browser. The page to be scanned is rendered using the **TYPO3 View Module
