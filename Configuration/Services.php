@@ -2,6 +2,8 @@
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
+use FGTCLB\A11yByDefault\EventListener\SkipRequiredAlternativeForDecorativeReference;
+use FGTCLB\FileRequiredAttributes\Event\PostRequiredFieldCheckEvent;
 use TYPO3\CMS\Core\Information\Typo3Version;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
@@ -20,4 +22,14 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         sprintf('FGTCLB\\A11yByDefault\\Core%d\\', $majorVersion),
         sprintf(__DIR__ . '/../Core%d/', $majorVersion),
     );
+
+    // fgtclb/file-required-attributes is only suggested: a listener for an event class that does not exist
+    // would break the container build.
+    if (class_exists(PostRequiredFieldCheckEvent::class)) {
+        $services->set(SkipRequiredAlternativeForDecorativeReference::class)
+            ->tag('event.listener', [
+                'identifier' => 'a11y-by-default/skip-required-alternative-for-decorative-reference',
+                'event' => PostRequiredFieldCheckEvent::class,
+            ]);
+    }
 };
