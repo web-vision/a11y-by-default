@@ -47,14 +47,24 @@ Only image files are judged, and only the name without its extension.
     Impossible dates are not dates.
 
 ``hash``
-    Eight or more hexadecimal digits and dashes, such as a checksum.
+    Eight or more hexadecimal digits and dashes with at least one letter
+    and at least one digit, such as ``a3f9c81e0b7d``. Plain numbers, dates
+    (also impossible ones such as ``2024-13-45``) and words made of
+    hexadecimal letters only (``deadbeef``) are not a hash, so switching off
+    ``numeric`` or ``date`` does not make those files reappear as ``hash``.
 
 ``generic``
     A generic word such as ``bild``, ``image``, ``banner`` or ``thumbnail``,
     alone or followed by a running number as operating systems append it to a
-    duplicate: ``bild-1``, ``image_02``, ``foto (3)``. A finding for such a
-    name carries the number as ``counter`` in its details. A word inside a
-    descriptive name (``bild-vom-sommerfest``) is fine.
+    duplicate: ``bild-1``, ``image_02``, ``foto (3)``. The names are judged
+    as the file storage keeps them: TYPO3 turns ``Foto (3).jpg`` into
+    ``Foto__3_.jpg``, so separators behind the number are tolerated. A
+    word is also compared transliterated, the way the file storage does it
+    without ``UTF8filesystem``: the word ``übersicht`` matches
+    ``Uebersicht.jpg`` as well. A finding for such a name carries the number
+    as ``counter`` in its details. A word inside a descriptive name
+    (``bild-vom-sommerfest``) is fine. A camera name such as ``IMG_1234`` is
+    never reported as ``generic``, also not when ``camera`` is switched off.
 
 The first pattern that matches wins, in the order above.
 
@@ -72,11 +82,16 @@ event offers:
 
 ``getGenericExpressions()``, ``addGenericExpression()``, ``setGenericExpressions()``
     Regular expressions with delimiters. A name that they find, without its
-    extension, counts as ``generic``. Anchor them yourself.
+    extension, counts as ``generic``. Anchor them yourself. An expression
+    that is not a valid regular expression (missing delimiter, unbalanced
+    bracket) is rejected at once with an
+    :php:`FGTCLB\A11yByDefault\Exception\InvalidFileNameExpressionException`.
 
 ``getDisabledPatterns()``, ``disablePattern()``, ``enablePattern()``
     Switch one of the five patterns off or on again, with a
-    :php:`FileNameConventionPattern` case.
+    :php:`FileNameConventionPattern` case. A switched off pattern is not
+    reported at all; the files it matched are not reported under another
+    pattern.
 
 .. code-block:: php
 
