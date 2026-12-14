@@ -10,6 +10,7 @@ use FGTCLB\A11yByDefault\ImageCheck\Subject\FileSubject;
 use FGTCLB\A11yByDefault\ImageCheck\SubjectChecker;
 use FGTCLB\A11yByDefault\PageCheck\FindingPresentation;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
+use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\FileReference;
@@ -30,6 +31,8 @@ final class ReferenceHintsBuilder
         private readonly FindingLineFactory $lineFactory,
         private readonly PageLanguageResolver $languageResolver,
         private readonly ResourceFactory $resourceFactory,
+        private readonly TranslatedMetadataOverlay $metadataOverlay,
+        private readonly Context $context,
     ) {}
 
     /**
@@ -43,6 +46,11 @@ final class ReferenceHintsBuilder
             return null;
         }
 
+        $fileReference = $this->metadataOverlay->apply(
+            $fileReference,
+            $languageUid,
+            (int)$this->context->getPropertyFromAspect('workspace', 'id', 0),
+        );
         $subject = new FileReferenceSubject($fileReference, $this->languageResolver->isoCode($languageUid, $pageId));
         if ($subject->isDecorative()) {
             return null;

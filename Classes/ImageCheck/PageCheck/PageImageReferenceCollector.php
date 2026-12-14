@@ -29,13 +29,11 @@ use TYPO3\CMS\Core\Versioning\VersionState;
 #[Autoconfigure(public: true)]
 final class PageImageReferenceCollector
 {
-    /** Reference fields that fall back to sys_file_metadata when NULL and that the checks read. */
-    private const METADATA_FALLBACK_FIELDS = ['alternative', 'title'];
-
     public function __construct(
         private readonly ConnectionPool $connectionPool,
         private readonly FileRepository $fileRepository,
         private readonly Context $context,
+        private readonly TranslatedMetadataOverlay $metadataOverlay,
     ) {}
 
     /**
@@ -74,7 +72,7 @@ final class PageImageReferenceCollector
             $contentHidden = $this->isHidden('tt_content', $contentRow);
 
             foreach ($this->imageReferencesOf('tt_content', $contentRow, $workspaceId) as $fileReference) {
-                $fileReference = $this->withTranslatedMetadata($fileReference, $languageUid, $workspaceId);
+                $fileReference = $this->metadataOverlay->apply($fileReference, $languageUid, $workspaceId);
                 $references[] = new CollectedReference(
                     $fileReference,
                     $contentUid,
@@ -90,7 +88,7 @@ final class PageImageReferenceCollector
             foreach ($childrenByParent[$contentUid] ?? [] as ['table' => $childTable, 'row' => $childRow]) {
                 $childHidden = $contentHidden || $this->isHidden($childTable, $childRow);
                 foreach ($this->imageReferencesOf($childTable, $childRow, $workspaceId) as $fileReference) {
-                    $fileReference = $this->withTranslatedMetadata($fileReference, $languageUid, $workspaceId);
+                    $fileReference = $this->metadataOverlay->apply($fileReference, $languageUid, $workspaceId);
                     $references[] = new CollectedReference(
                         $fileReference,
                         $contentUid,
@@ -207,49 +205,6 @@ final class PageImageReferenceCollector
         }
 
         return $references;
-    }
-
-    /**
-     * In the backend FileReference::getProperty() falls back to the metadata of the
-     * default language only, while the frontend overlays the metadata to the page
-     * language (FileMetadataOverlayAspect). A translated reference with a NULL alt
-     * text or title would otherwise be judged against what it does not show.
-     * Without a metadata translation the frontend shows the default language too,
-     * so the reference is kept as it is.
-     */
-    private function withTranslatedMetadata(FileReference $fileReference, int $languageUid, int $workspaceId): FileReference
-    {
-        if ($languageUid <= 0) {
-            return $fileReference;
-        }
-        $referenceProperties = $fileReference->getReferenceProperties();
-        $nullFields = array_filter(
-            self::METADATA_FALLBACK_FIELDS,
-            static fn(string $field): bool => array_key_exists($field, $referenceProperties) && $referenceProperties[$field] === null
-        );
-        if ($nullFields === []) {
-            return $fileReference;
-        }
-
-        $fileUid = $fileReference->getOriginalFile()->getUid();
-        $translation = $this->fetchRows(
-            'sys_file_metadata',
-            $workspaceId,
-            static fn(QueryBuilder $queryBuilder): CompositeExpression => $queryBuilder->expr()->and(
-                $queryBuilder->expr()->eq('file', $queryBuilder->createNamedParameter($fileUid, Connection::PARAM_INT)),
-                $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter($languageUid, Connection::PARAM_INT)),
-            ),
-            [],
-        )[0] ?? null;
-        if ($translation === null) {
-            return $fileReference;
-        }
-
-        foreach ($nullFields as $field) {
-            $referenceProperties[$field] = $translation[$field] ?? null;
-        }
-
-        return new FileReference($referenceProperties);
     }
 
     /**
