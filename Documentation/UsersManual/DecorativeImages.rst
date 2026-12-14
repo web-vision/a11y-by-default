@@ -16,6 +16,9 @@ reloads when you switch the toggle.
 Good to know:
 
 *   The toggle is off for every image. No image is marked automatically.
+*   The toggle has no effect on an image that is a link or that opens enlarged
+    on click. The link needs a name, so the website outputs the alternative
+    text of the image. Describe the image or the target of the link there.
 *   Only mark an image that is truly decorative. An image that carries
     information needs an alternative text.
 
