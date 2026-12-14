@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Tests\Functional\Rendering;
 
 use Composer\InstalledVersions;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -14,7 +15,11 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 /**
  * Renders the image partial of the fluid_styled_content site set in a real frontend request. Only a rendered
  * page shows whether f:image keeps alt="" where f:media would drop it.
+ *
+ * Every test runs in a process of its own: Fluid loads a compiled template once per process, so the site with the
+ * set and the site without it would otherwise render with whichever partial the first test resolved.
  */
+#[RunTestsInSeparateProcesses]
 final class DecorativeImageRenderingTest extends FunctionalTestCase
 {
     protected array $coreExtensionsToLoad = [
@@ -59,6 +64,9 @@ final class DecorativeImageRenderingTest extends FunctionalTestCase
                 ],
             ],
         );
+        // setUpFrontendRootPage() writes a template that clears the TypoScript before it, which would drop
+        // the TypoScript of the site sets this test is about.
+        $this->getConnectionPool()->getConnectionForTable('sys_template')->update('sys_template', ['clear' => 0], ['pid' => 1]);
     }
 
     #[Test]

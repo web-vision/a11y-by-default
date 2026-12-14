@@ -4,13 +4,15 @@
         <f:comment>
             f:image instead of f:media: MediaViewHelper discards an explicit empty alt and falls back to the
             alternative text of the file metadata, which would announce the decorative image after all.
-            ImageViewHelper keeps alt="". No title either, it would only add a tooltip and a spoken text.
+            ImageViewHelper keeps alt="". An explicitly empty title keeps it from falling back to the title of the
+            file metadata, which would only add a tooltip and a spoken text.
         </f:comment>
         <f:image class="image-embed-item"
                  image="{file}"
                  width="{dimensions.width}"
                  height="{dimensions.height}"
                  alt=""
+                 title=""
                  loading="{settings.media.lazyLoading}"
                  decoding="{settings.media.imageDecoding}" />
     </f:then>
