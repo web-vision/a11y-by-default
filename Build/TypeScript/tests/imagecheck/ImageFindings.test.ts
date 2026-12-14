@@ -1,4 +1,4 @@
-import { onScanFailed, onScanFinished } from '../../src/imagecheck/ImageFindings';
+import { onRecheck, onScanFailed, onScanFinished } from '../../src/imagecheck/ImageFindings';
 import { buildImageFindingsModel } from '../../src/imagecheck/imageFindingsModel';
 import { renderImageFindings } from '../../src/imagecheck/imageFindingsView';
 import type { AccessibilityIssue, ScanResult } from '../../src/types';
@@ -43,12 +43,16 @@ beforeEach(() => {
       'list.element.other': 'Other records',
       'list.file': 'File: %s',
       'panel.incomplete': 'Incomplete.',
+      'recheck.done': 'Checked again. Image findings: %d',
+      'recheck.failed': 'Could not be checked again.',
       'module.filters.severity.serious': 'Serious',
       'module.filters.severity.minor': 'Minor',
     },
   };
   document.body.innerHTML = `<div data-a11y-summary-status></div>
-    <div data-a11y-image-findings data-page-uid="2" aria-busy="true"><div data-a11y-image-findings-body></div></div>`;
+    <div data-a11y-image-findings data-page-uid="2" aria-busy="true"><div data-a11y-image-findings-body></div>
+      <button type="button" class="btn disabled" aria-disabled="true" data-a11y-image-findings-recheck data-label-idle="Check again" data-label-busy="Checking…"><span data-a11y-image-findings-recheck-label>Check again</span></button>
+      <div role="status" data-a11y-image-findings-live></div></div>`;
 });
 
 describe('image findings model', () => {
@@ -115,5 +119,81 @@ describe('image findings events', () => {
     onScanFailed({ pageUid: 2 });
 
     expect(document.querySelector('[data-a11y-image-findings]')?.textContent).toContain('Scan failed.');
+  });
+});
+
+describe('check again', () => {
+  const button = (): HTMLButtonElement =>
+    document.querySelector<HTMLButtonElement>('[data-a11y-image-findings-recheck]') as HTMLButtonElement;
+  const container = (): HTMLElement => document.querySelector<HTMLElement>('[data-a11y-image-findings]') as HTMLElement;
+
+  it('is not usable before the first scan has finished', () => {
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:recheck-provider', listener);
+    onRecheck(container());
+    document.removeEventListener('a11y-by-default:recheck-provider', listener);
+
+    expect(listener).not.toHaveBeenCalled();
+    expect(button().getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('asks for the provider, marks the work and keeps the button focusable', () => {
+    onScanFinished({ pageUid: 2, result: result([]) });
+    expect(button().getAttribute('aria-disabled')).toBe('false');
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:recheck-provider', listener);
+    button().focus();
+
+    onRecheck(container());
+    onRecheck(container());
+    document.removeEventListener('a11y-by-default:recheck-provider', listener);
+
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect((listener.mock.calls[0]?.[0] as CustomEvent).detail).toEqual({ pageUid: 2, identifier: 'image-check' });
+    expect(container().getAttribute('aria-busy')).toBe('true');
+    expect(button().disabled).toBe(false);
+    expect(button().getAttribute('aria-disabled')).toBe('true');
+    expect(button().textContent).toBe('Checking…');
+    expect(document.activeElement).toBe(button());
+  });
+
+  it('shows the new list and announces the result in the live region', () => {
+    onScanFinished({ pageUid: 2, result: result([]) });
+    onRecheck(container());
+
+    onScanFinished({ pageUid: 2, result: result([imageIssue('image-check/missing-alt-text', 'serious', 5)]) });
+
+    expect(container().getAttribute('aria-busy')).toBe('false');
+    expect(button().textContent).toBe('Check again');
+    expect(button().getAttribute('aria-disabled')).toBe('false');
+    expect(container().querySelector('[data-a11y-image-findings-live]')?.textContent).toBe(
+      'Checked again. Image findings: 1',
+    );
+    // Not announced a second time in the status of the summary.
+    expect(document.querySelector('[data-a11y-image-findings-status]')).toBeNull();
+  });
+
+  it('says so when the data could not be fetched', () => {
+    onScanFinished({ pageUid: 2, result: result([]) });
+    onRecheck(container());
+
+    onScanFinished({ pageUid: 2, result: result([], ['image-check']) });
+
+    expect(container().querySelector('[data-a11y-image-findings-live]')?.textContent).toBe(
+      'Could not be checked again.',
+    );
+  });
+
+  it('keeps the list when there is no scan to refresh', () => {
+    onScanFinished({ pageUid: 2, result: result([imageIssue('image-check/missing-alt-text', 'serious', 5)]) });
+    onRecheck(container());
+
+    onScanFailed({ pageUid: 2 });
+
+    expect(container().querySelector('li')).not.toBeNull();
+    expect(container().getAttribute('aria-busy')).toBe('false');
+    expect(container().querySelector('[data-a11y-image-findings-live]')?.textContent).toBe(
+      'Could not be checked again.',
+    );
   });
 });

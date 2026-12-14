@@ -681,6 +681,20 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     };
 }
 
+/**
+ * Swaps what one provider delivered for a fresh fetch and leaves every other provider untouched. The issues of a
+ * provider carry its identifier and a slash as prefix of their rule id (`image-check/missing-alt-text`), the same
+ * convention the list of that provider relies on. A failed fetch drops the old issues too: keeping them would
+ * show the numbers of a state that may not exist any more.
+ */
+function replaceProviderIssues(previous, identifier, fetched) {
+    const prefix = `${identifier}/`;
+    return {
+        issues: [...previous.issues.filter((issue) => !issue.id.startsWith(prefix)), ...fetched.issues],
+        failed: [...previous.failed.filter((failed) => failed !== identifier), ...fetched.failed],
+    };
+}
+
 const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
 /**
  * Color per impact, red to grey: critical red, serious orange, moderate yellow, minor grey. The core has no
@@ -921,6 +935,48 @@ function renderSummary(container, result, moduleUrl, reported = null) {
         </div>
     </div>${failedNotice}`);
 }
+/**
+ * What the last scan found, kept by source so that one provider can be fetched again without a new scan of the
+ * rendered page.
+ */
+let lastParts = null;
+function publishResult(settings, container, parts) {
+    const result = {
+        ...mergeScanSources(parts.engineResult, parts.ownIssues, parts.provided, settings.replacedRules),
+        decorativeImages: parts.decorativeImages,
+    };
+    const classifier = new ViolationClassifier(settings.classificationRules);
+    const visibleResult = {
+        ...result,
+        violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
+        incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
+    };
+    lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
+    renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
+    // Listeners get the complete result; the access filter only shapes this summary.
+    document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
+}
+/**
+ * Fetches the issues of one provider again and refreshes summary and lists with them. The scan of the rendered
+ * page is not repeated, it needs the page module to be loaded again. Ends with `scan-finished`, or with
+ * `scan-failed` when there is no scan to refresh.
+ */
+async function recheckProvider(identifier, pageUid) {
+    const settings = readSettings();
+    const container = document.getElementById('a11y-page-summary-app');
+    const url = settings?.issueProviders[identifier];
+    if (settings === null ||
+        container === null ||
+        settings.pageUid !== pageUid ||
+        url === undefined ||
+        lastParts === null) {
+        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-failed', { detail: { pageUid } }));
+        return;
+    }
+    const fetched = await new IssueProviderClient().fetchAll({ [identifier]: url });
+    lastParts = { ...lastParts, provided: replaceProviderIssues(lastParts.provided, identifier, fetched) };
+    publishResult(settings, container, lastParts);
+}
 async function runAutoScan() {
     const settings = readSettings();
     if (settings === null || settings.pageUid === 0 || settings.previewUri === '') {
@@ -958,20 +1014,9 @@ async function runAutoScan() {
         const provided = await providerFetch;
         // The summary always scans with axe, which carries the decorative rules itself (AxeEngine).
         const decorativeImages = iframe.contentDocument !== null ? collectDecorativeImages(iframe.contentDocument, contentFactsIndex) : [];
-        const result = {
-            ...mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules),
-            decorativeImages,
-        };
-        const classifier = new ViolationClassifier(settings.classificationRules);
-        const visibleResult = {
-            ...result,
-            violations: filterForAccess(result.violations, classifier, settings.hasDeveloperCornerAccess),
-            incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
-        };
-        lastSummary = { container, result: visibleResult, moduleUrl: settings.moduleUrl, pageUid: settings.pageUid };
-        renderSummary(container, visibleResult, settings.moduleUrl, reportedCountsByPage.get(settings.pageUid) ?? null);
-        // Listeners get the complete result; the access filter only shapes this summary.
-        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
+        const parts = { engineResult, ownIssues, provided, decorativeImages };
+        lastParts = parts;
+        publishResult(settings, container, parts);
     }
     catch (error) {
         showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
@@ -1020,7 +1065,17 @@ function listenForReportedCounts(pageUid) {
         }
     });
 }
+function listenForRechecks() {
+    document.addEventListener('a11y-by-default:recheck-provider', (event) => {
+        const detail = event.detail;
+        if (detail === undefined || detail === null || typeof detail.identifier !== 'string') {
+            return;
+        }
+        void recheckProvider(detail.identifier, Number(detail.pageUid));
+    });
+}
 function initialize() {
+    listenForRechecks();
     const container = document.getElementById('a11y-page-summary-app');
     if (container !== null) {
         bindDetailsToggle(container);
@@ -1035,5 +1090,5 @@ else {
     initialize();
 }
 
-export { ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, listenForReportedCounts, readReportedCounts, readSettings, renderSummary, runAutoScan, sumReportedCounts, writeSummary };
+export { ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, listenForReportedCounts, readReportedCounts, readSettings, recheckProvider, renderSummary, runAutoScan, sumReportedCounts, writeSummary };
 //# sourceMappingURL=page-layout-summary.js.map

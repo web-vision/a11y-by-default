@@ -68,6 +68,21 @@
             <trans-unit id="issue.hint.incomplete">
                 <source>Some image checks could not run. Please tell your administrator.</source>
             </trans-unit>
+            <trans-unit id="recheck.label">
+                <source>Check again</source>
+            </trans-unit>
+            <trans-unit id="recheck.busy">
+                <source>Checking…</source>
+            </trans-unit>
+            <trans-unit id="recheck.note">
+                <source>"Check again" checks the image data again. The rendered page is checked when you reload the page module.</source>
+            </trans-unit>
+            <trans-unit id="recheck.done">
+                <source>Image data checked again. Image findings: %d</source>
+            </trans-unit>
+            <trans-unit id="recheck.failed">
+                <source>The image data could not be checked again.</source>
+            </trans-unit>
             <trans-unit id="list.heading">
                 <source>Image data</source>
             </trans-unit>

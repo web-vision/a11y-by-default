@@ -150,19 +150,19 @@ class ContentElementEditLink {
     }
 }
 
-const lll = (key) => Typo3Backend.getLabel(key);
+const lll$1 = (key) => Typo3Backend.getLabel(key);
 // Colour is never the only carrier of the severity: the badge names it and has an icon.
 function severityIcon(impact) {
     return impact === 'minor' ? 'status-dialog-information' : 'status-dialog-warning';
 }
 function renderFinding(finding) {
     const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
-    const hidden = finding.hidden ? ` (${Html.escape(lll('panel.hidden'))})` : '';
+    const hidden = finding.hidden ? ` (${Html.escape(lll$1('panel.hidden'))})` : '';
     const file = finding.fileName !== ''
-        ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.file').replace('%s', () => finding.fileName))}</span>`
+        ? `<span class="text-body-secondary small d-block">${Html.escape(lll$1('list.file').replace('%s', () => finding.fileName))}</span>`
         : '';
     return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
-      <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll(`module.filters.severity.${finding.impact}`))}</span>
+      <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll$1(`module.filters.severity.${finding.impact}`))}</span>
       <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}</span>
       ${editLink}
     </li>`;
@@ -170,8 +170,8 @@ function renderFinding(finding) {
 function renderGroup(group) {
     const first = group.findings[0];
     const title = group.contentElementUid > 0 && group.contentElement !== ''
-        ? lll('list.element').replace('%s', () => group.contentElement)
-        : lll('list.element.other');
+        ? lll$1('list.element').replace('%s', () => group.contentElement)
+        : lll$1('list.element.other');
     const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
     return `<li class="mb-3">
       <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
@@ -185,24 +185,24 @@ function renderGroup(group) {
 function renderImageFindings(model) {
     const notices = [];
     if (model.providerFailed) {
-        notices.push(lll('list.loadFailed'));
+        notices.push(lll$1('list.loadFailed'));
     }
     if (model.incomplete) {
-        notices.push(lll('panel.incomplete'));
+        notices.push(lll$1('panel.incomplete'));
     }
     const noticeHtml = notices.map((text) => `<p class="text-danger fw-bold">${Html.escape(text)}</p>`).join('');
-    const empty = model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll('list.empty'))}</p>` : '';
+    const empty = model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll$1('list.empty'))}</p>` : '';
     const list = model.groups.length > 0 ? `<ul class="list-unstyled mb-0">${model.groups.map(renderGroup).join('')}</ul>` : '';
     return noticeHtml + empty + list;
 }
 function renderScanFailed() {
-    return `<p class="text-danger fw-bold mb-0">${Html.escape(lll('list.scanFailed'))}</p>`;
+    return `<p class="text-danger fw-bold mb-0">${Html.escape(lll$1('list.scanFailed'))}</p>`;
 }
 /**
  * Said in the status region of the summary, which the screen reader already follows.
  */
 function statusText(model) {
-    return lll('list.status').replace('%d', String(model.count));
+    return lll$1('list.status').replace('%d', String(model.count));
 }
 
 const CONTAINER = '[data-a11y-image-findings]';
@@ -220,6 +220,36 @@ function fill(container, html) {
     }
     container.setAttribute('aria-busy', 'false');
 }
+const lll = (key) => Typo3Backend.getLabel(key);
+/** Same value as `ImageCheckScanSettingsListener::PROVIDER_IDENTIFIER` in PHP. */
+const PROVIDER = 'image-check';
+let rechecking = false;
+function recheckButton(container) {
+    return container.querySelector('[data-a11y-image-findings-recheck]');
+}
+/**
+ * A disabled button would lose the focus the moment it is pressed, so it is only marked as disabled and
+ * ignores clicks while it is.
+ */
+function setRecheckState(container, state) {
+    const button = recheckButton(container);
+    if (button === null) {
+        return;
+    }
+    const inactive = state !== 'ready';
+    button.setAttribute('aria-disabled', inactive ? 'true' : 'false');
+    button.classList.toggle('disabled', inactive);
+    const label = button.querySelector('[data-a11y-image-findings-recheck-label]');
+    if (label !== null) {
+        label.textContent = (state === 'busy' ? button.dataset['labelBusy'] : button.dataset['labelIdle']) ?? '';
+    }
+}
+function announce(container, text) {
+    const live = container.querySelector('[data-a11y-image-findings-live]');
+    if (live !== null) {
+        live.textContent = text;
+    }
+}
 function onScanFinished(detail) {
     if (detail === undefined || detail === null || detail.result === undefined) {
         return;
@@ -230,6 +260,13 @@ function onScanFinished(detail) {
     }
     const model = buildImageFindingsModel(detail.result);
     fill(container, renderImageFindings(model));
+    setRecheckState(container, 'ready');
+    if (rechecking) {
+        // The summary has written its own status already; the result of the button is said in the region next to it.
+        rechecking = false;
+        announce(container, model.providerFailed ? lll('recheck.failed') : lll('recheck.done').replace('%d', String(model.count)));
+        return;
+    }
     // The event comes after the summary has written its status, so this is announced as an addition to it.
     const status = document.querySelector('[data-a11y-summary-status]');
     if (status !== null) {
@@ -243,12 +280,51 @@ function onScanFinished(detail) {
 }
 function onScanFailed(detail) {
     const container = detail === undefined || detail === null ? null : findContainer(detail.pageUid);
+    if (container === null) {
+        return;
+    }
+    if (rechecking) {
+        // The list the editor sees is still the last good one, so it stays.
+        rechecking = false;
+        container.setAttribute('aria-busy', 'false');
+        setRecheckState(container, 'unavailable');
+        announce(container, lll('recheck.failed'));
+        return;
+    }
+    fill(container, renderScanFailed());
+    setRecheckState(container, 'unavailable');
+}
+/**
+ * Fetches the image data of the page again. The summary does the work, it owns the scan result, and answers
+ * with the same events as after the scan.
+ */
+function onRecheck(container) {
+    const button = recheckButton(container);
+    if (rechecking || button === null || button.getAttribute('aria-disabled') === 'true') {
+        return;
+    }
+    rechecking = true;
+    container.setAttribute('aria-busy', 'true');
+    setRecheckState(container, 'busy');
+    announce(container, '');
+    document.dispatchEvent(new CustomEvent('a11y-by-default:recheck-provider', {
+        detail: { pageUid: Number(container.dataset['pageUid']), identifier: PROVIDER },
+    }));
+}
+function bindRecheck() {
+    const container = document.querySelector(CONTAINER);
     if (container !== null) {
-        fill(container, renderScanFailed());
+        recheckButton(container)?.addEventListener('click', () => onRecheck(container));
     }
 }
 document.addEventListener('a11y-by-default:scan-finished', (event) => onScanFinished(event.detail));
 document.addEventListener('a11y-by-default:scan-failed', (event) => onScanFailed(event.detail));
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindRecheck);
+}
+else {
+    bindRecheck();
+}
 
-export { onScanFailed, onScanFinished };
+export { onRecheck, onScanFailed, onScanFinished };
 //# sourceMappingURL=image-findings.js.map

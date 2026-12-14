@@ -16,6 +16,23 @@ backend users who may open the **Accessibility** module
 #.  Select the edit button of a finding to open the image. The button is only
     there where you may edit the record.
 
+Check again
+===========
+
+Below the list the button **Check again** fetches the image data of the page
+again, for example after you have edited an alternative text in another tab.
+The list, the counts and the colour of the summary are updated. The button
+does not check the rendered page: that happens when you reload the page module.
+It does not start an analysis of the text contrast and does not call an AI
+service, it only reads what the checks know already.
+
+While the check runs, the button is greyed out and reads **Checking…**; it keeps
+the keyboard focus. When it has finished, a screen reader announces the result,
+for example the number of image findings.
+
+Reading the findings
+====================
+
 Every finding names its severity as text and with an icon. The count in the
 summary includes the image findings. Images marked as
 :ref:`decorative <users-manual-decorative-images>` are not checked and do not

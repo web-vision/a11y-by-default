@@ -9,5 +9,22 @@
      aria-busy="true">
     <h2 class="h6"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:list.heading" /></h2>
     <div data-a11y-image-findings-body></div>
+    <div class="d-flex align-items-center gap-3 flex-wrap mt-3" data-a11y-image-findings-footer>
+        <f:comment>
+            aria-disabled instead of disabled: a disabled button loses the focus while it works. The live
+            region is in the page from the start, a region added together with its first message is not announced.
+        </f:comment>
+        <button type="button"
+                class="btn btn-sm btn-default disabled"
+                aria-disabled="true"
+                data-a11y-image-findings-recheck
+                data-label-idle="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.label')}"
+                data-label-busy="{f:translate(key: 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.busy')}">
+            <typo3-backend-icon identifier="actions-refresh" size="small" aria-hidden="true"></typo3-backend-icon>
+            <span data-a11y-image-findings-recheck-label><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.label" /></span>
+        </button>
+        <span class="small text-body-secondary"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:recheck.note" /></span>
+        <div class="visually-hidden" role="status" data-a11y-image-findings-live></div>
+    </div>
 </div>
 </html>
