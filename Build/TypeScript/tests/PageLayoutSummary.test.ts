@@ -460,7 +460,38 @@ describe('runAutoScan', () => {
       const el = setupReplacement({
         ok: true,
         status: 200,
-        json: async () => [makeIssue('critical', 'shop-rule')],
+        json: async () => [
+          {
+            ...makeIssue('critical', 'shop-rule'),
+            nodes: [
+              {
+                html: '<img src="b.jpg">',
+                target: [],
+                contentElementUid: 5,
+                dataAvailable: false,
+                imageCheck: { fileName: 'b.jpg' },
+              },
+            ],
+          },
+        ],
+      });
+      // The provider checks the stored data, so only a finding on a content element's image it reports is dropped.
+      el.dataset['contentFacts'] = JSON.stringify({
+        5: {
+          headings: [],
+          links: [],
+          tables: [],
+          images: [
+            {
+              hasAltData: true,
+              alternative: 'IMG_1234',
+              title: '',
+              fileName: 'b.jpg',
+              matchers: ['b.jpg'],
+              isDecorative: false,
+            },
+          ],
+        },
       });
       await runAutoScan();
       expect(el.textContent).toContain('1× Critical');

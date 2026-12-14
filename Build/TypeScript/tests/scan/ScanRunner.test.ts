@@ -181,11 +181,42 @@ describe('ScanRunner', () => {
     });
 
     it('drops own rules replaced by a delivering provider and keeps those of a failed one', async () => {
-      respond({ '/ok': [providerIssue], '/broken': 500 });
+      // The provider reports the image, so its finding replaces the own one.
+      const imageIssue = {
+        ...providerIssue,
+        nodes: [
+          {
+            html: '<img src="b.jpg" alt="IMG_1234">',
+            target: [],
+            contentElementUid: 5,
+            dataAvailable: false,
+            imageCheck: { fileName: 'b.jpg' },
+          },
+        ],
+      };
+      respond({ '/ok': [imageIssue], '/broken': 500 });
 
       const result = await new ScanRunner().run(
         {
           ...settings,
+          // The provider checks the stored data, so only a finding on a content element's image it reports is dropped.
+          contentFacts: {
+            5: {
+              headings: [],
+              links: [],
+              tables: [],
+              images: [
+                {
+                  hasAltData: true,
+                  alternative: 'IMG_1234',
+                  title: '',
+                  fileName: 'b.jpg',
+                  matchers: ['b.jpg'],
+                  isDecorative: false,
+                },
+              ],
+            },
+          },
           issueProviders: { ok: '/ok', broken: '/broken' },
           replacedRules: { 'a11y-img-alt-filename': 'ok', 'a11y-img-alt-too-short': 'broken' },
         },

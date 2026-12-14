@@ -46,5 +46,5 @@ anthropicModel = claude-sonnet-5-5
 # cat=checks; type=int+; label=Suspicious alt text: minimum length (alt texts with fewer characters are reported)
 suspiciousAltTextMinLength = 5
 
-# cat=checks; type=boolean; label=Hide the built-in image rules of the page scan (the image checks of this extension cover them on the data level)
+# cat=checks; type=boolean; label=Let the image data checks replace the image text rules of the page scan for the stored texts of content element images
 disableBuiltInImageRules = 1

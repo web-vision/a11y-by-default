@@ -790,6 +790,7 @@ class ImageRulesCheck {
                 if (match !== undefined) {
                     node.contentElementUid = match.contentElementUid;
                     node.dataAvailable = !rule.isViolated(match.alternative, match.title, match.fileName);
+                    node.fileName = match.fileName;
                 }
                 issues.push({
                     id: rule.id,
@@ -1256,9 +1257,37 @@ class IssueProviderClient {
     }
 }
 
-// A replaced rule is only dropped when its provider delivered, so a failing provider
-// never leaves the images unchecked. Replacements only reach the own image rules:
-// engine findings and provider issues are kept even when they share a rule id.
+/** The images the providers reported, as content element uid and stored file name. */
+function reportedImages(issues) {
+    const images = new Set();
+    for (const node of issues.flatMap((issue) => issue.nodes)) {
+        const fileName = node.imageCheck?.fileName;
+        if (node.contentElementUid !== undefined && typeof fileName === 'string' && fileName !== '') {
+            images.add(`${node.contentElementUid}:${fileName}`);
+        }
+    }
+    return images;
+}
+// A node of a replaced rule is only dropped when its stored texts carry the defect and a provider reported a finding
+// for the same image, so the image is listed there. Any finding of the image counts, the rules of the two checks
+// do not map onto each other. Images without a content element, template defects and images the provider did not
+// report, e.g. because its heuristics are narrower or its report is incomplete, stay with the own rule.
+function withoutProviderNodes(issues, replaced, reported) {
+    const isReported = (node) => node.contentElementUid !== undefined &&
+        node.dataAvailable === false &&
+        node.fileName !== undefined &&
+        reported.has(`${node.contentElementUid}:${node.fileName}`);
+    return issues.flatMap((issue) => {
+        if (!replaced.includes(issue.id)) {
+            return [issue];
+        }
+        const nodes = issue.nodes.filter((node) => !isReported(node));
+        return nodes.length === 0 ? [] : [{ ...issue, nodes }];
+    });
+}
+// A replaced rule is only reduced when its provider delivered, so a failing provider never leaves the images
+// unchecked. Replacements only reach the own image rules: engine findings and provider issues are kept even when
+// they share a rule id.
 function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     const replaced = Object.entries(replacedRules)
         .filter(([, providerIdentifier]) => !provided.failed.includes(providerIdentifier))
@@ -1267,7 +1296,7 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
         ...engineResult,
         violations: [
             ...engineResult.violations,
-            ...ownIssues.filter((issue) => !replaced.includes(issue.id)),
+            ...withoutProviderNodes(ownIssues, replaced, reportedImages(provided.issues)),
             ...provided.issues,
         ],
         failedProviders: provided.failed,

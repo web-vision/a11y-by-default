@@ -20,13 +20,18 @@ final class RedundantAltTitleCheck extends AbstractAltTextCheck
 
     protected function checkAltText(FileReferenceSubject $subject): CheckResult
     {
-        $altText = $subject->getEffectiveText('alternative');
-        $title = $subject->getEffectiveText('title');
+        $altText = $this->normalize($subject->getEffectiveText('alternative'));
+        $title = $this->normalize($subject->getEffectiveText('title'));
 
-        if ($altText === '' || $title === '' || mb_strtolower($altText) !== mb_strtolower($title)) {
+        if ($altText === '' || $title === '' || $altText !== $title) {
             return $this->ok($subject);
         }
 
         return $this->result($subject, CheckSeverity::WARNING, 'Alt text and title are identical.');
+    }
+
+    private function normalize(string $text): string
+    {
+        return mb_strtolower((string)preg_replace('/\s+/u', ' ', $text));
     }
 }

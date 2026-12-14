@@ -111,6 +111,7 @@ export class ImageRulesCheck {
         if (match !== undefined) {
           node.contentElementUid = match.contentElementUid;
           node.dataAvailable = !rule.isViolated(match.alternative, match.title, match.fileName);
+          node.fileName = match.fileName;
         }
 
         issues.push({

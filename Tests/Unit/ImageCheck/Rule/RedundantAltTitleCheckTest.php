@@ -55,6 +55,18 @@ final class RedundantAltTitleCheckTest extends TestCase
     }
 
     #[Test]
+    public function warnsWhenAltAndTitleOnlyDifferInInnerWhitespace(): void
+    {
+        $result = (new RedundantAltTitleCheck())->check($this->subject([
+            'alternative' => 'Team at the conference',
+            'title' => "Team  at\tthe conference",
+            'tx_a11ybydefault_decorative' => 0,
+        ]));
+
+        $this->assertSame(CheckSeverity::WARNING, $result->severity);
+    }
+
+    #[Test]
     public function okWhenTitleIsEmpty(): void
     {
         $result = (new RedundantAltTitleCheck())->check($this->subject([

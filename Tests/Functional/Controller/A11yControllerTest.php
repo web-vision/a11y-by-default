@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Tests\Functional\Controller;
 
 use FGTCLB\A11yByDefault\Controller\A11yController;
+use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Routing\Route;
@@ -133,13 +134,15 @@ final class A11yControllerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function moduleContainsOnlyTheImageCheckProviderAndNoReplacedRulesWithoutExtensions(): void
+    public function moduleContainsOnlyTheImageCheckProviderAndItsReplacedRulesWithoutExtensions(): void
     {
         $controller = $this->get(A11yController::class);
         $response = $controller->index($this->createRequest(1));
         $body = (string)$response->getBody();
 
         $this->assertMatchesRegularExpression('/data-issue-providers="\{&quot;image-check&quot;:&quot;[^"]*&quot;\}"/', $body);
-        $this->assertStringContainsString('data-replaced-rules="{}"', $body);
+        foreach (ModifyScanSettingsEvent::REPLACEABLE_RULES as $ruleId) {
+            $this->assertStringContainsString('&quot;' . $ruleId . '&quot;:&quot;image-check&quot;', $body);
+        }
     }
 }

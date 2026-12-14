@@ -145,6 +145,49 @@ final class SuspiciousAltTextCheckTest extends TestCase
         $this->assertSame('image of', $result->details['prefix'] ?? null);
     }
 
+    #[Test]
+    public function detectsRedundantPrefixOfAnotherLanguageList(): void
+    {
+        $result = $this->check()->check($this->subject('Photo of two colleagues at a desk', 'de'));
+
+        $this->assertSame([SuspiciousAltTextCheck::PATTERN_REDUNDANT_PREFIX], $result->details['patterns'] ?? null);
+        $this->assertSame('photo of', $result->details['prefix'] ?? null);
+    }
+
+    #[Test]
+    public function detectsRedundantPrefixOfALanguageListOnARecordWithoutLanguage(): void
+    {
+        $result = $this->check()->check($this->subject('Abbildung der Wahlbeteiligung', null));
+
+        $this->assertSame([SuspiciousAltTextCheck::PATTERN_REDUNDANT_PREFIX], $result->details['patterns'] ?? null);
+    }
+
+    #[Test]
+    public function reportsTheLongestMatchingPrefix(): void
+    {
+        $check = new SuspiciousAltTextCheck(
+            new FileNameConventionAnalyzer(),
+            [],
+            [
+                'de' => ['abbildung'],
+                'en' => ['abbildung von'],
+            ],
+            1,
+        );
+
+        $result = $check->check($this->subject('Abbildung von Pilgern', 'de'));
+
+        $this->assertSame('abbildung von', $result->details['prefix'] ?? null);
+    }
+
+    #[Test]
+    public function tooShortCountsCollapsedWhitespace(): void
+    {
+        $result = $this->check(5)->check($this->subject('ab   c', 'en'));
+
+        $this->assertContains(SuspiciousAltTextCheck::PATTERN_TOO_SHORT, $result->details['patterns'] ?? null);
+    }
+
     /**
      * @return array<string, array{string, string}>
      */
