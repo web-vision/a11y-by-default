@@ -95,8 +95,12 @@ YAML;
         imagepng($image);
         $binary = (string)ob_get_clean();
 
+        $path = Environment::getVarPath() . '/a11y-generator.png';
+        GeneralUtility::mkdir_deep(dirname($path));
+        file_put_contents($path, $binary);
+
         $file = $this->createMock(FileInterface::class);
-        $file->method('getContents')->willReturn($binary);
+        $file->method('getForLocalProcessing')->willReturn($path);
 
         return $file;
     }

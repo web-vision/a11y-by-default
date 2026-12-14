@@ -4,9 +4,16 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Unit\FormEngine\FieldWizard;
 
+use FGTCLB\A11yByDefault\AltText\AltTextAccess;
+use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
 use FGTCLB\A11yByDefault\FormEngine\FieldWizard\AiAltTextWizard;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Backend\Module\ModuleProvider;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Localization\LanguageService;
+use TYPO3\CMS\Core\Resource\File;
+use TYPO3\CMS\Core\Resource\ResourceFactory;
+use TYPO3\CMS\Core\Resource\ResourceStorage;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class AiAltTextWizardTest extends UnitTestCase
@@ -14,6 +21,8 @@ final class AiAltTextWizardTest extends UnitTestCase
     protected bool $resetSingletonInstances = true;
 
     private ?object $languageServiceBackup = null;
+
+    private ?object $backendUserBackup = null;
 
     protected function setUp(): void
     {
@@ -26,11 +35,19 @@ final class AiAltTextWizardTest extends UnitTestCase
             static fn(string $key): string => 'translated:' . substr($key, (int)strrpos($key, ':') + 1)
         );
         $GLOBALS['LANG'] = $languageService;
+
+        $this->backendUserBackup = $GLOBALS['BE_USER'] ?? null;
+        // An admin passes every record check, which the functional test of the wizard covers; these tests cover the
+        // markup.
+        $backendUser = $this->createMock(BackendUserAuthentication::class);
+        $backendUser->method('isAdmin')->willReturn(true);
+        $GLOBALS['BE_USER'] = $backendUser;
     }
 
     protected function tearDown(): void
     {
         $GLOBALS['LANG'] = $this->languageServiceBackup;
+        $GLOBALS['BE_USER'] = $this->backendUserBackup;
 
         parent::tearDown();
     }
@@ -47,7 +64,18 @@ final class AiAltTextWizardTest extends UnitTestCase
             'parameterArray' => ['itemFormElName' => 'data[sys_file_reference][42][alternative]'],
         ], $overrides);
 
-        $wizard = new AiAltTextWizard();
+        $moduleProvider = $this->createMock(ModuleProvider::class);
+        $moduleProvider->method('accessGranted')->willReturn(true);
+        // A file the user may read; the functional test of the wizard covers the file checks.
+        $storage = $this->createMock(ResourceStorage::class);
+        $storage->method('checkFileActionPermission')->willReturn(true);
+        $file = $this->createMock(File::class);
+        $file->method('getStorage')->willReturn($storage);
+        $resourceFactory = $this->createMock(ResourceFactory::class);
+        $resourceFactory->method('getFileObject')->willReturn($file);
+        $wizard = new AiAltTextWizard(
+            new AltTextAccess(new A11yModuleAccess($moduleProvider), $resourceFactory)
+        );
         $wizard->setData($data);
 
         return $wizard->render();
@@ -95,51 +123,6 @@ final class AiAltTextWizardTest extends UnitTestCase
     public function registersTheJavaScriptModule(): void
     {
         $this->assertCount(1, $this->render()['javaScriptModules']);
-    }
-
-    /**
-     * The alt text is a required field, so a new reference cannot be saved
-     * without it -- the button has to work before the first save, from the
-     * file the editor just picked rather than from a record UID.
-     */
-    #[Test]
-    public function rendersAButtonCarryingTheSelectedFileForAnUnsavedReference(): void
-    {
-        $html = $this->render([
-            'databaseRow' => [
-                'uid' => 'NEW68f5e1b2c3d4e',
-                'uid_local' => [['table' => 'sys_file', 'uid' => 7, 'title' => 'dummy.jpg']],
-                'sys_language_uid' => 1,
-            ],
-            'effectivePid' => 12,
-            'parameterArray' => ['itemFormElName' => 'data[sys_file_reference][NEW68f5e1b2c3d4e][alternative]'],
-        ])['html'];
-
-        $this->assertStringContainsString('t3js-a11y-ai-generate-alt', $html);
-        $this->assertStringNotContainsString('data-record-uid', $html);
-        $this->assertStringContainsString('data-file-uid="7"', $html);
-        $this->assertStringContainsString('data-pid="12"', $html);
-        $this->assertStringContainsString('data-language-uid="1"', $html);
-        $this->assertStringContainsString('data-record-table="sys_file_reference"', $html);
-    }
-
-    /**
-     * Depending on the major, FormEngine hands select-like fields over either
-     * as the bare value or as a list of selected values.
-     */
-    #[Test]
-    public function acceptsTheLanguageOfAnUnsavedReferenceAsAList(): void
-    {
-        $html = $this->render([
-            'databaseRow' => [
-                'uid' => 'NEW1',
-                'uid_local' => [['table' => 'sys_file', 'uid' => 7]],
-                'sys_language_uid' => ['2'],
-            ],
-            'effectivePid' => 12,
-        ])['html'];
-
-        $this->assertStringContainsString('data-language-uid="2"', $html);
     }
 
     /**

@@ -38,7 +38,12 @@ final class GdImagePreprocessor implements ImagePreprocessorInterface
             );
         }
 
-        $rawImageData = $file->getContents();
+        // Read like the image processing of the core, without the file permissions of the backend user: an editor
+        // may have the image of a reference described on a page it edits, wherever the file lies.
+        $rawImageData = @file_get_contents($file->getForLocalProcessing(false));
+        if ($rawImageData === false) {
+            throw new ImagePreparationFailedException('The image could not be prepared: the file cannot be read.', 1797324012);
+        }
 
         $mimeType = (new \finfo(FILEINFO_MIME_TYPE))->buffer($rawImageData);
         // WebP with an alpha channel is common in FAL, and transparent GIFs still turn up. Encoding either as JPEG

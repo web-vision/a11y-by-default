@@ -6,7 +6,9 @@ AI suggestions for alternative text
 
 When your administrator has switched the feature on, the field **Alternative
 text** has a button **Suggest alt text with AI**. It appears for images in
-content elements and in the file metadata.
+content elements and in the file metadata. You see it when you may open the
+Accessibility module and edit the record. In the file metadata you also need
+access to the file in your file mounts.
 
 1.  Open the image reference or the file metadata.
 2.  Press **Suggest alt text with AI**. The button stays in place while the
