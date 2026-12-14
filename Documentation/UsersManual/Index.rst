@@ -274,3 +274,4 @@ before a page can officially be certified as accessible. See
    AiAltText
    FindingsInEditForms
    ImageFindingsInPageModule
+   TextContrast
