@@ -1,10 +1,8 @@
-.. include:: /Includes.rst.txt
+.. _feature-45:
 
-==========================================
-Feature: #0000 - Mark images as decorative
-==========================================
-
-See :issue:`0000`
+=========================================
+Feature: #45 - Mark images as decorative
+=========================================
 
 Description
 ===========
