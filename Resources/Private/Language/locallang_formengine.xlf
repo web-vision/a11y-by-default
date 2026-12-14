@@ -8,6 +8,9 @@
             <trans-unit id="box.title.none">
                 <source>No accessibility findings for the images of this content element</source>
             </trans-unit>
+            <trans-unit id="box.title.incomplete">
+                <source>The accessibility check of the images of this content element is incomplete</source>
+            </trans-unit>
             <trans-unit id="box.image">
                 <source>Image</source>
             </trans-unit>

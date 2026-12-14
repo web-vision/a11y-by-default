@@ -4,10 +4,30 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Functional\FormEngine;
 
+use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
+use FGTCLB\A11yByDefault\FormEngine\Container\ContentElementFindingsBox;
+use FGTCLB\A11yByDefault\ImageCheck\CheckInterface;
+use FGTCLB\A11yByDefault\ImageCheck\CheckRegistry;
+use FGTCLB\A11yByDefault\ImageCheck\CheckResult;
+use FGTCLB\A11yByDefault\ImageCheck\CheckScope;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\FindingLineFactory;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\PageCheckService;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\PageImageReferenceCollector;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\PageLanguageResolver;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\PageReportBuilder;
+use FGTCLB\A11yByDefault\ImageCheck\PageCheck\TranslatedMetadataOverlay;
+use FGTCLB\A11yByDefault\ImageCheck\Subject\CheckSubjectInterface;
+use FGTCLB\A11yByDefault\ImageCheck\SubjectChecker;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Psr\Log\NullLogger;
+use Symfony\Component\DependencyInjection\Container;
 use TYPO3\CMS\Backend\Form\Container\NoTabsContainer;
 use TYPO3\CMS\Backend\Form\Container\TabsContainer;
+use TYPO3\CMS\Backend\View\BackendViewFactory;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -134,5 +154,88 @@ final class ContentElementFindingsBoxTest extends FunctionalTestCase
         $html = $this->createNode($this->formData('tabsContainer', 99))->render()['html'];
 
         $this->assertStringNotContainsString('data-a11y-form-findings', $html);
+    }
+
+    #[Test]
+    public function keepsTheCoreFormAndShowsTheIncompleteBoxWhenTheReportCannotBeBuilt(): void
+    {
+        $this->signIn(1);
+        $connectionPool = new class () extends ConnectionPool {
+            public function getQueryBuilderForTable(string $tableName): never
+            {
+                throw new BrokenCollaboratorException('The page cannot be read.', 1797256955);
+            }
+        };
+        $this->swapReportBuilder(new PageReportBuilder(
+            $this->get(A11yModuleAccess::class),
+            new PageImageReferenceCollector(
+                $connectionPool,
+                $this->get(FileRepository::class),
+                $this->get(Context::class),
+                new TranslatedMetadataOverlay($connectionPool),
+            ),
+            $this->get(PageCheckService::class),
+            $this->get(Context::class),
+        ));
+
+        $html = $this->createNode($this->formData('tabsContainer'))->render()['html'];
+
+        $this->assertStringContainsString('<section class="callout callout-warning"', $html);
+        $this->assertStringContainsString($GLOBALS['LANG']->sL('LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_formengine.xlf:box.title.incomplete'), $html);
+        $this->assertStringContainsString('Header', $html, 'the core form is still rendered');
+    }
+
+    #[Test]
+    public function titlesTheBoxAsIncompleteWhenACheckFailedWithoutAnyFinding(): void
+    {
+        $this->signIn(1);
+        $throwingCheck = new class () implements CheckInterface {
+            public function getIdentifier(): string
+            {
+                return 'throwing';
+            }
+
+            public function getScope(): CheckScope
+            {
+                return CheckScope::REFERENCE;
+            }
+
+            public function isEnabled(): bool
+            {
+                return true;
+            }
+
+            public function check(CheckSubjectInterface $subject): CheckResult
+            {
+                throw new BrokenCollaboratorException('The check is broken.', 1797256969);
+            }
+        };
+        $this->swapReportBuilder(new PageReportBuilder(
+            $this->get(A11yModuleAccess::class),
+            $this->get(PageImageReferenceCollector::class),
+            new PageCheckService(
+                new SubjectChecker(new CheckRegistry([$throwingCheck]), new NullLogger()),
+                $this->get(PageLanguageResolver::class),
+            ),
+            $this->get(Context::class),
+        ));
+
+        $html = $this->createNode($this->formData('tabsContainer'))->render()['html'];
+
+        $this->assertStringContainsString('<section class="callout callout-warning"', $html);
+        $this->assertStringContainsString($GLOBALS['LANG']->sL('LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_formengine.xlf:box.title.incomplete'), $html);
+        $this->assertStringNotContainsString($GLOBALS['LANG']->sL('LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_formengine.xlf:box.title.none'), $html);
+    }
+
+    private function swapReportBuilder(PageReportBuilder $reportBuilder): void
+    {
+        $container = $this->getContainer();
+        $this->assertInstanceOf(Container::class, $container);
+        $container->set(ContentElementFindingsBox::class, new ContentElementFindingsBox(
+            $reportBuilder,
+            $this->get(FindingLineFactory::class),
+            $this->get(BackendViewFactory::class),
+            new NullLogger(),
+        ));
     }
 }
