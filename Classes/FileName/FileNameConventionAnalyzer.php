@@ -6,6 +6,7 @@ namespace FGTCLB\A11yByDefault\FileName;
 
 use FGTCLB\A11yByDefault\Event\BeforeFileNameConventionConfigurationEvent;
 use Psr\EventDispatcher\EventDispatcherInterface;
+use TYPO3\CMS\Core\Charset\CharsetConverter;
 
 /**
  * Knows which file names say nothing about the image. Only the name without its extension is judged. Integrators
@@ -37,9 +38,10 @@ final class FileNameConventionAnalyzer
     ];
 
     /**
-     * A running number as operating systems and editors append it to a duplicate: `-1`, `_02`, ` (3)`, `.4`.
+     * A running number as operating systems and editors append it to a duplicate: `-1`, `_02`, ` (3)`, `.4`. Trailing
+     * separators are tolerated because FAL stores `Foto (3).jpg` as `Foto__3_.jpg`.
      */
-    private const COUNTER_PATTERN = '(?:[\s._-]*\(?(\d{1,4})\)?)?';
+    private const COUNTER_PATTERN = '(?:[\s._-]*\(?(\d{1,4})\)?[\s._-]*)?';
 
     private ?BeforeFileNameConventionConfigurationEvent $configuration = null;
 
@@ -126,9 +128,12 @@ final class FileNameConventionAnalyzer
         return checkdate($month, $day, $year);
     }
 
+    /**
+     * At least one hex letter and one digit, so plain numbers and dates are never reported as a hash.
+     */
     private function isRandomHash(string $baseName): bool
     {
-        return (bool)preg_match('/^[a-f0-9\-]{8,}$/i', $baseName);
+        return (bool)preg_match('/^(?=.*[a-f])(?=.*\d)[a-f0-9-]{8,}$/i', $baseName);
     }
 
     private function isNumericOnly(string $baseName): bool
@@ -138,23 +143,44 @@ final class FileNameConventionAnalyzer
 
     private function matchGeneric(string $baseName, BeforeFileNameConventionConfigurationEvent $configuration): ?FileNameConventionMatch
     {
+        // A camera name stays a camera name, also when that pattern is disabled: `img` is a generic word as well.
+        if ($this->isCameraGenerated($baseName)) {
+            return null;
+        }
+
         $normalized = mb_strtolower(trim($baseName));
+        $transliterated = mb_strtolower($this->transliterate($normalized));
 
         foreach ($configuration->getGenericWords() as $word) {
-            if (preg_match('/^' . preg_quote($word, '/') . self::COUNTER_PATTERN . '$/u', $normalized, $parts) === 1) {
-                return new FileNameConventionMatch(
-                    FileNameConventionPattern::GENERIC,
-                    isset($parts[1]) ? (int)$parts[1] : null,
-                );
+            $candidates = [[$word, $normalized], [mb_strtolower($this->transliterate($word)), $transliterated]];
+            foreach ($candidates as [$candidateWord, $candidateName]) {
+                if (preg_match('/^' . preg_quote($candidateWord, '/') . self::COUNTER_PATTERN . '$/u', $candidateName, $parts) === 1) {
+                    return new FileNameConventionMatch(
+                        FileNameConventionPattern::GENERIC,
+                        isset($parts[1]) ? (int)$parts[1] : null,
+                    );
+                }
             }
         }
 
         foreach ($configuration->getGenericExpressions() as $expression) {
-            if (@preg_match($expression, $baseName) === 1) {
+            if (preg_match($expression, $baseName) === 1) {
                 return new FileNameConventionMatch(FileNameConventionPattern::GENERIC);
             }
         }
 
         return null;
+    }
+
+    /**
+     * The way FAL stores a name when `UTF8filesystem` is off: `Übersicht` becomes `Uebersicht`.
+     */
+    private function transliterate(string $value): string
+    {
+        if (preg_match('/[^\x00-\x7F]/', $value) !== 1) {
+            return $value;
+        }
+
+        return (new CharsetConverter())->specCharsToASCII('utf-8', $value);
     }
 }

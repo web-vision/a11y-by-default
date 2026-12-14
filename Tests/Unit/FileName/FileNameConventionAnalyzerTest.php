@@ -128,6 +128,8 @@ final class FileNameConventionAnalyzerTest extends TestCase
         yield 'dash' => ['bild-1.jpg', 1];
         yield 'underscore and zero' => ['image_02.png', 2];
         yield 'brackets' => ['Foto (3).jpg', 3];
+        yield 'brackets as FAL stores them' => ['foto__3_.jpg', 3];
+        yield 'dash as FAL stores it' => ['bild-1_.jpg', 1];
         yield 'direct' => ['banner4.jpg', 4];
     }
 
@@ -188,5 +190,56 @@ final class FileNameConventionAnalyzerTest extends TestCase
         $this->assertNull($replace->analyze('bild.jpg'));
         $this->assertSame(FileNameConventionPattern::GENERIC, $replace->analyze('teaser.jpg'));
         $this->assertNull($off->analyze('bild.jpg'));
+    }
+
+    #[Test]
+    #[DataProvider('notAHash')]
+    public function digitsDatesAndWordsAreNotAHash(string $fileName): void
+    {
+        $this->assertNotSame(FileNameConventionPattern::HASH, $this->analyzer->analyze($fileName));
+    }
+
+    /**
+     * @return \Generator<string, array{string}>
+     */
+    public static function notAHash(): \Generator
+    {
+        yield 'digits' => ['12345678.jpg'];
+        yield 'date' => ['2024-05-12.jpg'];
+        yield 'impossible date' => ['2024-13-45.jpg'];
+        yield 'letters only' => ['deadbeef.jpg'];
+    }
+
+    #[Test]
+    #[DataProvider('disabledPatternNames')]
+    public function aDisabledPatternIsNotReportedUnderAnotherPattern(FileNameConventionPattern $pattern, string $fileName): void
+    {
+        $analyzer = new FileNameConventionAnalyzer(new class ($pattern) implements EventDispatcherInterface {
+            public function __construct(private readonly FileNameConventionPattern $pattern) {}
+
+            public function dispatch(object $event): object
+            {
+                assert($event instanceof BeforeFileNameConventionConfigurationEvent);
+                $event->disablePattern($this->pattern);
+
+                return $event;
+            }
+        });
+
+        $this->assertNull($analyzer->analyze($fileName));
+    }
+
+    /**
+     * @return \Generator<string, array{FileNameConventionPattern, string}>
+     */
+    public static function disabledPatternNames(): \Generator
+    {
+        yield 'camera' => [FileNameConventionPattern::CAMERA, 'IMG_1234.jpg'];
+        yield 'camera timestamp' => [FileNameConventionPattern::CAMERA, '20170615_163136.jpg'];
+        yield 'numeric' => [FileNameConventionPattern::NUMERIC, '12345678.jpg'];
+        yield 'date' => [FileNameConventionPattern::DATE, '2024-05-12.jpg'];
+        yield 'date german' => [FileNameConventionPattern::DATE, '12-05-2024.jpg'];
+        yield 'hash' => [FileNameConventionPattern::HASH, 'a3f9c81e0b7d.jpg'];
+        yield 'generic' => [FileNameConventionPattern::GENERIC, 'bild-1.jpg'];
     }
 }
