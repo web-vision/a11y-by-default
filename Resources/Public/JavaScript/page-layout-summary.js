@@ -711,6 +711,15 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
 }
 
 /**
+ * Takes the badge out that the core adds to a preview of the frontend (`#typo3-preview-info`): to a page in a
+ * workspace, and to a hidden or access restricted page in the live workspace. It is not part of the page, and every
+ * check would report it. Call it on the loaded scan copy of the page, before any check runs.
+ */
+function removeCorePreviewNotice(page) {
+    page.getElementById('typo3-preview-info')?.remove();
+}
+
+/**
  * Swaps what one provider delivered for a fresh fetch and leaves every other provider untouched. The issues of a
  * provider carry its identifier and a slash as prefix of their rule id (`image-check/missing-alt-text`), the same
  * convention the list of that provider relies on. A failed fetch drops the old issues too: keeping them would
@@ -1036,6 +1045,9 @@ async function runAutoScan() {
                 reject(new Error('Iframe failed to load'));
             }, { once: true });
         });
+        if (iframe.contentDocument !== null) {
+            removeCorePreviewNotice(iframe.contentDocument);
+        }
         const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
         const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
         const engineResult = await engine.run();

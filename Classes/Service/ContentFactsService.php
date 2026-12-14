@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Service;
 
-use TYPO3\CMS\Core\Database\Connection;
-use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\ProcessedFileRepository;
@@ -15,7 +13,8 @@ use TYPO3\CMS\Core\Resource\ResourceFactory;
  * Builds per-content-element "ground truth" facts from the database (tt_content, FAL), so accessibility
  * findings can be correlated against real editable content instead of relying on template markup conventions.
  *
- * The facts cover the content elements the rendered page of one language shows, see {@see PageContentRecords}.
+ * The facts cover the content elements the rendered page of one language shows in the workspace of the context,
+ * see {@see PageContentRecords}.
  */
 final class ContentFactsService
 {
@@ -23,7 +22,6 @@ final class ContentFactsService
     private const HIDDEN_HEADER_LAYOUT = 100;
 
     public function __construct(
-        private readonly ConnectionPool $connectionPool,
         private readonly PageContentRecords $pageContentRecords,
         private readonly ResourceFactory $resourceFactory,
         private readonly ProcessedFileRepository $processedFileRepository,
@@ -175,8 +173,8 @@ final class ContentFactsService
         }
 
         $grouped = [];
-        foreach ($this->discoverFileReferences($contentUids) as $reference) {
-            $imageFact = $this->buildImageFact((int)$reference['uid']);
+        foreach ($this->pageContentRecords->fileReferencesOf($contentUids) as $reference) {
+            $imageFact = $this->buildImageFact($reference);
             if ($imageFact !== null) {
                 $grouped[(int)$reference['uid_foreign']][] = $imageFact;
             }
@@ -186,32 +184,14 @@ final class ContentFactsService
     }
 
     /**
-     * @param list<int> $contentUids
-     * @return list<array{uid: int, uid_foreign: int}>
-     */
-    private function discoverFileReferences(array $contentUids): array
-    {
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_file_reference');
-
-        /** @var list<array{uid: int, uid_foreign: int}> */
-        return $queryBuilder
-            ->select('uid', 'uid_foreign')
-            ->from('sys_file_reference')
-            ->where(
-                $queryBuilder->expr()->eq('tablenames', $queryBuilder->createNamedParameter('tt_content')),
-                $queryBuilder->expr()->in('uid_foreign', $queryBuilder->createNamedParameter($contentUids, Connection::PARAM_INT_ARRAY))
-            )
-            ->executeQuery()
-            ->fetchAllAssociative();
-    }
-
-    /**
+     * @param array<string, mixed> $reference the reference row, in a workspace the overlaid version
      * @return array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}|null
      */
-    private function buildImageFact(int $referenceUid): ?array
+    private function buildImageFact(array $reference): ?array
     {
         try {
-            $fileReference = $this->resourceFactory->getFileReferenceObject($referenceUid);
+            // Built from the row, not by uid: in a workspace the uid is the one of the live reference.
+            $fileReference = $this->resourceFactory->createFileReferenceObject($reference);
         } catch (ResourceDoesNotExistException) {
             return null;
         }

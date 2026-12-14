@@ -1,0 +1,19 @@
+"pages",,,,,,,,,,,,,,,,
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","fe_group","t3ver_wsid","t3ver_oid","t3ver_state","starttime"
+,20,1,"Folder",254,"/folder",0,1,0,31,0,31,"",0,0,0,0
+,21,1,"Any login",1,"/any-login",0,1,0,31,0,31,"-2",0,0,0,0
+,22,1,"Open live",1,"/open-live",0,1,0,31,0,31,"",0,0,0,0
+,122,1,"Restricted in workspace",1,"/restricted-in-workspace",0,1,0,31,0,31,"5",1,22,0,0
+,23,1,"Restricted live",1,"/restricted-live",0,1,0,31,0,31,"5",0,0,0,0
+,24,1,"New in workspace",1,"/new-in-workspace",0,1,0,31,0,31,"",1,0,1,0
+,25,1,"Page live",1,"/page-live",0,1,0,31,0,31,"",0,0,0,0
+,125,1,"Folder in workspace",254,"/folder-in-workspace",0,1,0,31,0,31,"",1,25,0,0
+,26,1,"Deleted in workspace",1,"/deleted-in-workspace",0,1,0,31,0,31,"",0,0,0,0
+,126,1,"Deleted in workspace",1,"/deleted-in-workspace",0,1,0,31,0,31,"",1,26,2,0
+,27,1,"Members",1,"/members",0,1,0,31,0,31,"5",0,0,0,0
+,127,1,"Staff",1,"/staff",0,1,0,31,0,31,"6",1,27,0,0
+,28,1,"Scheduled",1,"/scheduled",0,1,0,31,0,31,"",0,0,0,2145916800
+"fe_groups",,,
+,"uid","pid","title"
+,5,0,"Members"
+,6,0,"Staff"

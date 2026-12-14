@@ -1303,6 +1303,15 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     };
 }
 
+/**
+ * Takes the badge out that the core adds to a preview of the frontend (`#typo3-preview-info`): to a page in a
+ * workspace, and to a hidden or access restricted page in the live workspace. It is not part of the page, and every
+ * check would report it. Call it on the loaded scan copy of the page, before any check runs.
+ */
+function removeCorePreviewNotice(page) {
+    page.getElementById('typo3-preview-info')?.remove();
+}
+
 class ScanRunner {
     async run(settings, engine) {
         const iframe = document.createElement('iframe');
@@ -1315,6 +1324,9 @@ class ScanRunner {
         const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
         try {
             await this.waitForLoad(iframe);
+            if (iframe.contentDocument !== null) {
+                removeCorePreviewNotice(iframe.contentDocument);
+            }
             const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
             const scanEngine = engine === 'axe'
                 ? new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex, settings.axeLocaleUrl)

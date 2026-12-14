@@ -7,13 +7,13 @@ namespace FGTCLB\A11yByDefault\EventListener;
 use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface;
+use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
 use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
-use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
@@ -34,6 +34,7 @@ final class PageLayoutHeaderListener
         private readonly A11yModuleAccess $moduleAccess,
         private readonly PageModuleLanguagesInterface $pageModuleLanguages,
         private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
+        private readonly ScanPreviewUri $scanPreviewUri,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -81,7 +82,7 @@ final class PageLayoutHeaderListener
     {
         // The module opens in the scanned language, so it lists the findings the summary counted.
         $moduleUrl = (string)$this->moduleLanguageSelector->moduleUri($pageId, $scanLanguage);
-        $previewUri = (string)(PreviewUriBuilder::create($pageId)->withLanguage($scanLanguage)->buildUri() ?? '');
+        $previewUri = $this->scanPreviewUri->forPage($pageId, $scanLanguage);
         $axeJsUrl = $this->publicResourceUrlService->getWebPath(
             'EXT:a11y_by_default/Resources/Public/JavaScript/Vendor/axe.min.js',
             $request,

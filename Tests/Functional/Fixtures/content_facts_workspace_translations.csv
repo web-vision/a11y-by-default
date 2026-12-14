@@ -1,0 +1,11 @@
+"pages",,,,,,
+,"uid","pid","sorting","deleted","hidden","title"
+,1,0,256,0,0,"Home"
+"tt_content",,,,,,,,,,,,
+,"uid","pid","CType","header","bodytext","sys_language_uid","l18n_parent","hidden","t3ver_wsid","t3ver_oid","t3ver_state"
+,50,1,"text","Default, translated in workspace","",0,0,0,0,0,0
+,150,1,"text","Translation new in workspace","",1,50,0,1,0,1
+,51,1,"text","Default, translation hidden in workspace","",0,0,0,0,0,0
+,52,1,"text","Translation hidden in workspace","",1,51,0,0,0,0
+,152,1,"text","Translation hidden in workspace","",1,51,1,1,52,0
+,53,1,"text","Default only","",0,0,0,0,0,0

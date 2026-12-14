@@ -44,6 +44,21 @@ is visible in the backend.
     :ref:`file-name-convention`. The check of alternative texts that look like
     a camera file name does not depend on this switch.
 
+..  confval:: features.workspaces
+    :name: confval-features-workspaces
+    :type: boolean
+    :Default: 0
+
+    Makes the module **Accessibility** available in every workspace, not only
+    in the live workspace. As every part of the extension follows the
+    permission for that module, the summary above the **Page** module, the
+    findings in the edit forms and the button for the AI alt text appear in
+    the workspaces as well, and the checks cover the content of the workspace
+    the backend user works in, see :ref:`feature-59`. Like the **Page**
+    module, the module stays closed to a backend user without access to any
+    workspace. While the switch is off, a backend user working in a workspace
+    sees none of them.
+
 .. _extension-configuration-vision:
 
 Vision provider

@@ -13,6 +13,9 @@ features.textContrast = 0
 # cat=features; type=boolean; label=File name check: report file names that do not describe the image (camera or hash names)
 features.fileNameCheck = 0
 
+# cat=features; type=boolean; label=Workspaces: show the Accessibility module, the findings and the AI alt text in every workspace, not only in the live workspace
+features.workspaces = 0
+
 # cat=vision; type=options[ollama,openai,anthropic]; label=Vision provider
 provider = ollama
 

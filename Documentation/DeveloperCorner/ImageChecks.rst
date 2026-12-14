@@ -260,7 +260,7 @@ The route answers ``403`` with ``{"error":"forbidden"}`` in each of these
 cases:
 
 *   the backend user may not open the Accessibility module (module permission
-    of the user or a group, and the workspace restriction of the module);
+    of the user or a group);
 *   the user may not read the page, or the page does not exist.
 
 Every other case answers ``200``.

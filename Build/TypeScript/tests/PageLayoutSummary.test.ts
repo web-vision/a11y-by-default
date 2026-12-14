@@ -330,6 +330,37 @@ describe('runAutoScan', () => {
     expect(MockAxeEngine).not.toHaveBeenCalled();
   });
 
+  it('scans the page without the preview badge of the core', async () => {
+    setupAppElement();
+    const badgeSeen: boolean[] = [];
+    MockAxeEngine.mockImplementation(
+      (iframe: HTMLIFrameElement) =>
+        ({
+          run: jest.fn(async () => {
+            badgeSeen.push(iframe.contentDocument?.getElementById('typo3-preview-info') !== null);
+            return EMPTY_RESULT;
+          }),
+        }) as unknown as AxeEngine,
+    );
+    jest.mocked(document.body.appendChild).mockImplementation(function (this: Node, node: Node): Node {
+      const result = Node.prototype.appendChild.call(this, node);
+      if (node instanceof HTMLIFrameElement) {
+        Object.defineProperty(node, 'contentDocument', {
+          value: new DOMParser().parseFromString(
+            '<html><body><main><h1>Page</h1></main><div id="typo3-preview-info">Preview</div></body></html>',
+            'text/html',
+          ),
+        });
+        queueMicrotask(() => node.dispatchEvent(new Event('load')));
+      }
+      return result;
+    });
+
+    await runAutoScan();
+
+    expect(badgeSeen).toEqual([false]);
+  });
+
   it('returns without scanning when previewUri is empty', async () => {
     setupAppElement({ previewUri: '' });
     await runAutoScan();

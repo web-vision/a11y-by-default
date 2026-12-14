@@ -10,8 +10,8 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 
 /**
  * Whether a backend user sees the accessibility results anywhere in the backend: exactly when the user may open
- * the accessibility module. That is the module permission of the user or a group, and the module's workspace
- * restriction.
+ * the accessibility module. That is the module permission of the user or a group, in the live workspace, and in the
+ * other workspaces when the extension configuration opens the module to them.
  */
 #[Autoconfigure(public: true)]
 final class A11yModuleAccess

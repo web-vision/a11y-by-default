@@ -13,9 +13,8 @@ module :php:`web_a11y_by_default`: administrators and users whose own
 permissions or group permissions contain the module. The check is made by the
 new service :php:`FGTCLB\A11yByDefault\Backend\A11yModuleAccess`, which asks
 the core :php:`ModuleProvider`. Without the permission, no JavaScript is
-loaded, no scan runs and the content facts are not collected. As the module is
-available in the live workspace only, the summary is hidden in a workspace
-as well.
+loaded, no scan runs and the content facts are not collected. For workspaces
+see :ref:`feature-59`.
 
 The badges of the severities use a new colour scale: critical is red, serious
 is orange, moderate is yellow and minor stays grey. The orange of the

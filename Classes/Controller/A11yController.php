@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Controller;
 
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
+use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\IssueClassificationService;
@@ -16,7 +17,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
 use TYPO3\CMS\Backend\Controller\ContextualRecordEditController;
-use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
@@ -43,6 +43,7 @@ final class A11yController
         private readonly ScanEngineLocaleService $scanEngineLocaleService,
         private readonly ScanExtensionCollector $scanExtensionCollector,
         private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
+        private readonly ScanPreviewUri $scanPreviewUri,
     ) {}
 
     public function index(ServerRequestInterface $request): ResponseInterface
@@ -57,8 +58,7 @@ final class A11yController
 
         if ($pageUid > 0) {
             $languageSelection = $this->moduleLanguageSelector->resolve($request, $pageUid);
-            $builtUri = PreviewUriBuilder::create($pageUid)->withLanguage($languageSelection->selectedId)->buildUri();
-            $previewUri = $builtUri !== null ? (string)$builtUri : '';
+            $previewUri = $this->scanPreviewUri->forPage($pageUid, $languageSelection->selectedId);
             $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid, $languageSelection->selectedId);
             $contentFacts = $this->contentFactsService->getContentFacts($pageUid, $languageSelection->selectedId);
             $permsClause = $GLOBALS['BE_USER']->getPagePermsClause(Permission::PAGE_SHOW);
