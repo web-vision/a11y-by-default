@@ -1,0 +1,43 @@
+"be_groups"
+,"uid","pid","title","tables_modify","file_mountpoints","file_permissions","groupMods"
+,1,0,"Metadata editors","sys_file_metadata","1","readFolder,readFile","web_a11y_by_default"
+,2,0,"Readers","","1","readFolder,readFile","web_a11y_by_default"
+,3,0,"Metadata editors without file mount","sys_file_metadata","","readFolder,readFile","web_a11y_by_default"
+,4,0,"Metadata editors without file read permission","sys_file_metadata","1","readFolder","web_a11y_by_default"
+,5,0,"Metadata editors on a read-only mount","sys_file_metadata","2","readFolder,readFile","web_a11y_by_default"
+,6,0,"Metadata editors without module access","sys_file_metadata","1","readFolder,readFile","web_layout"
+
+"be_users"
+,"uid","pid","username","admin","usergroup","options","disable","deleted","file_permissions"
+,1,0,"admin",1,"",3,0,0,""
+,2,0,"editor",0,"1",3,0,0,""
+,3,0,"reader",0,"2",3,0,0,""
+,4,0,"unmounted-editor",0,"3",3,0,0,""
+,5,0,"unreadable-editor",0,"4",3,0,0,""
+,6,0,"read-only-editor",0,"5",3,0,0,""
+,7,0,"no-module-editor",0,"6",3,0,0,""
+
+"sys_filemounts"
+,"uid","pid","title","identifier","read_only"
+,1,0,"fileadmin","1:/",0
+,2,0,"fileadmin (read-only)","1:/",1
+
+"sys_file_storage"
+,"uid","pid","name","driver","configuration","is_default","is_browsable","is_public","is_writable","is_online"
+,1,0,"fileadmin","Local","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field><field index=""caseSensitive""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",1,1,1,1,1
+
+"sys_file"
+,"uid","pid","storage","type","identifier","identifier_hash","folder_hash","extension","mime_type","name","sha1","size","modification_date"
+,1,0,1,2,"/g05_scrim.png","ffb1fec5315f50a03540accf040b90ee3e58479b","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","png","image/png","g05_scrim.png","2aa9b9278c97cb21151a61f79b07a13be4fd02c7",324231,1765000001
+,2,0,1,2,"/transparent_text.png","4f6491a5351f6c17fa8e88e9b9ebafea1a35ad45","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","png","image/png","transparent_text.png","41a1fad7102bf02325a446c624c43b49c16356f8",470,1765000002
+,3,0,1,2,"/dummy.jpg","8450955a820fd5eddb3ec216928fa5e6246eff81","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","jpg","image/jpeg","dummy.jpg","3d148ed9731de58721eb9ef687c877cd63418bff",1259,1765000003
+,4,0,1,2,"/b04_small_grey_xxl.png","fdf1128617ff2ca326332bf72b9b7270e078acf3","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","png","image/png","b04_small_grey_xxl.png","d6b2b1eb94beb6c4b06d5367703ce3a3fe510df5",49657,1765000004
+,5,0,1,1,"/document.txt","b4ca66c488255df701291127ad4edcfc0382d41d","42099b4af021e53fd8fd4e056c2568d7c2e3ffa8","txt","text/plain","document.txt","aefd0c6ce4606da80f8503640d117cb27fc3335e",14,1765000005
+
+"sys_file_metadata"
+,"uid","pid","file","sys_language_uid","title","alternative"
+,1,0,1,0,"Scrim",""
+,2,0,2,0,"Transparent text",""
+,3,0,3,0,"Dummy",""
+,4,0,4,0,"Small grey text",""
+,5,0,5,0,"Text file",""

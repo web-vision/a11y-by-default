@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="textContrast.title">
+                <source>Contrast of text in the image</source>
+            </trans-unit>
+            <trans-unit id="textContrast.dialog.title">
+                <source>Contrast of text in the image</source>
+            </trans-unit>
+            <trans-unit id="textContrast.contextMenu">
+                <source>Check text contrast</source>
+            </trans-unit>
+            <trans-unit id="textContrast.button.analyze">
+                <source>Check contrast</source>
+            </trans-unit>
+            <trans-unit id="textContrast.button.recheck">
+                <source>Check again</source>
+            </trans-unit>
+            <trans-unit id="textContrast.button.details">
+                <source>Details</source>
+            </trans-unit>
+            <trans-unit id="textContrast.button.close">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="textContrast.unchecked">
+                <source>not checked yet</source>
+            </trans-unit>
+            <trans-unit id="textContrast.noText">
+                <source>No text found</source>
+            </trans-unit>
+            <trans-unit id="textContrast.logo">
+                <source>Logo – exempt</source>
+            </trans-unit>
+            <trans-unit id="textContrast.ok">
+                <source>OK</source>
+            </trans-unit>
+            <trans-unit id="textContrast.checkedAt">
+                <source>checked on %s</source>
+            </trans-unit>
+            <trans-unit id="textContrast.failShare">
+                <source>%1$d %% of sections too weak</source>
+            </trans-unit>
+            <trans-unit id="textContrast.unmeasurable.noColor">
+                <source>not measurable – no text colour</source>
+            </trans-unit>
+            <trans-unit id="textContrast.unmeasurable.noGlyphs">
+                <source>not measurable – text not found in the pixels</source>
+            </trans-unit>
+            <trans-unit id="textContrast.unmeasurable.transparent">
+                <source>not measurable – transparent background, contrast depends on the page</source>
+            </trans-unit>
+            <trans-unit id="textContrast.status.working">
+                <source>Checking the contrast of the text in the image.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.status.done">
+                <source>The contrast check is finished.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.gdMissing">
+                <source>Text contrast is switched on, but the PHP extension GD is not available. The contrast check needs GD to measure the pixels and stays off until GD is installed.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.invalidRequest">
+                <source>Invalid request.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.notAnImage">
+                <source>This file is not an image.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.disabled">
+                <source>The contrast check is not enabled.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.accessDenied">
+                <source>Access denied.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.analysisFailed">
+                <source>The contrast check failed. Details are in the system log.</source>
+            </trans-unit>
+            <trans-unit id="textContrast.error.unknown">
+                <source>The request failed.</source>
+            </trans-unit>
+            <trans-unit id="finding.text-contrast.warning">
+                <source>Text in the image has too little contrast (places: %1$d, weakest %2$s : 1)</source>
+            </trans-unit>
+            <trans-unit id="finding.text-contrast.info">
+                <source>Text in the image is only sufficient if displayed large (places: %1$d, weakest %2$s : 1) – please check</source>
+            </trans-unit>
+            <trans-unit id="finding.text-contrast.unmeasurable">
+                <source>Text in the image could not be measured – please check</source>
+            </trans-unit>
+            <trans-unit id="format.decimalSeparator">
+                <source>.</source>
+            </trans-unit>
+            <trans-unit id="status.gdMissing.title">
+                <source>Text contrast needs GD</source>
+            </trans-unit>
+            <trans-unit id="status.gdMissing.message">
+                <source>Text contrast is switched on, but the PHP extension GD is not loaded, so the check is off.</source>
+            </trans-unit>
+            <trans-unit id="status.ok.title">
+                <source>Text contrast</source>
+            </trans-unit>
+            <trans-unit id="status.ok.message">
+                <source>Text contrast is available.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

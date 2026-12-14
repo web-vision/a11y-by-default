@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<div class="t3js-a11y-text-contrast" data-file-uid="{fileUid}" data-view="row">
+    <strong>{labels.title}:</strong>
+    <f:if condition="{severityLabel}">
+        <span class="badge text-bg-{variant}"><core:icon identifier="{icon}" size="small" /> {severityLabel}</span>
+    </f:if>
+    {summary}
+    <f:if condition="{state} == 'checked'">
+        <button type="button" class="btn btn-default btn-sm t3js-a11y-text-contrast-details">{labels.details}</button>
+    </f:if>
+    <f:if condition="{mayAnalyze}">
+        <button type="button" class="btn btn-default btn-sm t3js-a11y-text-contrast-analyze">
+            <f:if condition="{state} == 'checked'">
+                <f:then>{labels.recheck}</f:then>
+                <f:else>{labels.analyze}</f:else>
+            </f:if>
+        </button>
+    </f:if>
+</div>
+</html>
