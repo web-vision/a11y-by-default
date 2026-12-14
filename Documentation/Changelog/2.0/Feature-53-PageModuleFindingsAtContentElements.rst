@@ -1,7 +1,7 @@
-.. _feature-50:
+.. _feature-53:
 
 ==================================================================
-Feature: #50 - Findings at the content elements in the page module
+Feature: #53 - Findings at the content elements in the page module
 ==================================================================
 
 Description
