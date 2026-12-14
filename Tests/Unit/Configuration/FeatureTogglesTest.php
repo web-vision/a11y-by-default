@@ -52,7 +52,7 @@ final class FeatureTogglesTest extends UnitTestCase
     {
         $extensionConfiguration = $this->createMock(ExtensionConfiguration::class);
         $extensionConfiguration->method('get')->willThrowException(
-            new ExtensionConfigurationExtensionNotConfiguredException('missing', 1),
+            new ExtensionConfigurationExtensionNotConfiguredException('missing', 1797253200),
         );
         $subject = new FeatureToggles($extensionConfiguration, $this->availability(true));
 
