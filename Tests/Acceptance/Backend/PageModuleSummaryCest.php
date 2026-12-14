@@ -50,4 +50,20 @@ final class PageModuleSummaryCest
 
         $I->runAxe('[data-a11y-summary]');
     }
+
+    public function editorWithModuleSeesTheSummary(BackendTester $I): void
+    {
+        $I->useExistingSession('editorWithModule');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->seeElement('[data-a11y-summary] a[href*="a11y-by-default"]');
+    }
+
+    public function editorWithoutModuleSeesNoSummary(BackendTester $I): void
+    {
+        $I->useExistingSession('editorWithoutModule');
+        // The page module has loaded once its content area is there.
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '.module-body');
+        $I->dontSeeElement('[data-a11y-summary]');
+        $I->dontSeeElement('#a11y-page-summary-app');
+    }
 }
