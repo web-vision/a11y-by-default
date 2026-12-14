@@ -107,6 +107,57 @@ describe('matchImageSource', () => {
   });
 });
 
+describe('matchImageSource file name matching', () => {
+  const entry = {
+    hasAltData: false,
+    alternative: '',
+    title: '',
+    fileName: 'a.jpg',
+    matchers: ['a.jpg', 'csm_a_0123456789.jpg'],
+    isDecorative: true,
+    contentElementUid: 1,
+  };
+
+  it('does not match a file whose name only ends with the matcher', () => {
+    expect(matchImageSource('/fileadmin/data.jpg', makeIndex([entry]))).toBeUndefined();
+    expect(matchImageSource('/fileadmin/logo-bg.jpg', makeIndex([{ ...entry, matchers: ['bg.jpg'] }]))).toBeUndefined();
+  });
+
+  it('does not match a file whose name only starts with the matcher', () => {
+    expect(matchImageSource('/fileadmin/a.jpg.bak', makeIndex([entry]))).toBeUndefined();
+  });
+
+  it('does not match a directory that carries the matcher name', () => {
+    expect(matchImageSource('/fileadmin/a.jpg/other.png', makeIndex([entry]))).toBeUndefined();
+  });
+
+  it('matches the original file and ignores query and fragment', () => {
+    expect(matchImageSource('https://example.com/fileadmin/a.jpg?v=3#top', makeIndex([entry]))).toMatchObject({
+      contentElementUid: 1,
+    });
+  });
+
+  it('matches a processed file by its complete name', () => {
+    expect(matchImageSource('/fileadmin/_processed_/1/2/csm_a_0123456789.jpg', makeIndex([entry]))).toMatchObject({
+      contentElementUid: 1,
+    });
+  });
+
+  it('does not match a processed file of another image with the same ending', () => {
+    expect(matchImageSource('/fileadmin/_processed_/1/2/csm_data_0123456789.jpg', makeIndex([entry]))).toBeUndefined();
+  });
+
+  it('matches an encoded file name', () => {
+    const index = makeIndex([{ ...entry, matchers: ['my photo.jpg'] }]);
+
+    expect(matchImageSource('/fileadmin/my%20photo.jpg', index)).toMatchObject({ contentElementUid: 1 });
+  });
+
+  it('returns undefined when the source ends with a slash', () => {
+    expect(matchImageSource('/fileadmin/', makeIndex([entry]))).toBeUndefined();
+  });
+});
+
 describe('matchImageSource decorative flag', () => {
   const entry = {
     hasAltData: false,

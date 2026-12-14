@@ -57,12 +57,19 @@ summary always scans with axe-core.
 
 The flag comes from :php:`ContentFactsService`: every image fact has
 ``isDecorative``, read from the file reference. The scan matches a rendered
-image with its reference by file name, which gives the known limits:
+image with its reference by file name: the last path segment of the ``src``
+(without query and fragment) has to equal the name of the original file or of
+one of its processed files (``csm_<name>_<hash>.<ext>``) completely. This gives
+the known limits:
 
 *   A file referenced twice with different flags counts as not marked, and a
     finding on it goes to the developer.
 *   ``sys_language_uid`` is ignored.
-*   Images outside ``tt_content`` have no flag.
+*   Images outside ``tt_content`` (page header, template images, carousels)
+    have no reference of their own. When one of them uses the same file as a
+    reference in a content element, it inherits the flag of that reference.
+*   Two different files with the same name in different folders cannot be
+    told apart.
 
 Alternative text required by file-required-attributes
 =====================================================
