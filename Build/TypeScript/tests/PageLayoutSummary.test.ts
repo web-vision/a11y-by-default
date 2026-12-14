@@ -162,6 +162,22 @@ describe('filterForAccess', () => {
     expect(filterForAccess(issues, classifier, false)).toEqual([]);
   });
 
+  it('keeps a node-less editor marker without developer corner access', () => {
+    const marker: AccessibilityIssue = { ...makeIssue('minor', 'editor-rule'), nodes: [] };
+    expect(filterForAccess([marker], classifier, false)).toEqual([marker]);
+  });
+
+  it('does not render a green summary when only the node-less marker is left for an editor', () => {
+    const marker: AccessibilityIssue = { ...makeIssue('minor', 'editor-rule'), nodes: [] };
+    const container = document.createElement('div');
+    const result: ScanResult = {
+      ...EMPTY_RESULT,
+      incomplete: filterForAccess([marker], classifier, false),
+    };
+    renderSummary(container, result, '/module');
+    expect(container.querySelector('.callout-success')).toBeNull();
+  });
+
   it('returns all issues with developer corner access', () => {
     const issues = [makeIssue('critical', 'editor-rule'), makeIssue('serious', 'developer-rule')];
     expect(filterForAccess(issues, classifier, true)).toEqual(issues);

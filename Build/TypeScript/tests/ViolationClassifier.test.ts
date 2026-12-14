@@ -44,6 +44,22 @@ describe('ViolationClassifier', () => {
     expect(classifier.classify(issue)).toEqual({ responsibility: 'developer', hint: 'Adjust CSS colors.' });
   });
 
+  it('keeps editor responsibility for a node-less finding of an editor rule', () => {
+    const classifier = new ViolationClassifier({
+      'image-check/incomplete': { responsibility: 'editor', hint: 'Check the images.' },
+    });
+    const issue = makeIssue({ id: 'image-check/incomplete', nodes: [] });
+    expect(classifier.classify(issue)).toEqual({ responsibility: 'editor', hint: 'Check the images.' });
+  });
+
+  it('keeps developer responsibility for a node-less finding of a developer rule', () => {
+    const classifier = new ViolationClassifier({
+      'color-contrast': { responsibility: 'developer', hint: 'Adjust CSS colors.' },
+    });
+    const issue = makeIssue({ id: 'color-contrast', nodes: [] });
+    expect(classifier.classify(issue)).toEqual({ responsibility: 'developer', hint: 'Adjust CSS colors.' });
+  });
+
   it('classifies an editor rule as editor when a node resolves to a content element', () => {
     const classifier = new ViolationClassifier({
       'heading-order': {
