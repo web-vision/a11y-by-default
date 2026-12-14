@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="sys_file_reference.tx_a11ybydefault_decorative">
+                <source>Decorative image</source>
+            </trans-unit>
+            <trans-unit id="sys_file_reference.tx_a11ybydefault_decorative.description">
+                <source>The image only decorates and carries no information. Screen readers skip it, so no alternative text is needed.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

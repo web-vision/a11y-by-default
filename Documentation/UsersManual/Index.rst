@@ -247,3 +247,8 @@ The Accessibility module provides automated assistance only; it does not
 replace a full audit by qualified accessibility auditors, which is required
 before a page can officially be certified as accessible. See
 :ref:`introduction-disclaimer`.
+
+.. toctree::
+   :hidden:
+
+   DecorativeImages
