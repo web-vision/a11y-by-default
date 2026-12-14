@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z" product-name="a11y_by_default">
+        <body>
+            <trans-unit id="aiAltText.button">
+                <source>Suggest alt text with AI</source>
+                <target>Alternativen Text mit KI vorschlagen</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.hint">
+                <source>The suggestion is written by an AI model and is not saved automatically. Check it against the image, correct it and save the record yourself.</source>
+                <target>Der Vorschlag stammt von einem KI-Modell und wird nicht automatisch gespeichert. Vergleichen Sie ihn mit dem Bild, korrigieren Sie ihn und speichern Sie den Datensatz selbst.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.status.working">
+                <source>Generating a suggestion.</source>
+                <target>Ein Vorschlag wird erzeugt.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.status.inserted">
+                <source>Suggestion inserted into the alternative text field. Review it before you save. Written by {0} ({1}).</source>
+                <target>Der Vorschlag wurde in das Feld für den alternativen Text eingetragen. Prüfen Sie ihn, bevor Sie speichern. Verfasst von {0} ({1}).</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.unknown">
+                <source>An unknown error occurred.</source>
+                <target>Ein unbekannter Fehler ist aufgetreten.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.request">
+                <source>The request failed. Check the extension configuration and the network connection.</source>
+                <target>Die Anfrage ist fehlgeschlagen. Prüfen Sie die Extension-Konfiguration und die Netzwerkverbindung.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.disabled">
+                <source>AI alt text is not switched on.</source>
+                <target>Der KI-Alternativtext ist nicht aktiviert.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.invalidRequest">
+                <source>Invalid request.</source>
+                <target>Ungültige Anfrage.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.accessDenied">
+                <source>Access denied.</source>
+                <target>Zugriff verweigert.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.notFound">
+                <source>Record not found.</source>
+                <target>Datensatz nicht gefunden.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.notAnImage">
+                <source>This file is not an image.</source>
+                <target>Diese Datei ist kein Bild.</target>
+            </trans-unit>
+            <trans-unit id="aiAltText.error.generationFailed">
+                <source>The suggestion could not be generated (error {0}). Details are in the system log.</source>
+                <target>Der Vorschlag konnte nicht erzeugt werden (Fehler {0}). Details stehen im System-Log.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

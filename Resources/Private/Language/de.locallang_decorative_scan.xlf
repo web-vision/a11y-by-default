@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z" product-name="a11y_by_default">
+        <body>
+            <trans-unit id="module.results.decorative">
+                <source>Marked as decorative</source>
+                <target>Als dekorativ markiert</target>
+            </trans-unit>
+            <trans-unit id="module.results.decorative.countSuffix">
+                <source>images</source>
+                <target>Bilder</target>
+            </trans-unit>
+            <trans-unit id="module.results.decorative.info">
+                <source>These images are marked as decorative. The accessibility checks skip them and this list is no finding. Check that none of them carries information; if one does, edit it and switch off "Decorative image".</source>
+                <target>Diese Bilder sind als dekorativ markiert. Die Barrierefreiheitsprüfungen überspringen sie, und diese Liste enthält keine Befunde. Prüfen Sie, dass keines davon Information trägt; falls doch, bearbeiten Sie es und schalten Sie „Dekoratives Bild“ aus.</target>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-decorative-ignored.help">
+                <source>Decorative images must be rendered with an empty alt attribute</source>
+                <target>Dekorative Bilder müssen mit leerem alt-Attribut ausgegeben werden</target>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-decorative-ignored.description">
+                <source>Ensures an image marked as decorative is rendered with alt="". Otherwise the template ignores the mark and screen readers announce the image.</source>
+                <target>Stellt sicher, dass ein als dekorativ markiertes Bild mit alt="" ausgegeben wird. Sonst ignoriert das Template die Markierung, und Screenreader lesen das Bild vor.</target>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-decorative-ignored">
+                <source>The image is marked as decorative, but the page renders it with an alternative text or without an alt attribute. The template does not honour the mark (developer task). Add the site set "A11y by default" to the site, or output alt="" for images with the property tx_a11ybydefault_decorative in the image partial.</source>
+                <target>Das Bild ist als dekorativ markiert, die Seite gibt es aber mit einem alternativen Text oder ohne alt-Attribut aus. Das Template berücksichtigt die Markierung nicht (Entwickleraufgabe). Fügen Sie der Site das Site-Set „A11y by default“ hinzu oder geben Sie im Bild-Partial für Bilder mit der Eigenschaft tx_a11ybydefault_decorative alt="" aus.</target>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-alt-empty-not-decorative.help">
+                <source>Images with an empty alt attribute must be marked as decorative</source>
+                <target>Bilder mit leerem alt-Attribut müssen als dekorativ markiert sein</target>
+            </trans-unit>
+            <trans-unit id="rule.a11y-img-alt-empty-not-decorative.description">
+                <source>Ensures an image rendered with an empty alt attribute is intentionally decorative. axe-core and HTML CodeSniffer treat alt="" as decorative, so they stay silent on an image where the alternative text is simply missing.</source>
+                <target>Stellt sicher, dass ein Bild, das mit leerem alt-Attribut ausgegeben wird, absichtlich dekorativ ist. axe-core und HTML CodeSniffer behandeln alt="" als dekorativ und melden deshalb nichts, wenn der alternative Text schlicht fehlt.</target>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-alt-empty-not-decorative">
+                <source>This image has no alternative text. In the image settings of the content element, describe what the image shows, or switch on "Decorative image" if it only decorates.</source>
+                <target>Dieses Bild hat keinen alternativen Text. Beschreiben Sie in den Bildeinstellungen des Inhaltselements, was das Bild zeigt, oder schalten Sie „Dekoratives Bild“ ein, wenn es nur der Gestaltung dient.</target>
+            </trans-unit>
+            <trans-unit id="hint.a11y-img-alt-empty-not-decorative.developer">
+                <source>The image has an alternative text in the content element, but the page renders an empty alt attribute, or the same file is used several times with different "Decorative image" settings. Check whether the template discards the alternative text (developer task).</source>
+                <target>Das Bild hat im Inhaltselement einen alternativen Text, die Seite gibt aber ein leeres alt-Attribut aus, oder dieselbe Datei wird mehrfach mit unterschiedlicher Einstellung „Dekoratives Bild“ verwendet. Prüfen Sie, ob das Template den alternativen Text verwirft (Entwickleraufgabe).</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

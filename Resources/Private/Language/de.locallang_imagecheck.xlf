@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z" product-name="a11y_by_default">
+        <body>
+            <trans-unit id="panel.incomplete">
+                <source>The check is incomplete: at least one check failed. Details are in the system log.</source>
+                <target>Die Prüfung ist unvollständig: Mindestens eine Prüfung ist fehlgeschlagen. Details stehen im System-Log.</target>
+            </trans-unit>
+            <trans-unit id="panel.hidden">
+                <source>hidden</source>
+                <target>verborgen</target>
+            </trans-unit>
+            <trans-unit id="panel.allLanguages">
+                <source>All languages</source>
+                <target>Alle Sprachen</target>
+            </trans-unit>
+            <trans-unit id="panel.language.unknown">
+                <source>Language %d</source>
+                <target>Sprache %d</target>
+            </trans-unit>
+            <trans-unit id="finding.missing-alt-text">
+                <source>Alt text is missing</source>
+                <target>Alternativer Text fehlt</target>
+            </trans-unit>
+            <trans-unit id="finding.redundant-alt-title">
+                <source>Alt text and title are identical</source>
+                <target>Alternativer Text und Titel sind identisch</target>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text">
+                <source>Alt text is not meaningful: %s</source>
+                <target>Alternativer Text ist nicht aussagekräftig: %s</target>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.filename">
+                <source>looks like a file name</source>
+                <target>sieht aus wie ein Dateiname</target>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.generic">
+                <source>only a generic word</source>
+                <target>nur ein allgemeines Wort</target>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.redundant-prefix">
+                <source>redundant introduction "%s"</source>
+                <target>überflüssige Einleitung „%s“</target>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.too-short">
+                <source>very short</source>
+                <target>sehr kurz</target>
+            </trans-unit>
+            <trans-unit id="finding.file-name-convention">
+                <source>File name is not descriptive</source>
+                <target>Dateiname ist nicht aussagekräftig</target>
+            </trans-unit>
+            <trans-unit id="finding.unknown">
+                <source>Check "%s" reported an issue</source>
+                <target>Die Prüfung „%s“ meldet einen Mangel</target>
+            </trans-unit>
+            <trans-unit id="issue.help.default">
+                <source>Image needs editorial attention</source>
+                <target>Das Bild muss redaktionell überarbeitet werden</target>
+            </trans-unit>
+            <trans-unit id="issue.help.missing-alt-text">
+                <source>Image needs an alternative text or must be marked decorative</source>
+                <target>Das Bild braucht einen alternativen Text oder muss als dekorativ markiert sein</target>
+            </trans-unit>
+            <trans-unit id="issue.help.redundant-alt-title">
+                <source>Image title must not repeat the alternative text</source>
+                <target>Der Bildtitel darf den alternativen Text nicht wiederholen</target>
+            </trans-unit>
+            <trans-unit id="issue.help.suspicious-alt-text">
+                <source>Image alternative text must describe the image</source>
+                <target>Der alternative Text muss das Bild beschreiben</target>
+            </trans-unit>
+            <trans-unit id="issue.help.file-name-convention">
+                <source>Image file name should describe the image</source>
+                <target>Der Dateiname des Bildes sollte das Bild beschreiben</target>
+            </trans-unit>
+            <trans-unit id="issue.help.incomplete">
+                <source>Some image checks could not run</source>
+                <target>Einige Bildprüfungen konnten nicht ausgeführt werden</target>
+            </trans-unit>
+            <trans-unit id="issue.hint.editor">
+                <source>Fix the image in the content element.</source>
+                <target>Korrigieren Sie das Bild im Inhaltselement.</target>
+            </trans-unit>
+            <trans-unit id="issue.hint.file">
+                <source>Rename or replace the file in the file list.</source>
+                <target>Benennen Sie die Datei in der Dateiliste um oder ersetzen Sie sie.</target>
+            </trans-unit>
+            <trans-unit id="issue.hint.incomplete">
+                <source>Some image checks could not run. Please tell your administrator.</source>
+                <target>Einige Bildprüfungen konnten nicht ausgeführt werden. Bitte informieren Sie Ihre Administration.</target>
+            </trans-unit>
+            <trans-unit id="list.heading">
+                <source>Image data</source>
+                <target>Bilddaten</target>
+            </trans-unit>
+            <trans-unit id="list.status">
+                <source>Image findings: %d</source>
+                <target>Befunde bei Bildern: %d</target>
+            </trans-unit>
+            <trans-unit id="list.empty">
+                <source>No findings in the image data.</source>
+                <target>Keine Befunde in den Bilddaten.</target>
+            </trans-unit>
+            <trans-unit id="list.loadFailed">
+                <source>The image data could not be checked. The page is not shown as free of findings.</source>
+                <target>Die Bilddaten konnten nicht geprüft werden. Die Seite wird deshalb nicht als befundfrei angezeigt.</target>
+            </trans-unit>
+            <trans-unit id="list.scanFailed">
+                <source>The scan failed, so the image findings are not available. Reload the page to try again.</source>
+                <target>Die Prüfung ist fehlgeschlagen, deshalb liegen keine Befunde zu den Bildern vor. Laden Sie die Seite neu, um es erneut zu versuchen.</target>
+            </trans-unit>
+            <trans-unit id="list.element.other">
+                <source>Other records</source>
+                <target>Weitere Datensätze</target>
+            </trans-unit>
+            <trans-unit id="list.element">
+                <source>Content element "%s"</source>
+                <target>Inhaltselement „%s“</target>
+            </trans-unit>
+            <trans-unit id="list.file">
+                <source>File: %s</source>
+                <target>Datei: %s</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

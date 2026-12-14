@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z" product-name="a11y_by_default">
+        <body>
+            <trans-unit id="box.title.findings">
+                <source>Accessibility findings for the images of this content element</source>
+                <target>Barrierefreiheitsbefunde für die Bilder dieses Inhaltselements</target>
+            </trans-unit>
+            <trans-unit id="box.title.none">
+                <source>No accessibility findings for the images of this content element</source>
+                <target>Keine Barrierefreiheitsbefunde für die Bilder dieses Inhaltselements</target>
+            </trans-unit>
+            <trans-unit id="box.title.incomplete">
+                <source>The accessibility check of the images of this content element is incomplete</source>
+                <target>Die Barrierefreiheitsprüfung der Bilder dieses Inhaltselements ist unvollständig</target>
+            </trans-unit>
+            <trans-unit id="box.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="box.incomplete">
+                <source>The check is incomplete: at least one check failed. Details are in the system log.</source>
+                <target>Die Prüfung ist unvollständig: Mindestens eine Prüfung ist fehlgeschlagen. Details stehen im System-Log.</target>
+            </trans-unit>
+            <trans-unit id="hints.title">
+                <source>Accessibility findings for this image</source>
+                <target>Barrierefreiheitsbefunde für dieses Bild</target>
+            </trans-unit>
+            <trans-unit id="badge.label">
+                <source>Accessibility findings</source>
+                <target>Barrierefreiheitsbefunde</target>
+            </trans-unit>
+            <trans-unit id="badge.count">
+                <source>%1$d %2$s</source>
+                <target>%1$d %2$s</target>
+            </trans-unit>
+            <trans-unit id="badge.incomplete">
+                <source>Check incomplete</source>
+                <target>Prüfung unvollständig</target>
+            </trans-unit>
+            <trans-unit id="field.hints">
+                <source>Accessibility findings</source>
+                <target>Barrierefreiheitsbefunde</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
