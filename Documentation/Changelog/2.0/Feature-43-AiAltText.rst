@@ -1,9 +1,7 @@
-:orphan:
-
-.. _feature-0000:
+.. _feature-43:
 
 ===========================================================
-Feature: #0000 - AI generated alternative text suggestions
+Feature: #43 - AI generated alternative text suggestions
 ===========================================================
 
 Description
