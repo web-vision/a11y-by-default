@@ -194,9 +194,10 @@ the id of a built-in rule, the built-in rule is used.
 
    Register an **editor** rule for every rule id of your provider that an
    editor can fix. Findings without a rule show a generic hint and are only
-   listed in the developer view of the Accessibility module. The summary
-   above the page module and the editor view only show findings with an
-   editor rule, so editors never see the findings of a provider without one.
+   listed in the developer view of the Accessibility module. For backend
+   users without access to the developer corner, the summary above the page
+   module only shows findings with an editor rule, so editors never see the
+   findings of a provider without one.
 
 An **editor** rule only leads to an editor finding if a node of the issue
 carries a ``contentElementUid`` and does not have ``dataAvailable: true``.
@@ -239,8 +240,9 @@ Example
 =========
 
 The listener registers a provider, a rule for its findings and lets the
-provider take over one image check. The provider URL is an AJAX route of the
-extension, built with the backend ``UriBuilder``.
+provider take over one image check. Without a selected page it registers
+nothing. The provider URL is an AJAX route of the extension, built with the
+backend ``UriBuilder``.
 
 .. code-block:: php
    :caption: EXT:my_ext/Classes/EventListener/ExtendA11yScan.php
@@ -264,6 +266,10 @@ extension, built with the backend ``UriBuilder``.
 
        public function __invoke(ModifyScanSettingsEvent $event): void
        {
+           if ($event->getPageUid() === 0) {
+               return;
+           }
+
            $event->addIssueProvider(
                'my-ext',
                (string)$this->uriBuilder->buildUriFromRoute(
@@ -335,10 +341,27 @@ button that expands these partials below its counts; it starts collapsed.
 The place is marked with the
 :php:`WebVision\A11yByDefault\ViewHelpers\InjectVariablesViewHelper`, which
 dispatches the PSR-14 event
-:php:`WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent`
-(same ViewHelper and event as in ``web-vision/deepl-base``). A listener adds
-partial names to the local variable ``summaryPartials``, and any variables
-the partials need:
+:php:`WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent`.
+Both are built like their counterparts in ``web-vision/deepl-base``, but they
+are classes of their own: a listener to the event of ``web-vision/deepl-base``
+does not receive this one. The event has these methods:
+
+``getIdentifier(): string``
+    The name of the place, ``pageLayoutSummary`` for the summary.
+
+``getLocalVariableProvider(): VariableProviderInterface``
+    Variables only for the content of the place. They are gone after it.
+
+``getGlobalVariableProvider(): VariableProviderInterface``
+    Variables of the whole template. Variables added here stay available
+    after the place as well.
+
+The ViewHelper throws an
+:php:`WebVision\A11yByDefault\Exception\InvalidInjectionPlaceException`
+(code ``1797189210``) if its ``identifier`` is empty.
+
+A listener adds partial names to the local variable ``summaryPartials``, and
+any variables the partials need:
 
 .. code-block:: php
    :caption: EXT:my_ext/Classes/EventListener/AddA11ySummaryList.php
@@ -412,14 +435,17 @@ numbers, and the summary shows those instead:
     the same finding, so a finding reported by both is counted twice.
 
 ``counts``
-    Findings per impact, as the list shows them. The keys are ``critical``,
-    ``serious``, ``moderate`` and ``minor``; an impact left out counts as 0.
+    Required. Findings per impact, as the list shows them. The keys are
+    ``critical``, ``serious``, ``moderate`` and ``minor``; an impact left out
+    counts as 0. Send an empty object if the list shows no findings.
 
 ``needsReview``
-    Findings the list marks for manual review.
+    Required. Findings the list marks for manual review, ``0`` if there are
+    none.
 
-Every number is a non-negative integer. A report with an unknown impact or
-another value is ignored, and the summary keeps the numbers it had.
+Every number is a non-negative integer. A report without ``counts`` or
+``needsReview``, with an unknown impact or with another value is ignored, and
+the summary keeps the numbers it had.
 
 Until the first list reports, the summary shows its own count of the scan
 result. A list reports again whenever its content changes, for example after
