@@ -88,8 +88,14 @@ final class ModifyScanSettingsEvent
     }
 
     /**
-     * The rule is only dropped from a scan when the provider delivered its
-     * issues, so a failing provider never leaves the images unchecked.
+     * The provider takes over the findings of the rule on images of content
+     * elements whose stored texts carry the defect (nodes with a
+     * `contentElementUid` and `dataAvailable: false`) and for which it reports
+     * a finding of its own: a node with the same `contentElementUid` and the
+     * file name of the image in `imageCheck.fileName`. Findings on other images
+     * stay with the rule, and nothing is dropped when the provider did not
+     * deliver its issues, so a failing provider never leaves the images
+     * unchecked.
      *
      * @throws InvalidScanSettingException if the rule is not one of REPLACEABLE_RULES
      */

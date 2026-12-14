@@ -5,8 +5,9 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Event;
 
 /**
- * Lets a site package add word lists for further languages without changing this extension. Languages without a
- * list fall back to `default`, which only weakens two of the four heuristics.
+ * Lets a site package add word lists for further languages without changing this extension. Generic words apply to
+ * the records of their language; languages without a list fall back to `default`. Redundant prefixes of every
+ * language apply to all records.
  */
 final class BeforeSuspiciousAltTextConfigurationEvent
 {

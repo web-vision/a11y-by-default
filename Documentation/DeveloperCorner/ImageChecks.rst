@@ -174,8 +174,10 @@ Word lists of the alternative text check
 ========================================
 
 The generic words and the redundant introductions of ``suspicious-alt-text``
-are built in for German and English. German is also the default for languages
-without a list. The PSR-14 event
+are built in for German and English. Generic words are matched in the
+language of the record; German is the default for languages without a list.
+Redundant introductions of every list are matched in all languages, because
+a German page may still carry "Photo: ...". The PSR-14 event
 :php:`FGTCLB\A11yByDefault\Event\BeforeSuspiciousAltTextConfigurationEvent`
 lets a site package add lists for further languages:
 

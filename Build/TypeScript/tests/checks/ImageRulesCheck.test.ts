@@ -227,6 +227,7 @@ describe('classification', () => {
     const issue = run(`<img src="/a.jpg" alt="${alt}" title="${title}">`, index).find((i) => i.id === ruleId);
     expect(issue?.nodes[0].contentElementUid).toBe(7);
     expect(issue?.nodes[0].dataAvailable).toBe(false);
+    expect(issue?.nodes[0].fileName).toBe('a.jpg');
     expect(classifier.classify(issue!)).toEqual({
       responsibility: 'editor',
       hint: 'Editor hint',
@@ -255,6 +256,7 @@ describe('classification', () => {
     const issue = run(`<img src="/logo.svg" alt="${alt}" title="${title}">`).find((i) => i.id === ruleId);
     expect(issue?.nodes[0].contentElementUid).toBeUndefined();
     expect(issue?.nodes[0].dataAvailable).toBeUndefined();
+    expect(issue?.nodes[0].fileName).toBeUndefined();
     expect(classifier.classify(issue!).responsibility).toBe('developer');
   });
 });

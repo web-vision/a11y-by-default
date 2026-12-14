@@ -228,11 +228,34 @@ references, can take over one of the image checks of this extension with
 ``a11y-img-alt-filename``. The findings of **axe-core** and **HTML
 CodeSniffer** cannot be replaced.
 
-A replaced rule is only removed from a scan when its provider delivered. If
-the provider fails, the rule reports its findings as usual, so the images are
-never left unchecked. A replacement naming a provider that is not registered
-is ignored. Findings of issue providers are never removed; a provider decides
-on its own what it reports.
+The provider takes over the findings that come from the stored data of the
+images it reports. The scan drops a node of a replaced rule only when it
+carries a ``contentElementUid`` and ``dataAvailable: false`` and the provider
+delivered a node for the same image: the same ``contentElementUid`` and the
+file name of the image (the name of the original file, without path) in
+``imageCheck.fileName``. Any finding of the provider for that image counts,
+whatever its rule. The scan keeps the nodes of images without a content
+element, the nodes with ``dataAvailable: true``, whose stored texts are fine
+while the rendered page is not (a template defect), and the nodes of images
+the provider does not report. A finding whose nodes are all dropped
+disappears.
+
+.. code-block:: json
+   :caption: A provider node that takes over the image a.jpg of content element 7
+
+   {
+       "html": "<img src=\"a.jpg\" alt=\"\">",
+       "target": [],
+       "contentElementUid": 7,
+       "dataAvailable": false,
+       "imageCheck": {"fileName": "a.jpg"}
+   }
+
+A replaced rule is only reduced when its provider delivered. If the provider
+fails, the rule reports all its findings as usual, so the images are never
+left unchecked. A replacement naming a provider that is not registered is
+ignored. Findings of issue providers are never removed; a provider decides on
+its own what it reports.
 
 .. _extending-the-scan-example:
 

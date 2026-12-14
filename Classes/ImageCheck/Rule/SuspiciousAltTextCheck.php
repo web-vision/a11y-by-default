@@ -28,7 +28,8 @@ final class SuspiciousAltTextCheck extends AbstractAltTextCheck
 
     /**
      * @param array<string, list<string>> $genericWords lower-case, keyed by ISO 639-1 code plus 'default'
-     * @param array<string, list<string>> $redundantPrefixes lower-case, keyed by ISO 639-1 code plus 'default'
+     * @param array<string, list<string>> $redundantPrefixes lower-case, keyed by ISO 639-1 code plus 'default', all
+     *        applied to every record
      */
     public function __construct(
         private readonly FileNameConventionAnalyzer $analyzer,
@@ -63,13 +64,13 @@ final class SuspiciousAltTextCheck extends AbstractAltTextCheck
             $patterns[] = self::PATTERN_GENERIC;
         }
 
-        $prefix = $this->matchingPrefix($normalized, $this->listFor($this->redundantPrefixes, $language));
+        $prefix = $this->matchingPrefix($normalized, $this->allPrefixes());
         if ($prefix !== null) {
             $patterns[] = self::PATTERN_REDUNDANT_PREFIX;
             $details['prefix'] = $prefix;
         }
 
-        if (mb_strlen($altText) < $this->minLength) {
+        if (mb_strlen((string)preg_replace('/\s+/u', ' ', $altText)) < $this->minLength) {
             $patterns[] = self::PATTERN_TOO_SHORT;
         }
 
@@ -117,6 +118,20 @@ final class SuspiciousAltTextCheck extends AbstractAltTextCheck
     private function listFor(array $lists, ?string $language): array
     {
         return $lists[$language ?? 'default'] ?? $lists['default'] ?? [];
+    }
+
+    /**
+     * The introductions of every language, longest first, so the details name the most specific one. A text may
+     * start with an introduction in another language than the record's, e.g. "Photo: ..." on a German page.
+     *
+     * @return list<string>
+     */
+    private function allPrefixes(): array
+    {
+        $prefixes = array_values(array_unique(array_merge([], ...array_values($this->redundantPrefixes))));
+        usort($prefixes, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        return $prefixes;
     }
 
     /**

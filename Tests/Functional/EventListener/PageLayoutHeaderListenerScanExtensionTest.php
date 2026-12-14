@@ -48,7 +48,13 @@ final class PageLayoutHeaderListenerScanExtensionTest extends FunctionalTestCase
         $providers = $this->decodeAttribute($content, 'data-issue-providers');
         $this->assertSame('/test-issues', $providers['test'] ?? null);
         $this->assertArrayHasKey('image-check', $providers);
-        $this->assertSame(['a11y-img-alt-filename' => 'test'], $this->decodeAttribute($content, 'data-replaced-rules'));
+        // The rule the test extension replaces stays with it; the image data checks replace the others.
+        $this->assertEquals([
+            'a11y-redundant-img-title' => 'image-check',
+            'a11y-img-alt-too-short' => 'image-check',
+            'a11y-img-alt-redundant-prefix' => 'image-check',
+            'a11y-img-alt-filename' => 'test',
+        ], $this->decodeAttribute($content, 'data-replaced-rules'));
         $rules = $this->decodeAttribute($content, 'data-classification-rules');
         $this->assertSame(
             ['responsibility' => 'editor', 'hint' => 'Fix the test content.'],

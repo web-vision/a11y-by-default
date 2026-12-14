@@ -28,6 +28,18 @@ A check that could not run is reported as one finding that needs review, so a
 page is never shown as free of findings when the image data was not checked.
 When the scan fails, the list says so.
 
+With :confval:`disableBuiltInImageRules <confval-disablebuiltinimagerules>`
+(default: on) the image data checks replace the four image text rules of the
+page scan for the images whose stored texts show the defect and which the
+image data checks list themselves, so such a defect is listed once. The page
+scan keeps its findings for images without a content element (page
+properties, news records, the page template), for images whose stored texts
+are fine while the rendered page is not, for images the image data checks do
+not list, and for all images when the image data checks could not be loaded.
+The check for meaningless alternative texts recognises introductions like
+"Bild:", "Ein Foto von" or "The picture shows" in German and English,
+whatever the language of the record.
+
 Impact
 ======
 
@@ -37,5 +49,14 @@ page module without further configuration. The findings come from the route
 with the identifier ``image-check``; their rule ids start with
 ``image-check/``. The summary also dispatches the new browser event
 ``a11y-by-default:scan-failed`` when its scan fails.
+
+A provider that replaces a rule through
+``ModifyScanSettingsEvent::replaceRule()`` takes over only the nodes of the
+rule with a ``contentElementUid`` and ``dataAvailable: false`` whose image it
+reports itself, with a node of the same ``contentElementUid`` and the file
+name in ``imageCheck.fileName``; the scan keeps all other nodes of the rule.
+Redundant prefixes added through
+``BeforeSuspiciousAltTextConfigurationEvent`` apply to the records of every
+language.
 
 .. index:: Backend, JavaScript, ext:a11y_by_default

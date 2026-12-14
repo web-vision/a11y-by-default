@@ -23,6 +23,8 @@ export interface IssueNode {
   failureSummary?: string;
   contentElementUid?: number;
   dataAvailable?: boolean;
+  /** The stored file name of the content element image an own image rule matched the node to. */
+  fileName?: string;
   record?: { table: string; uid: number };
 }
 

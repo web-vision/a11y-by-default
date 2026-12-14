@@ -143,5 +143,23 @@ Checks
     :type: boolean
     :Default: 1
 
-    Hides the image rules of the page scan, because the image data checks
-    cover them. It takes effect together with the image data checks.
+    Lets the image data checks replace the four image text rules of the page
+    scan (``a11y-redundant-img-title``, ``a11y-img-alt-too-short``,
+    ``a11y-img-alt-redundant-prefix`` and ``a11y-img-alt-filename``), so a
+    defect in the stored texts of an image is listed once.
+
+    The page scan only drops a finding of these rules for an image of a
+    content element whose stored texts show the defect and for which the
+    image data checks list a finding of their own, so the image is listed
+    there. The two checks do not recognise exactly the same texts. The page
+    scan keeps its findings
+
+    *   for images that belong to no content element, for example from the
+        page properties, news records or the page template,
+    *   for images whose stored texts are fine while the rendered page shows
+        the defect, which the template has to fix,
+    *   for images the image data checks do not list, for example because
+        they do not consider the text defective or could not check the image,
+    *   for all images when the image data checks could not be loaded.
+
+    With ``0`` both checks report a defect in the stored texts.

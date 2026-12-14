@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
+use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
@@ -227,12 +228,14 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function headerContainsOnlyTheImageCheckProviderAndNoReplacedRulesWithoutExtensions(): void
+    public function headerContainsOnlyTheImageCheckProviderAndItsReplacedRulesWithoutExtensions(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);
         $event = $this->createEvent(['id' => 1]);
         $listener($event);
         $this->assertMatchesRegularExpression('/data-issue-providers="\{&quot;image-check&quot;:&quot;[^"]*&quot;\}"/', $event->getHeaderContent());
-        $this->assertStringContainsString('data-replaced-rules="{}"', $event->getHeaderContent());
+        foreach (ModifyScanSettingsEvent::REPLACEABLE_RULES as $ruleId) {
+            $this->assertStringContainsString('&quot;' . $ruleId . '&quot;:&quot;image-check&quot;', $event->getHeaderContent());
+        }
     }
 }

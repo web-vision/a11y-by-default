@@ -195,6 +195,13 @@ Good to know:
     the stored texts. Images from page properties, news records or other
     records are always reported as a developer finding, as with missing
     alternative text.
+*   With the default value of
+    :confval:`disableBuiltInImageRules <confval-disablebuiltinimagerules>`,
+    a finding whose stored texts show the problem is listed once, by the
+    image data checks, instead of by these rules, as soon as the image data
+    checks list the image. Images without a content element, template
+    defects and images the image data checks do not list are still listed by
+    these rules.
 *   Only the ``title`` attribute of the image itself is checked. A ``title``
     on a link that surrounds the image is not compared.
 *   On translated pages, the stored texts are read from all content elements
