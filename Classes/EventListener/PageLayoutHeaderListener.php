@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\EventListener;
 
+use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
@@ -14,6 +15,7 @@ use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Page\PageRenderer;
 
 #[AsEventListener(identifier: 'a11y-by-default/page-layout-header')]
@@ -29,6 +31,7 @@ final class PageLayoutHeaderListener
         private readonly ScanExtensionCollector $scanExtensionCollector,
         private readonly DeveloperCornerAccessService $developerCornerAccessService,
         private readonly BackendViewFactory $backendViewFactory,
+        private readonly A11yModuleAccess $moduleAccess,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -40,6 +43,14 @@ final class PageLayoutHeaderListener
             return;
         }
 
+        // The summary leads into the module, so it follows the module permission. Without it, neither the
+        // scripts nor the content facts are loaded.
+        $backendUser = $GLOBALS['BE_USER'] ?? null;
+        if (!$backendUser instanceof BackendUserAuthentication || !$this->moduleAccess->isGranted($backendUser)) {
+            return;
+        }
+
+        $this->pageRenderer->addCssFile('EXT:a11y_by_default/Resources/Public/Css/severity.css');
         $this->pageRenderer->loadJavaScriptModule(self::JAVASCRIPT_MODULE);
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');

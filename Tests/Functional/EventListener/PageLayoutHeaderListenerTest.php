@@ -79,6 +79,26 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function rendersNothingForAnEditorWithoutAccessToTheModule(): void
+    {
+        $this->setUpBackendUser(5);
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertSame('', $event->getHeaderContent());
+    }
+
+    #[Test]
+    public function rendersTheSummaryForAnEditorWithAccessToTheModule(): void
+    {
+        $this->setUpBackendUser(3);
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertStringContainsString('data-a11y-summary', $event->getHeaderContent());
+    }
+
+    #[Test]
     public function doesNothingWhenPageIdIsAbsent(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);
