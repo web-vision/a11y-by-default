@@ -89,6 +89,12 @@
             <trans-unit id="elementHint.many">
                 <source>%d accessibility findings</source>
             </trans-unit>
+            <trans-unit id="list.otherLanguages.one">
+                <source>1 more finding in another language</source>
+            </trans-unit>
+            <trans-unit id="list.otherLanguages.many">
+                <source>%d more findings in other languages</source>
+            </trans-unit>
             <trans-unit id="list.heading">
                 <source>Image data</source>
             </trans-unit>
@@ -112,6 +118,9 @@
             </trans-unit>
             <trans-unit id="list.file">
                 <source>File: %s</source>
+            </trans-unit>
+            <trans-unit id="list.language">
+                <source>Language: %s</source>
             </trans-unit>
         </body>
     </file>

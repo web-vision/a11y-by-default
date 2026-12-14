@@ -66,6 +66,12 @@ export interface AccessibilityIssue {
   helpUrl: string;
   tags: string[];
   nodes: IssueNode[];
+  /**
+   * A note of an issue provider for its own list, e.g. how many findings it left out. It is no finding: the
+   * summary takes it out of the scan result before it counts, only the event listeners still get it.
+   */
+  note?: boolean;
+  count?: number;
 }
 
 /**

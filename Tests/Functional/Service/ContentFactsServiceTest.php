@@ -40,7 +40,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertContains(['text' => 'Tset', 'level' => 1], $facts[51]['headings']);
     }
@@ -50,7 +50,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertSame([], $facts[54]['headings']);
     }
@@ -60,7 +60,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertContains(['text' => 'Inline Heading', 'level' => 4], $facts[52]['headings']);
     }
@@ -70,7 +70,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertContains(['text' => 'Read more', 'href' => 'https://example.com'], $facts[52]['links']);
     }
@@ -80,7 +80,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_headings_links.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertContains(
             ['text' => 'Camino Trail', 'href' => 'https://example.com/camino'],
@@ -93,7 +93,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_tables.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertSame(['Name', 'Age', 'Alice', '30'], $facts[60]['tables'][0]['cellTexts']);
     }
@@ -103,7 +103,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
         $image = $this->findImageByMatcher($facts[38]['images'], 'photo.webp');
 
         $this->assertFalse($image['hasAltData']);
@@ -114,7 +114,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_decorative_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertTrue($this->findImageByMatcher($facts[38]['images'], 'photo.webp')['isDecorative']);
     }
@@ -124,7 +124,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_decorative_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertFalse($this->findImageByMatcher($facts[38]['images'], 'photo-with-alt.webp')['isDecorative']);
     }
@@ -134,7 +134,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
 
         $this->assertFalse($this->findImageByMatcher($facts[38]['images'], 'photo.webp')['isDecorative']);
     }
@@ -144,7 +144,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
         $image = $this->findImageByMatcher($facts[38]['images'], 'photo-with-alt.webp');
 
         $this->assertTrue($image['hasAltData']);
@@ -155,7 +155,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_images.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
         $image = $this->findImageByMatcher($facts[38]['images'], 'photo.webp');
 
         $this->assertContains('csm_photo_e169eb3b6d.webp', $image['matchers']);
@@ -171,7 +171,7 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     ): void {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_image_titles.csv');
 
-        $facts = $this->get(ContentFactsService::class)->getContentFacts(1);
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
         $image = $this->findImageByMatcher($facts[$contentUid]['images'], $fileName);
 
         $this->assertSame($expectedAlternative, $image['alternative']);

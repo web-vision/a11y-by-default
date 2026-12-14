@@ -56,7 +56,8 @@ final class A11yController
             $builtUri = PreviewUriBuilder::create($pageUid)->buildUri();
             $previewUri = $builtUri !== null ? (string)$builtUri : '';
             $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid);
-            $contentFacts = $this->contentFactsService->getContentFacts($pageUid);
+            // The module scans the default language.
+            $contentFacts = $this->contentFactsService->getContentFacts($pageUid, 0);
             $permsClause = $GLOBALS['BE_USER']->getPagePermsClause(Permission::PAGE_SHOW);
             $pageRecord = BackendUtility::readPageAccess($pageUid, $permsClause);
         }

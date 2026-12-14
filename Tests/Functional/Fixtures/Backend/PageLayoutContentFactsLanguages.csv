@@ -1,0 +1,32 @@
+"pages",,,,,,,,,,,,,
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","sys_language_uid","l10n_parent"
+,4,2,"Translated (fr)",1,"/translated-fr",0,1,0,31,0,31,2,2
+"tt_content",,,,,,,,
+,"uid","pid","sys_language_uid","l18n_parent","hidden","header","bodytext","image"
+,10,2,0,0,0,"Default translated","",1
+,11,2,1,10,0,"Translated (de)","",1
+,12,2,-1,0,0,"All languages","",0
+,13,2,0,0,0,"Default only","",1
+,14,2,2,10,0,"Translated (fr)","",1
+,15,2,0,0,0,"Default with hidden translation","",1
+,16,2,2,15,1,"Hidden translation (fr)","",1
+"sys_file_storage",,,,,,,,,,,
+,"uid","pid","name","driver","processingfolder","is_default","is_browsable","is_public","is_writable","is_online","configuration"
+,1,0,"fileadmin","Local","1:/_processed_/",1,1,1,1,1,"<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field></language></sheet></data></T3FlexForms>"
+"sys_file",,,,,
+,"uid","storage","identifier","name","extension"
+,1,1,"/photo.webp","photo.webp","webp"
+"sys_file_reference",,,,,,,,
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sys_language_uid","alternative"
+,100,2,1,10,"tt_content","image",0,"Alt default translated"
+,101,2,1,11,"tt_content","image",1,"Alt Deutsch"
+,103,2,1,13,"tt_content","image",0,"Alt default only"
+,104,2,1,14,"tt_content","image",2,"Alt français"
+,105,2,1,15,"tt_content","image",0,"Alt default with hidden translation"
+,106,2,1,16,"tt_content","image",2,"Alt hidden français"
+"be_groups",,,,,,
+,"uid","pid","title","groupMods","allowed_languages","db_mountpoints"
+,40,0,"Editors without German","web_layout,web_a11y_by_default","0,2","1"
+"be_users",,,,,,,,
+,"uid","pid","username","password","admin","usergroup","db_mountpoints","options"
+,6,0,"editor-without-german","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"40","1",3

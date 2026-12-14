@@ -42,7 +42,10 @@ beforeEach(() => {
       'list.element': 'Content element "%s"',
       'list.element.other': 'Other records',
       'list.file': 'File: %s',
+      'list.language': 'Language: %s',
       'panel.incomplete': 'Incomplete.',
+      'list.otherLanguages.one': '1 more finding in another language',
+      'list.otherLanguages.many': '%d more findings in other languages',
       'recheck.done': 'Checked again. Image findings: %d',
       'recheck.failed': 'Could not be checked again.',
       'elementHint.one': '1 accessibility finding',
@@ -55,6 +58,7 @@ beforeEach(() => {
   document.body.innerHTML = `<div data-a11y-summary-status></div>
     <div data-a11y-image-findings data-page-uid="2" aria-busy="true"><div data-a11y-image-findings-body></div>
       <button type="button" class="btn disabled" aria-disabled="true" data-a11y-image-findings-recheck data-label-idle="Check again" data-label-busy="Checking…"><span data-a11y-image-findings-recheck-label>Check again</span></button>
+      <span data-a11y-image-findings-other-languages hidden></span>
       <div role="status" data-a11y-image-findings-live></div></div>
     <div id="element-tt_content-5"><div class="t3-page-ce-element">Preview</div></div>
     <div id="element-tt_content-8"><div class="t3-page-ce-element">Preview</div></div>`;
@@ -84,6 +88,51 @@ describe('image findings model', () => {
   });
 });
 
+function otherLanguages(count: number): AccessibilityIssue {
+  return { ...imageIssue('image-check/other-languages', 'minor', 0), nodes: [], note: true, count };
+}
+
+describe('findings in other languages', () => {
+  const note = (): HTMLElement | null => document.querySelector('[data-a11y-image-findings-other-languages]');
+
+  it('takes the number from the note of the server and counts it as no finding', () => {
+    const model = buildImageFindingsModel(
+      result([imageIssue('image-check/missing-alt-text', 'serious', 5), otherLanguages(2)]),
+    );
+
+    expect(model).toMatchObject({ count: 1, otherLanguages: 2 });
+    expect(model.groups).toHaveLength(1);
+  });
+
+  it('knows no other languages without a note and ignores a broken count', () => {
+    expect(buildImageFindingsModel(result([])).otherLanguages).toBe(0);
+    expect(buildImageFindingsModel(result([otherLanguages(-4)])).otherLanguages).toBe(0);
+  });
+
+  it('says how many findings are in other languages in the footer', () => {
+    onScanFinished({ pageUid: 2, result: result([otherLanguages(2)]) });
+
+    expect(note()?.hidden).toBe(false);
+    expect(note()?.textContent).toBe('2 more findings in other languages');
+  });
+
+  it('uses the singular for one finding and hides the note when there is none', () => {
+    onScanFinished({ pageUid: 2, result: result([otherLanguages(1)]) });
+    expect(note()?.textContent).toBe('1 more finding in another language');
+
+    onScanFinished({ pageUid: 2, result: result([]) });
+    expect(note()?.hidden).toBe(true);
+    expect(note()?.textContent).toBe('');
+  });
+
+  it('hides the note when the scan failed', () => {
+    onScanFinished({ pageUid: 2, result: result([otherLanguages(2)]) });
+    onScanFailed({ pageUid: 2 });
+
+    expect(note()?.hidden).toBe(true);
+  });
+});
+
 describe('image findings view', () => {
   it('escapes values and offers the edit link only where editable', () => {
     const html = renderImageFindings(
@@ -93,6 +142,29 @@ describe('image findings view', () => {
     expect(html).toContain('a&lt;b&gt;.jpg');
     expect(html).not.toContain('edit[');
     expect(html).toContain('<h3');
+  });
+
+  function inLanguage(uid: number, language: string): AccessibilityIssue {
+    const issue = imageIssue('image-check/missing-alt-text', 'serious', uid);
+    (issue.nodes[0] as unknown as { imageCheck: { language: string } }).imageCheck.language = language;
+    return issue;
+  }
+
+  it('labels every finding with its language when the list holds several languages', () => {
+    const html = renderImageFindings(
+      buildImageFindingsModel(result([inLanguage(5, 'English'), inLanguage(8, 'Ger<man>')])),
+    );
+
+    expect(html).toContain('Language: English');
+    expect(html).toContain('Language: Ger&lt;man&gt;');
+  });
+
+  it('leaves the language out when all findings are in one language', () => {
+    const html = renderImageFindings(
+      buildImageFindingsModel(result([inLanguage(5, 'German'), inLanguage(8, 'German')])),
+    );
+
+    expect(html).not.toContain('Language:');
   });
 
   it('never says "no findings" next to a failure notice', () => {

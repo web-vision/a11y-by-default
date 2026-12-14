@@ -27,7 +27,9 @@ final class PageIssueListBuilder
      * user may not edit.
      *
      * @param int|null $contentElementUid only the images of this content element
-     * @param list<int>|null $languages only these languages plus "all languages" (-1); null for every language
+     * @param list<int>|null $languages only these languages plus "all languages" (-1); null for every language.
+     *        With a limit the list ends in a marker issue with the number of findings in the other languages the
+     *        user may access, see {@see AccessibilityIssueMapper::otherLanguagesIssue()}.
      * @return list<array<string, mixed>>|null null when the user may not see the report of the page
      */
     public function build(int $pageId, BackendUserAuthentication $backendUser, ?int $contentElementUid, ?array $languages): ?array
@@ -37,13 +39,24 @@ final class PageIssueListBuilder
             return null;
         }
 
-        return $this->issueMapper->map(
-            $outcome->report->withLanguagesFilteredBy(
-                static fn(int $languageUid): bool => $backendUser->checkLanguageAccess($languageUid)
-                    && ($languages === null || $languageUid === -1 || in_array($languageUid, $languages, true)),
-            ),
-            $this->languageServiceFactory->createFromUserPreferences($backendUser),
-            $this->editPermission->forPage($pageId, $backendUser),
+        $languageService = $this->languageServiceFactory->createFromUserPreferences($backendUser);
+        $accessible = $outcome->report->withLanguagesFilteredBy(
+            static fn(int $languageUid): bool => $backendUser->checkLanguageAccess($languageUid),
         );
+        $shown = $languages === null
+            ? $accessible
+            : $accessible->withLanguagesFilteredBy(
+                static fn(int $languageUid): bool => $languageUid === -1 || in_array($languageUid, $languages, true),
+            );
+
+        $issues = $this->issueMapper->map($shown, $languageService, $this->editPermission->forPage($pageId, $backendUser));
+
+        // Only the number leaves the server for the languages the list does not show, never their alt texts.
+        $others = $this->issueMapper->countIssues($accessible) - $this->issueMapper->countIssues($shown);
+        if ($languages !== null && $others > 0) {
+            $issues[] = $this->issueMapper->otherLanguagesIssue($others, $languageService);
+        }
+
+        return $issues;
     }
 }

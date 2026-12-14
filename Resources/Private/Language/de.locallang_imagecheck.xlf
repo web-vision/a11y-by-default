@@ -90,6 +90,14 @@
                 <source>Some image checks could not run. Please tell your administrator.</source>
                 <target>Einige Bildprüfungen konnten nicht ausgeführt werden. Bitte informieren Sie Ihre Administration.</target>
             </trans-unit>
+            <trans-unit id="list.otherLanguages.one">
+                <source>1 more finding in another language</source>
+                <target>1 weiterer Befund in einer anderen Sprache</target>
+            </trans-unit>
+            <trans-unit id="list.otherLanguages.many">
+                <source>%d more findings in other languages</source>
+                <target>%d weitere Befunde in anderen Sprachen</target>
+            </trans-unit>
             <trans-unit id="list.heading">
                 <source>Image data</source>
                 <target>Bilddaten</target>
@@ -121,6 +129,10 @@
             <trans-unit id="list.file">
                 <source>File: %s</source>
                 <target>Datei: %s</target>
+            </trans-unit>
+            <trans-unit id="list.language">
+                <source>Language: %s</source>
+                <target>Sprache: %s</target>
             </trans-unit>
             <trans-unit id="recheck.label">
                 <source>Check again</source>

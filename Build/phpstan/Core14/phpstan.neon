@@ -6,6 +6,11 @@ parameters:
     treatPhpDocTypesAsCertain: false
     level: 8
 
+    # The request attribute the page module of TYPO3 14 reads its language selection from.
+    typo3:
+        requestGetAttributeMapping:
+            pageContext: TYPO3\CMS\Backend\Context\PageContext
+
     paths:
         - ../../../Classes
         - ../../../Core14

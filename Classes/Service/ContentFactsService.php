@@ -6,14 +6,21 @@ namespace FGTCLB\A11yByDefault\Service;
 
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\ProcessedFileRepository;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
+use TYPO3\CMS\Core\Site\SiteFinder;
 
 /**
  * Builds per-content-element "ground truth" facts from the database (tt_content, FAL), so accessibility
  * findings can be correlated against real editable content instead of relying on template markup conventions.
+ *
+ * The facts cover the content elements the rendered page of one language shows, each with its own uid and data:
+ * the elements of that language and of "all languages", and where the site language falls back to the default
+ * language, the default elements without a translation in it. A hidden translation counts as missing, as the
+ * frontend preview renders the default element in its place.
  */
 final class ContentFactsService
 {
@@ -24,14 +31,15 @@ final class ContentFactsService
         private readonly ConnectionPool $connectionPool,
         private readonly ResourceFactory $resourceFactory,
         private readonly ProcessedFileRepository $processedFileRepository,
+        private readonly SiteFinder $siteFinder,
     ) {}
 
     /**
      * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>}>
      */
-    public function getContentFacts(int $pageUid): array
+    public function getContentFacts(int $pageUid, int $language): array
     {
-        $contentRows = $this->getContentRows($pageUid);
+        $contentRows = $this->getContentRows($pageUid, $language);
         $contentUids = array_map(static fn(array $row): int => (int)$row['uid'], $contentRows);
         $imagesByUid = $this->getImageFactsGroupedByContentElement($contentUids);
 
@@ -52,19 +60,82 @@ final class ContentFactsService
     /**
      * @return list<array{uid: int, header: string, header_layout: int, header_link: string, bodytext: string}>
      */
-    private function getContentRows(int $pageUid): array
+    private function getContentRows(int $pageUid, int $language): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
+        $languageCondition = $queryBuilder->expr()->in(
+            'sys_language_uid',
+            $queryBuilder->createNamedParameter([$language, -1], Connection::PARAM_INT_ARRAY)
+        );
+        if ($this->fallsBackToDefaultLanguage($pageUid, $language)) {
+            $translatedUids = $this->getTranslatedDefaultUids($pageUid, $language);
+            $untranslatedDefaultCondition = $queryBuilder->expr()->eq(
+                'sys_language_uid',
+                $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)
+            );
+            if ($translatedUids !== []) {
+                $untranslatedDefaultCondition = $queryBuilder->expr()->and(
+                    $untranslatedDefaultCondition,
+                    $queryBuilder->expr()->notIn(
+                        'uid',
+                        $queryBuilder->createNamedParameter($translatedUids, Connection::PARAM_INT_ARRAY)
+                    )
+                );
+            }
+            $languageCondition = $queryBuilder->expr()->or($languageCondition, $untranslatedDefaultCondition);
+        }
 
         /** @var list<array{uid: int, header: string, header_layout: int, header_link: string, bodytext: string}> */
         return $queryBuilder
             ->select('uid', 'header', 'header_layout', 'header_link', 'bodytext')
             ->from('tt_content')
             ->where(
-                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT))
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT)),
+                $languageCondition
             )
             ->executeQuery()
             ->fetchAllAssociative();
+    }
+
+    private function fallsBackToDefaultLanguage(int $pageUid, int $language): bool
+    {
+        if ($language <= 0) {
+            return false;
+        }
+        try {
+            $site = $this->siteFinder->getSiteByPageId($pageUid);
+        } catch (SiteNotFoundException) {
+            return false;
+        }
+
+        return ($site->getAllLanguages()[$language] ?? null)?->getFallbackType() === 'fallback';
+    }
+
+    /**
+     * The default elements with a translation the frontend renders in their place. The default restrictions leave
+     * out a hidden translation, like the frontend, which then renders the default element.
+     *
+     * @return list<int>
+     */
+    private function getTranslatedDefaultUids(int $pageUid, int $language): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
+        $result = $queryBuilder
+            ->select('l18n_parent')
+            ->from('tt_content')
+            ->where(
+                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('sys_language_uid', $queryBuilder->createNamedParameter($language, Connection::PARAM_INT)),
+                $queryBuilder->expr()->gt('l18n_parent', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT))
+            )
+            ->executeQuery();
+
+        $uids = [];
+        while ($row = $result->fetchAssociative()) {
+            $uids[] = (int)$row['l18n_parent'];
+        }
+
+        return $uids;
     }
 
     /**
