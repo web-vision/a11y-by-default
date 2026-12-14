@@ -185,22 +185,22 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function headerHasNoDetailsToggleWithoutInjectedPartials(): void
+    public function headerHasTheImageFindingsInItsDetails(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);
         $event = $this->createEvent(['id' => 1]);
         $listener($event);
-        $this->assertStringNotContainsString('data-a11y-summary-toggle', $event->getHeaderContent());
-        $this->assertStringNotContainsString('data-a11y-summary-details', $event->getHeaderContent());
+        $this->assertStringContainsString('data-a11y-summary-toggle', $event->getHeaderContent());
+        $this->assertStringContainsString('data-a11y-image-findings', $event->getHeaderContent());
     }
 
     #[Test]
-    public function headerContainsNoIssueProvidersAndNoReplacedRulesWithoutExtensions(): void
+    public function headerContainsOnlyTheImageCheckProviderAndNoReplacedRulesWithoutExtensions(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);
         $event = $this->createEvent(['id' => 1]);
         $listener($event);
-        $this->assertStringContainsString('data-issue-providers="{}"', $event->getHeaderContent());
+        $this->assertMatchesRegularExpression('/data-issue-providers="\{&quot;image-check&quot;:&quot;[^"]*&quot;\}"/', $event->getHeaderContent());
         $this->assertStringContainsString('data-replaced-rules="{}"', $event->getHeaderContent());
     }
 }

@@ -41,7 +41,9 @@ final class A11yControllerScanExtensionTest extends FunctionalTestCase
     {
         $body = $this->renderModule();
 
-        $this->assertSame(['test' => '/test-issues'], $this->decodeAttribute($body, 'data-issue-providers'));
+        $providers = $this->decodeAttribute($body, 'data-issue-providers');
+        $this->assertSame('/test-issues', $providers['test'] ?? null);
+        $this->assertArrayHasKey('image-check', $providers);
         $this->assertSame(['a11y-img-alt-filename' => 'test'], $this->decodeAttribute($body, 'data-replaced-rules'));
     }
 

@@ -940,6 +940,8 @@ async function runAutoScan() {
     }
     catch (error) {
         showError(container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+        // Lists in the details cannot tell a failed scan from a slow one, so they are told.
+        document.dispatchEvent(new CustomEvent('a11y-by-default:scan-failed', { detail: { pageUid: settings.pageUid } }));
     }
     finally {
         iframe.remove();

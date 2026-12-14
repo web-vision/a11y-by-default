@@ -51,6 +51,34 @@ final class PageModuleSummaryCest
         $I->runAxe('[data-a11y-summary]');
     }
 
+    public function adminSeesTheImageFindingsOfThePage(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(
+            'return document.querySelector("[data-a11y-image-findings]")?.getAttribute("aria-busy") === "false";',
+            90,
+        );
+        $I->click('[data-a11y-summary-toggle]');
+        // The image of the fixture page has no alternative text.
+        $I->seeElement('[data-a11y-image-findings] li');
+        $I->see('Image data', '[data-a11y-image-findings] h3');
+    }
+
+    #[Group('axe')]
+    public function imageFindingsHaveNoAccessibilityViolations(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_layout', self::PAGE_WITH_CONTENT, '[data-a11y-summary]');
+        $I->waitForJS(
+            'return document.querySelector("[data-a11y-image-findings]")?.getAttribute("aria-busy") === "false";',
+            90,
+        );
+        $I->click('[data-a11y-summary-toggle]');
+
+        $I->runAxe('[data-a11y-summary]');
+    }
+
     public function editorWithModuleSeesTheSummary(BackendTester $I): void
     {
         $I->useExistingSession('editorWithModule');
