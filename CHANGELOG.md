@@ -60,7 +60,8 @@ The new extension points are described in the developer corner of the documentat
 
 - Texts that never went through the label files are translated now: the edit button of a finding, the hint of
   unclassified findings, the severity badges above the page module, the title of the hidden preview frame and the
-  error message of a failed scan (#26).
+  error message of a failed scan. The help link of each finding names where it leads ("How to fix this issue")
+  instead of the "Violations" section, and screen readers announce it together with the title of the finding (#26).
 - The supported versions table in the security policy is corrected (#20).
 
 ### Translations
