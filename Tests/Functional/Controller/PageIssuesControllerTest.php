@@ -8,6 +8,8 @@ use FGTCLB\A11yByDefault\Controller\PageIssuesController;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Context\WorkspaceAspect;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -65,6 +67,23 @@ final class PageIssuesControllerTest extends FunctionalTestCase
         // The controller must hand the edit permission to the mapper, which
         // otherwise marks no finding as editable.
         $this->assertTrue($issues[0]['nodes'][0]['imageCheck']['editable']);
+    }
+
+    #[Test]
+    public function listsTheFindingsOfTheWorkspaceTheUserWorksIn(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/ImageCheck/Database/PageReportWorkspaceScenario.csv');
+        $backendUser = $this->setUpBackendUserWithLanguage(1);
+
+        // Content element 70 with its image exists in workspace 1 only.
+        $live = $this->issues(['id' => 7]);
+        $backendUser->workspace = 1;
+        $this->get(Context::class)->setAspect('workspace', new WorkspaceAspect(1));
+        $draft = $this->issues(['id' => 7]);
+
+        $this->assertSame([], $live);
+        $this->assertSame(['image-check/missing-alt-text'], array_column($draft, 'id'));
+        $this->assertSame(70, $draft[0]['nodes'][0]['contentElementUid']);
     }
 
     #[Test]

@@ -30,16 +30,15 @@ const engineViolation = {
   nodes: [],
 };
 
-function mockIframeLoad(): void {
+function mockIframeLoad(
+  html = '<html><body><img src="a.jpg" alt="Cat" title="cat"><img src="b.jpg" alt="IMG_1234"></body></html>',
+): void {
   const origAppend = Node.prototype.appendChild;
   jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
     const result = origAppend.call(this, node);
     if (node instanceof HTMLIFrameElement) {
       Object.defineProperty(node, 'contentDocument', {
-        value: new DOMParser().parseFromString(
-          '<html><body><img src="a.jpg" alt="Cat" title="cat"><img src="b.jpg" alt="IMG_1234"></body></html>',
-          'text/html',
-        ),
+        value: new DOMParser().parseFromString(html, 'text/html'),
       });
       queueMicrotask(() => node.dispatchEvent(new Event('load')));
     }
@@ -230,5 +229,33 @@ describe('ScanRunner', () => {
         'provider-rule',
       ]);
     });
+  });
+});
+
+describe('ScanRunner on a page with the preview badge of the core', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    document.querySelectorAll('iframe').forEach((f) => f.remove());
+  });
+
+  // The core adds the badge to every workspace preview, and to a live preview of a hidden or restricted page.
+  it.each<ScanEngine>(['axe', 'htmlcs'])('scans the page without the badge for the %s engine', async (engine) => {
+    (window as unknown as Record<string, unknown>).TYPO3 = { lang: {} };
+    mockIframeLoad(
+      '<html><body><main><h1>Page</h1></main><div id="typo3-preview-info">Preview of workspace Draft</div></body></html>',
+    );
+    const badgeSeen: boolean[] = [];
+    const engineImplementation = (iframe: HTMLIFrameElement): { run: jest.Mock } => ({
+      run: jest.fn(async () => {
+        badgeSeen.push(iframe.contentDocument?.getElementById('typo3-preview-info') !== null);
+        return { violations: [], incomplete: [], passes: [], url: '' };
+      }),
+    });
+    jest.mocked(AxeEngine).mockImplementation((iframe) => engineImplementation(iframe) as unknown as AxeEngine);
+    jest.mocked(HtmlCsEngine).mockImplementation((iframe) => engineImplementation(iframe) as unknown as HtmlCsEngine);
+
+    await new ScanRunner().run(settings, engine);
+
+    expect(badgeSeen).toEqual([false]);
   });
 });

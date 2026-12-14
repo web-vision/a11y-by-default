@@ -293,8 +293,13 @@ administrator grants the module **Web > Accessibility** in the **Access Rights**
 tab of the backend user group or the backend user.
 
 A user without that permission sees no hint above the Page module, and the
-extension does not run a scan for that user. The hint also disappears in a
-workspace, because the module is available in the live workspace only.
+extension does not run a scan for that user.
+
+In a workspace the module and the hint above the Page module are only
+available when your administrator has switched them on for workspaces. Then
+the module, the hint and the findings in the edit forms cover the content of
+that workspace: the versions you see in the Page module are the ones that are
+checked, not the published ones.
 
 Severities are marked by colour, text and icon: critical is red, serious is
 orange, moderate is yellow and minor is grey. The colour never carries the

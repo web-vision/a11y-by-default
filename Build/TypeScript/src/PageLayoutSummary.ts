@@ -6,6 +6,7 @@ import { AxeEngine } from './engines/AxeEngine';
 import { IssueProviderClient } from './scan/IssueProviderClient';
 import type { ProviderFetchResult } from './scan/IssueProviderClient';
 import { mergeScanSources } from './scan/mergeScanSources';
+import { removeCorePreviewNotice } from './scan/removeCorePreviewNotice';
 import { replaceProviderIssues } from './scan/replaceProviderIssues';
 import { SEVERITY_LEVELS, severityBadgeClass } from './Severity';
 import { ViolationClassifier } from './ViolationClassifier';
@@ -377,6 +378,9 @@ export async function runAutoScan(): Promise<void> {
       );
     });
 
+    if (iframe.contentDocument !== null) {
+      removeCorePreviewNotice(iframe.contentDocument);
+    }
     const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
     const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
     const engineResult = await engine.run();

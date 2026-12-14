@@ -6,6 +6,7 @@ import { AxeEngine } from '../engines/AxeEngine';
 import { HtmlCsEngine } from '../engines/HtmlCsEngine';
 import { IssueProviderClient } from './IssueProviderClient';
 import { mergeScanSources } from './mergeScanSources';
+import { removeCorePreviewNotice } from './removeCorePreviewNotice';
 import type { ModuleSettings, ScanEngine, ScanResult } from '../types';
 
 export class ScanRunner {
@@ -22,6 +23,9 @@ export class ScanRunner {
 
     try {
       await this.waitForLoad(iframe);
+      if (iframe.contentDocument !== null) {
+        removeCorePreviewNotice(iframe.contentDocument);
+      }
 
       const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
       const scanEngine =

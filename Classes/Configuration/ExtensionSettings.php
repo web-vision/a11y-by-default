@@ -14,6 +14,7 @@ final readonly class ExtensionSettings
         public bool $aiAltText = false,
         public bool $textContrast = false,
         public bool $fileNameCheck = false,
+        public bool $workspaces = false,
         public bool $disableBuiltInImageRules = true,
         public int $suspiciousAltTextMinLength = 5,
         public VisionSettings $vision = new VisionSettings(),
@@ -32,6 +33,7 @@ final readonly class ExtensionSettings
             aiAltText: self::bool($features, 'aiAltText', false),
             textContrast: self::bool($features, 'textContrast', false),
             fileNameCheck: self::bool($features, 'fileNameCheck', false),
+            workspaces: self::bool($features, 'workspaces', false),
             disableBuiltInImageRules: self::bool($configuration, 'disableBuiltInImageRules', true),
             suspiciousAltTextMinLength: max(0, self::int($configuration, 'suspiciousAltTextMinLength', 5)),
             vision: new VisionSettings(

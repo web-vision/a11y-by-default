@@ -15,6 +15,14 @@ final class A11yModuleAccessWorkspaceTest extends FunctionalTestCase
 
     protected array $testExtensionsToLoad = ['a11y_by_default'];
 
+    protected array $configurationToUseInTestInstance = [
+        'EXTENSIONS' => [
+            'a11y_by_default' => [
+                'features' => ['workspaces' => '1'],
+            ],
+        ],
+    ];
+
     protected function setUp(): void
     {
         if (!InstalledVersions::isInstalled('typo3/cms-workspaces')) {
@@ -33,9 +41,29 @@ final class A11yModuleAccessWorkspaceTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function aWorkspaceDeniesEvenAnAdmin(): void
+    public function grantsAUserWithTheModuleAccessInAWorkspace(): void
     {
-        $this->setUpBackendUser(1);
+        $this->setUpBackendUser(2);
+        $GLOBALS['BE_USER']->workspace = 1;
+        $subject = $this->get(A11yModuleAccess::class);
+
+        $this->assertTrue($subject->isGranted($GLOBALS['BE_USER']));
+    }
+
+    #[Test]
+    public function deniesAUserWithoutAccessToAnyWorkspace(): void
+    {
+        $this->setUpBackendUser(2);
+        $GLOBALS['BE_USER']->workspace = -99;
+        $subject = $this->get(A11yModuleAccess::class);
+
+        $this->assertFalse($subject->isGranted($GLOBALS['BE_USER']));
+    }
+
+    #[Test]
+    public function aWorkspaceGrantsNothingToAUserWithoutTheModule(): void
+    {
+        $this->setUpBackendUser(3);
         $GLOBALS['BE_USER']->workspace = 1;
         $subject = $this->get(A11yModuleAccess::class);
 
