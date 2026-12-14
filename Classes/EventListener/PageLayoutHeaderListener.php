@@ -50,7 +50,6 @@ final class PageLayoutHeaderListener
             return;
         }
 
-        $this->pageRenderer->addCssFile('EXT:a11y_by_default/Resources/Public/Css/severity.css');
         $this->pageRenderer->loadJavaScriptModule(self::JAVASCRIPT_MODULE);
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');

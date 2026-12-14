@@ -22,7 +22,9 @@ is orange, moderate is yellow and minor stays grey. The orange of the
 severity "serious" is the extension's own variant, defined in
 :file:`Resources/Public/Css/severity.css`. White text on it has a contrast of
 4.61:1, in the light and in the dark mode. Frames and callouts keep their
-colours: yellow with findings, green without. The class names of a severity
+colours: yellow with findings, green without. The stylesheet is registered
+for the whole backend in :file:`ext_localconf.php`, so the edit forms show the
+orange as well. The class names of a severity
 are taken from :php:`FGTCLB\A11yByDefault\PageCheck\FindingPresentation` in
 PHP and from :file:`Severity.ts` in TypeScript.
 
