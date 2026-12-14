@@ -7,6 +7,7 @@ namespace FGTCLB\A11yByDefault\Tests\Functional\FileName;
 use FGTCLB\A11yByDefault\Event\BeforeFileNameConventionConfigurationEvent;
 use FGTCLB\A11yByDefault\FileName\FileNameConventionAnalyzer;
 use FGTCLB\A11yByDefault\FileName\FileNameConventionPattern;
+use FGTCLB\A11yByDefault\FileName\FileNameTransliteratorInterface;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -26,7 +27,7 @@ final class FileNameConventionAnalyzerTransliterationTest extends FunctionalTest
 
                 return $event;
             }
-        });
+        }, $this->get(FileNameTransliteratorInterface::class));
 
         $this->assertSame(FileNameConventionPattern::GENERIC, $analyzer->analyze('Übersicht.jpg'));
         $this->assertSame(FileNameConventionPattern::GENERIC, $analyzer->analyze('uebersicht.jpg'));
