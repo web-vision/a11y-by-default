@@ -18,3 +18,13 @@ parameters:
         - ../../../Tests/Acceptance/Backend/*
         - ../../../Tests/Acceptance/Support/BackendTester.php
         - ../../../Tests/Acceptance/Support/_generated/*
+
+    ignoreErrors:
+        # The released fgtclb/file-required-attributes does not tell the id of the reference yet; the guard
+        # stops being impossible with the release that does.
+        -
+            identifier: function.impossibleType
+            paths:
+                - ../../../Classes/EventListener/SkipRequiredAlternativeForDecorativeReference.php
+                - ../../../Tests/Functional/EventListener/SkipRequiredAlternativeForDecorativeReferenceTest.php
+            reportUnmatched: false
