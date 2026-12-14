@@ -1,7 +1,7 @@
-.. _important-00-whole-link-comparison:
+.. _important-60-whole-link-comparison:
 
 ==========================================================================
-Important: #00 - Links are attributed to content elements by the whole URL
+Important: #60 - Links are attributed to content elements by the whole URL
 ==========================================================================
 
 Description

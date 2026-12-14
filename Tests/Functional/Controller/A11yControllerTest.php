@@ -73,6 +73,18 @@ final class A11yControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function moduleKeepsThePageLevelFlagOfAClassificationRule(): void
+    {
+        $controller = $this->get(A11yController::class);
+        $body = (string)$controller->index($this->createRequest(1))->getBody();
+
+        $this->assertMatchesRegularExpression(
+            '#"page-has-heading-one":\{"responsibility":"editor","hint":"[^"]+","pageLevel":true\}#',
+            $body,
+        );
+    }
+
+    #[Test]
     public function scanEnginesUseTheLanguageOfTheBackendUser(): void
     {
         $GLOBALS['BE_USER']->user['lang'] = 'de';

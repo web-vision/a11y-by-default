@@ -312,6 +312,19 @@ describe('IssueCardRenderer', () => {
     expect(html).not.toContain('edit[tt_content]');
   });
 
+  it('renders a page-level editor finding for the editor with its hint and without an edit link', () => {
+    const renderer = new IssueCardRenderer(
+      new ViolationClassifier({
+        'page-has-heading-one': { responsibility: 'editor', hint: 'Give one heading the level H1.', pageLevel: true },
+      }),
+    );
+    const issue = makeIssue({ id: 'page-has-heading-one', nodes: [{ html: '<html lang="en">', target: ['html'] }] });
+    const html = renderer.render(issue, 'panel-1');
+    expect(html).toContain('data-responsibility="editor"');
+    expect(html).toContain('Give one heading the level H1.');
+    expect(html).not.toContain('edit[');
+  });
+
   it('includes data attributes for impact and responsibility to support filtering', () => {
     const renderer = new IssueCardRenderer(
       new ViolationClassifier({ 'image-alt': { responsibility: 'editor', hint: 'Add alt text.' } }),

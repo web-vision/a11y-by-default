@@ -43,6 +43,11 @@ trailing slash of the path is ignored. Links stored as ``t3://`` references
 or legacy page ids are not compared by ``href``, because their rendered URL is
 only known to the frontend.
 
+A few rules judge the page as a whole and report the ``html`` element, which
+never correlates with a content element. Such a rule carries ``pageLevel``
+in ``IssueClassificationService`` and keeps its own responsibility. This is
+how ``page-has-heading-one`` stays with the editor.
+
 The image text checks (``a11y-img-alt-*``, ``a11y-redundant-img-title``) are
 part of the extension itself rather than of a scanning engine. They run on
 the rendered preview after the selected engine has finished and check

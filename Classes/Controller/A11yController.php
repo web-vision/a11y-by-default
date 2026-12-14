@@ -128,7 +128,7 @@ final class A11yController
     }
 
     /**
-     * @return array<string, array{responsibility: string, hint: string, developerHint?: string}>
+     * @return array<string, array{responsibility: string, hint: string, developerHint?: string, pageLevel?: bool}>
      */
     private function resolveClassificationRules(ScanExtensions $scanExtensions, LanguageService $languageService): array
     {
@@ -140,6 +140,9 @@ final class A11yController
             ];
             if (isset($rule['developerHint'])) {
                 $resolvedRules[$ruleId]['developerHint'] = $languageService->sL($rule['developerHint']);
+            }
+            if (isset($rule['pageLevel'])) {
+                $resolvedRules[$ruleId]['pageLevel'] = $rule['pageLevel'];
             }
         }
 

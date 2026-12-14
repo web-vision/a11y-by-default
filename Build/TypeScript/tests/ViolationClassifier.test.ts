@@ -97,6 +97,25 @@ describe('ViolationClassifier', () => {
     });
   });
 
+  it('keeps a page-level editor rule with the editor although no node resolves to a content element', () => {
+    const classifier = new ViolationClassifier({
+      'page-has-heading-one': { responsibility: 'editor', hint: 'Give one heading the level H1.', pageLevel: true },
+    });
+    const issue = makeIssue({
+      id: 'page-has-heading-one',
+      nodes: [{ html: '<html lang="en">', target: ['html'] }],
+    });
+    expect(classifier.classify(issue)).toEqual({ responsibility: 'editor', hint: 'Give one heading the level H1.' });
+  });
+
+  it('keeps a page-level developer rule with the developer', () => {
+    const classifier = new ViolationClassifier({
+      'landmark-one-main': { responsibility: 'developer', hint: 'Add a main landmark.', pageLevel: true },
+    });
+    const issue = makeIssue({ id: 'landmark-one-main', nodes: [{ html: '<html lang="en">', target: ['html'] }] });
+    expect(classifier.classify(issue)).toEqual({ responsibility: 'developer', hint: 'Add a main landmark.' });
+  });
+
   it('downgrades an editor rule to developer using developerHint when no node resolves', () => {
     const classifier = new ViolationClassifier({
       'link-name': { responsibility: 'editor', hint: 'Add link text.', developerHint: 'Fix the template link.' },

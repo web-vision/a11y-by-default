@@ -18,6 +18,8 @@ final class IssueClassificationService
         'a11y-img-alt-filename' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.a11y-img-alt-filename', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.a11y-img-alt-filename.developer'],
         'area-alt' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.area-alt', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.area-alt.developer'],
         'heading-order' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.heading-order', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.heading-order.developer'],
+        // A missing h1 is reported on the html element, so no content element can match it; the editor still sets the level.
+        'page-has-heading-one' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.page-has-heading-one', 'pageLevel' => true],
         'empty-heading' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.empty-heading'],
         'link-name' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.link-name', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.link-name.developer'],
         'td-headers-attr' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.td-headers-attr', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.td-headers-attr.developer'],
@@ -49,7 +51,7 @@ final class IssueClassificationService
     ) {}
 
     /**
-     * @return array<string, array{responsibility: string, hint: string, developerHint?: string}>
+     * @return array<string, array{responsibility: string, hint: string, developerHint?: string, pageLevel?: bool}>
      */
     public function getClassificationRules(): array
     {
