@@ -43,11 +43,8 @@ final class SkipRequiredAlternativeForDecorativeReference
             return (int)$data['tx_a11ybydefault_decorative'] === 1;
         }
 
-        // The datamap of an import, the list module or a command line call may leave the toggle out. Versions
-        // of the extension that tell the id of the reference allow to read the stored flag.
-        if (!method_exists($event, 'getRecordId')) {
-            return false;
-        }
+        // The datamap of an import, the list module or a command line call may leave the toggle out; the stored
+        // flag decides then.
         $recordId = $event->getRecordId();
 
         return is_int($recordId) && $this->isStoredDecorative($recordId);
