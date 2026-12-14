@@ -6,12 +6,11 @@ namespace FGTCLB\A11yByDefault\FileName;
 
 use FGTCLB\A11yByDefault\Event\BeforeFileNameConventionConfigurationEvent;
 use Psr\EventDispatcher\EventDispatcherInterface;
-use TYPO3\CMS\Core\Charset\CharsetConverter;
 
 /**
  * Knows which file names say nothing about the image. Only the name without its extension is judged. Integrators
  * adjust the convention through {@see BeforeFileNameConventionConfigurationEvent}; without a dispatcher the
- * built-in convention applies.
+ * built-in convention applies, and without a transliterator names are compared as they are.
  */
 final class FileNameConventionAnalyzer
 {
@@ -47,6 +46,7 @@ final class FileNameConventionAnalyzer
 
     public function __construct(
         private readonly ?EventDispatcherInterface $eventDispatcher = null,
+        private readonly ?FileNameTransliteratorInterface $transliterator = null,
     ) {}
 
     public function analyze(string $fileName): ?FileNameConventionPattern
@@ -177,10 +177,10 @@ final class FileNameConventionAnalyzer
      */
     private function transliterate(string $value): string
     {
-        if (preg_match('/[^\x00-\x7F]/', $value) !== 1) {
+        if ($this->transliterator === null || preg_match('/[^\x00-\x7F]/', $value) !== 1) {
             return $value;
         }
 
-        return (new CharsetConverter())->specCharsToASCII('utf-8', $value);
+        return $this->transliterator->transliterate($value);
     }
 }
