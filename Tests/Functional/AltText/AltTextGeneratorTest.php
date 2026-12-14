@@ -110,7 +110,7 @@ YAML;
             configureProvider: function (VisionProviderInterface&MockObject $provider) use ($expectedResult): void {
                 $provider->expects(self::once())
                     ->method('describeImage')
-                    ->with(self::isType('string'), 'image/png', self::stringContains('BITV 2.0'))
+                    ->with(self::isString(), 'image/png', self::stringContains('BITV 2.0'))
                     ->willReturn($expectedResult);
             }
         )->generate($this->fileWithPngContents(), 0);
