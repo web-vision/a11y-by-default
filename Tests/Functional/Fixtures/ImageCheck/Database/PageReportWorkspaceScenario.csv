@@ -1,0 +1,11 @@
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","TSconfig"
+,7,1,"Workspace draft",1,"/workspace-draft",0,1,0,31,0,31,""
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","t3ver_wsid","t3ver_oid","t3ver_state"
+,70,7,256,0,"image","New in workspace",1,1,0,1
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","tx_a11ybydefault_decorative","t3ver_wsid","t3ver_oid","t3ver_state"
+,70,7,1,70,"tt_content","image",1,"",0,1,0,1

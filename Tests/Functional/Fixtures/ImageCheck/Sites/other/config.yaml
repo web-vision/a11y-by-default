@@ -1,0 +1,10 @@
+rootPageId: 2
+base: 'http://other.localhost/'
+languages:
+  -
+    title: Deutsch
+    enabled: true
+    languageId: 0
+    base: /
+    locale: de_DE.UTF-8
+    flag: de

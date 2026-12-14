@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="panel.incomplete">
+                <source>The check is incomplete: at least one check failed. Details are in the system log.</source>
+            </trans-unit>
+            <trans-unit id="panel.hidden">
+                <source>hidden</source>
+            </trans-unit>
+            <trans-unit id="panel.allLanguages">
+                <source>All languages</source>
+            </trans-unit>
+            <trans-unit id="panel.language.unknown">
+                <source>Language %d</source>
+            </trans-unit>
+            <trans-unit id="finding.missing-alt-text">
+                <source>Alt text is missing</source>
+            </trans-unit>
+            <trans-unit id="finding.redundant-alt-title">
+                <source>Alt text and title are identical</source>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text">
+                <source>Alt text is not meaningful: %s</source>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.filename">
+                <source>looks like a file name</source>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.generic">
+                <source>only a generic word</source>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.redundant-prefix">
+                <source>redundant introduction "%s"</source>
+            </trans-unit>
+            <trans-unit id="finding.suspicious-alt-text.too-short">
+                <source>very short</source>
+            </trans-unit>
+            <trans-unit id="finding.file-name-convention">
+                <source>File name is not descriptive</source>
+            </trans-unit>
+            <trans-unit id="finding.unknown">
+                <source>Check "%s" reported an issue</source>
+            </trans-unit>
+            <trans-unit id="issue.help.default">
+                <source>Image needs editorial attention</source>
+            </trans-unit>
+            <trans-unit id="issue.help.missing-alt-text">
+                <source>Image needs an alternative text or must be marked decorative</source>
+            </trans-unit>
+            <trans-unit id="issue.help.redundant-alt-title">
+                <source>Image title must not repeat the alternative text</source>
+            </trans-unit>
+            <trans-unit id="issue.help.suspicious-alt-text">
+                <source>Image alternative text must describe the image</source>
+            </trans-unit>
+            <trans-unit id="issue.help.file-name-convention">
+                <source>Image file name should describe the image</source>
+            </trans-unit>
+            <trans-unit id="issue.help.incomplete">
+                <source>Some image checks could not run</source>
+            </trans-unit>
+            <trans-unit id="issue.hint.editor">
+                <source>Fix the image in the content element.</source>
+            </trans-unit>
+            <trans-unit id="issue.hint.file">
+                <source>Rename or replace the file in the file list.</source>
+            </trans-unit>
+            <trans-unit id="issue.hint.incomplete">
+                <source>Some image checks could not run. Please tell your administrator.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

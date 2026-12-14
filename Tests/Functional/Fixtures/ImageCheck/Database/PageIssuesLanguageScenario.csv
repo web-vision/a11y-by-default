@@ -1,0 +1,23 @@
+"be_groups"
+,"uid","pid","title","tables_modify","allowed_languages","groupMods"
+,2,0,"Editors default language only","tt_content","0","web_a11y_by_default"
+
+"be_users"
+,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
+,3,0,"editor-default-language",0,"2","1",0,0
+
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","TSconfig"
+,6,1,"Translated",1,"/translated",0,1,0,31,0,31,""
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","sys_language_uid","l18n_parent"
+,60,6,256,0,"image","Teaser",1,0,0
+,61,6,256,0,"image","Teaser (fr)",1,1,60
+,62,6,512,0,"image","Teaser (all languages)",1,-1,0
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","tx_a11ybydefault_decorative","sys_language_uid"
+,60,6,1,60,"tt_content","image",1,"",0,0
+,61,6,1,61,"tt_content","image",1,"",0,1
+,62,6,1,62,"tt_content","image",1,"",0,-1

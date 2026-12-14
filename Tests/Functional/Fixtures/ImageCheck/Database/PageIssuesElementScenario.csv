@@ -1,0 +1,17 @@
+"pages"
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","TSconfig"
+,9,1,"Carousel and teaser",1,"/carousel-and-teaser",0,1,0,31,0,31,""
+
+"tt_content"
+,"uid","pid","sorting","colPos","CType","header","image","tx_testinlineitems_items"
+,90,9,256,0,"text","Carousel",0,1
+,91,9,512,0,"image","Teaser",1,0
+
+"tx_testinlineitems_item"
+,"uid","pid","tt_content","sorting","header","image","sys_language_uid","hidden","deleted"
+,91,9,90,1,"Slide",1,0,0,0
+
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign","alternative","tx_a11ybydefault_decorative"
+,90,9,1,91,"tx_testinlineitems_item","image",1,"",0
+,91,9,1,91,"tt_content","image",1,"",0

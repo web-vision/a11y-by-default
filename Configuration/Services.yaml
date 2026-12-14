@@ -6,3 +6,9 @@ services:
 
   FGTCLB\A11yByDefault\:
     resource: '../Classes/*'
+
+  # Image checks: the check takes plain arrays (word lists) that autowiring cannot resolve; the factory assembles
+  # them from the PSR-14 event and the extension configuration. The check is still tagged through its interface.
+  FGTCLB\A11yByDefault\ImageCheck\Rule\SuspiciousAltTextCheck:
+    factory: ['@FGTCLB\A11yByDefault\ImageCheck\Rule\SuspiciousAltTextCheckFactory', 'create']
+  # End of image checks
