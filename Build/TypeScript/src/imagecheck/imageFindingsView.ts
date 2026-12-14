@@ -14,6 +14,7 @@ function severityIcon(impact: string): string {
 function renderFinding(finding: ImageFinding, showLanguage: boolean): string {
   const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
   const hidden = finding.hidden ? ` (${Html.escape(lll('panel.hidden'))})` : '';
+  const fromDefaultLanguage = finding.fromDefaultLanguage ? ` (${Html.escape(lll('panel.fromDefaultLanguage'))})` : '';
   const file =
     finding.fileName !== ''
       ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.file').replace('%s', () => finding.fileName))}</span>`
@@ -25,7 +26,7 @@ function renderFinding(finding: ImageFinding, showLanguage: boolean): string {
 
   return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}${language}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${file}${language}</span>
       ${editLink}
     </li>`;
 }

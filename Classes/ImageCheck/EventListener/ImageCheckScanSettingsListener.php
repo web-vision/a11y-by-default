@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\ImageCheck\EventListener;
 
-use FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface;
+use FGTCLB\A11yByDefault\Backend\BackendViewLanguagesInterface;
 use FGTCLB\A11yByDefault\Configuration\FeatureToggles;
 use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
@@ -19,9 +19,9 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
  * findings of images without a content element, of template defects and of images the provider does not report, and
  * drops nothing when the provider did not answer.
  *
- * In the page module the URL carries the languages the page module shows, so the list, its counts and the button
- * "Check again" (which fetches this URL again) stay within them. Elsewhere, e.g. in the accessibility module, which
- * has no language selection, the findings of all languages are listed, each labelled with its language.
+ * In the page module and in the accessibility module the URL carries the languages the view shows, so the list,
+ * its counts and the button "Check again" (which fetches this URL again) stay within them. Elsewhere the findings
+ * of all languages are listed, each labelled with its language.
  */
 #[AsEventListener(identifier: 'a11y-by-default/image-check-scan-settings')]
 final class ImageCheckScanSettingsListener
@@ -30,14 +30,14 @@ final class ImageCheckScanSettingsListener
 
     public function __construct(
         private readonly UriBuilder $uriBuilder,
-        private readonly PageModuleLanguagesInterface $pageModuleLanguages,
+        private readonly BackendViewLanguagesInterface $viewLanguages,
         private readonly FeatureToggles $featureToggles,
     ) {}
 
     public function __invoke(ModifyScanSettingsEvent $event): void
     {
         $parameters = ['id' => $event->getPageUid()];
-        $languages = $this->pageModuleLanguages->visible($event->getRequest());
+        $languages = $this->viewLanguages->visible($event->getRequest());
         if ($languages !== null) {
             $parameters['languages'] = implode(',', $languages);
         }

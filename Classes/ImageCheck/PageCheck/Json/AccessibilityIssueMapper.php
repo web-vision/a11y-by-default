@@ -26,7 +26,7 @@ use TYPO3\CMS\Core\Site\SiteFinder;
  * only the keys it knows and passes the node on unchanged, so the list reads the same data whether it fetched it
  * itself or got it back with the scan result.
  *
- * @phpstan-type Display array{contentElement: string, item: string, contentType: string, fileName: string, message: string, languageUid: int, language: string, languageFlag: string, hidden: bool, editable: bool, referenceUid: int}
+ * @phpstan-type Display array{contentElement: string, item: string, contentType: string, fileName: string, message: string, languageUid: int, language: string, languageFlag: string, hidden: bool, fromDefaultLanguage: bool, editable: bool, referenceUid: int}
  * @phpstan-type Issue array{id: string, impact: string, description: string, help: string, helpUrl: string, tags: list<string>, nodes: list<array{html: string, target: list<string>, contentElementUid: int, dataAvailable: bool, record: array{table: string, uid: int}, imageCheck: Display}>}
  */
 #[Autoconfigure(public: true)]
@@ -48,18 +48,29 @@ final class AccessibilityIssueMapper
 
     /**
      * @param (\Closure(CollectedReference): bool)|null $mayEdit without it, no finding offers an edit button
+     * @param (\Closure(CollectedReference): bool)|null $isFromDefaultLanguage the findings of default language
+     *        records a translation shows in their place, marked as to be fixed there
      * @return list<Issue>
      */
-    public function map(PageCheckReport $report, LanguageService $languageService, ?\Closure $mayEdit = null): array
-    {
+    public function map(
+        PageCheckReport $report,
+        LanguageService $languageService,
+        ?\Closure $mayEdit = null,
+        ?\Closure $isFromDefaultLanguage = null,
+    ): array {
         $site = $this->site($report->pageId);
         $issues = [];
         foreach ($report->findings as $finding) {
-            $severity = $finding->result->severity;
-            if ($severity === CheckSeverity::OK) {
+            if ($finding->result->severity === CheckSeverity::OK) {
                 continue;
             }
-            $issues[] = $this->issue($finding, $severity, $site, $languageService, $mayEdit !== null && $mayEdit($finding->reference));
+            $issues[] = $this->issue(
+                $finding,
+                $site,
+                $languageService,
+                $mayEdit !== null && $mayEdit($finding->reference),
+                $isFromDefaultLanguage !== null && $isFromDefaultLanguage($finding->reference),
+            );
         }
 
         // A failed check yields no finding, so without this marker an incomplete report would look as clean as a
@@ -120,8 +131,9 @@ final class AccessibilityIssueMapper
     /**
      * @return Issue
      */
-    private function issue(PageCheckFinding $finding, CheckSeverity $severity, ?Site $site, LanguageService $languageService, bool $editable): array
+    private function issue(PageCheckFinding $finding, ?Site $site, LanguageService $languageService, bool $editable, bool $fromDefaultLanguage): array
     {
+        $severity = $finding->result->severity;
         $reference = $finding->reference;
         $identifier = $finding->result->checkIdentifier;
         $fileName = $reference->fileReference->getOriginalFile()->getName();
@@ -134,6 +146,9 @@ final class AccessibilityIssueMapper
         }
         if ($reference->hidden) {
             $description .= ' (' . $this->label($languageService, 'panel.hidden') . ')';
+        }
+        if ($fromDefaultLanguage) {
+            $description .= ' (' . $this->label($languageService, 'panel.fromDefaultLanguage') . ')';
         }
 
         $help = $this->labelResolver->label($languageService, $identifier, 'issue.help.' . $identifier);
@@ -165,6 +180,7 @@ final class AccessibilityIssueMapper
                     'language' => $language,
                     'languageFlag' => $this->languageLabelResolver->flag($reference->languageUid, $site),
                     'hidden' => $reference->hidden,
+                    'fromDefaultLanguage' => $fromDefaultLanguage,
                     'editable' => $editable,
                     // Lets the edit form of the content element open this image.
                     'referenceUid' => (int)$reference->fileReference->getUid(),

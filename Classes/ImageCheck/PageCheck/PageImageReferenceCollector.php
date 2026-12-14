@@ -60,6 +60,7 @@ final class PageImageReferenceCollector
         }
 
         $childrenByParent = $this->fetchChildRows(array_map($this->liveUidOf(...), $contentRows), $workspaceId);
+        $translatedTo = $this->renderedTranslationLanguages($contentRows);
 
         $references = [];
         foreach ($contentRows as $contentRow) {
@@ -70,6 +71,7 @@ final class PageImageReferenceCollector
             $type = (string)BackendUtility::getProcessedValue('tt_content', 'CType', (string)($contentRow['CType'] ?? ''));
             $languageUid = (int)($contentRow['sys_language_uid'] ?? 0);
             $contentHidden = $this->isHidden('tt_content', $contentRow);
+            $contentTranslatedTo = $languageUid === 0 ? ($translatedTo[$contentUid] ?? []) : [];
 
             foreach ($this->imageReferencesOf('tt_content', $contentRow, $workspaceId) as $fileReference) {
                 $fileReference = $this->metadataOverlay->apply($fileReference, $languageUid, $workspaceId);
@@ -82,6 +84,7 @@ final class PageImageReferenceCollector
                     $contentHidden || $this->isReferenceHidden($fileReference),
                     'tt_content',
                     $contentUid,
+                    translatedTo: $contentTranslatedTo,
                 );
             }
 
@@ -99,12 +102,36 @@ final class PageImageReferenceCollector
                         $childTable,
                         $this->liveUidOf($childRow),
                         BackendUtility::getRecordTitle($childTable, $childRow),
+                        $contentTranslatedTo,
                     );
                 }
             }
         }
 
         return $references;
+    }
+
+    /**
+     * The languages each content element of the default language is rendered in from a translation. A hidden or
+     * scheduled translation is not rendered, the frontend shows the default language record in its place where the
+     * site language falls back to it.
+     *
+     * @param list<array<string, mixed>> $contentRows
+     * @return array<int, list<int>> keyed by the uid of the content element in the default language
+     */
+    private function renderedTranslationLanguages(array $contentRows): array
+    {
+        $parentField = (string)($GLOBALS['TCA']['tt_content']['ctrl']['transOrigPointerField'] ?? 'l18n_parent');
+        $languages = [];
+        foreach ($contentRows as $row) {
+            $languageUid = (int)($row['sys_language_uid'] ?? 0);
+            $parentUid = (int)($row[$parentField] ?? 0);
+            if ($languageUid > 0 && $parentUid > 0 && !$this->isHidden('tt_content', $row)) {
+                $languages[$parentUid][] = $languageUid;
+            }
+        }
+
+        return $languages;
     }
 
     /**

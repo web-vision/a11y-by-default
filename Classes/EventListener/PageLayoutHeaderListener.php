@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\EventListener;
 
 use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
+use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
@@ -13,7 +14,6 @@ use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
-use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
@@ -25,7 +25,6 @@ final class PageLayoutHeaderListener
     public const JAVASCRIPT_MODULE = '@fgtclb/a11y-by-default/page-layout-summary.js';
 
     public function __construct(
-        private readonly UriBuilder $uriBuilder,
         private readonly PageRenderer $pageRenderer,
         private readonly PublicResourceUrlServiceInterface $publicResourceUrlService,
         private readonly ContentFactsService $contentFactsService,
@@ -34,6 +33,7 @@ final class PageLayoutHeaderListener
         private readonly BackendViewFactory $backendViewFactory,
         private readonly A11yModuleAccess $moduleAccess,
         private readonly PageModuleLanguagesInterface $pageModuleLanguages,
+        private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -79,7 +79,8 @@ final class PageLayoutHeaderListener
      */
     private function buildSummaryVariables(int $pageId, int $scanLanguage, ServerRequestInterface $request): array
     {
-        $moduleUrl = (string)$this->uriBuilder->buildUriFromRoute('web_a11y_by_default', ['id' => $pageId]);
+        // The module opens in the scanned language, so it lists the findings the summary counted.
+        $moduleUrl = (string)$this->moduleLanguageSelector->moduleUri($pageId, $scanLanguage);
         $previewUri = (string)(PreviewUriBuilder::create($pageId)->withLanguage($scanLanguage)->buildUri() ?? '');
         $axeJsUrl = $this->publicResourceUrlService->getWebPath(
             'EXT:a11y_by_default/Resources/Public/JavaScript/Vendor/axe.min.js',

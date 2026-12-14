@@ -1403,6 +1403,7 @@ class ViolationClassifier {
     }
 }
 
+const OTHER_LANGUAGES_ISSUE_ID = 'image-check/other-languages';
 class A11yModule {
     constructor() {
         this.settingsReader = new ModuleSettingsReader();
@@ -1438,16 +1439,19 @@ class A11yModule {
             scanButton.setAttribute('disabled', 'disabled');
             scanRun++;
             markScan('running');
+            this.showOtherLanguages(null);
             StatusView.showLoading(resultsContainer);
             try {
                 const result = await this.scanRunner.run(settings, engine);
                 const classifier = new ViolationClassifier(settings.classificationRules);
-                new ResultsRenderer(classifier, this.filterController).render(resultsContainer, result);
+                const visibleResult = this.takeOutNotes(result);
+                new ResultsRenderer(classifier, this.filterController).render(resultsContainer, visibleResult);
                 markScan('done');
                 document.dispatchEvent(new CustomEvent('a11y-by-default:scan-finished', { detail: { pageUid: settings.pageUid, result } }));
             }
             catch (error) {
                 markScan('failed');
+                this.showOtherLanguages(null);
                 StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.scanFailed'), error instanceof Error ? error.message : '');
             }
             finally {
@@ -1458,6 +1462,24 @@ class A11yModule {
         this.viewTabController.bind(resultsContainer);
         scanButton.addEventListener('click', executeScan);
         executeScan();
+    }
+    /**
+     * The note of the image data provider tells how many findings are in other languages than the scanned one. It is
+     * no finding: it is shown beside the list, not in it.
+     */
+    takeOutNotes(result) {
+        const isNote = (issue) => issue.note === true;
+        const note = result.violations.find((issue) => issue.id === OTHER_LANGUAGES_ISSUE_ID);
+        this.showOtherLanguages(note !== undefined && (note.count ?? 0) > 0 ? note.description : null);
+        return { ...result, violations: result.violations.filter((issue) => !isNote(issue)) };
+    }
+    showOtherLanguages(text) {
+        const element = document.getElementById('a11y-other-languages');
+        if (element === null) {
+            return;
+        }
+        element.textContent = text ?? '';
+        element.hidden = text === null;
     }
 }
 function initialize() {

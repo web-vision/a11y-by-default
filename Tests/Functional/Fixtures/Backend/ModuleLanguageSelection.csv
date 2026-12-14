@@ -1,0 +1,20 @@
+"be_users",,,,,,
+,"uid","pid","username","password","admin","usergroup"
+,1,0,"admin","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",1,""
+,6,0,"editor-german-only","$argon2i$v=19$m=65536,t=16,p=1$dGVzdHNhbHQ$dGVzdGhhc2g",0,"40"
+"be_groups",,,,,,
+,"uid","pid","title","groupMods","allowed_languages","db_mountpoints"
+,40,0,"German only","web_layout,web_a11y_by_default","0,1","1"
+"pages",,,,,,,,,,,,,,,,,,,
+,"uid","pid","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","sys_language_uid","l10n_parent","hidden","starttime","t3ver_wsid","t3ver_oid","t3ver_state"
+,1,0,"Root",1,"/",1,1,0,31,0,31,0,0,0,0,0,0,0
+,2,1,"Translated",1,"/translated",0,1,0,31,0,31,0,0,0,0,0,0,0
+,3,2,"Translated (de)",1,"/translated-de",0,1,0,31,0,31,1,2,0,0,0,0,0
+,4,2,"Translated (fr)",1,"/translated-fr",0,1,0,31,0,31,2,2,0,0,0,0,0
+,5,2,"Translated (es)",1,"/translated-es",0,1,0,31,0,31,3,2,0,0,0,0,0
+,6,1,"Not translated",1,"/not-translated",0,1,0,31,0,31,0,0,0,0,0,0,0
+,7,1,"Translations hidden or scheduled",1,"/hidden-translations",0,1,0,31,0,31,0,0,0,0,0,0,0
+,8,7,"Hidden translation (de)",1,"/hidden-translations-de",0,1,0,31,0,31,1,7,1,0,0,0,0
+,9,7,"Scheduled translation (es)",1,"/hidden-translations-es",0,1,0,31,0,31,3,7,0,2145916800,0,0,0
+,10,1,"Translated in a workspace only",1,"/workspace-translation",0,1,0,31,0,31,0,0,0,0,0,0,0
+,11,10,"Translated in a workspace only (de)",1,"/workspace-translation-de",0,1,0,31,0,31,1,10,0,0,1,0,1

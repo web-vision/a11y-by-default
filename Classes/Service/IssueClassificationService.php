@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Service;
 
-use TYPO3\CMS\Core\Database\Connection;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-
 final class IssueClassificationService
 {
     private const CLASSIFICATION_RULES = [
@@ -47,7 +44,7 @@ final class IssueClassificationService
     ];
 
     public function __construct(
-        private readonly ConnectionPool $connectionPool,
+        private readonly PageContentRecords $pageContentRecords,
     ) {}
 
     /**
@@ -59,20 +56,23 @@ final class IssueClassificationService
     }
 
     /**
+     * The content elements the rendered page of one language shows, see {@see PageContentRecords}.
+     *
      * @return list<array{uid: int, CType: string, colPos: int, header: string, bodytext: string}>
      */
-    public function getPageContentMetadata(int $pageUid): array
+    public function getPageContentMetadata(int $pageUid, int $language): array
     {
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
+        $metadata = [];
+        foreach ($this->pageContentRecords->contentElementsOf($pageUid, $language) as $row) {
+            $metadata[] = [
+                'uid' => (int)$row['uid'],
+                'CType' => (string)$row['CType'],
+                'colPos' => (int)$row['colPos'],
+                'header' => (string)$row['header'],
+                'bodytext' => (string)$row['bodytext'],
+            ];
+        }
 
-        /** @var list<array{uid: int, CType: string, colPos: int, header: string, bodytext: string}> */
-        return $queryBuilder
-            ->select('uid', 'CType', 'colPos', 'header', 'bodytext')
-            ->from('tt_content')
-            ->where(
-                $queryBuilder->expr()->eq('pid', $queryBuilder->createNamedParameter($pageUid, Connection::PARAM_INT))
-            )
-            ->executeQuery()
-            ->fetchAllAssociative();
+        return $metadata;
     }
 }

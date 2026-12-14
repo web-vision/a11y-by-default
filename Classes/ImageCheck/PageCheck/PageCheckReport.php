@@ -73,11 +73,21 @@ final readonly class PageCheckReport
      */
     public function withLanguagesFilteredBy(\Closure $isAccessible): self
     {
+        return $this->withReferencesFilteredBy(
+            static fn(CollectedReference $reference): bool => $isAccessible($reference->languageUid),
+        );
+    }
+
+    /**
+     * @param \Closure(CollectedReference): bool $isKept
+     */
+    public function withReferencesFilteredBy(\Closure $isKept): self
+    {
         return new self(
             $this->pageId,
             array_values(array_filter(
                 $this->findings,
-                static fn(PageCheckFinding $finding): bool => $isAccessible($finding->reference->languageUid),
+                static fn(PageCheckFinding $finding): bool => $isKept($finding->reference),
             )),
             $this->hasImages,
             $this->incomplete,

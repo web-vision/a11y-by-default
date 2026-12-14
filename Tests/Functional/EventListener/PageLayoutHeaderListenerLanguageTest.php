@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
+use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -11,6 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Module\ModuleData;
+use TYPO3\CMS\Backend\Module\ModuleProvider;
 use TYPO3\CMS\Backend\Routing\Route;
 use TYPO3\CMS\Backend\Routing\Router;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
@@ -194,8 +196,76 @@ YAML, true);
         $this->assertStringNotContainsString('/de/', $content);
     }
 
+    /**
+     * @return iterable<string, array{bool, int|list<int>, int}>
+     */
+    public static function scannedLanguages(): iterable
+    {
+        yield 'default language' => [false, 0, 0];
+        yield 'translation' => [false, 1, 1];
+        yield 'comparison view' => [true, [0, 1], 0];
+        yield 'comparison view, translation selected alone' => [true, [1], 0];
+    }
+
+    /**
+     * The link of the summary opens the module in the language the summary scanned, whatever the module showed
+     * last: TYPO3 13.4 keeps that in the module data of the user, TYPO3 14.3 in the page preferences, which the
+     * page module stored with its own selection.
+     *
+     * @param int|list<int> $selection
+     */
     #[Test]
-    public function doesNotLimitTheFindingsOutsideThePageModule(): void
+    #[DataProvider('scannedLanguages')]
+    public function opensTheModuleInTheScannedLanguage(bool $comparison, int|array $selection, int $expectedLanguage): void
+    {
+        $content = $this->renderHeader($this->pageModuleRequest($comparison, $selection));
+
+        parse_str((string)parse_url($this->attribute($content, 'data-module-url'), PHP_URL_QUERY), $query);
+        $request = $this->withBackendAttributes(
+            (new ServerRequest('https://example.com/'))
+                ->withQueryParams($query)
+                ->withAttribute('route', new Route('/module/web/a11y-by-default', ['_identifier' => 'web_a11y_by_default', 'packageName' => 'fgtclb/a11y-by-default'])),
+        );
+        if (!class_exists(PageContextFactory::class)) {
+            // What the backend module middleware does: the stored module data, overridden by the module data keys
+            // of the request. The stored language is another one than the scanned.
+            $module = $this->get(ModuleProvider::class)->getModule('web_a11y_by_default');
+            $this->assertNotNull($module);
+            $request = $request->withAttribute('moduleData', ModuleData::createFromModule($module, array_replace(
+                ['language' => 1 - $expectedLanguage],
+                array_intersect_key($query, $module->getDefaultModuleData()),
+            )));
+        } else {
+            $request = $request->withAttribute('moduleData', new ModuleData('web_a11y_by_default', []));
+            $request = $request->withAttribute(
+                'pageContext',
+                $this->get(PageContextFactory::class)->createFromRequest($request, 2, $GLOBALS['BE_USER']),
+            );
+        }
+
+        $this->assertSame(
+            $expectedLanguage,
+            $this->get(ModuleLanguageSelectorInterface::class)->resolve($request, 2)->selectedId,
+        );
+    }
+
+    #[Test]
+    public function doesNotLimitTheFindingsOutsideThePageAndAccessibilityModules(): void
+    {
+        $request = (new ServerRequest('https://example.com/'))
+            ->withQueryParams(['id' => 2])
+            ->withAttribute('route', new Route('/module/web/list', ['_identifier' => 'web_list', 'packageName' => 'typo3/cms-backend']))
+            ->withAttribute('moduleData', new ModuleData('web_list', []));
+
+        $content = $this->renderHeader($this->withBackendAttributes($request));
+
+        $providers = $this->decodeAttribute($content, 'data-issue-providers');
+        $this->assertStringNotContainsString('languages=', $providers['image-check']);
+        $this->assertStringStartsWith('http://localhost/translated', $this->attribute($content, 'data-preview-uri'));
+    }
+
+    #[Test]
+    public function limitsTheFindingsToTheDefaultLanguageInTheAccessibilityModuleWithoutSelection(): void
     {
         $request = (new ServerRequest('https://example.com/'))
             ->withQueryParams(['id' => 2])
@@ -205,8 +275,7 @@ YAML, true);
         $content = $this->renderHeader($this->withBackendAttributes($request));
 
         $providers = $this->decodeAttribute($content, 'data-issue-providers');
-        $this->assertStringNotContainsString('languages=', $providers['image-check']);
-        $this->assertStringStartsWith('http://localhost/translated', $this->attribute($content, 'data-preview-uri'));
+        $this->assertStringContainsString('languages=0', $providers['image-check']);
     }
 
     /**

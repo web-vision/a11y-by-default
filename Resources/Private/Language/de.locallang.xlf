@@ -10,6 +10,10 @@
                 <source>Run Accessibility Scan</source>
                 <target>Barrierefreiheitsprüfung ausführen</target>
             </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Geprüfte Sprache: %s</target>
+            </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
                 <target>Vorschau für die Barrierefreiheitsprüfung</target>

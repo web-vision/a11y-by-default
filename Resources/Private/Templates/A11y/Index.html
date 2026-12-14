@@ -30,6 +30,13 @@
                  data-htmlcs-js-url="{f:uri.resource(path: 'JavaScript/Vendor/HTMLCS.min.js', extensionName: 'a11y_by_default')}"
                  data-htmlcs-language="{htmlCsLanguage}">
 
+                <p class="mb-2" id="a11y-scanned-language">
+                    <f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:module.scannedLanguage" arguments="{0: scannedLanguage}" />
+                </p>
+                <div role="status" class="mb-3">
+                    <p class="small text-body-secondary mb-0" id="a11y-other-languages" hidden></p>
+                </div>
+
                 <div class="callout callout-info mb-3">
                     <div class="callout-body">
                         <p><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:module.engine.axeInfo" /></p>

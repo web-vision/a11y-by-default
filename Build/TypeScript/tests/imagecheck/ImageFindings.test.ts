@@ -44,6 +44,7 @@ beforeEach(() => {
       'list.file': 'File: %s',
       'list.language': 'Language: %s',
       'panel.incomplete': 'Incomplete.',
+      'panel.fromDefaultLanguage': 'Comes from the <default> language record.',
       'list.otherLanguages.one': '1 more finding in another language',
       'list.otherLanguages.many': '%d more findings in other languages',
       'recheck.done': 'Checked again. Image findings: %d',
@@ -165,6 +166,21 @@ describe('image findings view', () => {
     );
 
     expect(html).not.toContain('Language:');
+  });
+
+  it('says that a finding has to be fixed in the default language record', () => {
+    const fromDefault = imageIssue('image-check/missing-alt-text', 'serious', 5);
+    (
+      fromDefault.nodes[0] as unknown as { imageCheck: { fromDefaultLanguage: boolean } }
+    ).imageCheck.fromDefaultLanguage = true;
+    const model = buildImageFindingsModel(
+      result([fromDefault, imageIssue('image-check/missing-alt-text', 'serious', 8)]),
+    );
+
+    expect(model.groups.map((group) => group.findings[0]?.fromDefaultLanguage)).toEqual([true, false]);
+    const html = renderImageFindings(model);
+    expect(html.match(/Comes from the &lt;default&gt; language record\./g)).toHaveLength(1);
+    expect(html).toContain('Alt text is missing (Comes from the &lt;default&gt; language record.)');
   });
 
   it('never says "no findings" next to a failure notice', () => {

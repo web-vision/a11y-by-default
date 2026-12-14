@@ -85,6 +85,7 @@ function setupMainDom(overrides: Partial<Record<string, string>> = {}): void {
                     aria-selected="false" tabindex="-1" data-view="developer">
                 For developers<span class="badge text-bg-light" data-view-count="developer">0</span>
             </button>
+            <p id="a11y-other-languages" hidden></p>
             <div id="a11y-results"></div>
         </div>`;
 }
@@ -263,6 +264,39 @@ describe('initialize', () => {
     initialize();
     await flushPromises();
     expect(document.getElementById('a11y-results')?.querySelector('[data-impact]')).not.toBeNull();
+  });
+
+  it('shows the number of findings in other languages beside the list instead of as a finding', async () => {
+    setupMainDom();
+    mockIframeLoad();
+    const note = makeIssue({
+      id: 'image-check/other-languages',
+      description: '2 more findings in other languages',
+      nodes: [],
+      note: true,
+      count: 2,
+    });
+    MockAxeEngine.mockImplementation(
+      () => ({ run: jest.fn().mockResolvedValue({ ...EMPTY_RESULT, violations: [note] }) }) as unknown as AxeEngine,
+    );
+
+    initialize();
+    await flushPromises();
+
+    const element = document.getElementById('a11y-other-languages');
+    expect(element?.hidden).toBe(false);
+    expect(element?.textContent).toBe('2 more findings in other languages');
+    expect(document.getElementById('a11y-results')?.querySelector('[data-impact]')).toBeNull();
+  });
+
+  it('keeps the note about other languages hidden when there are none', async () => {
+    setupMainDom();
+    mockIframeLoad();
+
+    initialize();
+    await flushPromises();
+
+    expect(document.getElementById('a11y-other-languages')?.hidden).toBe(true);
   });
 
   it('dispatches the scan-finished event once with the page uid and the result', async () => {

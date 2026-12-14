@@ -38,9 +38,8 @@ TYPO3 13.4 keeps the selection in the module data of the page module, TYPO3
 :php:`FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface` hides the
 difference, with one implementation per core version.
 
-The module **Accessibility** has no language selection. It still scans the
-default language and lists the image data findings of all languages, each
-labelled with its language.
+The module **Accessibility** has a language selection of its own, see
+:ref:`feature-57`.
 
 Impact
 ======
