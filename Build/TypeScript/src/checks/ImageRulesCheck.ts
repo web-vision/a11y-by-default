@@ -1,6 +1,7 @@
 import { normalizeText, type ContentFactsIndex } from '../ContentFacts';
 import { matchImageSource } from '../matchers/ImageMatcher';
 import type { AccessibilityIssue, IssueNode } from '../types';
+import { buildSelector } from './buildSelector';
 
 export const REDUNDANT_IMG_TITLE_RULE_ID = 'a11y-redundant-img-title';
 export const MIN_ALT_LENGTH = 5;
@@ -69,7 +70,7 @@ export const IMAGE_RULES: ImageRule[] = [
  * Own checks (neither axe-core nor HTML CodeSniffer ships them) for the alt and title text of images.
  *
  * One issue is emitted per image and violated rule so each gets its own classification and edit link.
- * Images without alt text are skipped: a missing or empty alt is image-alt's concern or the editor's
+ * Images marked as decorative are skipped. Images without alt text are skipped: a missing or empty alt is image-alt's concern or the editor's
  * decorative choice.
  * ViolationClassifier sends a matched node with dataAvailable !== true to the editor, hence:
  * stored values violate the rule -> dataAvailable false -> editor;
@@ -91,6 +92,11 @@ export class ImageRulesCheck {
       const title = img.getAttribute('title') ?? '';
       const src = img.getAttribute('src') ?? '';
       const match = matchImageSource(src, index);
+      // A decorative image is no subject for texts: a template that still renders one is reported by
+      // a11y-img-decorative-ignored.
+      if (match?.isDecorative === true) {
+        return;
+      }
       const renderedFileName = this.fileNameFromSrc(src);
 
       for (const rule of IMAGE_RULES) {
@@ -101,7 +107,7 @@ export class ImageRulesCheck {
           continue;
         }
 
-        const node: IssueNode = { html: img.outerHTML, target: [this.buildSelector(img)] };
+        const node: IssueNode = { html: img.outerHTML, target: [buildSelector(img)] };
         if (match !== undefined) {
           node.contentElementUid = match.contentElementUid;
           node.dataAvailable = !rule.isViolated(match.alternative, match.title, match.fileName);
@@ -129,17 +135,5 @@ export class ImageRulesCheck {
     } catch {
       return lastSegment;
     }
-  }
-
-  private buildSelector(element: Element): string {
-    const parts: string[] = [];
-    let current: Element | null = element;
-    while (current !== null && current.parentElement !== null) {
-      const tag = current.tagName.toLowerCase();
-      const siblings = Array.from(current.parentElement.children);
-      parts.unshift(`${tag}:nth-child(${siblings.indexOf(current) + 1})`);
-      current = current.parentElement;
-    }
-    return ['html', ...parts].join(' > ');
   }
 }

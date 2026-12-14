@@ -40,6 +40,7 @@ export interface ImageFact {
   title: string;
   fileName: string;
   matchers: string[];
+  isDecorative: boolean;
 }
 
 export interface TableFact {
@@ -65,12 +66,23 @@ export interface AccessibilityIssue {
   nodes: IssueNode[];
 }
 
+/**
+ * A rendered image whose reference is marked as decorative. It is no finding: the module lists these images
+ * so a reviewer can see at a glance whether one of them carries information.
+ */
+export interface DecorativeImage {
+  contentElementUid: number;
+  fileName: string;
+  src: string;
+}
+
 export interface ScanResult {
   violations: AccessibilityIssue[];
   incomplete: AccessibilityIssue[];
   passes: AccessibilityIssue[];
   url: string;
   failedProviders: string[];
+  decorativeImages?: DecorativeImage[];
 }
 
 export type EngineResult = Omit<ScanResult, 'failedProviders'>;

@@ -28,7 +28,9 @@ function matchHrefAgainstKnownLinks(href: string, index: ContentFactsIndex): num
   return match?.contentElementUid;
 }
 
-export function matchLink(anchor: Element, index: ContentFactsIndex): ImageMatch | undefined {
+export type LinkMatch = Omit<ImageMatch, 'isDecorative' | 'decorativeConflict'>;
+
+export function matchLink(anchor: Element, index: ContentFactsIndex): LinkMatch | undefined {
   const text = anchor.textContent ?? '';
   const ariaLabel = anchor.getAttribute('aria-label') ?? '';
 

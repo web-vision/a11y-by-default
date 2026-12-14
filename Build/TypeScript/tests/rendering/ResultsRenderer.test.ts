@@ -105,3 +105,56 @@ describe('ResultsRenderer', () => {
     expect(container.querySelector('hr')).not.toBeNull();
   });
 });
+
+describe('ResultsRenderer decorative images', () => {
+  let container: HTMLElement;
+
+  beforeEach(() => {
+    mockTYPO3Lang();
+    container = document.createElement('div');
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    container.remove();
+  });
+
+  const decorativeImages = [{ contentElementUid: 7, fileName: 'divider.png', src: 'https://example.com/divider.png' }];
+
+  it('lists the images marked as decorative in a group of their own, with a thumbnail named after the file', () => {
+    makeRenderer().render(container, { ...EMPTY_RESULT, decorativeImages });
+
+    const section = container.querySelector('[aria-labelledby="a11y-decorative-heading"]');
+    expect(section?.querySelector('h2#a11y-decorative-heading')).not.toBeNull();
+    expect(section?.querySelectorAll('ul > li')).toHaveLength(1);
+    expect(section?.querySelector('img')?.getAttribute('alt')).toBe('divider.png');
+    expect(section?.querySelector('img')?.getAttribute('src')).toBe('https://example.com/divider.png');
+  });
+
+  it('keeps the success state of a page without findings', () => {
+    makeRenderer().render(container, { ...EMPTY_RESULT, decorativeImages });
+
+    expect(container.querySelector('.callout-success')).not.toBeNull();
+  });
+
+  it('adds no finding card and no severity counter', () => {
+    makeRenderer().render(container, { ...EMPTY_RESULT, decorativeImages });
+
+    expect(container.querySelectorAll('[data-impact]')).toHaveLength(0);
+  });
+
+  it('renders no group without decorative images', () => {
+    makeRenderer().render(container, EMPTY_RESULT);
+
+    expect(container.querySelector('[data-a11y-decorative-images]')).toBeNull();
+  });
+
+  it('leaves out the thumbnail of a source that is not http(s)', () => {
+    makeRenderer().render(container, {
+      ...EMPTY_RESULT,
+      decorativeImages: [{ contentElementUid: 7, fileName: 'x.png', src: 'javascript:alert(1)' }],
+    });
+
+    expect(container.querySelector('[data-a11y-decorative-images] img')).toBeNull();
+  });
+});

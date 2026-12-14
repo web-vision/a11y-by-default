@@ -184,3 +184,4 @@ Unit tests for the TypeScript sources are located in
    ExtendingTheScan
    ImageChecks
    FileNameConvention
+   DecorativeImageRules

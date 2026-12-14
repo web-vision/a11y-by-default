@@ -1,4 +1,5 @@
 import { Typo3Backend } from './backend/Typo3Backend';
+import { collectDecorativeImages } from './checks/DecorativeImageRules';
 import { ImageRulesCheck } from './checks/ImageRulesCheck';
 import { buildContentFactsIndex } from './ContentFacts';
 import { AxeEngine } from './engines/AxeEngine';
@@ -312,7 +313,13 @@ export async function runAutoScan(): Promise<void> {
     const ownIssues =
       iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
     const provided = await providerFetch;
-    const result = mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules);
+    // The summary always scans with axe, which carries the decorative rules itself (AxeEngine).
+    const decorativeImages =
+      iframe.contentDocument !== null ? collectDecorativeImages(iframe.contentDocument, contentFactsIndex) : [];
+    const result: ScanResult = {
+      ...mergeScanSources(engineResult, ownIssues, provided, settings.replacedRules),
+      decorativeImages,
+    };
     const classifier = new ViolationClassifier(settings.classificationRules);
     const visibleResult: ScanResult = {
       ...result,

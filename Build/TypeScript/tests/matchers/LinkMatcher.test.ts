@@ -54,7 +54,15 @@ describe('matchLink', () => {
     const el = anchor('<img src="/fileadmin/photo.webp">');
     const index = makeIndex({
       images: [
-        { hasAltData: true, alternative: '', title: '', fileName: '', matchers: ['photo.webp'], contentElementUid: 38 },
+        {
+          hasAltData: true,
+          alternative: '',
+          title: '',
+          fileName: '',
+          matchers: ['photo.webp'],
+          isDecorative: false,
+          contentElementUid: 38,
+        },
       ],
     });
     expect(matchLink(el, index)).toEqual({
@@ -63,6 +71,8 @@ describe('matchLink', () => {
       alternative: '',
       title: '',
       fileName: '',
+      isDecorative: false,
+      decorativeConflict: false,
     });
   });
 

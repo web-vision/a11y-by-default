@@ -6,6 +6,13 @@ export interface ImageMatch {
   alternative: string;
   title: string;
   fileName: string;
+  /** True only when every reference that matches the image is marked as decorative. */
+  isDecorative: boolean;
+  /**
+   * The same file is referenced several times with different flags. The file name cannot tell the rendered
+   * image apart, so the flag is not applied and a finding on it goes to the developer.
+   */
+  decorativeConflict: boolean;
 }
 
 export function matchImageSource(srcOrHref: string, index: ContentFactsIndex): ImageMatch | undefined {
@@ -14,12 +21,15 @@ export function matchImageSource(srcOrHref: string, index: ContentFactsIndex): I
     return undefined;
   }
 
-  const match = index.images.find((image) =>
+  const matches = index.images.filter((image) =>
     image.matchers.some((matcher) => matcher !== '' && value.includes(matcher)),
   );
+  const match = matches[0];
   if (match === undefined) {
     return undefined;
   }
+
+  const decorativeCount = matches.filter((image) => image.isDecorative).length;
 
   return {
     contentElementUid: match.contentElementUid,
@@ -27,5 +37,7 @@ export function matchImageSource(srcOrHref: string, index: ContentFactsIndex): I
     alternative: match.alternative,
     title: match.title,
     fileName: match.fileName,
+    isDecorative: decorativeCount === matches.length,
+    decorativeConflict: decorativeCount > 0 && decorativeCount < matches.length,
   };
 }

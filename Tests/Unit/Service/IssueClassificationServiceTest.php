@@ -34,6 +34,25 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
+    public function getClassificationRulesReturnsDeveloperRuleForADecorativeImageThatTheTemplateIgnores(): void
+    {
+        $rules = $this->subject->getClassificationRules();
+
+        $this->assertArrayHasKey('a11y-img-decorative-ignored', $rules);
+        $this->assertSame('developer', $rules['a11y-img-decorative-ignored']['responsibility']);
+    }
+
+    #[Test]
+    public function getClassificationRulesReturnsEditorRuleWithDeveloperHintForAnEmptyAltOfAnUnmarkedImage(): void
+    {
+        $rules = $this->subject->getClassificationRules();
+
+        $this->assertArrayHasKey('a11y-img-alt-empty-not-decorative', $rules);
+        $this->assertSame('editor', $rules['a11y-img-alt-empty-not-decorative']['responsibility']);
+        $this->assertArrayHasKey('developerHint', $rules['a11y-img-alt-empty-not-decorative']);
+    }
+
+    #[Test]
     public function getClassificationRulesReturnsDeveloperRuleForColorContrast(): void
     {
         $rules = $this->subject->getClassificationRules();
@@ -95,11 +114,11 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
-    public function getClassificationRulesReturnsExactlyTwentyOneRules(): void
+    public function getClassificationRulesReturnsExactlyTwentyThreeRules(): void
     {
         $rules = $this->subject->getClassificationRules();
 
-        $this->assertCount(21, $rules);
+        $this->assertCount(23, $rules);
     }
 
     #[Test]

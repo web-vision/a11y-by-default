@@ -1,3 +1,4 @@
+import { evaluateImageElement, isDecorativeImageRule } from '../checks/DecorativeImageRules';
 import type { ContentFactsIndex } from '../ContentFacts';
 import { matchHeadingText } from './HeadingMatcher';
 import { matchImageSource } from './ImageMatcher';
@@ -22,7 +23,20 @@ function resolveHeadingMatch(element: Element, index: ContentFactsIndex): Conten
 function resolveImageMatch(ruleId: string, element: Element, index: ContentFactsIndex): ContentMatchResult {
   const attribute = ruleId === 'area-alt' ? 'href' : 'src';
   const match = matchImageSource(element.getAttribute(attribute) ?? '', index);
-  return match !== undefined ? { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData } : {};
+  if (match === undefined) {
+    return {};
+  }
+
+  // A decorative image has no alt text to maintain, so an engine finding on it is not the editor's.
+  return { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData || match.isDecorative };
+}
+
+function resolveDecorativeImageMatch(element: Element, index: ContentFactsIndex): ContentMatchResult {
+  const match = matchImageSource(element.getAttribute('src') ?? '', index);
+  const verdict = evaluateImageElement(element, index);
+  return match !== undefined && verdict !== null
+    ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable }
+    : {};
 }
 
 function resolveLinkMatch(element: Element, index: ContentFactsIndex): ContentMatchResult {
@@ -55,6 +69,9 @@ export function resolveContentMatch(
   }
   if (IMAGE_RULES.has(ruleId)) {
     return resolveImageMatch(ruleId, element, index);
+  }
+  if (isDecorativeImageRule(ruleId)) {
+    return resolveDecorativeImageMatch(element, index);
   }
   if (LINK_RULES.has(ruleId)) {
     return resolveLinkMatch(element, index);
