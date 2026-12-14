@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\Fixtures\Extensions\test_scan_extension\Classes\EventListener;
+namespace FGTCLB\A11yByDefault\Tests\Functional\Fixtures\Extensions\test_scan_extension\Classes\EventListener;
 
+use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
-use WebVision\A11yByDefault\Event\ModifyScanSettingsEvent;
 
 #[AsEventListener(identifier: 'test-scan-extension/add-scan-extension')]
 final class AddScanExtension

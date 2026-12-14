@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\Controller;
+namespace FGTCLB\A11yByDefault\Tests\Functional\Controller;
 
+use FGTCLB\A11yByDefault\Controller\A11yController;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Routing\Route;
 use TYPO3\CMS\Backend\Routing\Router;
@@ -12,7 +13,6 @@ use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
-use WebVision\A11yByDefault\Controller\A11yController;
 
 final class A11yControllerScanExtensionTest extends FunctionalTestCase
 {
@@ -31,7 +31,7 @@ final class A11yControllerScanExtensionTest extends FunctionalTestCase
 
         $route = new Route('/module/web/a11y-by-default', [
             '_identifier' => 'web_a11y_by_default',
-            'packageName' => 'web-vision/a11y-by-default',
+            'packageName' => 'fgtclb/a11y-by-default',
         ]);
         $this->get(Router::class)->addRoute('web_a11y_by_default', $route);
     }
@@ -73,7 +73,7 @@ final class A11yControllerScanExtensionTest extends FunctionalTestCase
     {
         $route = new Route('/module/web/a11y-by-default', [
             '_identifier' => 'web_a11y_by_default',
-            'packageName' => 'web-vision/a11y-by-default',
+            'packageName' => 'fgtclb/a11y-by-default',
         ]);
         $request = (new ServerRequest('https://example.com/'))
             ->withQueryParams(['id' => 1])

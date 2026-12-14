@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\Service;
+namespace FGTCLB\A11yByDefault\Tests\Functional\Service;
 
+use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
-use WebVision\A11yByDefault\Service\DeveloperCornerAccessService;
 
 final class DeveloperCornerAccessServiceTest extends FunctionalTestCase
 {

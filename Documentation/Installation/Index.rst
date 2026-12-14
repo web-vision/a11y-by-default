@@ -14,7 +14,7 @@ You can download the extension using one of the following methods:
             :caption: only the extension itself
 
             composer require -W \
-               'web-vision/a11y-by-default':'~1.0.0@dev'
+               'fgtclb/a11y-by-default':'~2.0.0@dev'
 
         ..  note::
 
@@ -22,7 +22,7 @@ You can download the extension using one of the following methods:
             actual version by checking the `packagist.org <https://packagist.org/>`_
             meta-data repository.
 
-            * `packagist.org - web-vision/a11y-by-default<https://packagist.org/packages/web-vision/a11y-by-default>`_
+            * `packagist.org - fgtclb/a11y-by-default<https://packagist.org/packages/fgtclb/a11y-by-default>`_
 
     ..  group-tab:: Extension Manager
 

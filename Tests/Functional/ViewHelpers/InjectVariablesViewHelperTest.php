@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Tests\Functional\ViewHelpers;
+namespace FGTCLB\A11yByDefault\Tests\Functional\ViewHelpers;
 
+use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
+use FGTCLB\A11yByDefault\Exception\InvalidInjectionPlaceException;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\DependencyInjection\Container;
 use TYPO3\CMS\Core\EventDispatcher\ListenerProvider;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContextFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 use TYPO3Fluid\Fluid\View\TemplateView;
-use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
-use WebVision\A11yByDefault\Exception\InvalidInjectionPlaceException;
 
 final class InjectVariablesViewHelperTest extends FunctionalTestCase
 {
@@ -36,7 +36,7 @@ final class InjectVariablesViewHelperTest extends FunctionalTestCase
     private function render(string $source, array $variables = []): string
     {
         $context = $this->get(RenderingContextFactory::class)->create();
-        $context->getViewHelperResolver()->addNamespace('a11y', 'WebVision\\A11yByDefault\\ViewHelpers');
+        $context->getViewHelperResolver()->addNamespace('a11y', 'FGTCLB\\A11yByDefault\\ViewHelpers');
         $context->getTemplatePaths()->setTemplateSource($source);
         foreach ($variables as $name => $value) {
             $context->getVariableProvider()->add($name, $value);

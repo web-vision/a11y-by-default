@@ -2,8 +2,15 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Controller;
+namespace FGTCLB\A11yByDefault\Controller;
 
+use FGTCLB\A11yByDefault\Service\ContentFactsService;
+use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
+use FGTCLB\A11yByDefault\Service\IssueClassificationService;
+use FGTCLB\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
+use FGTCLB\A11yByDefault\Service\ScanEngineLocaleService;
+use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
+use FGTCLB\A11yByDefault\Service\ScanExtensions;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
@@ -17,13 +24,6 @@ use TYPO3\CMS\Core\Localization\LanguageService;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Type\Bitmask\Permission;
-use WebVision\A11yByDefault\Service\ContentFactsService;
-use WebVision\A11yByDefault\Service\DeveloperCornerAccessService;
-use WebVision\A11yByDefault\Service\IssueClassificationService;
-use WebVision\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
-use WebVision\A11yByDefault\Service\ScanEngineLocaleService;
-use WebVision\A11yByDefault\Service\ScanExtensionCollector;
-use WebVision\A11yByDefault\Service\ScanExtensions;
 
 #[AsController]
 final class A11yController
@@ -65,7 +65,7 @@ final class A11yController
         $contextualEditModuleUrl = $this->buildContextualEditModuleUrl();
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
-        $this->pageRenderer->loadJavaScriptModule('@web-vision/a11y-by-default/a11y-module.js');
+        $this->pageRenderer->loadJavaScriptModule('@fgtclb/a11y-by-default/a11y-module.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         if ($contextualEditModuleUrl !== null) {
             $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/contextual-record-edit-trigger.js');

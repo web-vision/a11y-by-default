@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Service;
+namespace FGTCLB\A11yByDefault\Service;
 
+use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use WebVision\A11yByDefault\Event\ModifyScanSettingsEvent;
 
 final class ScanExtensionCollector
 {

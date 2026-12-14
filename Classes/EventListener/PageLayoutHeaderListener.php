@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\EventListener;
+namespace FGTCLB\A11yByDefault\EventListener;
 
+use FGTCLB\A11yByDefault\Service\ContentFactsService;
+use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
+use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
+use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
@@ -11,10 +15,6 @@ use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Page\PageRenderer;
-use WebVision\A11yByDefault\Service\ContentFactsService;
-use WebVision\A11yByDefault\Service\DeveloperCornerAccessService;
-use WebVision\A11yByDefault\Service\PublicResourceUrlServiceInterface;
-use WebVision\A11yByDefault\Service\ScanExtensionCollector;
 
 #[AsEventListener(identifier: 'a11y-by-default/page-layout-header')]
 final class PageLayoutHeaderListener
@@ -38,15 +38,15 @@ final class PageLayoutHeaderListener
             return;
         }
 
-        $this->pageRenderer->loadJavaScriptModule('@web-vision/a11y-by-default/page-layout-summary.js');
+        $this->pageRenderer->loadJavaScriptModule('@fgtclb/a11y-by-default/page-layout-summary.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/icon-element.js');
         $this->pageRenderer->addInlineLanguageLabelFile('EXT:a11y_by_default/Resources/Private/Language/locallang.xlf');
 
         // Rendered through the BackendViewFactory, so extensions can add partial
         // paths for the "pageLayoutSummary" place via page TSconfig
-        // templates.web-vision/a11y-by-default.
-        $view = $this->backendViewFactory->create($request, ['web-vision/a11y-by-default']);
+        // templates.fgtclb/a11y-by-default.
+        $view = $this->backendViewFactory->create($request, ['fgtclb/a11y-by-default']);
         $view->assign('summary', $this->buildSummaryVariables($pageId, $request));
         $event->addHeaderContent($view->render('PageLayout/Summary'));
     }

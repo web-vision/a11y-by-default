@@ -17,7 +17,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     // registered; each one self-aliases to its interface via #[AsAlias],
     // the same mechanism TYPO3 core itself uses (e.g. ServerRequestFactory).
     $services->load(
-        sprintf('WebVision\\A11yByDefault\\Core%d\\', $majorVersion),
+        sprintf('FGTCLB\\A11yByDefault\\Core%d\\', $majorVersion),
         sprintf(__DIR__ . '/../Core%d/', $majorVersion),
     );
 };

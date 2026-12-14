@@ -4,5 +4,5 @@ services:
     autoconfigure: true
     public: false
 
-  WebVision\A11yByDefault\:
+  FGTCLB\A11yByDefault\:
     resource: '../Classes/*'

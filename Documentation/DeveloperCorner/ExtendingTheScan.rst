@@ -7,7 +7,7 @@ Extending the scan
 Other extensions can extend what the Accessibility module and the summary
 above the page module report, without changing this extension. Three things
 can be added or changed through the PSR-14 event
-:php:`WebVision\A11yByDefault\Event\ModifyScanSettingsEvent`:
+:php:`FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent`:
 
 *   **Issue providers:** URLs the browser fetches in addition to its own scan.
     They deliver findings that cannot be found in the rendered HTML, for
@@ -51,7 +51,7 @@ It has these methods:
 ``addClassificationRule(string $ruleId, string $responsibility, string $hint, ?string $developerHint = null): void``
     Registers a classification rule (:ref:`extending-the-scan-classification`).
     ``$responsibility`` must be ``editor`` or ``developer``, otherwise an
-    :php:`WebVision\A11yByDefault\Exception\InvalidScanSettingException`
+    :php:`FGTCLB\A11yByDefault\Exception\InvalidScanSettingException`
     (code ``1797005237``) is thrown.
 
 ``getClassificationRules(): array``
@@ -61,7 +61,7 @@ It has these methods:
     Hands an image check of this extension over to a provider
     (:ref:`extending-the-scan-replace`). Rules other than the ones listed in
     :php:`ModifyScanSettingsEvent::REPLACEABLE_RULES` throw an
-    :php:`WebVision\A11yByDefault\Exception\InvalidScanSettingException`
+    :php:`FGTCLB\A11yByDefault\Exception\InvalidScanSettingException`
     (code ``1797005238``). Replacing the same rule again replaces the
     provider.
 
@@ -255,7 +255,7 @@ backend ``UriBuilder``.
 
    use TYPO3\CMS\Backend\Routing\UriBuilder;
    use TYPO3\CMS\Core\Attribute\AsEventListener;
-   use WebVision\A11yByDefault\Event\ModifyScanSettingsEvent;
+   use FGTCLB\A11yByDefault\Event\ModifyScanSettingsEvent;
 
    #[AsEventListener(identifier: 'my-ext/extend-a11y-scan')]
    final class ExtendA11yScan
@@ -339,9 +339,9 @@ partials, for example a list of their own findings. The summary then shows a
 button that expands these partials below its counts; it starts collapsed.
 
 The place is marked with the
-:php:`WebVision\A11yByDefault\ViewHelpers\InjectVariablesViewHelper`, which
+:php:`FGTCLB\A11yByDefault\ViewHelpers\InjectVariablesViewHelper`, which
 dispatches the PSR-14 event
-:php:`WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent`.
+:php:`FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent`.
 Both are built like their counterparts in ``web-vision/deepl-base``, but they
 are classes of their own: a listener to the event of ``web-vision/deepl-base``
 does not receive this one. The event has these methods:
@@ -357,7 +357,7 @@ does not receive this one. The event has these methods:
     after the place as well.
 
 The ViewHelper throws an
-:php:`WebVision\A11yByDefault\Exception\InvalidInjectionPlaceException`
+:php:`FGTCLB\A11yByDefault\Exception\InvalidInjectionPlaceException`
 (code ``1797189210``) if its ``identifier`` is empty.
 
 A listener adds partial names to the local variable ``summaryPartials``, and
@@ -373,7 +373,7 @@ any variables the partials need:
    namespace MyVendor\MyExt\EventListener;
 
    use TYPO3\CMS\Core\Attribute\AsEventListener;
-   use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
+   use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
 
    #[AsEventListener(identifier: 'my-ext/add-a11y-summary-list')]
    final class AddA11ySummaryList
@@ -397,7 +397,7 @@ added through page TSconfig like any other backend template override:
 .. code-block:: typoscript
    :caption: EXT:my_ext/Configuration/page.tsconfig
 
-   templates.web-vision/a11y-by-default.1797300000 = my-vendor/my-ext:Resources/Private/A11ySummary
+   templates.fgtclb/a11y-by-default.1797300000 = my-vendor/my-ext:Resources/Private/A11ySummary
 
 The partial then lives in
 ``EXT:my_ext/Resources/Private/A11ySummary/Partials/MyExt/SummaryList.html``.

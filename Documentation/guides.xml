@@ -12,11 +12,11 @@
                edit-on-github="web-vision/a11y-by-default"
                edit-on-github-branch="main"
                edit-on-github-directory="Documentation"
-               interlink-shortcode="web-vision/a11y-by-default"
+               interlink-shortcode="fgtclb/a11y-by-default"
     />
     <project title="A11y by Default"
-             release="main (development 1.*.*-dev)"
-             version="main (development 1.*.*-dev)"
+             release="main (development 2.*.*-dev)"
+             version="main (development 2.*.*-dev)"
              copyright="since 2026 by web-vision GmbH &amp; Contributors"
     />
     <inventory id="t3coreapi" url="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/"/>

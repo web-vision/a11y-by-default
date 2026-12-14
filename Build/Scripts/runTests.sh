@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 #
-# web-vision/a11y-by-default test runner based on docker or podman
+# fgtclb/a11y-by-default test runner based on docker or podman
 #
 if [ "${CI}" != "true" ]; then
     trap 'echo "runTests.sh SIGINT signal emitted";cleanUp;exit 2' SIGINT
@@ -217,7 +217,7 @@ getPhpImageVersion() {
 loadHelp() {
     # Load help text into $HELP
     read -r -d '' HELP <<EOF
-web-vision/a11y-by-default test runner. Execute unit, functional and other
+fgtclb/a11y-by-default test runner. Execute unit, functional and other
 test suites in a container based test environment.
 
 Usage: \$0 [options] [file]

@@ -6,7 +6,7 @@ Accessibility checker backend module for TYPO3 using axe-core and HTML CodeSniff
 |                  | URL                                                             |
 |------------------|-----------------------------------------------------------------|
 | **Repository:**  | https://github.com/web-vision/a11y-by-default                   |
-| **Read online:** | https://docs.typo3.org/p/web-vision/a11y-by-default/main/en-us/ |
+| **Read online:** | https://docs.typo3.org/p/fgtclb/a11y-by-default/main/en-us/ |
 | **TER:**         | https://extensions.typo3.org/extension/a11y_by_default/         |
 
 ## Compatibility
@@ -31,7 +31,7 @@ The goal of this extension is to provide a backend module that shows current acc
 ### Via Composer
 
 ```bash
-composer require web-vision/a11y-by-default
+composer require fgtclb/a11y-by-default
 ```
 
 ### Manual Installation

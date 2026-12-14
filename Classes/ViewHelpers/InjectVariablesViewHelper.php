@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\ViewHelpers;
+namespace FGTCLB\A11yByDefault\ViewHelpers;
 
+use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
+use FGTCLB\A11yByDefault\Exception\InvalidInjectionPlaceException;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\Variables\ScopedVariableProvider;
 use TYPO3Fluid\Fluid\Core\Variables\StandardVariableProvider;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
-use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
-use WebVision\A11yByDefault\Exception\InvalidInjectionPlaceException;
 
 /**
  * Marks a named place in a template other extensions can add to: it dispatches

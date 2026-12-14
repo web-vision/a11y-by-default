@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.0.0
+
+The vendor changes from `WebVision` to `FGTCLB`. The extension key `a11y_by_default` stays.
+
+### Breaking changes
+
+This is a clean break, no class aliases are provided. See the upgrade section of the documentation for the steps.
+
+- PHP namespace `WebVision\A11yByDefault\` is now `FGTCLB\A11yByDefault\`, including `Core13`, `Core14` and the
+  test namespace. Listeners for `ModifyScanSettingsEvent` and `ModifyInjectVariablesViewHelperEvent` have to import
+  the new namespace.
+- The Composer package `web-vision/a11y-by-default` is now `fgtclb/a11y-by-default`. The old package is abandoned
+  and receives no further releases.
+- The JavaScript import prefix `@web-vision/a11y-by-default/` is now `@fgtclb/a11y-by-default/`.
+- The Fluid ViewHelper namespace `http://typo3.org/ns/WebVision/A11yByDefault/ViewHelpers` is now
+  `http://typo3.org/ns/FGTCLB/A11yByDefault/ViewHelpers`. Overridden summary templates have to use it.
+- The page TSconfig key for template overrides `templates.web-vision/a11y-by-default` is now
+  `templates.fgtclb/a11y-by-default`.
+
 ## 1.1.0
 
 This release checks the quality of image alternative texts, shows scan findings in the backend user's language, and

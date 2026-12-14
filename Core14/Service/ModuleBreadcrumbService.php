@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace WebVision\A11yByDefault\Core14\Service;
+namespace FGTCLB\A11yByDefault\Core14\Service;
 
+use FGTCLB\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
-use WebVision\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
 
 #[AsAlias(ModuleBreadcrumbServiceInterface::class)]
 final class ModuleBreadcrumbService implements ModuleBreadcrumbServiceInterface
