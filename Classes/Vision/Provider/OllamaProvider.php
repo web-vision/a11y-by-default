@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Vision\Provider;
 
 use FGTCLB\A11yByDefault\Configuration\FeatureToggles;
-use FGTCLB\A11yByDefault\Exception\VisionAnswerTruncatedException;
 use FGTCLB\A11yByDefault\Vision\ImageDescriptionResult;
 use FGTCLB\A11yByDefault\Vision\StructuredOutputProviderInterface;
 use FGTCLB\A11yByDefault\Vision\StructuredVisionResult;
@@ -50,6 +49,7 @@ final class OllamaProvider implements VisionProviderInterface, StructuredOutputP
             ]),
             self::LABEL,
         );
+        $this->assertCompleteAnswer($body);
 
         return new ImageDescriptionResult(
             description: $this->decoder->requireDescription($body['message']['content'] ?? null, self::LABEL),
@@ -89,9 +89,7 @@ final class OllamaProvider implements VisionProviderInterface, StructuredOutputP
             self::LABEL,
         );
 
-        if (($body['done_reason'] ?? null) === 'length') {
-            throw new VisionAnswerTruncatedException('Ollama answer was cut off at the token limit.', 1797253384);
-        }
+        $this->assertCompleteAnswer($body);
 
         return new StructuredVisionResult(
             data: $this->decoder->decodeStructuredJson($body['message']['content'] ?? null, self::LABEL),
@@ -125,8 +123,18 @@ final class OllamaProvider implements VisionProviderInterface, StructuredOutputP
                 'json' => $requestBody,
                 'headers' => ['Content-Type' => 'application/json'],
                 'timeout' => $this->featureToggles->vision()->timeout,
+                // Guzzle throws on 4xx/5xx by default, so the decoder would never see the 429/529 it retries on.
+                'http_errors' => false,
             ],
         );
+    }
+
+    /**
+     * @param array<mixed> $body
+     */
+    private function assertCompleteAnswer(array $body): void
+    {
+        $this->decoder->assertAnswerComplete(false, ($body['done_reason'] ?? null) === 'length', self::LABEL);
     }
 
     private function endpoint(): string

@@ -212,6 +212,31 @@ final class OllamaProviderTest extends UnitTestCase
         $provider->describeImage('raw-image-bytes', 'image/jpeg', 'Describe this image.');
     }
 
+    #[Test]
+    public function describeImageThrowsOnATruncatedAnswerAndDisablesHttpErrors(): void
+    {
+        $response = new Response();
+        $response->getBody()->write(json_encode([
+            'message' => ['content' => 'A dog running on a'],
+            'done_reason' => 'length',
+        ], JSON_THROW_ON_ERROR));
+
+        $requestFactory = $this->createMock(RequestFactory::class);
+        $requestFactory->expects($this->once())
+            ->method('request')
+            ->with(
+                $this->anything(),
+                'POST',
+                $this->callback(static fn(array $options): bool => $options['http_errors'] === false)
+            )
+            ->willReturn($response);
+
+        $this->expectException(VisionAnswerTruncatedException::class);
+
+        $this->make($requestFactory, $this->extConfig(['ollamaEndpoint' => 'http://localhost:11434']))
+            ->describeImage('raw-image-bytes', 'image/jpeg', 'p');
+    }
+
     /**
      * @return array<string, mixed>
      */

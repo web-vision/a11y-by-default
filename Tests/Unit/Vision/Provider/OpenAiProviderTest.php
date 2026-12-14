@@ -265,6 +265,10 @@ final class OpenAiProviderTest extends UnitTestCase
                 'POST',
                 $this->callback(function (array $options): bool {
                     self::assertArrayNotHasKey('temperature', $options['json']);
+                    // The hidden reasoning counts against the budget, so it is larger and the effort low.
+                    self::assertSame('low', $options['json']['reasoning_effort']);
+                    self::assertSame(4000, $options['json']['max_completion_tokens']);
+                    self::assertFalse($options['http_errors']);
 
                     return true;
                 })
@@ -277,6 +281,41 @@ final class OpenAiProviderTest extends UnitTestCase
         ]));
 
         $provider->describeImage('raw-image-bytes', 'image/jpeg', 'Describe this image.');
+    }
+
+    #[Test]
+    public function describeImageThrowsOnARefusal(): void
+    {
+        $response = new Response();
+        $response->getBody()->write(json_encode([
+            'choices' => [['message' => ['content' => null, 'refusal' => 'I cannot help with that.'], 'finish_reason' => 'stop']],
+        ], JSON_THROW_ON_ERROR));
+        $requestFactory = $this->createStub(RequestFactory::class);
+        $requestFactory->method('request')->willReturn($response);
+
+        $this->expectException(VisionRefusedException::class);
+
+        $this->make($requestFactory, $this->extConfig(['openaiApiKey' => 'sk-test']))
+            ->describeImage('raw-image-bytes', 'image/jpeg', 'p');
+    }
+
+    /**
+     * A cut-off but non-empty answer must not be saved as an alt text.
+     */
+    #[Test]
+    public function describeImageThrowsOnATruncatedAnswer(): void
+    {
+        $response = new Response();
+        $response->getBody()->write(json_encode([
+            'choices' => [['message' => ['content' => 'A dog running on a'], 'finish_reason' => 'length']],
+        ], JSON_THROW_ON_ERROR));
+        $requestFactory = $this->createStub(RequestFactory::class);
+        $requestFactory->method('request')->willReturn($response);
+
+        $this->expectException(VisionAnswerTruncatedException::class);
+
+        $this->make($requestFactory, $this->extConfig(['openaiApiKey' => 'sk-test']))
+            ->describeImage('raw-image-bytes', 'image/jpeg', 'p');
     }
 
     /**

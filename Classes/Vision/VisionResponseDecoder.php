@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Vision;
 
 use FGTCLB\A11yByDefault\Exception\RateLimitedException;
+use FGTCLB\A11yByDefault\Exception\VisionAnswerTruncatedException;
+use FGTCLB\A11yByDefault\Exception\VisionRefusedException;
 use FGTCLB\A11yByDefault\Exception\VisionRequestFailedException;
 use FGTCLB\A11yByDefault\Exception\VisionResponseInvalidException;
 use Psr\Http\Message\ResponseInterface;
@@ -54,6 +56,21 @@ final class VisionResponseDecoder
         }
 
         return $body;
+    }
+
+    /**
+     * A refused or cut-off answer must end in an error, never in a half sentence saved as alt text. The providers
+     * report both differently (`refusal` / `finish_reason: length`, `done_reason: length`), they only translate that
+     * into the two flags.
+     */
+    public function assertAnswerComplete(bool $refused, bool $truncated, string $label): void
+    {
+        if ($refused) {
+            throw new VisionRefusedException(sprintf('%s API refused to answer.', $label), 1797253382);
+        }
+        if ($truncated) {
+            throw new VisionAnswerTruncatedException(sprintf('%s API answer was cut off at the token limit.', $label), 1797253383);
+        }
     }
 
     /**
