@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Tests\Functional\Controller;
 
+use FGTCLB\A11yByDefault\AltText\AltTextAccess;
 use FGTCLB\A11yByDefault\AltText\AltTextGenerator;
 use FGTCLB\A11yByDefault\AltText\AltTextPromptBuilder;
 use FGTCLB\A11yByDefault\AltText\AltTextRequestResolver;
@@ -95,6 +96,7 @@ final class AiAltTextControllerTest extends FunctionalTestCase
                 $this->get(ResourceFactory::class),
                 $this->get(ConnectionPool::class),
                 $logger ?? new NullLogger(),
+                $this->get(AltTextAccess::class),
             ),
             $altTextGenerator,
             $logger ?? new NullLogger(),
@@ -440,6 +442,22 @@ YAML;
     }
 
     #[Test]
+    public function deniesAccessWhenTheUserMayNotOpenTheAccessibilityModule(): void
+    {
+        // be_user 5 may edit the record like be_user 2, but its group lacks the module.
+        $this->setUpBackendUser(5);
+
+        $response = $this->buildController()->generateAction(
+            $this->requestWith(['recordUid' => 1, 'recordTable' => 'sys_file_reference'])
+        );
+
+        $this->assertSame(403, $response->getStatusCode());
+        $body = json_decode((string)$response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertFalse($body['success']);
+        $this->assertSame('aiAltText.error.accessDenied', $body['errorKey']);
+    }
+
+    #[Test]
     public function grantsANonAdminAccessToARecordOnAPageItCanReach(): void
     {
         $this->setUpBackendUser(2);
@@ -456,6 +474,41 @@ YAML;
     public function deniesAccessToARecordOnAPageTheUserCannotReach(): void
     {
         $this->setUpBackendUser(2);
+
+        $response = $this->buildController()->generateAction(
+            // Reference uid 3 sits on page 2, which grants nothing to be_user 2.
+            $this->requestWith(['recordUid' => 3, 'recordTable' => 'sys_file_reference'])
+        );
+
+        $this->assertSame(403, $response->getStatusCode());
+        $body = json_decode((string)$response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('aiAltText.error.accessDenied', $body['errorKey']);
+    }
+
+    /**
+     * The core does not check the file when a reference is saved, so an editor could store a reference to any file
+     * uid and have it described.
+     */
+    #[Test]
+    public function deniesAStoredReferenceToAFileTheUserMayNotRead(): void
+    {
+        $this->setUpBackendUser(2);
+        $this->evaluateStoragePermissions();
+
+        $response = $this->buildController('A description.')->generateAction(
+            $this->requestWith(['recordUid' => 1, 'recordTable' => 'sys_file_reference'])
+        );
+
+        $this->assertSame(403, $response->getStatusCode());
+        $body = json_decode((string)$response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('aiAltText.error.accessDenied', $body['errorKey']);
+    }
+
+    #[Test]
+    public function deniesAStoredReferenceToAFileOutsideTheUsersFileMountsOnAPageTheUserCannotReach(): void
+    {
+        $this->setUpBackendUser(2);
+        $this->evaluateStoragePermissions();
 
         $response = $this->buildController()->generateAction(
             // Reference uid 3 sits on page 2, which grants nothing to be_user 2.

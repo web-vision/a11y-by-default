@@ -19,6 +19,13 @@ button inserts a suggestion into the field. Nothing is saved until the editor
 saves the record. The state is announced to screen readers through a live
 region.
 
+The button is shown to backend users who may open the Accessibility module,
+and the route refuses everyone else with HTTP 403. A user additionally needs
+edit access to the record and its page. For file metadata, and for a new image
+reference before its first save, the user also needs read access to the file
+within the own file mounts. The button only appears where the route accepts
+the request.
+
 Three providers are included: Ollama (a server of your own), OpenAI and
 Anthropic. The Anthropic provider uses ``claude-sonnet-5-5`` by default. The
 request asks for low effort and allows 4000 output tokens, and it reports a

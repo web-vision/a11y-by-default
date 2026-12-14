@@ -1,8 +1,9 @@
 "be_groups"
-,"uid","pid","title","tables_modify","allowed_languages"
-,1,0,"Editors","sys_file_reference,sys_file_metadata",""
-,2,0,"Guests","",""
-,3,0,"Default language editors","sys_file_reference,sys_file_metadata","0"
+,"uid","pid","title","tables_modify","allowed_languages","groupMods"
+,1,0,"Editors","sys_file_reference,sys_file_metadata","","web_a11y_by_default"
+,2,0,"Guests","","","web_a11y_by_default"
+,3,0,"Default language editors","sys_file_reference,sys_file_metadata","0","web_a11y_by_default"
+,4,0,"Editors without module access","sys_file_reference,sys_file_metadata","",""
 
 "be_users"
 ,"uid","pid","username","admin","usergroup","db_mountpoints","disable","deleted"
@@ -10,6 +11,7 @@
 ,2,0,"editor",0,"1","1,2",0,0
 ,3,0,"guest",0,"2","1,2",0,0
 ,4,0,"default-language-editor",0,"3","1,2",0,0
+,5,0,"editor-without-module",0,"4","1,2",0,0
 
 "pages"
 ,"uid","pid","title","doktype","is_siteroot","deleted","hidden","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody"

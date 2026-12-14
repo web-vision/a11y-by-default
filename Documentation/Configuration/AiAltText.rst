@@ -38,6 +38,23 @@ error instead of sending the image to a different service.
 Requests need no extra PHP package: the extension uses the HTTP client of
 TYPO3.
 
+Who may request a suggestion
+============================
+
+The button and the route behind it are limited to backend users who may open
+the Accessibility module, see :ref:`feature-47`. Every request is billed by a
+hosted provider, so give the module only to the groups that should cause these
+costs. In addition:
+
+*   For an image reference in a content element, the user needs edit access
+    to the reference and its page, and read access to the file.
+*   For a new image reference before its first save, the file additionally
+    has to lie within the user's own file mounts.
+*   For file metadata, the user needs edit access to the metadata and read
+    access to the file.
+
+The button only appears where these conditions are met.
+
 Data protection
 ===============
 

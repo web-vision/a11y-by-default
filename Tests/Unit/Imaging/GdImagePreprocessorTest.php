@@ -13,10 +13,28 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class GdImagePreprocessorTest extends UnitTestCase
 {
+    /**
+     * @var list<string>
+     */
+    private array $temporaryFiles = [];
+
+    protected function tearDown(): void
+    {
+        foreach ($this->temporaryFiles as $temporaryFile) {
+            @unlink($temporaryFile);
+        }
+
+        parent::tearDown();
+    }
+
     private function fileWith(string $binary): FileInterface
     {
+        $path = (string)tempnam(sys_get_temp_dir(), 'a11y-gd-');
+        $this->temporaryFiles[] = $path;
+        file_put_contents($path, $binary);
+
         $file = $this->createMock(FileInterface::class);
-        $file->method('getContents')->willReturn($binary);
+        $file->method('getForLocalProcessing')->with(false)->willReturn($path);
 
         return $file;
     }
@@ -343,12 +361,28 @@ final class GdImagePreprocessorTest extends UnitTestCase
     public function reportsAMissingGdExtensionCleanly(): void
     {
         $file = $this->createMock(FileInterface::class);
-        $file->expects($this->never())->method('getContents');
+        $file->expects($this->never())->method('getForLocalProcessing');
 
         $this->expectException(ImagePreparationFailedException::class);
         $this->expectExceptionMessage('could not be prepared');
 
         $this->subject(gd: false)->prepare($file);
+    }
+
+    /**
+     * The original is read without the file permissions of the backend user, so a file the storage cannot hand out
+     * locally is the one read error left.
+     */
+    #[Test]
+    public function reportsAFileThatCannotBeReadCleanly(): void
+    {
+        $file = $this->createMock(FileInterface::class);
+        $file->method('getForLocalProcessing')->willReturn(sys_get_temp_dir() . '/a11y-gd-does-not-exist.jpg');
+
+        $this->expectException(ImagePreparationFailedException::class);
+        $this->expectExceptionCode(1797324012);
+
+        $this->subject()->prepare($file);
     }
 
     #[Test]

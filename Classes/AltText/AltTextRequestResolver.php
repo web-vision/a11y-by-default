@@ -6,23 +6,19 @@ namespace FGTCLB\A11yByDefault\AltText;
 
 use FGTCLB\A11yByDefault\Exception\AltTextRequestRejectedException;
 use Psr\Log\LoggerInterface;
-use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Resource\File;
-use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
-use TYPO3\CMS\Core\Type\Bitmask\Permission;
 
 /**
  * Turns the parameters of an alt text request into the image to describe, and refuses the request when the backend
  * user may not have it generated.
  *
- * Being logged in is not enough: without these checks any editor could have alt text generated for any record,
- * including records from page trees they cannot reach, which sends the image to an external service and bills the
- * installation for it.
+ * Being logged in is not enough: every request sends the image to an external service and bills the installation
+ * for it. Who may is decided by {@see AltTextAccess}, which the button at the field follows as well.
  */
 final class AltTextRequestResolver
 {
@@ -37,6 +33,7 @@ final class AltTextRequestResolver
         private readonly ResourceFactory $resourceFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly LoggerInterface $logger,
+        private readonly AltTextAccess $access,
     ) {}
 
     /**
@@ -45,6 +42,8 @@ final class AltTextRequestResolver
      */
     public function resolve(array $queryParams, BackendUserAuthentication $backendUser): ResolvedAltTextRequest
     {
+        $this->access->assertModuleAccess($backendUser);
+
         $recordUid = (int)($queryParams['recordUid'] ?? 0);
         $table = (string)($queryParams['recordTable'] ?? '');
 
@@ -73,22 +72,16 @@ final class AltTextRequestResolver
             throw new AltTextRequestRejectedException('notFound', 404, 1797253401);
         }
 
-        if (!$this->mayEditRecord($backendUser, $table, $row)) {
-            throw new AltTextRequestRejectedException('accessDenied', 403, 1797253402);
-        }
+        $record = new AltTextRecord($table, $recordUid, $fileUid, (int)$row['pid'], (int)$row['sys_language_uid']);
+        $this->access->assertMayEditRecord($backendUser, $record);
 
         $file = $this->loadFile($fileUid);
-        if (!$file->getStorage()->checkFileActionPermission('read', $file)) {
-            throw new AltTextRequestRejectedException('accessDenied', 403, 1797253403);
-        }
-        if ($recordUid <= 0 && !$this->isWithinFileMounts($backendUser, $file)) {
-            throw new AltTextRequestRejectedException('accessDenied', 403, 1797253404);
-        }
+        $this->access->assertMayUseFile($backendUser, $record, $file);
         if ($file->getType() !== self::FILETYPE_IMAGE) {
             throw new AltTextRequestRejectedException('notAnImage', 400, 1797253405);
         }
 
-        return new ResolvedAltTextRequest($file, $table, $recordUid, (int)$row['sys_language_uid'], (int)$row['pid']);
+        return new ResolvedAltTextRequest($file, $table, $recordUid, $record->languageUid, $record->pid);
     }
 
     /**
@@ -123,46 +116,5 @@ final class AltTextRequestResolver
 
             throw new AltTextRequestRejectedException('notFound', 404, 1797253406);
         }
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     */
-    private function mayEditRecord(BackendUserAuthentication $backendUser, string $table, array $row): bool
-    {
-        if ($backendUser->isAdmin()) {
-            return true;
-        }
-
-        if (!$backendUser->check('tables_modify', $table) || !$backendUser->checkLanguageAccess((int)$row['sys_language_uid'])) {
-            return false;
-        }
-
-        // `sys_file_metadata` has no page context; for it the file mount check is the boundary that applies.
-        $pid = (int)$row['pid'];
-        if ($pid <= 0) {
-            return true;
-        }
-
-        $page = BackendUtility::getRecord('pages', $pid);
-
-        return $page !== null && $backendUser->doesUserHaveAccess($page, Permission::CONTENT_EDIT);
-    }
-
-    /**
-     * A stored reference proves that someone allowed to put the file on the page did so; an unsaved one only names
-     * a file uid the client sent, and would let an editor walk through every file uid at the installation's expense.
-     * The read permission covers file mounts only on a storage the core evaluates permissions for, so a storage that
-     * does not is refused here rather than trusted.
-     */
-    private function isWithinFileMounts(BackendUserAuthentication $backendUser, FileInterface $file): bool
-    {
-        if ($backendUser->isAdmin()) {
-            return true;
-        }
-
-        $storage = $file->getStorage();
-
-        return $storage->getEvaluatePermissions() && $storage->isWithinFileMountBoundaries($file);
     }
 }
