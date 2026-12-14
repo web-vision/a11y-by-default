@@ -53,10 +53,15 @@ final class Axe extends Module
      * @param string $selector CSS selector of the surface to check, the whole body by default
      * @param array<string, string> $allowedViolations axe rule id => reason why it is tolerated for now
      * @param list<string>|null $tags axe rule tags to run, WCAG 2.2 AA and best practices by default
+     * @param list<string> $exclude CSS selectors of parts inside the surface that belong to the core and are skipped
      */
-    public function runAxe(string $selector = 'body', array $allowedViolations = [], ?array $tags = null): void
-    {
-        $violations = $this->collectViolations($selector, $tags ?? self::DEFAULT_TAGS);
+    public function runAxe(
+        string $selector = 'body',
+        array $allowedViolations = [],
+        ?array $tags = null,
+        array $exclude = [],
+    ): void {
+        $violations = $this->collectViolations($selector, $tags ?? self::DEFAULT_TAGS, $exclude);
 
         $tolerated = [];
         $failures = [];
@@ -81,9 +86,10 @@ final class Axe extends Module
 
     /**
      * @param list<string> $tags
+     * @param list<string> $exclude
      * @return list<array<string, mixed>>
      */
-    private function collectViolations(string $selector, array $tags): array
+    private function collectViolations(string $selector, array $tags, array $exclude): array
     {
         $webDriver = $this->getWebDriver();
         $source = file_get_contents(__DIR__ . self::AXE_PATH);
@@ -101,12 +107,13 @@ final class Axe extends Module
 
         $result = $driver->executeAsyncScript(
             'const done = arguments[arguments.length - 1];'
-            . 'axe.run({ include: [[arguments[0]]] }, { runOnly: { type: "tag", values: arguments[1] } })'
+            . 'axe.run({ include: [[arguments[0]]], exclude: arguments[2].map((selector) => [selector]) },'
+            . ' { runOnly: { type: "tag", values: arguments[1] } })'
             . '.then((results) => done({ violations: results.violations.map((violation) => ({'
             . ' id: violation.id, impact: violation.impact, help: violation.help,'
             . ' nodes: violation.nodes.map((node) => ({ target: node.target.join(" "), html: node.html })) })) }))'
             . '.catch((error) => done({ error: String(error) }));',
-            [$selector, $tags],
+            [$selector, $tags, $exclude],
         );
 
         if (!is_array($result) || isset($result['error'])) {
