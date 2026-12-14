@@ -1,7 +1,7 @@
-.. _feature-0000:
+.. _feature-49:
 
 =====================================================
-Feature: #0000 - Contrast of text in images
+Feature: #49 - Contrast of text in images
 =====================================================
 
 Description
