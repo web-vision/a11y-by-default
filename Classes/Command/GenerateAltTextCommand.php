@@ -30,6 +30,8 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 )]
 final class GenerateAltTextCommand extends Command
 {
+    private const CONFIRMATION_REQUIRED_MESSAGE = 'Refusing to send %d images to the configured vision provider without confirmation. Pass --limit for a bounded run, or --yes to process all of them.';
+
     public function __construct(
         private readonly FeatureToggles $featureToggles,
         private readonly MissingAltTextFinder $finder,
@@ -110,12 +112,7 @@ final class GenerateAltTextCommand extends Command
             // Nobody can answer a prompt in a scheduler task, in CI or under --no-interaction, and silently doing
             // nothing there would look like a successful run. Refuse loudly enough to fail the job.
             if (!$input->isInteractive()) {
-                $io->error(
-                    sprintf(
-                        'Refusing to send %d images to the configured vision provider without confirmation. Pass --limit for a bounded run, or --yes to process all of them.',
-                        $total,
-                    ),
-                );
+                $io->error(sprintf(self::CONFIRMATION_REQUIRED_MESSAGE, $total));
 
                 return Command::FAILURE;
             }
@@ -124,6 +121,13 @@ final class GenerateAltTextCommand extends Command
                 sprintf('This will send %d images to the configured vision provider, which may incur cost. Continue?', $total),
                 false,
             );
+            // Without a TTY (cron, `docker exec` without -i) the prompt hits EOF; the helper then switches the input
+            // to non-interactive and answers with the default. That is no declined confirmation but a missing one.
+            if (!$confirmed && $this->hasLostItsTerminal($input)) {
+                $io->error(sprintf(self::CONFIRMATION_REQUIRED_MESSAGE, $total));
+
+                return Command::FAILURE;
+            }
             if (!$confirmed) {
                 $io->note('Aborted.');
 
@@ -198,5 +202,14 @@ final class GenerateAltTextCommand extends Command
         $io->success($summary);
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Not inlined: the guard above has already established that the input was interactive, and the point here is
+     * that the prompt itself may have changed that.
+     */
+    private function hasLostItsTerminal(InputInterface $input): bool
+    {
+        return !$input->isInteractive();
     }
 }

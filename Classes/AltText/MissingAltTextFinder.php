@@ -7,6 +7,7 @@ namespace FGTCLB\A11yByDefault\AltText;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
+use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction;
 
 /**
  * Finds the images whose file metadata has no alternative text.
@@ -55,11 +56,16 @@ final class MissingAltTextFinder
     private function buildQuery(string ...$select): QueryBuilder
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('sys_file_metadata');
+        // Live records only: the command runs in workspace 0, so a workspace version would be billed twice and
+        // written into the draft.
+        $queryBuilder->getRestrictions()->add(new WorkspaceRestriction(0));
         $queryBuilder->selectLiteral(...$select)
             ->from('sys_file_metadata', 'm')
             ->join('m', 'sys_file', 'f', $queryBuilder->expr()->eq('f.uid', $queryBuilder->quoteIdentifier('m.file')))
             ->where(
                 $queryBuilder->expr()->eq('f.type', $queryBuilder->createNamedParameter(self::FILETYPE_IMAGE, Connection::PARAM_INT)),
+                // A file gone from the storage cannot be read, and would fail again in every scheduled run.
+                $queryBuilder->expr()->eq('f.missing', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
                 $queryBuilder->expr()->or(
                     $queryBuilder->expr()->isNull('m.alternative'),
                     $queryBuilder->expr()->eq('m.alternative', $queryBuilder->createNamedParameter('')),

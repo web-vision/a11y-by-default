@@ -21,6 +21,8 @@ use FGTCLB\A11yByDefault\Vision\VisionServiceFactory;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Tester\CommandTester;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -262,6 +264,27 @@ YAML;
         $this->assertStringContainsString('Refusing to send 2 images', $tester->getDisplay());
         $this->assertSame('', $this->alternativeOf(1));
         $this->assertSame('', $this->alternativeOf(4));
+    }
+
+    /**
+     * Cron or `docker exec` without -i still report an interactive input, until the confirmation prompt hits EOF
+     * and the helper switches it to non-interactive. That must not end as a declined prompt with exit code 0.
+     */
+    #[Test]
+    public function failsWhenThePromptHitsEndOfInputWithoutATerminal(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/Database/GenerateAltTextScenario.csv');
+
+        $input = new ArrayInput([]);
+        $stream = fopen('php://memory', 'r+');
+        $this->assertIsResource($stream);
+        $input->setStream($stream);
+        $output = new BufferedOutput();
+        $exitCode = $this->buildCommand(confirmAboveImageCount: 1)->run($input, $output);
+
+        $this->assertSame(Command::FAILURE, $exitCode);
+        $this->assertStringContainsString('Refusing to send 2 images', $output->fetch());
+        $this->assertSame('', $this->alternativeOf(1));
     }
 
     #[Test]
