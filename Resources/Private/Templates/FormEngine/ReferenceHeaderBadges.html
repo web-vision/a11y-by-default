@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<span class="a11y-by-default-header-badges">
+    <f:comment>The tooltip is for the mouse; screen readers get the same text once, from the hidden span.</f:comment>
+    <span title="{details}" aria-hidden="true">
+        <f:for each="{badges}" as="badge">
+            <span class="badge {badge.badge}">{badge.text}</span>
+        </f:for>
+    </span>
+    <span class="visually-hidden">{label}: {summary}. {details}</span>
+</span>
+</html>

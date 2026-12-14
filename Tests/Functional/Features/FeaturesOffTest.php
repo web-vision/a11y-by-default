@@ -32,17 +32,18 @@ final class FeaturesOffTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function sysFileReferenceIsTheCoreTcaPlusTheDecorativeColumn(): void
+    public function sysFileReferenceIsTheCoreTcaPlusTheAlwaysActiveColumns(): void
     {
         $coreTca = require dirname(__DIR__, 3) . '/.Build/vendor/typo3/cms-core/Configuration/TCA/sys_file_reference.php';
         $tca = $GLOBALS['TCA']['sys_file_reference'];
 
         $addedColumns = array_diff(array_keys($tca['columns']), array_keys($coreTca['columns']), self::CTRL_COLUMNS);
-        $this->assertSame(['tx_a11ybydefault_decorative'], array_values($addedColumns));
+        // The decorative flag and the findings hint have no switch: they belong to the always active checks.
+        $this->assertSame(['tx_a11ybydefault_decorative', 'tx_a11ybydefault_hints'], array_values($addedColumns));
 
-        unset($tca['columns']['tx_a11ybydefault_decorative'], $tca['columns']['alternative']['displayCond']);
+        unset($tca['columns']['tx_a11ybydefault_decorative'], $tca['columns']['tx_a11ybydefault_hints'], $tca['columns']['alternative']['displayCond']);
         $tca['palettes']['imageoverlayPalette']['showitem'] = str_replace(
-            'tx_a11ybydefault_decorative, ',
+            ['tx_a11ybydefault_hints, --linebreak--, ', 'tx_a11ybydefault_decorative, '],
             '',
             $tca['palettes']['imageoverlayPalette']['showitem'],
         );

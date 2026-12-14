@@ -1,0 +1,36 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    The hint box above the fields of an image reference. Only rendered when something is open: a clean image adds
+    no noise to the form.
+</f:comment>
+<div class="callout callout-{callout}">
+    <div class="callout-icon">
+        <span class="icon-emphasized">
+            <core:icon identifier="{icon}" size="small" />
+        </span>
+    </div>
+    <div class="callout-content">
+        <div class="callout-title">{title}</div>
+        <div class="callout-body">
+            <f:if condition="{incomplete}">
+                <p class="text-danger"><strong>{incompleteLabel}</strong></p>
+            </f:if>
+            <f:if condition="{findings}">
+                <ul class="list-unstyled mb-0">
+                    <f:for each="{findings}" as="finding">
+                        <li class="mb-1">
+                            <span class="badge {finding.badge}">
+                                <core:icon identifier="{finding.icon}" size="small" />
+                                {finding.severityLabel}
+                            </span>
+                            {finding.message}
+                        </li>
+                    </f:for>
+                </ul>
+            </f:if>
+        </div>
+    </div>
+</div>
+</html>
