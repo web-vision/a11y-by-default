@@ -114,11 +114,11 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
-    public function getClassificationRulesReturnsExactlyTwentyThreeRules(): void
+    public function getClassificationRulesReturnsExactlyTwentyEightRules(): void
     {
         $rules = $this->subject->getClassificationRules();
 
-        $this->assertCount(23, $rules);
+        $this->assertCount(28, $rules);
     }
 
     #[Test]

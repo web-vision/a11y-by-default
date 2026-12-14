@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    The image findings in the details of the summary above the page module.
+    image-findings.js fills the container when the scan has finished.
+</f:comment>
+<div data-a11y-image-findings
+     data-page-uid="{summary.pageUid}"
+     aria-busy="true">
+    <h3 class="h6"><f:translate key="LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:list.heading" /></h3>
+    <div data-a11y-image-findings-body></div>
+</div>
+</html>

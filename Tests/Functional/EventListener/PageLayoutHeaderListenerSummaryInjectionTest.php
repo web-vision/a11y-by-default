@@ -52,9 +52,10 @@ final class PageLayoutHeaderListenerSummaryInjectionTest extends FunctionalTestC
         $content = $this->renderHeader();
 
         $this->assertMatchesRegularExpression(
-            '/<div id="a11y-summary-details-1"[^>]*data-a11y-summary-details[^>]*hidden>\s*<ul data-test-summary-injection data-page-uid="1">/',
+            '/<div id="a11y-summary-details-1"[^>]*data-a11y-summary-details[^>]*hidden>.*<ul data-test-summary-injection data-page-uid="1">/s',
             $content,
         );
+        $this->assertStringContainsString('data-a11y-image-findings', $content);
         $this->assertStringContainsString('Injected &lt;list&gt;', $content);
     }
 

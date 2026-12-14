@@ -35,6 +35,13 @@ final class IssueClassificationService
         'a11y-img-decorative-ignored' => ['responsibility' => 'developer', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-decorative-ignored'],
         'a11y-img-alt-empty-not-decorative' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-alt-empty-not-decorative', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_decorative_scan.xlf:hint.a11y-img-alt-empty-not-decorative.developer'],
         // End decorative images
+        // >>> a11y_by_default: image checks
+        'image-check/missing-alt-text' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor'],
+        'image-check/redundant-alt-title' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor'],
+        'image-check/suspicious-alt-text' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.editor'],
+        'image-check/file-name-convention' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.file', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.file'],
+        'image-check/incomplete' => ['responsibility' => 'editor', 'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.incomplete', 'developerHint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf:issue.hint.incomplete'],
+        // <<< a11y_by_default: image checks
     ];
 
     public function __construct(

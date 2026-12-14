@@ -1,0 +1,254 @@
+const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
+/**
+ * Color per impact, red to grey: critical red, serious orange, moderate yellow, minor grey. The core has no
+ * orange, so `serious` is the extension's own variant (`Resources/Public/Css/severity.css`, contrast
+ * documented there). The badge, panel and button class of an impact are derived from it.
+ *
+ * Other places that carry severity colours: `FindingPresentation.php` (PHP counterpart) and the severity filter
+ * buttons in `Resources/Private/Templates/A11y/Index.html`, which hard-code the button classes and must follow
+ * this mapping.
+ */
+const SEVERITY_COLORS = {
+    critical: 'danger',
+    serious: 'a11y-severity-serious',
+    moderate: 'warning',
+    minor: 'secondary',
+};
+function isSeverity(impact) {
+    return SEVERITY_LEVELS.includes(impact);
+}
+function severityColor(impact) {
+    return isSeverity(impact) ? SEVERITY_COLORS[impact] : 'secondary';
+}
+function isCustomColor(color) {
+    return color.startsWith('a11y-');
+}
+function severityBadgeClass(impact) {
+    const color = severityColor(impact);
+    return isCustomColor(color) ? color : `text-bg-${color}`;
+}
+
+/** Same values as `AccessibilityIssueMapper` and `ImageCheckScanSettingsListener` in PHP. */
+const IMAGE_RULE_PREFIX = 'image-check/';
+const INCOMPLETE_ISSUE_ID = 'image-check/incomplete';
+const PROVIDER_IDENTIFIER = 'image-check';
+function severityRank(impact) {
+    const rank = SEVERITY_LEVELS.indexOf(impact);
+    return rank === -1 ? SEVERITY_LEVELS.length : rank;
+}
+function toFinding(issue, node) {
+    const display = node.imageCheck ?? {};
+    return {
+        impact: issue.impact,
+        message: display.message ?? issue.description,
+        fileName: display.fileName ?? '',
+        language: display.language ?? '',
+        hidden: display.hidden === true,
+        editable: display.editable === true,
+        contentElementUid: node.contentElementUid ?? 0,
+        contentElement: display.contentElement ?? '',
+        item: display.item ?? '',
+        record: node.record,
+    };
+}
+/**
+ * Only the findings of the image data. Decorative images are no findings and never reach the scan result as
+ * violations, so they count in neither list nor header.
+ */
+function buildImageFindingsModel(result) {
+    const findings = [];
+    let incomplete = false;
+    for (const issue of result.violations) {
+        if (!issue.id.startsWith(IMAGE_RULE_PREFIX)) {
+            continue;
+        }
+        if (issue.id === INCOMPLETE_ISSUE_ID) {
+            incomplete = true;
+            continue;
+        }
+        findings.push(...issue.nodes.map((node) => toFinding(issue, node)));
+    }
+    const byElement = new Map();
+    for (const finding of [...findings].sort((a, b) => severityRank(a.impact) - severityRank(b.impact))) {
+        const group = byElement.get(finding.contentElementUid) ?? {
+            contentElementUid: finding.contentElementUid,
+            contentElement: finding.contentElement,
+            findings: [],
+        };
+        group.findings.push(finding);
+        byElement.set(finding.contentElementUid, group);
+    }
+    return {
+        groups: [...byElement.values()],
+        count: findings.length,
+        incomplete,
+        providerFailed: result.failedProviders.includes(PROVIDER_IDENTIFIER),
+    };
+}
+
+// Static accessors for the backend's global TYPO3 object — the module runs
+// inside the backend's content iframe and reads labels/settings TYPO3 core
+// (or A11yController) already put on `window.TYPO3`.
+class Typo3Backend {
+    static getLabel(key) {
+        const typo3 = window.TYPO3;
+        return typo3?.lang?.[key] ?? key;
+    }
+    static getClassificationRules() {
+        const typo3Settings = window.TYPO3;
+        return typo3Settings?.settings?.a11yByDefault?.classificationRules ?? {};
+    }
+    // Only the outer/top backend document carries a valid, signed route token for
+    // record/edit (set by TYPO3's BackendController as TYPO3.settings.FormEngine.moduleUrl)
+    // — the same base URL TYPO3 core itself reuses in multi-record-selection-edit-action.js.
+    // Minting a token client-side is not possible, so this pre-tokenized URL must be extended.
+    static getRecordEditModuleUrl() {
+        const topWindow = (window.top ?? window);
+        const typo3 = topWindow['TYPO3'];
+        return typo3?.settings?.FormEngine?.moduleUrl;
+    }
+    // The contextual (side-panel) edit route is only available from TYPO3 v14 onward.
+    // A11yController only emits this setting when the route exists on the running core.
+    static getContextualEditModuleUrl() {
+        const typo3 = window.TYPO3;
+        return typo3?.settings?.a11yByDefault?.contextualEditModuleUrl;
+    }
+}
+
+class Html {
+    static escape(value) {
+        return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+}
+
+class ContentElementEditLink {
+    static build(contentElementUid, record) {
+        const moduleUrl = Typo3Backend.getRecordEditModuleUrl();
+        if (moduleUrl === undefined || moduleUrl === '') {
+            return '';
+        }
+        // A provider that always sends its holding record also sends plain content elements as tt_content
+        // records, so those keep the content element label.
+        const isContentElement = record === undefined || record.table === 'tt_content';
+        // Table and uid of a provider record are validated when the issues are fetched.
+        const [editTable, editUid] = record !== undefined ? [record.table, record.uid] : ['tt_content', contentElementUid];
+        const label = Html.escape(isContentElement
+            ? Typo3Backend.getLabel('module.results.editContentElement').replace('%s', String(editUid))
+            : Typo3Backend.getLabel('module.results.editRecord'));
+        const linkClasses = 'btn btn-sm btn-default mb-2 d-inline-block';
+        const editParameter = `edit[${editTable}][${editUid}]=edit`;
+        const returnUrl = encodeURIComponent(window.location.href);
+        const editHref = `${moduleUrl}&${editParameter}&module=web_a11y_by_default&returnUrl=${returnUrl}`;
+        const contextualModuleUrl = Typo3Backend.getContextualEditModuleUrl();
+        if (contextualModuleUrl !== undefined && contextualModuleUrl !== null && contextualModuleUrl !== '') {
+            const contextualHref = `${contextualModuleUrl}&${editParameter}&module=web_a11y_by_default&returnUrl=${returnUrl}`;
+            return `<typo3-backend-contextual-record-edit-trigger url="${Html.escape(contextualHref)}" edit-url="${Html.escape(editHref)}"
+                 class="${linkClasses}">${label}</typo3-backend-contextual-record-edit-trigger>`;
+        }
+        return `<a href="${Html.escape(editHref)}"
+                 class="${linkClasses}">${label}</a>`;
+    }
+}
+
+const lll = (key) => Typo3Backend.getLabel(key);
+// Colour is never the only carrier of the severity: the badge names it and has an icon.
+function severityIcon(impact) {
+    return impact === 'minor' ? 'status-dialog-information' : 'status-dialog-warning';
+}
+function renderFinding(finding) {
+    const editLink = finding.editable ? ContentElementEditLink.build(finding.contentElementUid, finding.record) : '';
+    const hidden = finding.hidden ? ` (${Html.escape(lll('panel.hidden'))})` : '';
+    const file = finding.fileName !== ''
+        ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.file').replace('%s', () => finding.fileName))}</span>`
+        : '';
+    return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
+      <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll(`module.filters.severity.${finding.impact}`))}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${file}</span>
+      ${editLink}
+    </li>`;
+}
+function renderGroup(group) {
+    const first = group.findings[0];
+    const title = group.contentElementUid > 0 && group.contentElement !== ''
+        ? lll('list.element').replace('%s', () => group.contentElement)
+        : lll('list.element.other');
+    const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
+    return `<li class="mb-3">
+      <h4 class="h6">${Html.escape(title)}${Html.escape(item)}</h4>
+      <ul class="list-unstyled mb-0">${group.findings.map(renderFinding).join('')}</ul>
+    </li>`;
+}
+/**
+ * The failure notices come first: a list that hides them next to some findings would make the page look
+ * better than it is.
+ */
+function renderImageFindings(model) {
+    const notices = [];
+    if (model.providerFailed) {
+        notices.push(lll('list.loadFailed'));
+    }
+    if (model.incomplete) {
+        notices.push(lll('panel.incomplete'));
+    }
+    const noticeHtml = notices.map((text) => `<p class="text-danger fw-bold">${Html.escape(text)}</p>`).join('');
+    const empty = model.count === 0 && notices.length === 0 ? `<p class="mb-0">${Html.escape(lll('list.empty'))}</p>` : '';
+    const list = model.groups.length > 0 ? `<ul class="list-unstyled mb-0">${model.groups.map(renderGroup).join('')}</ul>` : '';
+    return noticeHtml + empty + list;
+}
+function renderScanFailed() {
+    return `<p class="text-danger fw-bold mb-0">${Html.escape(lll('list.scanFailed'))}</p>`;
+}
+/**
+ * Said in the status region of the summary, which the screen reader already follows.
+ */
+function statusText(model) {
+    return lll('list.status').replace('%d', String(model.count));
+}
+
+const CONTAINER = '[data-a11y-image-findings]';
+function findContainer(pageUid) {
+    const container = document.querySelector(CONTAINER);
+    if (container === null || Number(container.dataset['pageUid']) !== Number(pageUid)) {
+        return null;
+    }
+    return container;
+}
+function fill(container, html) {
+    const body = container.querySelector('[data-a11y-image-findings-body]');
+    if (body !== null) {
+        body.innerHTML = html;
+    }
+    container.setAttribute('aria-busy', 'false');
+}
+function onScanFinished(detail) {
+    if (detail === undefined || detail === null || detail.result === undefined) {
+        return;
+    }
+    const container = findContainer(detail.pageUid);
+    if (container === null) {
+        return;
+    }
+    const model = buildImageFindingsModel(detail.result);
+    fill(container, renderImageFindings(model));
+    // The event comes after the summary has written its status, so this is announced as an addition to it.
+    const status = document.querySelector('[data-a11y-summary-status]');
+    if (status !== null) {
+        status.querySelector('[data-a11y-image-findings-status]')?.remove();
+        const announcement = document.createElement('span');
+        announcement.className = 'visually-hidden';
+        announcement.dataset['a11yImageFindingsStatus'] = '';
+        announcement.textContent = statusText(model);
+        status.append(announcement);
+    }
+}
+function onScanFailed(detail) {
+    const container = detail === undefined || detail === null ? null : findContainer(detail.pageUid);
+    if (container !== null) {
+        fill(container, renderScanFailed());
+    }
+}
+document.addEventListener('a11y-by-default:scan-finished', (event) => onScanFinished(event.detail));
+document.addEventListener('a11y-by-default:scan-failed', (event) => onScanFailed(event.detail));
+
+export { onScanFailed, onScanFinished };
+//# sourceMappingURL=image-findings.js.map

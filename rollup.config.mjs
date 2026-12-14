@@ -30,6 +30,17 @@ export default [
     },
     plugins,
   },
+  // >>> a11y_by_default: image findings in the page module
+  {
+    input: 'Build/TypeScript/src/imagecheck/ImageFindings.ts',
+    output: {
+      file: 'Resources/Public/JavaScript/image-findings.js',
+      format: 'es',
+      sourcemap: true,
+    },
+    plugins,
+  },
+  // <<< a11y_by_default: image findings in the page module
   // >>> a11y_by_default: AI alt text
   {
     input: 'Build/TypeScript/src/altText/GenerateAltText.ts',
