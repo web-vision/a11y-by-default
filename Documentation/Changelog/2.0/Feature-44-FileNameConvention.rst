@@ -1,12 +1,8 @@
-.. include:: /Includes.rst.txt
-
-.. _feature-0000-1765670400:
+.. _feature-44:
 
 ======================================
-Feature: #0000 - File name convention
+Feature: #44 - File name convention
 ======================================
-
-See :issue:`0000`
 
 Description
 ===========
