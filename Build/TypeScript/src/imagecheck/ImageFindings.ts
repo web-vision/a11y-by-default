@@ -1,6 +1,7 @@
 import { buildImageFindingsModel } from './imageFindingsModel';
-import { renderImageFindings, renderScanFailed, statusText } from './imageFindingsView';
+import { renderElementHint, renderImageFindings, renderScanFailed, statusText } from './imageFindingsView';
 import { Typo3Backend } from '../backend/Typo3Backend';
+import type { ImageFindingsModel } from './imageFindingsModel';
 import type { ScanResult } from '../types';
 
 const CONTAINER = '[data-a11y-image-findings]';
@@ -57,6 +58,55 @@ function announce(container: HTMLElement, text: string): void {
   }
 }
 
+/**
+ * One notice per content element, appended to the frame the page module draws around every element, whatever
+ * its preview renderer. What the editor opened or focused stays so after the lists are rebuilt.
+ */
+export function renderElementHints(model: ImageFindingsModel): void {
+  const expanded = new Set<string>();
+  let focused: string | null = null;
+  document.querySelectorAll<HTMLElement>('[data-a11y-element-hint]').forEach((hint) => {
+    const uid = hint.dataset['a11yElementHint'] ?? '';
+    if (hint.querySelector('[data-a11y-element-hint-toggle]')?.getAttribute('aria-expanded') === 'true') {
+      expanded.add(uid);
+    }
+    if (hint.contains(document.activeElement)) {
+      focused = uid;
+    }
+    hint.remove();
+  });
+
+  for (const group of model.groups) {
+    if (group.contentElementUid <= 0) {
+      continue;
+    }
+    const frame = document.querySelector<HTMLElement>(
+      `#element-tt_content-${group.contentElementUid} .t3-page-ce-element`,
+    );
+    if (frame === null) {
+      continue;
+    }
+    const uid = String(group.contentElementUid);
+    frame.insertAdjacentHTML('beforeend', renderElementHint(group, expanded.has(uid)));
+    const hint = frame.querySelector<HTMLElement>(`[data-a11y-element-hint="${uid}"]`);
+    const toggle = hint?.querySelector<HTMLElement>('[data-a11y-element-hint-toggle]') ?? null;
+    const list = hint?.querySelector<HTMLElement>('ul') ?? null;
+    toggle?.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (list !== null) {
+        list.hidden = !open;
+      }
+      toggle
+        .querySelector('typo3-backend-icon')
+        ?.setAttribute('identifier', open ? 'actions-chevron-up' : 'actions-chevron-down');
+    });
+    if (focused === uid) {
+      toggle?.focus();
+    }
+  }
+}
+
 export function onScanFinished(detail: { pageUid?: number; result?: ScanResult } | null | undefined): void {
   if (detail === undefined || detail === null || detail.result === undefined) {
     return;
@@ -67,6 +117,7 @@ export function onScanFinished(detail: { pageUid?: number; result?: ScanResult }
   }
   const model = buildImageFindingsModel(detail.result);
   fill(container, renderImageFindings(model));
+  renderElementHints(model);
   setRecheckState(container, 'ready');
 
   if (rechecking) {

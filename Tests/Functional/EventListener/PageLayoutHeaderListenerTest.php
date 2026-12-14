@@ -15,6 +15,7 @@ use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -211,6 +212,18 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
         $this->assertStringContainsString('data-label-busy="Checking…"', $content);
         $this->assertMatchesRegularExpression('/role="status"[^>]*data-a11y-image-findings-live><\/div>/', $content);
         $this->assertStringContainsString('The rendered page is checked when you reload the page module.', $content);
+    }
+
+    #[Test]
+    public function imageFindingsLoadTheLabelsOfTheListsAtTheContentElements(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $listener($this->createEvent(['id' => 1]));
+
+        $this->assertContains(
+            'EXT:a11y_by_default/Resources/Private/Language/locallang_imagecheck.xlf',
+            array_column($this->get(PageRenderer::class)->getState()['inlineLanguageLabelFiles'] ?? [], 'fileRef'),
+        );
     }
 
     #[Test]

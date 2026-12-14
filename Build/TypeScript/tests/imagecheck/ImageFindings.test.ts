@@ -45,6 +45,9 @@ beforeEach(() => {
       'panel.incomplete': 'Incomplete.',
       'recheck.done': 'Checked again. Image findings: %d',
       'recheck.failed': 'Could not be checked again.',
+      'elementHint.one': '1 accessibility finding',
+      'elementHint.many': '%d accessibility findings',
+      'module.filters.severity.moderate': 'Moderate',
       'module.filters.severity.serious': 'Serious',
       'module.filters.severity.minor': 'Minor',
     },
@@ -52,7 +55,9 @@ beforeEach(() => {
   document.body.innerHTML = `<div data-a11y-summary-status></div>
     <div data-a11y-image-findings data-page-uid="2" aria-busy="true"><div data-a11y-image-findings-body></div>
       <button type="button" class="btn disabled" aria-disabled="true" data-a11y-image-findings-recheck data-label-idle="Check again" data-label-busy="Checking…"><span data-a11y-image-findings-recheck-label>Check again</span></button>
-      <div role="status" data-a11y-image-findings-live></div></div>`;
+      <div role="status" data-a11y-image-findings-live></div></div>
+    <div id="element-tt_content-5"><div class="t3-page-ce-element">Preview</div></div>
+    <div id="element-tt_content-8"><div class="t3-page-ce-element">Preview</div></div>`;
 });
 
 describe('image findings model', () => {
@@ -119,6 +124,53 @@ describe('image findings events', () => {
     onScanFailed({ pageUid: 2 });
 
     expect(document.querySelector('[data-a11y-image-findings]')?.textContent).toContain('Scan failed.');
+  });
+});
+
+describe('findings at the content element', () => {
+  const two = (): ScanResult =>
+    result([
+      imageIssue('image-check/missing-alt-text', 'serious', 5),
+      imageIssue('image-check/suspicious-alt-text', 'minor', 5),
+      imageIssue('image-check/missing-alt-text', 'serious', 99),
+    ]);
+
+  it('adds a collapsed disclosure with badges below the preview of an element with findings', () => {
+    onScanFinished({ pageUid: 2, result: two() });
+
+    const hint = document.querySelector('#element-tt_content-5 .t3-page-ce-element [data-a11y-element-hint]');
+    const toggle = hint?.querySelector('button');
+    expect(toggle?.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle?.textContent).toContain('2 accessibility findings');
+    expect(toggle?.querySelectorAll('.badge')).toHaveLength(2);
+    expect(hint?.querySelector('ul')?.hidden).toBe(true);
+    expect(toggle?.getAttribute('aria-controls')).toBe(hint?.querySelector('ul')?.id);
+    expect(hint?.querySelector('h2, h3, h4, [role="tab"]')).toBeNull();
+    // Findings without an element on the page, and elements without findings, get nothing.
+    expect(document.querySelector('#element-tt_content-8 [data-a11y-element-hint]')).toBeNull();
+    expect(document.querySelectorAll('[data-a11y-element-hint]')).toHaveLength(1);
+  });
+
+  it('opens the list and keeps it open when the lists are built again', () => {
+    onScanFinished({ pageUid: 2, result: two() });
+    document.querySelector<HTMLElement>('[data-a11y-element-hint-toggle]')?.click();
+
+    expect(document.querySelector('[data-a11y-element-hint] ul')?.hasAttribute('hidden')).toBe(false);
+
+    const toggle = document.querySelector<HTMLElement>('[data-a11y-element-hint-toggle]');
+    toggle?.focus();
+    onScanFinished({ pageUid: 2, result: two() });
+
+    expect(document.querySelectorAll('[data-a11y-element-hint]')).toHaveLength(1);
+    expect(document.querySelector('[data-a11y-element-hint-toggle]')?.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(document.querySelector('[data-a11y-element-hint-toggle]'));
+  });
+
+  it('removes the notice when the element has no findings any more', () => {
+    onScanFinished({ pageUid: 2, result: two() });
+    onScanFinished({ pageUid: 2, result: result([]) });
+
+    expect(document.querySelector('[data-a11y-element-hint]')).toBeNull();
   });
 });
 
