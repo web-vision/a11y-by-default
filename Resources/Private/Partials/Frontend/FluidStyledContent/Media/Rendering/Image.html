@@ -1,5 +1,10 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:if condition="{file.properties.tx_a11ybydefault_decorative}">
+<f:comment>
+    An image that is the only content of a link (link of the file reference, click-enlarge) is functional: with
+    alt="" the link would have no accessible name. The flag is ignored there and the alternative text is rendered.
+    "linked" comes from the Media/Type/Image partial of this set, "file.link" covers a call without it.
+</f:comment>
+<f:if condition="{file.properties.tx_a11ybydefault_decorative} && !{linked} && !{file.link}">
     <f:then>
         <f:comment>
             f:image instead of f:media: MediaViewHelper discards an explicit empty alt and falls back to the

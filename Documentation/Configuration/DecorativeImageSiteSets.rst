@@ -18,7 +18,7 @@ without one of the sets renders its images as before.
        - Overrides the partial
    *   - ``fgtclb/a11y-by-default``
        - fluid_styled_content
-       - ``Media/Rendering/Image``
+       - ``Media/Rendering/Image`` and ``Media/Type/Image``
    *   - ``fgtclb/a11y-by-default-bootstrap-package``
        - Bootstrap Package
          (15.0 and 16.x, TYPO3 13.4 and 14.3)
@@ -45,11 +45,31 @@ the Bootstrap Package and keep working next to the other sets of the site.
        partialRootPaths.1767360479 = EXT:a11y_by_default/Resources/Private/Partials/Frontend/FluidStyledContent/
    }
 
+Linked and enlargeable images
+=============================
+
+An image that is the only content of a link is functional, never decorative:
+with ``alt=""`` the link would have no accessible name (WCAG 2.4.4, 4.1.2).
+The sets therefore ignore the flag for such an image and output the
+alternative text as without the set. This applies when the file reference has
+a link, and for fluid_styled_content also when :guilabel:`Behaviour > Enlarge
+on click` is on.
+
+fluid_styled_content does not pass the setting of the content element to the
+partial ``Media/Rendering/Image``. The set therefore also ships
+``Media/Type/Image``, a copy of the core partial that passes ``linked`` to the
+rendering partial for the two linked cases. A site that overrides
+``Media/Type/Image`` itself has to do the same, or the flag takes effect on
+enlargeable images.
+
+The Bootstrap Package partial only checks the link of the file reference
+(``{file.link}``). This part is not covered by the tests of the extension.
+
 Sites with their own image partial
 ==================================
 
 A site that renders images with its own partial has to output the flag
-itself. The column is ``tx_a11ybydefault_decorative`` of the file reference:
+itself, and has to keep the alternative text of linked images. The column is ``tx_a11ybydefault_decorative`` of the file reference:
 
 .. code-block:: html
 

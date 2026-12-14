@@ -98,6 +98,22 @@ final class DecorativeImageRenderingTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function decorativeLinkedImageRendersItsAlternativeTextBecauseTheLinkNeedsAName(): void
+    {
+        $image = $this->fetchImageTag('DecorativeLinked', ['typo3/fluid-styled-content', 'fgtclb/a11y-by-default']);
+
+        $this->assertStringContainsString('alt="ALT OF LINKED"', $image);
+    }
+
+    #[Test]
+    public function decorativeZoomableImageRendersItsAlternativeTextBecauseTheLinkNeedsAName(): void
+    {
+        $image = $this->fetchImageTag('DecorativeZoom', ['typo3/fluid-styled-content', 'fgtclb/a11y-by-default']);
+
+        $this->assertStringContainsString('alt="ALT OF ZOOM"', $image);
+    }
+
+    #[Test]
     public function siteWithoutTheSetRendersAsBefore(): void
     {
         $image = $this->fetchImageTag('Decorative', ['typo3/fluid-styled-content']);

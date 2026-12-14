@@ -50,7 +50,10 @@
     </f:if>
     <f:variable name="finalWidth" value="{bk2k:data.imageInfo(src: src, property: 'width')}" />
     <f:variable name="finalHeight" value="{bk2k:data.imageInfo(src: src, property: 'height')}" />
-    <f:if condition="{file.properties.tx_a11ybydefault_decorative}">
+    <f:comment>
+        A linked image is functional: with alt="" the link would have no accessible name, so the flag is ignored.
+    </f:comment>
+    <f:if condition="{file.properties.tx_a11ybydefault_decorative} && !{file.link}">
         <f:then>
             <img loading="lazy" src="{src}" width="{finalWidth}" height="{finalHeight}" alt="">
         </f:then>
