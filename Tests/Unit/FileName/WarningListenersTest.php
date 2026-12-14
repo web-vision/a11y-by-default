@@ -95,14 +95,29 @@ final class WarningListenersTest extends TestCase
     }
 
     #[Test]
-    public function uploadIgnoresOtherCommandsAndAnOffSwitch(): void
+    public function uploadIgnoresAnOffSwitch(): void
     {
         $queue = $this->queue('0');
         $queue->expects($this->never())->method('enqueue');
-        $listener = new UploadWarningListener($this->service);
 
-        $listener(new AfterFileCommandProcessedEvent(['upload' => ['target' => '1:/']], [$this->file('IMG_1.jpg')], 'cancel'));
-        $listener(new AfterFileCommandProcessedEvent(['delete' => ['data' => '1:/a']], [$this->file('IMG_1.jpg')], 'cancel'));
+        (new UploadWarningListener($this->service))(new AfterFileCommandProcessedEvent(
+            ['upload' => ['target' => '1:/']],
+            [$this->file('IMG_1.jpg')],
+            'cancel',
+        ));
+    }
+
+    #[Test]
+    public function uploadIgnoresOtherCommandsEvenWhenTheSwitchIsOn(): void
+    {
+        $queue = $this->queue('1');
+        $queue->expects($this->never())->method('enqueue');
+
+        (new UploadWarningListener($this->service))(new AfterFileCommandProcessedEvent(
+            ['delete' => ['data' => '1:/a']],
+            [$this->file('IMG_1.jpg')],
+            'cancel',
+        ));
     }
 
     #[Test]
