@@ -23,3 +23,13 @@ Features
    :glob:
 
    Feature-*
+
+Important changes
+=================
+
+.. toctree::
+   :maxdepth: 1
+   :titlesonly:
+   :glob:
+
+   Important-*
