@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use FGTCLB\A11yByDefault\FormEngine\Container\ContentElementFindingsResolver;
 use FGTCLB\A11yByDefault\FormEngine\Element\ReferenceHintsElement;
+use FGTCLB\A11yByDefault\FormEngine\Element\TextContrastMetadataElement;
 use FGTCLB\A11yByDefault\FormEngine\FieldWizard\AiAltTextWizard;
 
 defined('TYPO3') or die();
@@ -44,4 +45,14 @@ defined('TYPO3') or die();
     $GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['a11y_by_default']
         = 'EXT:a11y_by_default/Resources/Public/Css/severity.css';
     // <<< a11y_by_default: severity colours
+
+    // >>> a11y_by_default: text contrast
+    // Registered unconditionally and harmless: the node is only reached through the column the TCA override adds
+    // while the switch is on.
+    $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1748000003] = [
+        'nodeName' => 'a11yByDefaultTextContrast',
+        'priority' => 40,
+        'class' => TextContrastMetadataElement::class,
+    ];
+    // <<< a11y_by_default: text contrast
 })();

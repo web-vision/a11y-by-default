@@ -1,0 +1,49 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<div class="t3js-a11y-text-contrast" data-file-uid="{fileUid}" data-view="full">
+    <h2 class="h5 mb-2">{labels.title}</h2>
+    <f:if condition="{state} == 'checked'">
+        <f:then>
+            <f:if condition="{previewUrl}">
+                <div style="position: relative; display: inline-block; max-width: 100%; line-height: 0;">
+                    <img src="{previewUrl}" alt="" style="max-width: 100%; height: auto;" />
+                    <f:for each="{lines}" as="line">
+                        <span class="border border-2 border-{line.variant}" aria-hidden="true" style="position: absolute; left: {line.left}%; top: {line.top}%; width: {line.width}%; height: {line.height}%; box-sizing: border-box;">
+                            <span class="badge text-bg-{line.variant}" style="position: absolute; top: 0; left: 0; line-height: 1;">{line.number}</span>
+                        </span>
+                    </f:for>
+                </div>
+            </f:if>
+            <p class="mt-2 mb-2">{summary}</p>
+            <f:if condition="{noText}">
+                <f:else>
+                    <ol class="mb-2">
+                        <f:for each="{lines}" as="line">
+                            <li>
+                                <span class="badge text-bg-{line.variant}"><core:icon identifier="{line.icon}" size="small" /> {line.severityLabel}</span>
+                                <f:if condition="{line.ratio}">{line.ratio} : 1</f:if>
+                                <f:if condition="{line.failShareLabel}">({line.failShareLabel})</f:if>
+                                <f:if condition="{line.unmeasurableLabel}">{line.unmeasurableLabel}</f:if>
+                                – {line.text}
+                            </li>
+                        </f:for>
+                    </ol>
+                </f:else>
+            </f:if>
+            <p class="text-muted small mb-2">{analyzedAt}</p>
+        </f:then>
+        <f:else>
+            <p class="mb-2">{summary}</p>
+        </f:else>
+    </f:if>
+    <f:if condition="{mayAnalyze}">
+        <button type="button" class="btn btn-default t3js-a11y-text-contrast-analyze">
+            <f:if condition="{state} == 'checked'">
+                <f:then>{labels.recheck}</f:then>
+                <f:else>{labels.analyze}</f:else>
+            </f:if>
+        </button>
+    </f:if>
+</div>
+</html>

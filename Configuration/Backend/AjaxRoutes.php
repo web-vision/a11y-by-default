@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use FGTCLB\A11yByDefault\Controller\AiAltTextController;
 use FGTCLB\A11yByDefault\Controller\PageIssuesController;
+use FGTCLB\A11yByDefault\Controller\TextContrastController;
 
 return [
     // Image checks: findings of the image data of a page
@@ -23,4 +24,20 @@ return [
         'methods' => ['POST'],
     ],
     // <<< a11y_by_default: AI alt text
+    // >>> a11y_by_default: text contrast
+    'a11y_by_default_text_contrast_show' => [
+        'path' => '/a11y-by-default/text-contrast/show',
+        'target' => TextContrastController::class . '::showAction',
+        // Read-only: shows the stored result, never calls the vision provider. Answers 404 while the feature is off
+        // or GD is missing, 403 without access to the accessibility module.
+        'methods' => ['GET'],
+    ],
+    'a11y_by_default_text_contrast_analyze' => [
+        'path' => '/a11y-by-default/text-contrast/analyze',
+        'target' => TextContrastController::class . '::analyzeAction',
+        // Every call is billed by the vision provider and replaces the stored result, so it must not be
+        // triggerable from a link or an image tag.
+        'methods' => ['POST'],
+    ],
+    // <<< a11y_by_default: text contrast
 ];
