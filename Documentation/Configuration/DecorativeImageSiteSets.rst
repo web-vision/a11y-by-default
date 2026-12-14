@@ -79,10 +79,12 @@ so such a reference stays visible. Nothing has to be configured.
 
 *   The toggle is read from the data that is saved. When a save leaves the
     toggle out, for example an import, the list module or a command line
-    call, the stored value is read. That needs a version of
-    file-required-attributes that tells the id of the reference with its
-    event (``PostRequiredFieldCheckEvent::getRecordId()``). Without it, such a
-    save counts as not decorative.
+    call, the stored value is read. That needs file-required-attributes
+    3.1 or newer, which tells the id of the reference with its event; older
+    versions cannot be installed together with this extension.
+*   The toggle is no exclude field. Every editor who may edit file
+    references sees and saves it, so a save by an editor with fewer
+    permissions cannot drop the flag.
 *   The metadata of the file has no toggle. When ``alternative`` is required
     for images, the metadata of a file that is only used decoratively still
     need an alternative text.

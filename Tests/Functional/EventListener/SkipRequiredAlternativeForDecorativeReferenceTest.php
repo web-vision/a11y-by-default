@@ -106,11 +106,6 @@ final class SkipRequiredAlternativeForDecorativeReferenceTest extends Functional
     #[Test]
     public function partialDatamapWithoutTheToggleKeepsAStoredDecorativeReferenceVisible(): void
     {
-        $event = new PostRequiredFieldCheckEvent([], ['alternative']);
-        if (!method_exists($event, 'getRecordId')) {
-            $this->markTestSkipped('The installed fgtclb/file-required-attributes does not tell the id of the reference.');
-        }
-
         $dataHandler = GeneralUtility::makeInstance(DataHandler::class);
         $dataHandler->start(['sys_file_reference' => [10 => ['sorting_foreign' => 5]]], []);
         $dataHandler->process_datamap();

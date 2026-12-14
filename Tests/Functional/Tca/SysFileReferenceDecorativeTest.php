@@ -21,7 +21,8 @@ final class SysFileReferenceDecorativeTest extends FunctionalTestCase
         $this->assertSame('checkboxToggle', $column['config']['renderType']);
         $this->assertSame(0, $column['config']['default']);
         $this->assertSame('reload', $column['onChange']);
-        $this->assertTrue($column['exclude']);
+        // Access to the toggle follows the table, so every editor of a reference submits it.
+        $this->assertArrayNotHasKey('exclude', $column);
     }
 
     #[Test]
