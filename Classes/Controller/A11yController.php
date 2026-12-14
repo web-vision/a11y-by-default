@@ -28,6 +28,8 @@ use TYPO3\CMS\Core\Type\Bitmask\Permission;
 #[AsController]
 final class A11yController
 {
+    public const JAVASCRIPT_MODULE = '@fgtclb/a11y-by-default/a11y-module.js';
+
     public function __construct(
         private readonly ModuleTemplateFactory $moduleTemplateFactory,
         private readonly IssueClassificationService $classificationService,
@@ -65,7 +67,7 @@ final class A11yController
         $contextualEditModuleUrl = $this->buildContextualEditModuleUrl();
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
-        $this->pageRenderer->loadJavaScriptModule('@fgtclb/a11y-by-default/a11y-module.js');
+        $this->pageRenderer->loadJavaScriptModule(self::JAVASCRIPT_MODULE);
         $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/progress-bar-element.js');
         if ($contextualEditModuleUrl !== null) {
             $this->pageRenderer->loadJavaScriptModule('@typo3/backend/element/contextual-record-edit-trigger.js');

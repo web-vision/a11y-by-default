@@ -53,18 +53,21 @@ Event listeners
         -use WebVision\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
         +use FGTCLB\A11yByDefault\Event\ViewHelpers\ModifyInjectVariablesViewHelperEvent;
 
+    The same applies to every other class of the extension you use, for
+    example :php:`InvalidScanSettingException` or
+    :php:`InvalidInjectionPlaceException`.
+
     A listener typed against the old ``WebVision\...`` class is still
     registered without an error, but it is never called: custom rules and
     summary partials silently disappear. Find leftovers with:
 
     ..  code-block:: bash
-        :caption: Search for the old namespace
+        :caption: Search for the old names
 
-        grep -rn 'WebVision\A11yByDefault' .
+        grep -rnE 'WebVision[\\/]A11yByDefault|web-vision/a11y-by-default' .
 
-    The same applies to every other class of the extension you use, for
-    example :php:`InvalidScanSettingException` or
-    :php:`InvalidInjectionPlaceException`.
+    The search also finds the old ViewHelper namespace, TSconfig key and
+    JavaScript module prefix described below.
 
 Overridden summary templates
     A template that overrides :file:`Summary.html` or uses the ViewHelpers of
