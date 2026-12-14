@@ -80,6 +80,16 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
+    public function getClassificationRulesReturnsPageLevelEditorRuleForPageHasHeadingOne(): void
+    {
+        $rules = $this->subject->getClassificationRules();
+
+        $this->assertArrayHasKey('page-has-heading-one', $rules);
+        $this->assertSame('editor', $rules['page-has-heading-one']['responsibility']);
+        $this->assertTrue($rules['page-has-heading-one']['pageLevel'] ?? false);
+    }
+
+    #[Test]
     public function getClassificationRulesReturnsDeveloperRuleForEmptyHeading(): void
     {
         $rules = $this->subject->getClassificationRules();
@@ -100,12 +110,12 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
-    public function getClassificationRulesIncludesDeveloperHintForEveryEditorRule(): void
+    public function getClassificationRulesIncludesDeveloperHintForEveryEditorRuleBoundToContent(): void
     {
         $rules = $this->subject->getClassificationRules();
 
         foreach ($rules as $ruleId => $rule) {
-            if ($rule['responsibility'] !== 'editor') {
+            if ($rule['responsibility'] !== 'editor' || ($rule['pageLevel'] ?? false)) {
                 continue;
             }
             $this->assertArrayHasKey('developerHint', $rule, sprintf('Editor rule "%s" is missing a developerHint.', $ruleId));
@@ -114,11 +124,11 @@ final class IssueClassificationServiceTest extends UnitTestCase
     }
 
     #[Test]
-    public function getClassificationRulesReturnsExactlyTwentyEightRules(): void
+    public function getClassificationRulesReturnsExactlyTwentyNineRules(): void
     {
         $rules = $this->subject->getClassificationRules();
 
-        $this->assertCount(28, $rules);
+        $this->assertCount(29, $rules);
     }
 
     #[Test]

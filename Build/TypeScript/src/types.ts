@@ -13,6 +13,8 @@ export interface ClassificationRule {
   responsibility: Responsibility;
   hint: string;
   developerHint?: string;
+  /** The rule judges the page as a whole, so its finding stays with the rule's responsibility. */
+  pageLevel?: boolean;
 }
 
 export interface IssueNode {

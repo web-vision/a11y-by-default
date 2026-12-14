@@ -114,6 +114,12 @@ technical details.
     is too short, starts with "Photo of", is a file name or is repeated in
     the title (see :ref:`users-manual-image-checks`) belong here too when
     the stored texts show the problem.
+*   **Always editor-fixable:** a page without a main heading
+    (``page-has-heading-one``). Edit the content element that introduces the
+    page and set its header layout so its heading becomes the H1. The finding
+    has no edit link, because it concerns the page as a whole. If no content
+    element can show an H1, ask a developer to have the page template render
+    one.
 *   **Always developer-fixable:** missing page landmarks
     (``landmark-one-main``, ``region``), a missing skip-navigation link
     (``bypass``), missing or invalid ``lang`` attributes (``html-has-lang``,

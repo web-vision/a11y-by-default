@@ -14,9 +14,10 @@ export class ViolationClassifier {
       return { responsibility: 'developer', hint: rule.hint };
     }
 
-    // A finding without nodes cannot be attributed to a template, so the rule's own responsibility decides
-    // (e.g. the image check's "incomplete" marker, which an editor has to see).
-    if (violation.nodes.length === 0) {
+    // A finding without nodes, or of a rule judging the whole page, cannot be attributed to a template, so the
+    // rule's own responsibility decides (e.g. the image check's "incomplete" marker or a missing h1, which an
+    // editor has to see).
+    if (violation.nodes.length === 0 || rule.pageLevel === true) {
       return { responsibility: 'editor', hint: rule.hint };
     }
 
