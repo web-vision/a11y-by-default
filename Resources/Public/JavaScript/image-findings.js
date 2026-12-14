@@ -174,7 +174,7 @@ function renderGroup(group) {
         : lll('list.element.other');
     const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
     return `<li class="mb-3">
-      <h4 class="h6">${Html.escape(title)}${Html.escape(item)}</h4>
+      <h3 class="h6">${Html.escape(title)}${Html.escape(item)}</h3>
       <ul class="list-unstyled mb-0">${group.findings.map(renderFinding).join('')}</ul>
     </li>`;
 }

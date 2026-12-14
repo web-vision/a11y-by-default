@@ -83,7 +83,7 @@ describe('image findings view', () => {
 
     expect(html).toContain('a&lt;b&gt;.jpg');
     expect(html).not.toContain('edit[');
-    expect(html).toContain('<h4');
+    expect(html).toContain('<h3');
   });
 
   it('never says "no findings" next to a failure notice', () => {
