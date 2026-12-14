@@ -27,8 +27,8 @@ final class FindingPresentationTest extends UnitTestCase
     public static function impactProvider(): \Generator
     {
         yield 'critical' => ['impact' => 'critical', 'icon' => 'status-dialog-error', 'badge' => 'text-bg-danger'];
-        yield 'serious' => ['impact' => 'serious', 'icon' => 'status-dialog-warning', 'badge' => 'text-bg-warning'];
-        yield 'moderate' => ['impact' => 'moderate', 'icon' => 'status-dialog-information', 'badge' => 'text-bg-info'];
+        yield 'serious' => ['impact' => 'serious', 'icon' => 'status-dialog-warning', 'badge' => 'a11y-severity-serious'];
+        yield 'moderate' => ['impact' => 'moderate', 'icon' => 'status-dialog-information', 'badge' => 'text-bg-warning'];
         yield 'minor' => ['impact' => 'minor', 'icon' => 'status-dialog-notification', 'badge' => 'text-bg-secondary'];
     }
 

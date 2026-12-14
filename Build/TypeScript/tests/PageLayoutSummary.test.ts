@@ -241,16 +241,16 @@ describe('renderSummary', () => {
     expect(badge?.textContent).toContain('2');
   });
 
-  it('shows a text-bg-warning badge for serious violations', () => {
+  it('shows a orange badge for serious violations', () => {
     const result: ScanResult = { ...EMPTY_RESULT, violations: [makeIssue('serious')] };
     renderSummary(container, result, '/module');
-    expect(container.querySelector('.text-bg-warning')).not.toBeNull();
+    expect(container.querySelector('.a11y-severity-serious')).not.toBeNull();
   });
 
-  it('shows a text-bg-info badge for moderate violations', () => {
+  it('shows a yellow badge for moderate violations', () => {
     const result: ScanResult = { ...EMPTY_RESULT, violations: [makeIssue('moderate')] };
     renderSummary(container, result, '/module');
-    expect(container.querySelector('.text-bg-info')).not.toBeNull();
+    expect(container.querySelector('.text-bg-warning')).not.toBeNull();
   });
 
   it('shows a text-bg-secondary badge for minor violations', () => {
@@ -354,7 +354,7 @@ describe('runAutoScan', () => {
     const el = document.getElementById('a11y-page-summary-app');
     expect(el?.querySelector('.callout-warning')).not.toBeNull();
     expect(el?.querySelector('.text-bg-danger')).not.toBeNull();
-    expect(el?.querySelector('.text-bg-warning')).not.toBeNull();
+    expect(el?.querySelector('.a11y-severity-serious')).not.toBeNull();
   });
 
   it('includes the own image rule issues found in the preview document', async () => {
@@ -559,7 +559,7 @@ describe('runAutoScan', () => {
     await runAutoScan();
     const el = document.getElementById('a11y-page-summary-app');
     expect(el?.querySelector('.text-bg-danger')).not.toBeNull();
-    expect(el?.querySelector('.text-bg-warning')).toBeNull();
+    expect(el?.querySelector('.a11y-severity-serious')).toBeNull();
   });
 
   it('shows developer issues in the summary with developer corner access', async () => {
@@ -582,6 +582,6 @@ describe('runAutoScan', () => {
     await runAutoScan();
     const el = document.getElementById('a11y-page-summary-app');
     expect(el?.querySelector('.text-bg-danger')).not.toBeNull();
-    expect(el?.querySelector('.text-bg-warning')).not.toBeNull();
+    expect(el?.querySelector('.a11y-severity-serious')).not.toBeNull();
   });
 });

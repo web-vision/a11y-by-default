@@ -9,6 +9,9 @@ use FGTCLB\A11yByDefault\Exception\InvalidFindingSeverityException;
 /**
  * Impact, label, icon and badge of a finding, the PHP counterpart of `Severity.ts`. Use it wherever PHP renders a
  * finding, never a class name of your own.
+ *
+ * Other places that carry severity colours: `Severity.ts` and the severity filter buttons in
+ * `Resources/Private/Templates/A11y/Index.html`, which hard-code the button classes and must follow this mapping.
  */
 final class FindingPresentation
 {
@@ -19,6 +22,8 @@ final class FindingPresentation
      * Worst first.
      */
     private const PRESENTATION = [
+        // Red, orange, yellow, grey. The core has no orange: "serious" is a variant of the extension,
+        // see Resources/Public/Css/severity.css.
         'critical' => [
             'labelKey' => 'module.filters.severity.critical',
             'icon' => 'status-dialog-error',
@@ -27,12 +32,12 @@ final class FindingPresentation
         'serious' => [
             'labelKey' => 'module.filters.severity.serious',
             'icon' => 'status-dialog-warning',
-            'badge' => 'text-bg-warning',
+            'badge' => 'a11y-severity-serious',
         ],
         'moderate' => [
             'labelKey' => 'module.filters.severity.moderate',
             'icon' => 'status-dialog-information',
-            'badge' => 'text-bg-info',
+            'badge' => 'text-bg-warning',
         ],
         'minor' => [
             'labelKey' => 'module.filters.severity.minor',

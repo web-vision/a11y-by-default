@@ -25,20 +25,6 @@ final class ModuleCest
 {
     private const PAGE_WITH_CONTENT = 2;
 
-    /**
-     * Violations of the existing module UI, found when the suite was added. They are to be
-     * fixed (not tolerated) in the accessibility pass over the existing UI.
-     *
-     * @var array<string, string>
-     */
-    private const KNOWN_VIOLATIONS = [
-        // The module content (docheader, callouts, h1, engine select, tabs, filters) is not
-        // inside a landmark such as <main>. moderate, selectors: .module-docheader,
-        // .callout-notice, h1, #a11y-app > .callout-info, div[aria-label="Scanning engine:"],
-        // ul, .flex-wrap.
-        'region' => 'module content is not contained by a landmark',
-    ];
-
     public function adminOpensTheModuleAndRunsAScan(BackendTester $I): void
     {
         $I->useExistingSession('admin');
@@ -57,9 +43,8 @@ final class ModuleCest
     }
 
     /**
-     * Example of the axe-core step on an own surface. The allow-list is what the
-     * existing UI still violates; the accessibility work on that UI removes the
-     * entries, until the step runs without any (plan 4.7).
+     * axe-core on the surface of the extension, without an allow-list (plan 4.7). The
+     * docheader above it belongs to the core and is not part of the check.
      */
     #[Group('axe')]
     public function moduleHasNoAccessibilityViolations(BackendTester $I): void
@@ -68,7 +53,7 @@ final class ModuleCest
         $I->openModule('web_a11y_by_default', self::PAGE_WITH_CONTENT, '#a11y-app');
         $this->waitForFinishedScan($I, 1);
 
-        $I->runAxe('body', self::KNOWN_VIOLATIONS);
+        $I->runAxe('#a11y-main');
     }
 
     /**

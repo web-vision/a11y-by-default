@@ -147,8 +147,8 @@ describe('IssueSectionRenderer', () => {
       'violations-count',
     );
     expect(html).toContain('panel panel-danger mb-2" data-severity-group="critical"');
-    expect(html).toContain('panel panel-warning mb-2" data-severity-group="serious"');
-    expect(html).toContain('panel panel-info mb-2" data-severity-group="moderate"');
+    expect(html).toContain('panel a11y-severity-serious mb-2" data-severity-group="serious"');
+    expect(html).toContain('panel panel-warning mb-2" data-severity-group="moderate"');
     expect(html).toContain('panel panel-secondary mb-2" data-severity-group="minor"');
   });
 });

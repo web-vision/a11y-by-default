@@ -238,6 +238,25 @@ Accessibility module for that page.
 
    The Page module hint for a page with open accessibility findings.
 
+.. _users-manual-access:
+
+Who sees the results
+====================
+
+The hint above the **Page** module and the Accessibility module itself follow
+the same permission: the module permission of the backend user or of one of
+the user's groups. Administrators always have it. For everyone else, an
+administrator grants the module **Web > Accessibility** in the **Access Rights**
+tab of the backend user group or the backend user.
+
+A user without that permission sees no hint above the Page module, and the
+extension does not run a scan for that user. The hint also disappears in a
+workspace, because the module is available in the live workspace only.
+
+Severities are marked by colour, text and icon: critical is red, serious is
+orange, moderate is yellow and minor is grey. The colour never carries the
+meaning alone, every badge names the severity as text.
+
 .. _users-manual-limitations:
 
 Limitations

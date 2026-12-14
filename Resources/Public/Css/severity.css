@@ -1,0 +1,61 @@
+/*
+ * Colours of the severity "serious" (orange). The core has no orange state, so the extension adds one. The
+ * scale of the badges is red (critical), orange (serious), yellow (moderate), grey (minor). Frames and
+ * callouts keep their own colours.
+ *
+ * Contrast, calculated with the WCAG formula:
+ *  - White text on #be570e: 4.61:1 (WCAG 1.4.3, at least 4.5:1). Badge and text colour are both set, so this
+ *    holds in the light and the dark mode.
+ *  - The orange surface against the page background: 4.61:1 on white (light mode), 3.07:1 on #2b2b2b (the
+ *    lightest dark surface), both at least 3:1 (WCAG 1.4.11).
+ * Yellow (moderate) keeps the core pair text-bg-warning, which carries dark text; white on yellow fails.
+ */
+:root {
+    --a11y-severity-serious-bg: #be570e;
+    --a11y-severity-serious-fg: #fff;
+}
+
+.a11y-severity-serious,
+.badge.a11y-severity-serious {
+    background-color: var(--a11y-severity-serious-bg);
+    color: var(--a11y-severity-serious-fg);
+}
+
+.btn.a11y-severity-serious {
+    --bs-btn-color: var(--a11y-severity-serious-fg);
+    --bs-btn-bg: var(--a11y-severity-serious-bg);
+    --bs-btn-border-color: var(--a11y-severity-serious-bg);
+    --bs-btn-hover-color: var(--a11y-severity-serious-fg);
+    --bs-btn-hover-bg: #a24c0c;
+    --bs-btn-hover-border-color: #a24c0c;
+    --bs-btn-active-color: var(--a11y-severity-serious-fg);
+    --bs-btn-active-bg: #8f430a;
+    --bs-btn-active-border-color: #8f430a;
+    color: var(--bs-btn-color);
+    background-color: var(--bs-btn-bg);
+    border-color: var(--bs-btn-border-color);
+}
+
+.btn.a11y-severity-serious:hover,
+.btn.a11y-severity-serious:active {
+    color: var(--bs-btn-hover-color);
+    background-color: var(--bs-btn-hover-bg);
+    border-color: var(--bs-btn-hover-border-color);
+}
+
+.panel.a11y-severity-serious > .panel-heading {
+    background-color: var(--a11y-severity-serious-bg);
+    color: var(--a11y-severity-serious-fg);
+}
+
+.panel.a11y-severity-serious > .panel-heading .panel-button,
+.panel.a11y-severity-serious > .panel-heading .panel-title {
+    color: var(--a11y-severity-serious-fg);
+}
+
+/* The focus ring stays visible on every severity colour (WCAG 2.4.7, 1.4.11). */
+.btn-check:focus-visible + .btn,
+.panel-button:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+}
