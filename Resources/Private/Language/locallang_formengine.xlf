@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="box.title.findings">
+                <source>Accessibility findings for the images of this content element</source>
+            </trans-unit>
+            <trans-unit id="box.title.none">
+                <source>No accessibility findings for the images of this content element</source>
+            </trans-unit>
+            <trans-unit id="box.image">
+                <source>Image</source>
+            </trans-unit>
+            <trans-unit id="box.incomplete">
+                <source>The check is incomplete: at least one check failed. Details are in the system log.</source>
+            </trans-unit>
+            <trans-unit id="hints.title">
+                <source>Accessibility findings for this image</source>
+            </trans-unit>
+            <trans-unit id="badge.label">
+                <source>Accessibility findings</source>
+            </trans-unit>
+            <trans-unit id="badge.count">
+                <source>%1$d %2$s</source>
+            </trans-unit>
+            <trans-unit id="badge.incomplete">
+                <source>Check incomplete</source>
+            </trans-unit>
+            <trans-unit id="field.hints">
+                <source>Accessibility findings</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

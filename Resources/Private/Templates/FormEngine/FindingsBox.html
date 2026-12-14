@@ -1,0 +1,38 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3Fluid/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    The box above the tabs of a content element. Yellow with findings, green without; the severity is always text
+    and an icon, never only a colour.
+</f:comment>
+<section class="callout callout-{callout}" aria-labelledby="a11y-form-findings-title-{uid}" data-a11y-form-findings>
+    <div class="callout-icon">
+        <span class="icon-emphasized">
+            <core:icon identifier="{icon}" size="small" />
+        </span>
+    </div>
+    <div class="callout-content">
+        <div class="callout-title" id="a11y-form-findings-title-{uid}">{title}</div>
+        <div class="callout-body">
+            <f:if condition="{incomplete}">
+                <p class="text-danger"><strong>{incompleteLabel}</strong></p>
+            </f:if>
+            <f:if condition="{findings}">
+                <ul class="list-unstyled mb-0">
+                    <f:for each="{findings}" as="finding">
+                        <li class="mb-1">
+                            <span class="badge {finding.badge}">
+                                <core:icon identifier="{finding.icon}" size="small" />
+                                {finding.severityLabel}
+                            </span>
+                            <span class="visually-hidden">{imageLabel} {finding.image}:</span>
+                            {finding.message}
+                            <span class="text-body-secondary">({finding.image})</span>
+                        </li>
+                    </f:for>
+                </ul>
+            </f:if>
+        </div>
+    </div>
+</section>
+</html>
