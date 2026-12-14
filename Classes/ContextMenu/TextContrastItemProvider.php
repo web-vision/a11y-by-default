@@ -99,6 +99,17 @@ final class TextContrastItemProvider extends AbstractProvider
             'data-callback-module' => '@fgtclb/a11y-by-default/text-contrast-context-menu',
             'data-file-uid' => (string)($this->file?->getUid() ?? 0),
             'data-dialog-title' => $this->file?->getName() ?? '',
+            // The dialog opens in the top frame, which does not have the label file in TYPO3.lang.
+            'data-label-close' => $this->label('textContrast.button.close'),
+            'data-label-busy' => $this->label('textContrast.button.busy'),
+            'data-label-working' => $this->label('textContrast.status.working'),
+            'data-label-done' => $this->label('textContrast.status.done'),
+            'data-label-error' => $this->label('textContrast.error.unknown'),
         ];
+    }
+
+    private function label(string $key): string
+    {
+        return $this->languageService->sL(TextContrastLabels::FILE . $key);
     }
 }

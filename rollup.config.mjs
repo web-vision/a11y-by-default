@@ -9,6 +9,9 @@ const plugins = [nodeResolve(), commonjs(), typescript({ tsconfig: './tsconfig.j
 // a copy of CodeMirror, so keep the bare imports untouched in the output.
 const codeMirrorExternals = [/^@codemirror\//];
 
+// Core modules of the TYPO3 backend (notification, ...) come from its importmap at runtime and are never bundled.
+const typo3Externals = [/^@typo3\//];
+
 /** @type {import('rollup').RollupOptions[]} */
 export default [
   {
@@ -60,6 +63,7 @@ export default [
       format: 'es',
       sourcemap: true,
     },
+    external: typo3Externals,
     plugins,
   },
   {
@@ -69,6 +73,7 @@ export default [
       format: 'es',
       sourcemap: true,
     },
+    external: typo3Externals,
     plugins,
   },
   {
@@ -78,6 +83,7 @@ export default [
       format: 'es',
       sourcemap: true,
     },
+    external: typo3Externals,
     plugins,
   },
   // <<< a11y_by_default: text contrast

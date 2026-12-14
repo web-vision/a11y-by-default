@@ -20,6 +20,9 @@
             <trans-unit id="textContrast.button.details">
                 <source>Details</source>
             </trans-unit>
+            <trans-unit id="textContrast.button.busy">
+                <source>Checking…</source>
+            </trans-unit>
             <trans-unit id="textContrast.button.close">
                 <source>Close</source>
             </trans-unit>

@@ -64,6 +64,8 @@ final class TextContrastFileListActionListener
         ]);
 
         $this->addAction($event, $button);
+        // The dialog opens in the document of the file list; without the file its labels fall back to English.
+        $this->pageRenderer->addInlineLanguageLabelFile(TextContrastLabels::PATH);
         $this->pageRenderer->loadJavaScriptModule('@fgtclb/a11y-by-default/text-contrast-file-list.js');
     }
 

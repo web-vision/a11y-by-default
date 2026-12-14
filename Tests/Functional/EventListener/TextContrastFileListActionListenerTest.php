@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
 use FGTCLB\A11yByDefault\EventListener\TextContrastFileListActionListener;
+use FGTCLB\A11yByDefault\TextContrast\TextContrastLabels;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Template\Components\Buttons\GenericButton;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
@@ -89,6 +90,21 @@ final class TextContrastFileListActionListenerTest extends FunctionalTestCase
         $this->assertStringContainsString(
             '@fgtclb/a11y-by-default/text-contrast-file-list.js',
             (string)json_encode($this->get(PageRenderer::class)->getJavaScriptRenderer()->toArray(), JSON_UNESCAPED_SLASHES),
+        );
+    }
+
+    /**
+     * Without the label file in TYPO3.lang the dialog falls back to English labels (WCAG 3.1.2).
+     */
+    #[Test]
+    public function loadsTheLabelFileIntoTheInlineLanguageLabels(): void
+    {
+        $this->actionFor(2, '1:/g05_scrim.png');
+
+        $this->assertContains(
+            TextContrastLabels::PATH,
+            // getState(): the getter of the label files is deprecated since TYPO3 14.3.
+            array_column($this->get(PageRenderer::class)->getState()['inlineLanguageLabelFiles'] ?? [], 'fileRef'),
         );
     }
 

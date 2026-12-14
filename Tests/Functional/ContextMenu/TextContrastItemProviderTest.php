@@ -54,6 +54,21 @@ final class TextContrastItemProviderTest extends FunctionalTestCase
         );
     }
 
+    /**
+     * The dialog opens in the top frame, which has no label file in TYPO3.lang.
+     */
+    #[Test]
+    public function carriesTheLabelsOfTheDialogAsDataAttributes(): void
+    {
+        $attributes = $this->itemsFor(2, '1:/g05_scrim.png')[self::ITEM]['additionalAttributes'];
+
+        $this->assertSame('Close', $attributes['data-label-close']);
+        $this->assertSame('Checking…', $attributes['data-label-busy']);
+        $this->assertSame('Checking the contrast of the text in the image.', $attributes['data-label-working']);
+        $this->assertSame('The contrast check is finished.', $attributes['data-label-done']);
+        $this->assertSame('The request failed.', $attributes['data-label-error']);
+    }
+
     #[Test]
     public function noItemForNonImage(): void
     {
