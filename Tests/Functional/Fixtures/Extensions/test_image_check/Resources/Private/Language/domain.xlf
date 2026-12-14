@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-12-14T00:00:00Z">
+        <body>
+            <trans-unit id="finding.domain-image">
+                <source>The image of the domain check is wrong</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

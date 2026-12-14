@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\ImageCheck\PageCheck\Json;
 
+use FGTCLB\A11yByDefault\ImageCheck\CheckLabelResolver;
 use FGTCLB\A11yByDefault\ImageCheck\CheckSeverity;
 use FGTCLB\A11yByDefault\ImageCheck\ImageCheckLabels;
 use FGTCLB\A11yByDefault\ImageCheck\PageCheck\CollectedReference;
@@ -39,6 +40,7 @@ final class AccessibilityIssueMapper
 
     public function __construct(
         private readonly FindingDescriber $describer,
+        private readonly CheckLabelResolver $labelResolver,
         private readonly LanguageLabelResolver $languageLabelResolver,
         private readonly SiteFinder $siteFinder,
     ) {}
@@ -95,7 +97,7 @@ final class AccessibilityIssueMapper
             $description .= ' (' . $this->label($languageService, 'panel.hidden') . ')';
         }
 
-        $help = $this->label($languageService, 'issue.help.' . $identifier);
+        $help = $this->labelResolver->label($languageService, $identifier, 'issue.help.' . $identifier);
 
         return [
             'id' => self::RULE_ID_PREFIX . $identifier,
