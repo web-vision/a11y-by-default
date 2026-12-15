@@ -113,3 +113,10 @@ JavaScript imports
 Extensions with their own Services.yaml
     Registrations that name classes of the extension, such as listener tags
     with a ``method`` or decorators, need the new namespace.
+
+Classification rules for axe-core rules
+    Every rule axe-core runs by default has a classification of the extension
+    now, see :ref:`breaking-69`. The rules of the extension cannot be
+    overridden, so a call of :php:`addClassificationRule()` with the id of an
+    axe-core rule has no effect any more. Remove it. Rules of your own issue
+    providers are not affected.

@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Se representa un elemento de encabezado sin texto. Revise la representación de encabezados de la plantilla; no debería generar una etiqueta de encabezado cuando el texto de origen está vacío (tarea de desarrollador).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Edite el enlace en el editor de contenido y proporcione un texto de enlace descriptivo.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Este enlace se representa mediante la plantilla de página sin texto de enlace y no está vinculado a contenido editable. Añada texto visible o un aria-label en la plantilla Fluid (tarea de desarrollador).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Actualice la estructura de la tabla en el editor de contenido para asociar las celdas de datos con los encabezados.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Esta tabla no está vinculada a contenido editable. Actualice la estructura de la tabla en la plantilla para que las celdas de datos referencien sus encabezados (tarea de desarrollador).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

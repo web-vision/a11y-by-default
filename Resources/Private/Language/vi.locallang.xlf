@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Một phần tử tiêu đề được hiển thị mà không có văn bản. Kiểm tra cách template hiển thị tiêu đề; nó không nên xuất ra thẻ tiêu đề khi văn bản nguồn trống (nhiệm vụ của nhà phát triển).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Chỉnh sửa liên kết trong trình chỉnh sửa nội dung và cung cấp văn bản liên kết có tính mô tả.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Liên kết này được hiển thị bởi template trang mà không có văn bản liên kết và không được liên kết với nội dung có thể chỉnh sửa. Thêm văn bản hiển thị hoặc thuộc tính aria-label trong template Fluid (nhiệm vụ của nhà phát triển).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Cập nhật cấu trúc bảng trong trình chỉnh sửa nội dung để liên kết các ô dữ liệu với tiêu đề tương ứng.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Bảng này không được liên kết với nội dung có thể chỉnh sửa. Cập nhật cấu trúc bảng trong template để các ô dữ liệu tham chiếu đến tiêu đề của chúng (nhiệm vụ của nhà phát triển).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

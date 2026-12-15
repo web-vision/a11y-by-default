@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>제목 요소가 텍스트 없이 렌더링되고 있습니다. 템플릿의 제목 렌더링을 확인하세요. 원본 텍스트가 비어 있을 경우 제목 태그를 출력하지 않아야 합니다 (개발자 작업).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>콘텐츠 편집기에서 링크를 편집하고 설명이 포함된 링크 텍스트를 입력하세요.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>이 링크는 페이지 템플릿에서 링크 텍스트 없이 렌더링되며 편집 가능한 콘텐츠에 연결되어 있지 않습니다. Fluid 템플릿에서 화면에 표시되는 텍스트나 aria-label을 추가하세요 (개발자 작업).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>콘텐츠 편집기에서 데이터 셀이 헤더와 연결되도록 표 구조를 수정하세요.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>이 표는 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 데이터 셀이 해당 헤더를 참조하도록 템플릿의 표 구조를 수정하세요 (개발자 작업).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

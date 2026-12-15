@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Наслов елементот се прикажува без текст. Проверете го прикажувањето на насловите во шаблонот; тагот за наслов не треба да се прикажува кога изворниот текст е празен (задача за развивачи).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Уредете ја врската во уредникот на содржината и внесете описен текст за врската.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Оваа врска се прикажува преку шаблонот на страницата без текст на врската и не е поврзана со содржина која може да се уредува. Додајте видлив текст или aria-label во Fluid шаблонот (задача за развивачи).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Ажурирајте ја структурата на табелата во уредникот на содржината за да ги поврзете податочните ќелии со заглавијата.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Оваа табела не е поврзана со содржина која може да се уредува. Ажурирајте ја структурата на табелата во шаблонот така што податочните ќелии ќе се однесуваат на своите заглавија (задача за развивачи).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

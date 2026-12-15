@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Tha eileamaid bann-cinn air a thoirt gu buil gun teacsa. Sgrùd toirt gu buil nam bann-cinn san teamplaid; cha bu chòir dha taga bann-cinn a thoirt a-mach nuair a tha an teacsa tùsail bàn (obair luchd-leasachaidh).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Deasaich an ceangal san deasaiche susbaint agus cuir teacsa ceangail tuairisgeulach ris.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Tha an ceangal seo air a thoirt gu buil leis an teamplaid duilleige gun teacsa ceangail agus chan eil e ceangailte ri susbaint a ghabhas deasachadh. Cuir teacsa faicsinneach no aria-label ris san teamplaid Fluid (obair luchd-leasachaidh).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Ùraich structar an clàir san deasaiche susbaint gus ceallan dàta a cheangal ri bann-cinn.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Chan eil an clàr seo ceangailte ri susbaint a ghabhas deasachadh. Ùraich structar an clàir san teamplaid gus na ceallan dàta a bhith a' toirt iomradh air na bann-cinn aca (obair luchd-leasachaidh).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>يُعرض عنصر عنوان بدون نص. تحقق من عرض العناوين في القالب؛ يجب ألا يُخرج وسم عنوان عندما يكون النص المصدر فارغًا (مهمة للمطورين).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>حرّر الرابط في محرر المحتوى ووفّر نص رابط وصفيًا.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>يُعرض هذا الرابط من خلال قالب الصفحة بدون نص رابط وغير مرتبط بمحتوى قابل للتحرير. أضف نصًا مرئيًا أو aria-label في قالب Fluid (مهمة للمطورين).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>حدّث بنية الجدول في محرر المحتوى لربط خلايا البيانات بالعناوين.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>هذا الجدول غير مرتبط بمحتوى قابل للتحرير. حدّث بنية الجدول في القالب بحيث تشير خلايا البيانات إلى عناوينها (مهمة للمطورين).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

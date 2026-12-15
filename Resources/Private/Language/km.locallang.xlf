@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>ធាតុក្បាលអត្ថបទមួយត្រូវបានបង្ហាញដោយគ្មានអត្ថបទ។ សូមពិនិត្យការបង្ហាញក្បាលអត្ថបទរបស់ template វាមិនគួរបញ្ចេញស្លាកក្បាលអត្ថបទនៅពេលអត្ថបទប្រភពនៅទទេ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>កែសម្រួលតំណនៅក្នុងកម្មវិធីកែសម្រួលមាតិកា និងផ្តល់អត្ថបទតំណដែលពិពណ៌នាបានច្បាស់លាស់។</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>តំណនេះត្រូវបានបង្ហាញដោយ template របស់ទំព័រដោយគ្មានអត្ថបទតំណ ហើយមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ សូមបញ្ចូលអត្ថបទដែលអាចមើលឃើញ ឬ aria-label នៅក្នុង template Fluid (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>ធ្វើបច្ចុប្បន្នភាពរចនាសម្ព័ន្ធតារាងនៅក្នុងកម្មវិធីកែសម្រួលមាតិកា ដើម្បីភ្ជាប់ក្រឡាទិន្នន័យជាមួយក្បាលតារាង។</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>តារាងនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ សូមធ្វើបច្ចុប្បន្នភាពរចនាសម្ព័ន្ធតារាងនៅក្នុង template ដើម្បីឲ្យក្រឡាទិន្នន័យយោងទៅក្បាលតារាងរបស់វា (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

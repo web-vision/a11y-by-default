@@ -294,21 +294,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Eine Überschrift wird ohne Text ausgegeben. Prüfen Sie die Ausgabe der Überschrift im Template: Ist der Text leer, sollte kein Überschriften-Tag ausgegeben werden (Entwickleraufgabe).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Bearbeiten Sie den Link im Inhaltselement und vergeben Sie einen aussagekräftigen Linktext.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Dieser Link wird vom Seitentemplate ohne Linktext ausgegeben und gehört zu keinem bearbeitbaren Inhalt. Ergänzen Sie im Fluid-Template einen sichtbaren Text oder ein aria-label (Entwickleraufgabe).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Bearbeiten Sie die Tabelle im Inhaltselement so, dass die Datenzellen ihren Kopfzellen zugeordnet sind.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Diese Tabelle gehört zu keinem bearbeitbaren Inhalt. Passen Sie die Tabellenstruktur im Template so an, dass Datenzellen auf ihre Kopfzellen verweisen (Entwickleraufgabe).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>
@@ -353,6 +341,118 @@
             <trans-unit id="hint.scrollable-region-focusable">
                 <source>Make scrollable regions keyboard-accessible in the template (developer task).</source>
                 <target>Machen Sie scrollbare Bereiche im Template per Tastatur bedienbar (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Der alternative Text wiederholt die Bildunterschrift oder den Text neben dem Bild. Beschreiben Sie in den Bildeinstellungen, was das Bild zeigt, statt diesen Text zu wiederholen.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Der ausgegebene alternative Text wiederholt einen Text neben dem Bild, und das Bild gehört zu keinem bearbeitbaren Inhalt. Prüfen Sie, ob das Template denselben Text zweimal ausgibt (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Eine Überschrift hat keinen Text. Enthält der Text des Inhaltselements eine leere Überschrift, entfernen Sie sie oder geben Sie ihr einen Text. Stammt sie aus einem leeren Feld „Überschrift“, darf das Template sie nicht ausgeben (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Ein Link hat keinen Text, der sein Ziel nennt. Bearbeiten Sie den Link im Inhaltselement und geben Sie ihm einen aussagekräftigen Text; besteht der Link aus einem Bild, braucht das Bild einen alternativen Text. Ist der Link ein Icon des Templates, muss das Template einen Text ergänzen (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Eine Liste enthält Einträge, die keine Listenpunkte sind. Öffnen Sie den Text des Inhaltselements in der Quelltextansicht und setzen Sie jeden Eintrag in einen eigenen Listenpunkt, oder machen Sie aus der Liste Absätze.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Diese Liste gehört zu keinem bearbeitbaren Inhalt. Im Template darf ein ul- oder ol-Element nur li-Elemente enthalten (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Ein Listenpunkt steht außerhalb einer Liste. Öffnen Sie den Text des Inhaltselements in der Quelltextansicht und setzen Sie den Punkt in eine Aufzählung oder nummerierte Liste, oder machen Sie daraus einen Absatz.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Dieser Listenpunkt gehört zu keinem bearbeitbaren Inhalt. Setzen Sie im Template jedes li-Element in ein ul- oder ol-Element (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Eine Definitionsliste enthält andere Elemente als Begriffe und Beschreibungen. Öffnen Sie den Text des Inhaltselements in der Quelltextansicht und korrigieren Sie die Liste, oder machen Sie daraus Absätze.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Diese Definitionsliste gehört zu keinem bearbeitbaren Inhalt. Im Template darf ein dl-Element nur dt- und dd-Elemente enthalten, bei Bedarf in div-Elementen gruppiert (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Eine Kopfzelle einer Tabelle hat keinen Text. Geben Sie jeder Kopfzelle der Tabelle im Inhaltselement einen Text, oder machen Sie daraus eine normale Zelle.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Diese Tabelle gehört zu keinem bearbeitbaren Inhalt. Geben Sie im Template jeder Kopfzelle (th) einen Text (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Die Zusammenfassung einer Tabelle wiederholt ihre Beschriftung. Öffnen Sie den Text des Inhaltselements in der Quelltextansicht und entfernen Sie das summary-Attribut der Tabelle, oder beschreiben Sie darin den Aufbau der Tabelle.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Diese Tabelle gehört zu keinem bearbeitbaren Inhalt. Im Template darf das summary-Attribut die Beschriftung nicht wiederholen (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Ein Teil des Texts ist mit einer ungültigen Sprache ausgezeichnet. Öffnen Sie den Text des Inhaltselements in der Quelltextansicht und korrigieren Sie das lang-Attribut auf ein gültiges Sprachkürzel wie „en“ oder „de“.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Dieses Element gehört zu keinem bearbeitbaren Inhalt. Verwenden Sie im lang-Attribut des Templates ein gültiges BCP-47-Sprachkürzel (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Ein eingebettetes Video hat keinen Titel. Tragen Sie in den Medieneinstellungen des Inhaltselements einen Titel für das Video ein, der sagt, was es zeigt.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Ein Video oder eine Audiodatei spielt automatisch Ton ab. Schalten Sie in den Medieneinstellungen des Inhaltselements „Automatisch abspielen“ für diese Datei aus.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Dieses Medienelement gehört zu keinem bearbeitbaren Inhalt. Starten Sie im Template keinen Ton automatisch, oder lassen Sie ihn von Besucher:innen stoppen (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Rollen, ARIA-Attribute und tabindex werden beim Speichern des Texts eines Inhaltselements entfernt; dieses Markup stammt also aus einem Template oder einer Extension. Korrigieren Sie es dort (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Formularfelder und Schaltflächen stammen aus einem Template oder einer Formular-Extension; der Text eines Inhaltselements kann sie nicht enthalten. Korrigieren Sie das Feld oder die Schaltfläche dort (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Der Text eines Inhaltselements kann dieses Element nicht enthalten; es stammt also aus einem Template oder einer Extension. Korrigieren Sie es dort (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Das Medium wird ohne Untertitel ausgegeben. Das Template muss dafür eine Untertitelspur anbieten (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Die Ursache liegt im CSS der Website. Passen Sie die Styles an (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Das Tabellen-Template setzt die headers- und scope-Attribute der Zellen. Korrigieren Sie sie dort (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Das Seitentemplate oder die Site-Konfiguration legt dies fest. Korrigieren Sie es dort (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmarks und Sprunglinks stammen aus dem Seitentemplate. Passen Sie die Struktur dort an (Entwickleraufgabe).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Die Ursache liegt im Template. Korrigieren Sie sie dort (Entwickleraufgabe).</target>
             </trans-unit>
             <trans-unit id="hint.unclassified">
                 <source>This issue requires investigation by a developer.</source>

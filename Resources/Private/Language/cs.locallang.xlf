@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Prvek nadpisu je vykreslen bez textu. Zkontrolujte vykreslování nadpisu v šabloně; pokud je zdrojový text prázdný, nemá se vypisovat značka nadpisu (úkol pro vývojáře).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Upravte odkaz v editoru obsahu a doplňte popisný text odkazu.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Tento odkaz je vykreslován šablonou stránky bez textu odkazu a není propojen s editovatelným obsahem. Doplňte viditelný text nebo atribut aria-label v šabloně Fluid (úkol pro vývojáře).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Upravte strukturu tabulky v editoru obsahu tak, aby byly datové buňky propojeny se záhlavími.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Tato tabulka není propojena s editovatelným obsahem. Upravte strukturu tabulky v šabloně tak, aby datové buňky odkazovaly na svá záhlaví (úkol pro vývojáře).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>
