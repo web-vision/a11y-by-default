@@ -181,15 +181,35 @@ function collectDecorativeImages(document, index) {
     return images;
 }
 
-const EMPTY_CONTENT_FACTS_INDEX = { headings: [], links: [], images: [], tables: [] };
+const EMPTY_CONTENT_FACTS_INDEX = {
+    headings: [],
+    links: [],
+    images: [],
+    tables: [],
+    contentElementUids: new Set(),
+    storedMarkup: new Map(),
+};
 function buildContentFactsIndex(facts) {
-    const index = { headings: [], links: [], images: [], tables: [] };
+    const contentElementUids = new Set();
+    const storedMarkup = new Map();
+    const index = {
+        headings: [],
+        links: [],
+        images: [],
+        tables: [],
+        contentElementUids,
+        storedMarkup,
+    };
     for (const [uidKey, elementFacts] of Object.entries(facts)) {
         const contentElementUid = Number(uidKey);
+        contentElementUids.add(contentElementUid);
         elementFacts.headings.forEach((heading) => index.headings.push({ text: heading.text, contentElementUid }));
         elementFacts.links.forEach((link) => index.links.push({ text: link.text, href: link.href, contentElementUid }));
         elementFacts.images.forEach((image) => index.images.push({ ...image, contentElementUid }));
         elementFacts.tables.forEach((table) => index.tables.push({ ...table, contentElementUid }));
+        if (elementFacts.markup !== undefined && elementFacts.markup.length > 0) {
+            storedMarkup.set(contentElementUid, elementFacts.markup);
+        }
     }
     return index;
 }
@@ -308,6 +328,39 @@ class ImageRulesCheck {
     }
 }
 
+const OPENING_MARKER = /^a11y-ce:(\d+)$/;
+const CLOSING_MARKER = /^\/a11y-ce:(\d+)$/;
+/**
+ * The content element a node is rendered in, read from the HTML comments the frontend puts around every content
+ * element when the page is rendered for the scan (`<!--a11y-ce:12-->…<!--/a11y-ce:12-->`). Of nested content
+ * elements, e.g. one shown through a shortcut, the innermost one is returned.
+ */
+function findMarkedContentElementUid(node) {
+    const page = node.ownerDocument;
+    const comments = page.createTreeWalker(page, NodeFilter.SHOW_COMMENT);
+    const openContentElements = [];
+    for (let comment = comments.nextNode(); comment !== null; comment = comments.nextNode()) {
+        if ((node.compareDocumentPosition(comment) & Node.DOCUMENT_POSITION_PRECEDING) === 0) {
+            break;
+        }
+        const text = comment.nodeValue ?? '';
+        const opening = OPENING_MARKER.exec(text);
+        if (opening !== null) {
+            openContentElements.push(Number(opening[1]));
+            continue;
+        }
+        const closing = CLOSING_MARKER.exec(text);
+        if (closing !== null) {
+            const closedUid = Number(closing[1]);
+            const position = openContentElements.lastIndexOf(closedUid);
+            if (position !== -1) {
+                openContentElements.length = position;
+            }
+        }
+    }
+    return openContentElements[openContentElements.length - 1];
+}
+
 function matchHeadingText(text, index) {
     const normalized = normalizeText(text);
     if (normalized === '') {
@@ -381,6 +434,37 @@ function matchLink(anchor, index) {
     return image !== null ? matchImageSource(image.getAttribute('src') ?? '', index) : undefined;
 }
 
+/**
+ * Attributes the rendering of a stored text keeps. Link targets, image sources, classes and ids are changed or added
+ * by the rendering, so they cannot tell the markup of the editor from the one of the template.
+ */
+const KEPT_ATTRIBUTES = ['role', 'lang', 'tabindex', 'type', 'name', 'scope', 'headers', 'summary', 'alt', 'for'];
+function keptAttributes(element) {
+    return element
+        .getAttributeNames()
+        .filter((name) => KEPT_ATTRIBUTES.includes(name) || name.startsWith('aria-'))
+        .sort()
+        .map((name) => `${name}=${element.getAttribute(name) ?? ''}`)
+        .join(' ');
+}
+function isSameElement(rendered, stored) {
+    return (normalizeText(rendered.textContent ?? '') === normalizeText(stored.textContent ?? '') &&
+        keptAttributes(rendered) === keptAttributes(stored));
+}
+/**
+ * Whether the stored texts of a content element contain the rendered element: the same tag with the same text and
+ * the same attributes the rendering keeps. Such an element comes from the editor; an element the stored texts do not
+ * contain is added by the template, even when it is rendered between the markers of the content element.
+ */
+function isStoredMarkup(rendered, storedTexts) {
+    if (storedTexts.length === 0) {
+        return false;
+    }
+    const stored = new DOMParser().parseFromString(`<body>${storedTexts.join('\n')}</body>`, 'text/html');
+    const candidates = stored.body.getElementsByTagName(rendered.localName);
+    return [...candidates].some((candidate) => isSameElement(rendered, candidate));
+}
+
 const OVERLAP_THRESHOLD = 0.6;
 function getLiveCellTexts(table) {
     return Array.from(table.querySelectorAll('td, th'))
@@ -449,15 +533,7 @@ function resolveTableMatch(element, index) {
     const uid = table !== null ? matchTable(table, index) : undefined;
     return uid !== undefined ? { contentElementUid: uid } : {};
 }
-/**
- * Dispatches to the matcher appropriate for the given axe/HTML CodeSniffer rule id, correlating the live
- * offending DOM element against known database content (see ContentFactsService on the PHP side) instead of
- * relying on any particular template's markup conventions.
- */
-function resolveContentMatch(ruleId, element, index) {
-    if (element === null) {
-        return {};
-    }
+function resolveRuleMatch(ruleId, element, index) {
     if (HEADING_RULES.has(ruleId)) {
         return resolveHeadingMatch(element, index);
     }
@@ -474,6 +550,27 @@ function resolveContentMatch(ruleId, element, index) {
         return resolveTableMatch(element, index);
     }
     return {};
+}
+/**
+ * Dispatches to the matcher appropriate for the given axe/HTML CodeSniffer rule id, correlating the live
+ * offending DOM element against known database content (see ContentFactsService on the PHP side) instead of
+ * relying on any particular template's markup conventions. A node no matcher assigns belongs to the content element
+ * of the page whose markers enclose it, as long as the stored texts of that element contain the node. Markup the
+ * template renders between the markers, such as an icon or a heading of an empty header field, stays unassigned.
+ */
+function resolveContentMatch(ruleId, element, index) {
+    if (element === null) {
+        return {};
+    }
+    const match = resolveRuleMatch(ruleId, element, index);
+    if (match.contentElementUid !== undefined) {
+        return match;
+    }
+    const markedUid = findMarkedContentElementUid(element);
+    if (markedUid === undefined || !index.contentElementUids.has(markedUid)) {
+        return match;
+    }
+    return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? []) ? { contentElementUid: markedUid } : match;
 }
 
 /**

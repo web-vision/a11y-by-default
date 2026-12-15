@@ -1,8 +1,10 @@
 import { evaluateImageElement, isDecorativeImageRule } from '../checks/DecorativeImageRules';
 import type { ContentFactsIndex } from '../ContentFacts';
+import { findMarkedContentElementUid } from './ContentElementMarkers';
 import { matchHeadingText } from './HeadingMatcher';
 import { matchImageSource } from './ImageMatcher';
 import { matchLink } from './LinkMatcher';
+import { isStoredMarkup } from './StoredMarkup';
 import { matchTable } from './TableMatcher';
 
 export interface ContentMatchResult {
@@ -56,20 +58,7 @@ function resolveTableMatch(element: Element, index: ContentFactsIndex): ContentM
   return uid !== undefined ? { contentElementUid: uid } : {};
 }
 
-/**
- * Dispatches to the matcher appropriate for the given axe/HTML CodeSniffer rule id, correlating the live
- * offending DOM element against known database content (see ContentFactsService on the PHP side) instead of
- * relying on any particular template's markup conventions.
- */
-export function resolveContentMatch(
-  ruleId: string,
-  element: Element | null,
-  index: ContentFactsIndex,
-): ContentMatchResult {
-  if (element === null) {
-    return {};
-  }
-
+function resolveRuleMatch(ruleId: string, element: Element, index: ContentFactsIndex): ContentMatchResult {
   if (HEADING_RULES.has(ruleId)) {
     return resolveHeadingMatch(element, index);
   }
@@ -87,4 +76,32 @@ export function resolveContentMatch(
   }
 
   return {};
+}
+
+/**
+ * Dispatches to the matcher appropriate for the given axe/HTML CodeSniffer rule id, correlating the live
+ * offending DOM element against known database content (see ContentFactsService on the PHP side) instead of
+ * relying on any particular template's markup conventions. A node no matcher assigns belongs to the content element
+ * of the page whose markers enclose it, as long as the stored texts of that element contain the node. Markup the
+ * template renders between the markers, such as an icon or a heading of an empty header field, stays unassigned.
+ */
+export function resolveContentMatch(
+  ruleId: string,
+  element: Element | null,
+  index: ContentFactsIndex,
+): ContentMatchResult {
+  if (element === null) {
+    return {};
+  }
+
+  const match = resolveRuleMatch(ruleId, element, index);
+  if (match.contentElementUid !== undefined) {
+    return match;
+  }
+  const markedUid = findMarkedContentElementUid(element);
+  if (markedUid === undefined || !index.contentElementUids.has(markedUid)) {
+    return match;
+  }
+
+  return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? []) ? { contentElementUid: markedUid } : match;
 }

@@ -6,6 +6,9 @@ use FGTCLB\A11yByDefault\FormEngine\Container\ContentElementFindingsResolver;
 use FGTCLB\A11yByDefault\FormEngine\Element\ReferenceHintsElement;
 use FGTCLB\A11yByDefault\FormEngine\Element\TextContrastMetadataElement;
 use FGTCLB\A11yByDefault\FormEngine\FieldWizard\AiAltTextWizard;
+use FGTCLB\A11yByDefault\Frontend\ContentElementMarkers;
+use FGTCLB\A11yByDefault\Frontend\ScanSignature;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 defined('TYPO3') or die();
 
@@ -55,4 +58,13 @@ defined('TYPO3') or die();
         'class' => TextContrastMetadataElement::class,
     ];
     // <<< a11y_by_default: text contrast
+
+    // >>> a11y_by_default: content element markers of the page scan
+    // The signature is checked by the middleware; as part of the cHash it would turn the scan into a page not found.
+    $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = ScanSignature::PARAMETER;
+    // Global, as "tt_content" is: every content element of every site passes this stdWrap, whatever renders it.
+    ExtensionManagementUtility::addTypoScriptSetup(
+        'tt_content.stdWrap.' . ContentElementMarkers::TYPOSCRIPT_PROPERTY . ' = 1'
+    );
+    // <<< a11y_by_default: content element markers of the page scan
 })();

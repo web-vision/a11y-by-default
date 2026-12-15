@@ -95,6 +95,12 @@ element. Select the
 notice to open the list of the findings of this element, with the same edit
 buttons as in the summary. Select it again to close the list.
 
+A finding of the rendered page belongs to the content element it is shown in
+when it lies in the text you entered, for example an empty heading in the text
+of the element. Markup the layout of the website adds is for the developers. A finding in a content
+element of another page that is shown through **Insert records** does not
+belong to an element of this page.
+
 Findings that belong to no content element on the page are only listed in
 the summary. Only users who may open the **Accessibility** module see the
 notices. They appear when the scan has finished and are updated by

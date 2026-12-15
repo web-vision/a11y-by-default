@@ -56,6 +56,8 @@ export interface ContentElementFacts {
   links: LinkFact[];
   images: ImageFact[];
   tables: TableFact[];
+  /** The stored values of the text fields the type of the content element shows. */
+  markup?: string[];
 }
 
 export type ContentFacts = Record<number, ContentElementFacts>;

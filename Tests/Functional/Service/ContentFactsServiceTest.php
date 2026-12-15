@@ -100,6 +100,37 @@ final class ContentFactsServiceTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function getContentFactsHasTheStoredTextsOfTheFieldsTheTypeShows(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_markup.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
+
+        $this->assertContains('<p lang="xx">Text</p>', $facts[70]['markup']);
+        $this->assertContains('A subheader', $facts[70]['markup']);
+    }
+
+    #[Test]
+    public function getContentFactsLeavesOutTheInternalNote(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_markup.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
+
+        $this->assertNotContains('An internal note', $facts[70]['markup']);
+    }
+
+    #[Test]
+    public function getContentFactsLeavesOutTheTextOfAFieldTheTypeDoesNotShow(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_markup.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
+
+        $this->assertSame(['Only a header'], $facts[71]['markup']);
+    }
+
+    #[Test]
     public function getContentFactsExtractsTableCellTextsFromBodytext(): void
     {
         $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_tables.csv');

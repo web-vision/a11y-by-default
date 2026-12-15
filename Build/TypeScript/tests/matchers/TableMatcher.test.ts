@@ -2,7 +2,7 @@ import type { ContentFactsIndex } from '../../src/ContentFacts';
 import { matchTable } from '../../src/matchers/TableMatcher';
 
 function makeIndex(tables: ContentFactsIndex['tables']): ContentFactsIndex {
-  return { headings: [], links: [], images: [], tables };
+  return { headings: [], links: [], images: [], tables, contentElementUids: new Set(), storedMarkup: new Map() };
 }
 
 function tableWithCells(cells: string[]): HTMLTableElement {

@@ -148,7 +148,7 @@ YAML, true);
         $body = (string)$this->get(A11yController::class)->index($this->moduleRequest(1, 2, 1))->getBody();
 
         $this->assertStringContainsString('Scanned language: German', $body);
-        $this->assertMatchesRegularExpression('#data-preview-uri="[^"]*/translated-de"#', $body);
+        $this->assertMatchesRegularExpression('#data-preview-uri="[^"]*/translated-de\?tx_a11ybydefault_scan=[0-9a-f]+"#', $body);
         $this->assertMatchesRegularExpression('/data-issue-providers="[^"]*languages=1&quot;/', $body);
     }
 
@@ -158,7 +158,7 @@ YAML, true);
         $body = (string)$this->get(A11yController::class)->index($this->moduleRequest(6, 2, 3))->getBody();
 
         $this->assertStringContainsString('Scanned language: English', $body);
-        $this->assertMatchesRegularExpression('#data-preview-uri="[^"]*/translated"#', $body);
+        $this->assertMatchesRegularExpression('#data-preview-uri="[^"]*/translated\?tx_a11ybydefault_scan=[0-9a-f]+"#', $body);
         $this->assertMatchesRegularExpression('/data-issue-providers="[^"]*languages=0&quot;/', $body);
     }
 

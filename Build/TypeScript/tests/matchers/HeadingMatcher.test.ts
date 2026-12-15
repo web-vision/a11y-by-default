@@ -2,7 +2,7 @@ import type { ContentFactsIndex } from '../../src/ContentFacts';
 import { matchHeadingText } from '../../src/matchers/HeadingMatcher';
 
 function makeIndex(headings: ContentFactsIndex['headings']): ContentFactsIndex {
-  return { headings, links: [], images: [], tables: [] };
+  return { headings, links: [], images: [], tables: [], contentElementUids: new Set(), storedMarkup: new Map() };
 }
 
 describe('matchHeadingText', () => {

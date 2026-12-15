@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Backend;
 
+use FGTCLB\A11yByDefault\Frontend\ScanSignature;
+use Psr\Http\Message\UriInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use TYPO3\CMS\Backend\Routing\PreviewUriBuilder;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
@@ -18,7 +20,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * The address of the rendered page the scan loads: the frontend page as the backend user sees it, in the workspace
  * the user works in. Use it wherever a page is handed to the scan, never the preview link of the core directly: in
  * a workspace that link opens the comparison of the live and the workspace version, and a scan of it reports the
- * findings of both.
+ * findings of both. The address carries the signature that makes the frontend mark the content elements for the scan,
+ * valid for the current backend user and the page alone.
  */
 #[Autoconfigure(public: true)]
 final class ScanPreviewUri
@@ -26,6 +29,7 @@ final class ScanPreviewUri
     public function __construct(
         private readonly Context $context,
         private readonly SiteFinder $siteFinder,
+        private readonly ScanSignature $scanSignature,
     ) {}
 
     /**
@@ -34,7 +38,9 @@ final class ScanPreviewUri
     public function forPage(int $pageId, int $languageId): string
     {
         if ((int)$this->context->getPropertyFromAspect('workspace', 'id', 0) === 0) {
-            return (string)(PreviewUriBuilder::create($pageId)->withLanguage($languageId)->buildUri() ?? '');
+            $uri = PreviewUriBuilder::create($pageId)->withLanguage($languageId)->buildUri();
+
+            return $uri !== null ? $this->withScanSignature($uri, $pageId) : '';
         }
 
         // The core offers no preview for the workspace version of the page, the page module shows no preview button.
@@ -71,13 +77,28 @@ final class ScanPreviewUri
 
             // "IGNORE" is what the workspace preview of the core uses for its workspace side: the page as the
             // backend user sees it, not a preview by keyword.
-            return (string)$site->getRouter($draftContext)->generateUri(
+            $uri = $site->getRouter($draftContext)->generateUri(
                 $pageId,
                 ['_language' => $site->getLanguageById($languageId), ...$draftParameters, 'ADMCMD_prev' => 'IGNORE'],
             );
+
+            return $this->withScanSignature($uri, $pageId);
         } catch (SiteNotFoundException | InvalidRouteArgumentsException | \InvalidArgumentException) {
             return '';
         }
+    }
+
+    private function withScanSignature(UriInterface $uri, int $pageId): string
+    {
+        $signature = $this->scanSignature->forPage(
+            (int)$this->context->getPropertyFromAspect('backend.user', 'id', 0),
+            $pageId,
+        );
+        $query = $uri->getQuery();
+
+        return (string)$uri->withQuery(
+            ($query !== '' ? $query . '&' : '') . ScanSignature::PARAMETER . '=' . rawurlencode($signature),
+        );
     }
 
     /**

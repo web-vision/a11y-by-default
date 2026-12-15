@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace FGTCLB\A11yByDefault\Service;
 
+use TYPO3\CMS\Core\DataHandling\TableColumnType;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\ProcessedFileRepository;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
+use TYPO3\CMS\Core\Schema\Field\FieldTypeInterface;
+use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
 
 /**
  * Builds per-content-element "ground truth" facts from the database (tt_content, FAL), so accessibility
@@ -20,15 +23,18 @@ final class ContentFactsService
 {
     private const RENDERED_HEADER_LAYOUTS = [1, 2, 3, 4, 5, 6];
     private const HIDDEN_HEADER_LAYOUT = 100;
+    /** The internal note of a content element, which the frontend does not render. */
+    private const INTERNAL_NOTE_FIELD = 'rowDescription';
 
     public function __construct(
         private readonly PageContentRecords $pageContentRecords,
         private readonly ResourceFactory $resourceFactory,
         private readonly ProcessedFileRepository $processedFileRepository,
+        private readonly TcaSchemaFactory $tcaSchemaFactory,
     ) {}
 
     /**
-     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>}>
+     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>, markup: list<string>}>
      */
     public function getContentFacts(int $pageUid, int $language): array
     {
@@ -44,6 +50,7 @@ final class ContentFactsService
                 'links' => $this->buildLinkFacts($row),
                 'images' => $imagesByUid[$uid] ?? [],
                 'tables' => $this->buildTableFacts((string)$row['bodytext']),
+                'markup' => $this->buildMarkupFacts($row),
             ];
         }
 
@@ -148,6 +155,39 @@ final class ContentFactsService
         }
 
         return $tables;
+    }
+
+    /**
+     * The stored values of the text fields the type of the element shows. The scan compares a node it found between
+     * the markers of the element with them to tell the markup of the editor from the one of the template.
+     *
+     * @param array<string, mixed> $row a tt_content row
+     * @return list<string>
+     */
+    private function buildMarkupFacts(array $row): array
+    {
+        if (!$this->tcaSchemaFactory->has('tt_content')) {
+            return [];
+        }
+        $schema = $this->tcaSchemaFactory->get('tt_content');
+        $type = (string)($row['CType'] ?? '');
+        if ($schema->hasSubSchema($type)) {
+            $schema = $schema->getSubSchema($type);
+        }
+
+        $markup = [];
+        $textFields = $schema->getFields(
+            static fn(FieldTypeInterface $field): bool => $field->getName() !== self::INTERNAL_NOTE_FIELD
+                && $field->isType(TableColumnType::TEXT, TableColumnType::INPUT)
+        );
+        foreach ($textFields as $field) {
+            $value = trim((string)($row[$field->getName()] ?? ''));
+            if ($value !== '') {
+                $markup[] = $value;
+            }
+        }
+
+        return $markup;
     }
 
     private function createXPath(string $html): \DOMXPath

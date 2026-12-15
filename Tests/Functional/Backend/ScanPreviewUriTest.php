@@ -6,12 +6,14 @@ namespace FGTCLB\A11yByDefault\Tests\Functional\Backend;
 
 use Composer\InstalledVersions;
 use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
+use FGTCLB\A11yByDefault\Frontend\ScanSignature;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\VisibilityAspect;
 use TYPO3\CMS\Core\Context\WorkspaceAspect;
 use TYPO3\CMS\Core\Core\Environment;
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -71,13 +73,23 @@ YAML, true);
         $this->get(Context::class)->setAspect('visibility', new VisibilityAspect(true, true, false, true));
     }
 
+    /**
+     * The address carries the signature of the scan for the backend user of the test and the page.
+     */
+    private function withScanSignature(string $uri, int $pageId): string
+    {
+        $signature = (new ScanSignature(new HashService()))->forPage(1, $pageId);
+
+        return $uri . (str_contains($uri, '?') ? '&' : '?') . 'tx_a11ybydefault_scan=' . $signature;
+    }
+
     #[Test]
     public function linksToTheFrontendPageInTheLiveWorkspace(): void
     {
         $subject = $this->get(ScanPreviewUri::class);
 
-        $this->assertSame('http://localhost/translated', $subject->forPage(2, 0));
-        $this->assertSame('http://localhost/de/translated-de', $subject->forPage(2, 1));
+        $this->assertSame($this->withScanSignature('http://localhost/translated', 2), $subject->forPage(2, 0));
+        $this->assertSame($this->withScanSignature('http://localhost/de/translated-de', 2), $subject->forPage(2, 1));
     }
 
     /**
@@ -90,8 +102,11 @@ YAML, true);
         $this->workInWorkspace(1);
         $subject = $this->get(ScanPreviewUri::class);
 
-        $this->assertSame('http://localhost/translated?ADMCMD_prev=IGNORE', $subject->forPage(2, 0));
-        $this->assertSame('http://localhost/de/translated-de?ADMCMD_prev=IGNORE', $subject->forPage(2, 1));
+        $this->assertSame($this->withScanSignature('http://localhost/translated?ADMCMD_prev=IGNORE', 2), $subject->forPage(2, 0));
+        $this->assertSame(
+            $this->withScanSignature('http://localhost/de/translated-de?ADMCMD_prev=IGNORE', 2),
+            $subject->forPage(2, 1),
+        );
     }
 
     #[Test]
@@ -149,7 +164,7 @@ YAML, true);
         $this->workInWorkspace(1);
         $subject = $this->get(ScanPreviewUri::class);
 
-        $this->assertSame($expected, $subject->forPage($pageId, 0));
+        $this->assertSame($this->withScanSignature($expected, $pageId), $subject->forPage($pageId, 0));
     }
 
     public static function accessRestrictedPagesInAWorkspace(): \Generator
@@ -178,7 +193,10 @@ YAML, true);
         $this->workInWorkspace(1);
         $subject = $this->get(ScanPreviewUri::class);
 
-        $this->assertSame('http://localhost/new-in-workspace?ADMCMD_prev=IGNORE', $subject->forPage(24, 0));
+        $this->assertSame(
+            $this->withScanSignature('http://localhost/new-in-workspace?ADMCMD_prev=IGNORE', 24),
+            $subject->forPage(24, 0),
+        );
     }
 
     /**
@@ -191,7 +209,7 @@ YAML, true);
         $subject = $this->get(ScanPreviewUri::class);
 
         $this->assertSame(
-            'http://localhost/scheduled?ADMCMD_prev=IGNORE&ADMCMD_simTime=2145916800',
+            $this->withScanSignature('http://localhost/scheduled?ADMCMD_prev=IGNORE&ADMCMD_simTime=2145916800', 28),
             $subject->forPage(28, 0),
         );
     }
