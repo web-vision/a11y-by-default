@@ -10,6 +10,7 @@ import { mergeScanSources } from './scan/mergeScanSources';
 import { removeCorePreviewNotice } from './scan/removeCorePreviewNotice';
 import { assertPreviewAnswered, PreviewErrorResponse } from './scan/PreviewResponse';
 import { replaceProviderIssues } from './scan/replaceProviderIssues';
+import { createScanFrame } from './scan/ScanFrame';
 import { SEVERITY_LEVELS, severityBadgeClass } from './Severity';
 import { ViolationClassifier } from './ViolationClassifier';
 import type {
@@ -425,12 +426,7 @@ export class PageSummary {
       return;
     }
 
-    const iframe = document.createElement('iframe');
-    iframe.src = settings.previewUri;
-    iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.setAttribute('tabindex', '-1');
-    iframe.title = lll('module.scanPreviewTitle');
+    const iframe = createScanFrame(settings.previewUri, lll('module.scanPreviewTitle'));
     document.body.appendChild(iframe);
     const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
 

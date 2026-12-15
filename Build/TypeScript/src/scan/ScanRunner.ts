@@ -8,16 +8,12 @@ import { IssueProviderClient } from './IssueProviderClient';
 import { mergeScanSources } from './mergeScanSources';
 import { assertPreviewAnswered } from './PreviewResponse';
 import { removeCorePreviewNotice } from './removeCorePreviewNotice';
+import { createScanFrame } from './ScanFrame';
 import type { ModuleSettings, ScanEngine, ScanResult } from '../types';
 
 export class ScanRunner {
   async run(settings: ModuleSettings, engine: ScanEngine): Promise<ScanResult> {
-    const iframe = document.createElement('iframe');
-    iframe.src = settings.previewUri;
-    iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.setAttribute('tabindex', '-1');
-    iframe.title = Typo3Backend.getLabel('module.scanPreviewTitle');
+    const iframe = createScanFrame(settings.previewUri, Typo3Backend.getLabel('module.scanPreviewTitle'));
 
     document.body.appendChild(iframe);
     const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);

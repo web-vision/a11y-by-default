@@ -82,6 +82,25 @@ describe('ScanRunner', () => {
     expect(HtmlCsEngine).not.toHaveBeenCalled();
   });
 
+  it.each<ScanEngine>(['axe', 'htmlcs'])(
+    'lays the page out at a desktop width, outside the visible area, for %s',
+    async (engine) => {
+      const sizes: string[] = [];
+      const engineImplementation = (iframe: HTMLIFrameElement): { run: jest.Mock } => ({
+        run: jest.fn().mockImplementation(() => {
+          sizes.push(`${iframe.style.width} ${iframe.style.height} ${iframe.style.left}`);
+          return Promise.resolve({ violations: [], incomplete: [], passes: [], url: '' });
+        }),
+      });
+      jest.mocked(AxeEngine).mockImplementation((iframe) => engineImplementation(iframe) as unknown as AxeEngine);
+      jest.mocked(HtmlCsEngine).mockImplementation((iframe) => engineImplementation(iframe) as unknown as HtmlCsEngine);
+
+      await new ScanRunner().run(settings, engine);
+
+      expect(sizes).toEqual(['1280px 800px -10000px']);
+    },
+  );
+
   it.each<ScanEngine>(['axe', 'htmlcs'])('appends the own image rule issues for the %s engine', async (engine) => {
     const result = await new ScanRunner().run(settings, engine);
 
