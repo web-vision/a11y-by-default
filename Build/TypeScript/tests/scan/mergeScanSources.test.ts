@@ -255,6 +255,92 @@ describe('mergeScanSources', () => {
     expect(result.passes.map((i) => i.id)).toEqual(['image-alt', 'document-title']);
   });
 
+  it.each(['image-alt', 'a11y-img-alt-empty-not-decorative'])(
+    'drops a %s node of the engine whose image the image data reports without alt text',
+    (ruleId) => {
+      const engine = {
+        ...engineResult(),
+        violations: [makeIssue(ruleId, [storedDefectNode('#a'), storedDefectNode('#b', 'b.jpg')])],
+      };
+
+      const result = mergeScanSources(
+        engine,
+        [],
+        { issues: [imageCheckIssue(7, 'a.jpg', 'missing-alt-text')], failed: [] },
+        {},
+      );
+
+      expect(result.violations.map((i) => i.id)).toEqual([ruleId, 'image-check/missing-alt-text']);
+      expect(result.violations[0].nodes).toEqual([storedDefectNode('#b', 'b.jpg')]);
+    },
+  );
+
+  it('drops an engine finding of a missing alt text completely when the image data reports all its images', () => {
+    const engine = {
+      ...engineResult(),
+      violations: [makeIssue('image-alt', [storedDefectNode('#a')]), makeIssue('label')],
+    };
+
+    const result = mergeScanSources(
+      engine,
+      [],
+      { issues: [imageCheckIssue(7, 'a.jpg', 'missing-alt-text')], failed: [] },
+      {},
+    );
+
+    expect(result.violations.map((i) => i.id)).toEqual(['label', 'image-check/missing-alt-text']);
+  });
+
+  it('drops an own a11y-img-alt-empty-not-decorative node, as HTML CodeSniffer reports it, whose image the image data reports', () => {
+    const own = [makeIssue('a11y-img-alt-empty-not-decorative', [storedDefectNode('#a')])];
+
+    const result = mergeScanSources(
+      engineResult(),
+      own,
+      { issues: [imageCheckIssue(7, 'a.jpg', 'missing-alt-text')], failed: [] },
+      {},
+    );
+
+    expect(result.violations.map((i) => i.id)).toEqual(['image-alt', 'label', 'image-check/missing-alt-text']);
+  });
+
+  it('keeps an engine finding of a missing alt text whose stored data is fine but whose output is not', () => {
+    const engine = { ...engineResult(), violations: [makeIssue('image-alt', [templateDefectNode('#a')])] };
+
+    const result = mergeScanSources(
+      engine,
+      [],
+      { issues: [imageCheckIssue(7, 'a.jpg', 'missing-alt-text')], failed: [] },
+      {},
+    );
+
+    expect(result.violations.map((i) => i.id)).toEqual(['image-alt', 'image-check/missing-alt-text']);
+  });
+
+  it('keeps an engine finding of a missing alt text when the image data does not report the image', () => {
+    const engine = {
+      ...engineResult(),
+      violations: [makeIssue('image-alt', [storedDefectNode('#a'), unmatchedNode('#c')])],
+    };
+
+    const result = mergeScanSources(engine, [], { issues: [], failed: ['image-check'] }, {});
+
+    expect(result.violations[0].nodes).toEqual([storedDefectNode('#a'), unmatchedNode('#c')]);
+  });
+
+  it('keeps engine findings of other rules on an image the image data reports', () => {
+    const engine = { ...engineResult(), violations: [makeIssue('image-redundant-alt', [storedDefectNode('#a')])] };
+
+    const result = mergeScanSources(
+      engine,
+      [],
+      { issues: [imageCheckIssue(7, 'a.jpg', 'missing-alt-text')], failed: [] },
+      {},
+    );
+
+    expect(result.violations.map((i) => i.id)).toEqual(['image-redundant-alt', 'image-check/missing-alt-text']);
+  });
+
   it('passes the failed providers on', () => {
     const result = mergeScanSources(engineResult(), [], { issues: [], failed: ['vendor'] }, {});
 

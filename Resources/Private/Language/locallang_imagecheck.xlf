@@ -81,7 +81,7 @@
                 <source>"Check again" checks the image data again. The rendered page is checked when you reload the page module.</source>
             </trans-unit>
             <trans-unit id="recheck.done">
-                <source>Image data checked again. Image findings: %d</source>
+                <source>Image data checked again. Findings for editors: %d</source>
             </trans-unit>
             <trans-unit id="recheck.failed">
                 <source>The image data could not be checked again.</source>
@@ -99,25 +99,31 @@
                 <source>%d more findings in other languages</source>
             </trans-unit>
             <trans-unit id="list.heading">
-                <source>Image data</source>
+                <source>Findings for editors</source>
             </trans-unit>
             <trans-unit id="list.status">
-                <source>Image findings: %d</source>
+                <source>Findings for editors: %d</source>
             </trans-unit>
             <trans-unit id="list.empty">
-                <source>No findings in the image data.</source>
+                <source>No findings for editors.</source>
             </trans-unit>
             <trans-unit id="list.loadFailed">
                 <source>The image data could not be checked. The page is not shown as free of findings.</source>
             </trans-unit>
             <trans-unit id="list.scanFailed">
-                <source>The scan failed, so the image findings are not available. Reload the page to try again.</source>
+                <source>The scan failed, so the findings for editors are not available. Reload the page to try again.</source>
             </trans-unit>
             <trans-unit id="list.element.other">
                 <source>Other records</source>
             </trans-unit>
+            <trans-unit id="list.page">
+                <source>Page</source>
+            </trans-unit>
             <trans-unit id="list.element">
                 <source>Content element "%s"</source>
+            </trans-unit>
+            <trans-unit id="list.element.uid">
+                <source>Content element with ID %d</source>
             </trans-unit>
             <trans-unit id="list.file">
                 <source>File: %s</source>

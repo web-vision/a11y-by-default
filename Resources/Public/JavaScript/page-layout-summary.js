@@ -427,13 +427,17 @@ function resolveImageMatch(ruleId, element, index) {
         return {};
     }
     // A decorative image has no alt text to maintain, so an engine finding on it is not the editor's.
-    return { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData || match.isDecorative };
+    return {
+        contentElementUid: match.contentElementUid,
+        dataAvailable: match.hasAltData || match.isDecorative,
+        fileName: match.fileName,
+    };
 }
 function resolveDecorativeImageMatch(element, index) {
     const match = matchImageSource(element.getAttribute('src') ?? '', index);
     const verdict = evaluateImageElement(element, index);
     return match !== undefined && verdict !== null
-        ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable }
+        ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable, fileName: match.fileName }
         : {};
 }
 function resolveLinkMatch(element, index) {
@@ -692,6 +696,11 @@ class IssueProviderClient {
     }
 }
 
+/**
+ * The rules for an image without alt text, which the image data checks report from the stored data. axe reports both
+ * as engine findings; with HTML CodeSniffer the decorative rule is an own check.
+ */
+const MISSING_ALT_TEXT_RULES = ['image-alt', 'a11y-img-alt-empty-not-decorative'];
 /** The images the providers reported, as content element uid and stored file name. */
 function reportedImages(issues) {
     const images = new Set();
@@ -707,31 +716,47 @@ function reportedImages(issues) {
 // for the same image, so the image is listed there. Any finding of the image counts, the rules of the two checks
 // do not map onto each other. Images without a content element, template defects and images the provider did not
 // report, e.g. because its heuristics are narrower or its report is incomplete, stay with the own rule.
-function withoutProviderNodes(issues, replaced, reported) {
-    const isReported = (node) => node.contentElementUid !== undefined &&
+function isReportedByProvider(node, reported) {
+    return (node.contentElementUid !== undefined &&
         node.dataAvailable === false &&
         node.fileName !== undefined &&
-        reported.has(`${node.contentElementUid}:${node.fileName}`);
+        reported.has(`${node.contentElementUid}:${node.fileName}`));
+}
+function withoutProviderNodes(issues, replaced, reported) {
     return issues.flatMap((issue) => {
         if (!replaced.includes(issue.id)) {
             return [issue];
         }
-        const nodes = issue.nodes.filter((node) => !isReported(node));
+        const nodes = issue.nodes.filter((node) => !isReportedByProvider(node, reported));
+        return nodes.length === 0 ? [] : [{ ...issue, nodes }];
+    });
+}
+function withoutImagesMissingAltText(issues, reported) {
+    return issues.flatMap((issue) => {
+        if (!MISSING_ALT_TEXT_RULES.includes(issue.id)) {
+            return [issue];
+        }
+        const nodes = issue.nodes.filter((node) => !isReportedByProvider(node, reported));
+        if (nodes.length === issue.nodes.length) {
+            return [issue];
+        }
         return nodes.length === 0 ? [] : [{ ...issue, nodes }];
     });
 }
 // A replaced rule is only reduced when its provider delivered, so a failing provider never leaves the images
 // unchecked. Replacements only reach the own image rules: engine findings and provider issues are kept even when
-// they share a rule id.
+// they share a rule id. An image without alt text is the exception, as the scan and the image data report it
+// whatever the replacements: the image data keeps the finding, with the file and the language of the reference.
 function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     const replaced = Object.entries(replacedRules)
         .filter(([, providerIdentifier]) => !provided.failed.includes(providerIdentifier))
         .map(([ruleId]) => ruleId);
+    const reported = reportedImages(provided.issues);
     return {
         ...engineResult,
         violations: [
-            ...engineResult.violations,
-            ...withoutProviderNodes(ownIssues, replaced, reportedImages(provided.issues)),
+            ...withoutImagesMissingAltText(engineResult.violations, reported),
+            ...withoutProviderNodes(withoutImagesMissingAltText(ownIssues, reported), replaced, reported),
             ...provided.issues,
         ],
         failedProviders: provided.failed,
@@ -846,6 +871,7 @@ function readSettings(appEl = summaryElements()[0] ?? null) {
         pageUid: parseInt(appEl.dataset['pageUid'] ?? '0', 10),
         previewUri: appEl.dataset['previewUri'] ?? '',
         axeJsUrl: appEl.dataset['axeJsUrl'] ?? '',
+        axeLocaleUrl: appEl.dataset['axeLocaleUrl'] ?? '',
         moduleUrl: appEl.dataset['moduleUrl'] ?? '',
         contentFacts: JSON.parse(appEl.dataset['contentFacts'] ?? '{}'),
         classificationRules: JSON.parse(appEl.dataset['classificationRules'] ?? '{}'),
@@ -862,6 +888,19 @@ function filterForAccess(issues, classifier, hasDeveloperCornerAccess) {
         return issues;
     }
     return issues.filter((issue) => classifier.classify(issue).responsibility === 'editor');
+}
+/**
+ * The findings the editor has to fix, whatever the access of the user: the lists in the details show them to
+ * everyone. Notes of issue providers are no findings.
+ */
+function editorFindings(issues, classifier) {
+    return issues.flatMap((issue) => {
+        if (issue.note === true) {
+            return [];
+        }
+        const classification = classifier.classify(issue);
+        return classification.responsibility === 'editor' ? [{ issue, classification }] : [];
+    });
 }
 const lll = (key) => Typo3Backend.getLabel(key);
 const CALLOUT_VARIANTS = ['callout-info', 'callout-success', 'callout-warning', 'callout-danger', 'callout-notice'];
@@ -1122,7 +1161,7 @@ class PageSummary {
                 removeCorePreviewNotice(iframe.contentDocument);
             }
             const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
-            const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
+            const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex, settings.axeLocaleUrl);
             const engineResult = await engine.run();
             const ownIssues = iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
             const provided = await providerFetch;
@@ -1171,8 +1210,13 @@ class PageSummary {
             incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
         };
         renderSummary(this.container, this.shown, settings.moduleUrl, this.reported);
-        // Listeners get the complete result; the access filter only shapes this summary.
-        dispatch('scan-finished', { ...scopeOf(settings), result });
+        // Listeners get the complete result; the access filter only shapes this summary. The findings of the editor
+        // come classified, so the lists need no classification of their own.
+        dispatch('scan-finished', {
+            ...scopeOf(settings),
+            result,
+            editorFindings: editorFindings(result.violations, classifier),
+        });
     }
 }
 // Per element, so the state of a summary ends with its element.
@@ -1277,5 +1321,5 @@ else {
     initialize();
 }
 
-export { PageSummary, ReportedCountsCollector, bindDetailsToggle, countByImpact, filterForAccess, findSummary, listenForReportedCounts, placeColumnSummaries, readReportedCounts, readSettings, recheckProvider, renderSummary, runAutoScan, sumReportedCounts, summaryElements, writeSummary };
+export { PageSummary, ReportedCountsCollector, bindDetailsToggle, countByImpact, editorFindings, filterForAccess, findSummary, listenForReportedCounts, placeColumnSummaries, readReportedCounts, readSettings, recheckProvider, renderSummary, runAutoScan, sumReportedCounts, summaryElements, writeSummary };
 //# sourceMappingURL=page-layout-summary.js.map

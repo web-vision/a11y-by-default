@@ -103,32 +103,40 @@
                 <target>%d weitere Befunde in anderen Sprachen</target>
             </trans-unit>
             <trans-unit id="list.heading">
-                <source>Image data</source>
-                <target>Bilddaten</target>
+                <source>Findings for editors</source>
+                <target>Befunde für Redakteur:innen</target>
             </trans-unit>
             <trans-unit id="list.status">
-                <source>Image findings: %d</source>
-                <target>Befunde bei Bildern: %d</target>
+                <source>Findings for editors: %d</source>
+                <target>Befunde für Redakteur:innen: %d</target>
             </trans-unit>
             <trans-unit id="list.empty">
-                <source>No findings in the image data.</source>
-                <target>Keine Befunde in den Bilddaten.</target>
+                <source>No findings for editors.</source>
+                <target>Keine Befunde für Redakteur:innen.</target>
             </trans-unit>
             <trans-unit id="list.loadFailed">
                 <source>The image data could not be checked. The page is not shown as free of findings.</source>
                 <target>Die Bilddaten konnten nicht geprüft werden. Die Seite wird deshalb nicht als befundfrei angezeigt.</target>
             </trans-unit>
             <trans-unit id="list.scanFailed">
-                <source>The scan failed, so the image findings are not available. Reload the page to try again.</source>
-                <target>Die Prüfung ist fehlgeschlagen, deshalb liegen keine Befunde zu den Bildern vor. Laden Sie die Seite neu, um es erneut zu versuchen.</target>
+                <source>The scan failed, so the findings for editors are not available. Reload the page to try again.</source>
+                <target>Die Prüfung ist fehlgeschlagen, deshalb liegen keine Befunde für Redakteur:innen vor. Laden Sie die Seite neu, um es erneut zu versuchen.</target>
             </trans-unit>
             <trans-unit id="list.element.other">
                 <source>Other records</source>
                 <target>Weitere Datensätze</target>
             </trans-unit>
+            <trans-unit id="list.page">
+                <source>Page</source>
+                <target>Seite</target>
+            </trans-unit>
             <trans-unit id="list.element">
                 <source>Content element "%s"</source>
                 <target>Inhaltselement „%s“</target>
+            </trans-unit>
+            <trans-unit id="list.element.uid">
+                <source>Content element with ID %d</source>
+                <target>Inhaltselement mit der ID %d</target>
             </trans-unit>
             <trans-unit id="list.file">
                 <source>File: %s</source>
@@ -151,8 +159,8 @@
                 <target>„Neu prüfen“ prüft die Bilddaten erneut. Die gerenderte Seite wird beim Neuladen des Seitenmoduls geprüft.</target>
             </trans-unit>
             <trans-unit id="recheck.done">
-                <source>Image data checked again. Image findings: %d</source>
-                <target>Bilddaten erneut geprüft. Bildbefunde: %d</target>
+                <source>Image data checked again. Findings for editors: %d</source>
+                <target>Bilddaten erneut geprüft. Befunde für Redakteur:innen: %d</target>
             </trans-unit>
             <trans-unit id="recheck.failed">
                 <source>The image data could not be checked again.</source>

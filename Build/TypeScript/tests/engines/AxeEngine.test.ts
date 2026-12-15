@@ -245,4 +245,33 @@ describe('AxeEngine decorative rules', () => {
 
     expect(result.violations[0]?.nodes[0]).toMatchObject({ contentElementUid: 7, dataAvailable: true });
   });
+
+  it('names the stored file of the image an image-alt finding is matched to', async () => {
+    const axeRun = jest.fn().mockResolvedValue({
+      violations: [
+        {
+          id: 'image-alt',
+          impact: 'critical',
+          description: 'd',
+          help: 'h',
+          helpUrl: 'u',
+          tags: [],
+          nodes: [{ html: '<img src="/csm_a_123.jpg">', target: ['img'] }],
+        },
+      ],
+      incomplete: [],
+      passes: [],
+      url: '',
+    });
+    const iframe = setupIframeWithAxe('<img src="/csm_a_123.jpg">', axeRun);
+    const image = { ...decorativeFact, isDecorative: false, matchers: ['a.jpg', 'csm_a_123.jpg'] };
+
+    const result = await new AxeEngine(iframe, '/axe.min.js', makeIndex({ images: [image] })).run();
+
+    expect(result.violations[0]?.nodes[0]).toMatchObject({
+      contentElementUid: 7,
+      dataAvailable: false,
+      fileName: 'a.jpg',
+    });
+  });
 });

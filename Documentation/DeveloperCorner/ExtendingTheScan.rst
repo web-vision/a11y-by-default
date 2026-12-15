@@ -356,6 +356,14 @@ a ``CustomEvent`` with these ``detail`` properties:
     applied. In the summary the result is the complete one, not reduced to the
     findings the current backend user may see.
 
+``editorFindings``
+    Only in the summary of the page module: the findings of ``violations``
+    the classification gives the editor, whatever the access of the current
+    backend user. Every entry has the properties ``issue`` (the finding) and
+    ``classification`` with ``responsibility``, ``hint`` and, where the finding
+    belongs to a content element, ``contentElementUid`` and ``record``. The
+    list **Findings for editors** of the summary is built from it.
+
 .. code-block:: javascript
 
    document.addEventListener('a11y-by-default:scan-finished', (event) => {

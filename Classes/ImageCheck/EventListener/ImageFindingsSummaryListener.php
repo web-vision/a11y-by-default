@@ -9,8 +9,9 @@ use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Page\PageRenderer;
 
 /**
- * Adds the list of image findings to the details of the summary above the page module. The summary renders the
- * place only for users of the accessibility module, so the script and the labels follow that permission.
+ * Adds the list of the findings for editors to the details of the summaries of the page module. The summary
+ * renders the place only for users of the accessibility module, so the script and the labels follow that
+ * permission.
  */
 #[AsEventListener(identifier: 'a11y-by-default/image-findings-summary')]
 final class ImageFindingsSummaryListener

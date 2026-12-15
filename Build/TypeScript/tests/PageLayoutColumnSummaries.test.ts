@@ -383,6 +383,26 @@ describe('the lists of the language columns', () => {
     expect(list(0).querySelector('li')).toBeNull();
   });
 
+  it('lists the findings of the editor that the scan of each column found in that column', async () => {
+    setupComparisonView();
+    MockAxeEngine.mockImplementation(
+      (iframe: HTMLIFrameElement) =>
+        ({
+          run: jest.fn().mockResolvedValue({
+            ...EMPTY_RESULT,
+            violations: iframe.getAttribute('src') === '/preview/1' ? [makeIssue('serious')] : [],
+          }),
+        }) as unknown as AxeEngine,
+    );
+
+    await runAutoScan();
+
+    expect(list(1).querySelector('[data-a11y-image-findings-body]')?.textContent).toContain('Fix this issue');
+    expect(list(1).querySelector('[data-a11y-image-findings-body]')?.textContent).toContain('Hint');
+    expect(list(0).querySelector('[data-a11y-image-findings-body]')?.textContent).not.toContain('Fix this issue');
+    expect(summary(1).querySelector('[data-a11y-image-findings-status]')?.textContent).toBe('Image findings: 1');
+  });
+
   it('ignores a scan without a language, which belongs to a summary above the page', () => {
     setupComparisonView();
 

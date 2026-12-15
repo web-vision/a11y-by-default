@@ -1,5 +1,5 @@
 import { SEVERITY_LEVELS } from '../Severity';
-import type { AccessibilityIssue, IssueNode, ScanResult } from '../types';
+import type { AccessibilityIssue, EditorFinding, IssueNode, ScanResult } from '../types';
 
 /** Same values as `AccessibilityIssueMapper` and `ImageCheckScanSettingsListener` in PHP. */
 export const IMAGE_RULE_PREFIX = 'image-check/';
@@ -32,11 +32,15 @@ export interface ImageFinding {
   contentElement: string;
   item: string;
   record: { table: string; uid: number } | undefined;
+  /** What the editor should do; the classifier's hint for a finding of the scan, empty for the image data. */
+  hint: string;
 }
 
 export interface ElementGroup {
   contentElementUid: number;
   contentElement: string;
+  /** The findings of the page itself, which belong to no content element, e.g. a missing main heading. */
+  page: boolean;
   findings: ImageFinding[];
 }
 
@@ -70,15 +74,45 @@ function toFinding(issue: AccessibilityIssue, node: IssueNode): ImageFinding {
     contentElement: display.contentElement ?? '',
     item: display.item ?? '',
     record: node.record,
+    hint: '',
   };
 }
 
 /**
- * Only the findings of the image data. The server has limited them to the languages the page module shows, so
- * there is nothing to filter here. Decorative images are no findings and never reach the scan result as
- * violations, so they count in neither list nor header.
+ * A finding of the rendered page goes to the content element the classifier matched it to, else to the page.
+ * The page module shows that element, so it is offered for editing as in the Accessibility module.
  */
-export function buildImageFindingsModel(result: ScanResult): ImageFindingsModel {
+function toScanFinding({ issue, classification }: EditorFinding): ImageFinding {
+  const contentElementUid = classification.contentElementUid ?? 0;
+  return {
+    impact: issue.impact,
+    message: issue.help,
+    fileName: '',
+    language: '',
+    hidden: false,
+    fromDefaultLanguage: false,
+    editable: contentElementUid > 0,
+    contentElementUid,
+    contentElement: '',
+    item: '',
+    record: classification.record,
+    hint: classification.hint,
+  };
+}
+
+function groupKey(finding: ImageFinding, page: boolean): string {
+  return page ? 'page' : `element-${finding.contentElementUid}`;
+}
+
+/**
+ * The findings the editor has to fix: those of the image data and those of the scan the classifier gives the
+ * editor. The server has limited the image data to the languages the page module shows, so there is nothing to
+ * filter here. Decorative images are no findings and never reach the scan result as violations, so they count in
+ * neither list nor header.
+ *
+ * @param editorFindings the classified findings of the scan; those of the image data are taken from the result
+ */
+export function buildImageFindingsModel(result: ScanResult, editorFindings: EditorFinding[] = []): ImageFindingsModel {
   const findings: ImageFinding[] = [];
   let incomplete = false;
   let otherLanguages = 0;
@@ -96,22 +130,43 @@ export function buildImageFindingsModel(result: ScanResult): ImageFindingsModel 
     }
     findings.push(...issue.nodes.map((node) => toFinding(issue, node)));
   }
+  const imageFindings = [...findings];
+  const pageFindings = new Set<ImageFinding>();
+  for (const editorFinding of editorFindings) {
+    // The image data is in the result already, the summary hands it in only because the classifier gives it the
+    // editor as well.
+    if (editorFinding.issue.id.startsWith(IMAGE_RULE_PREFIX)) {
+      continue;
+    }
+    const finding = toScanFinding(editorFinding);
+    if (finding.contentElementUid <= 0) {
+      pageFindings.add(finding);
+    }
+    findings.push(finding);
+  }
 
-  const byElement = new Map<number, ElementGroup>();
+  const byElement = new Map<string, ElementGroup>();
   for (const finding of [...findings].sort((a, b) => severityRank(a.impact) - severityRank(b.impact))) {
-    const group = byElement.get(finding.contentElementUid) ?? {
+    const page = pageFindings.has(finding);
+    const key = groupKey(finding, page);
+    const group = byElement.get(key) ?? {
       contentElementUid: finding.contentElementUid,
-      contentElement: finding.contentElement,
+      contentElement: '',
+      page,
       findings: [],
     };
+    // A finding of the scan does not know the name of its element, one of the image data does.
+    if (group.contentElement === '') {
+      group.contentElement = finding.contentElement;
+    }
     group.findings.push(finding);
-    byElement.set(finding.contentElementUid, group);
+    byElement.set(key, group);
   }
 
   return {
     groups: [...byElement.values()],
     count: findings.length,
-    severalLanguages: new Set(findings.map((finding) => finding.language)).size > 1,
+    severalLanguages: new Set(imageFindings.map((finding) => finding.language)).size > 1,
     incomplete,
     otherLanguages,
     providerFailed: result.failedProviders.includes(PROVIDER_IDENTIFIER),

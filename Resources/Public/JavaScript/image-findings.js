@@ -51,14 +51,42 @@ function toFinding(issue, node) {
         contentElement: display.contentElement ?? '',
         item: display.item ?? '',
         record: node.record,
+        hint: '',
     };
 }
 /**
- * Only the findings of the image data. The server has limited them to the languages the page module shows, so
- * there is nothing to filter here. Decorative images are no findings and never reach the scan result as
- * violations, so they count in neither list nor header.
+ * A finding of the rendered page goes to the content element the classifier matched it to, else to the page.
+ * The page module shows that element, so it is offered for editing as in the Accessibility module.
  */
-function buildImageFindingsModel(result) {
+function toScanFinding({ issue, classification }) {
+    const contentElementUid = classification.contentElementUid ?? 0;
+    return {
+        impact: issue.impact,
+        message: issue.help,
+        fileName: '',
+        language: '',
+        hidden: false,
+        fromDefaultLanguage: false,
+        editable: contentElementUid > 0,
+        contentElementUid,
+        contentElement: '',
+        item: '',
+        record: classification.record,
+        hint: classification.hint,
+    };
+}
+function groupKey(finding, page) {
+    return page ? 'page' : `element-${finding.contentElementUid}`;
+}
+/**
+ * The findings the editor has to fix: those of the image data and those of the scan the classifier gives the
+ * editor. The server has limited the image data to the languages the page module shows, so there is nothing to
+ * filter here. Decorative images are no findings and never reach the scan result as violations, so they count in
+ * neither list nor header.
+ *
+ * @param editorFindings the classified findings of the scan; those of the image data are taken from the result
+ */
+function buildImageFindingsModel(result, editorFindings = []) {
     const findings = [];
     let incomplete = false;
     let otherLanguages = 0;
@@ -76,20 +104,41 @@ function buildImageFindingsModel(result) {
         }
         findings.push(...issue.nodes.map((node) => toFinding(issue, node)));
     }
+    const imageFindings = [...findings];
+    const pageFindings = new Set();
+    for (const editorFinding of editorFindings) {
+        // The image data is in the result already, the summary hands it in only because the classifier gives it the
+        // editor as well.
+        if (editorFinding.issue.id.startsWith(IMAGE_RULE_PREFIX)) {
+            continue;
+        }
+        const finding = toScanFinding(editorFinding);
+        if (finding.contentElementUid <= 0) {
+            pageFindings.add(finding);
+        }
+        findings.push(finding);
+    }
     const byElement = new Map();
     for (const finding of [...findings].sort((a, b) => severityRank(a.impact) - severityRank(b.impact))) {
-        const group = byElement.get(finding.contentElementUid) ?? {
+        const page = pageFindings.has(finding);
+        const key = groupKey(finding, page);
+        const group = byElement.get(key) ?? {
             contentElementUid: finding.contentElementUid,
-            contentElement: finding.contentElement,
+            contentElement: '',
+            page,
             findings: [],
         };
+        // A finding of the scan does not know the name of its element, one of the image data does.
+        if (group.contentElement === '') {
+            group.contentElement = finding.contentElement;
+        }
         group.findings.push(finding);
-        byElement.set(finding.contentElementUid, group);
+        byElement.set(key, group);
     }
     return {
         groups: [...byElement.values()],
         count: findings.length,
-        severalLanguages: new Set(findings.map((finding) => finding.language)).size > 1,
+        severalLanguages: new Set(imageFindings.map((finding) => finding.language)).size > 1,
         incomplete,
         otherLanguages,
         providerFailed: result.failedProviders.includes(PROVIDER_IDENTIFIER),
@@ -175,18 +224,28 @@ function renderFinding(finding, showLanguage) {
     const language = showLanguage && finding.language !== ''
         ? `<span class="text-body-secondary small d-block">${Html.escape(lll$1('list.language').replace('%s', () => finding.language))}</span>`
         : '';
+    const hint = finding.hint !== '' ? `<span class="text-body-secondary small d-block">${Html.escape(finding.hint)}</span>` : '';
     return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll$1(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${file}${language}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${hint}${file}${language}</span>
       ${editLink}
     </li>`;
 }
-function renderGroup(group, showLanguage, headingLevel) {
-    const first = group.findings[0];
-    const title = group.contentElementUid > 0 && group.contentElement !== ''
+function groupTitle(group) {
+    if (group.page) {
+        return lll$1('list.page');
+    }
+    if (group.contentElementUid <= 0) {
+        return lll$1('list.element.other');
+    }
+    return group.contentElement !== ''
         ? lll$1('list.element').replace('%s', () => group.contentElement)
-        : lll$1('list.element.other');
-    const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
+        : lll$1('list.element.uid').replace('%d', String(group.contentElementUid));
+}
+function renderGroup(group, showLanguage, headingLevel) {
+    const withItem = group.findings.find((finding) => finding.item !== '');
+    const title = groupTitle(group);
+    const item = withItem !== undefined ? ` – ${withItem.item}` : '';
     return `<li class="mb-3">
       <h${headingLevel} class="h6">${Html.escape(title)}${Html.escape(item)}</h${headingLevel}>
       <ul class="list-unstyled mb-0">${group.findings.map((finding) => renderFinding(finding, showLanguage)).join('')}</ul>
@@ -403,7 +462,7 @@ function onScanFinished(detail) {
     if (container === null) {
         return;
     }
-    const model = buildImageFindingsModel(detail.result);
+    const model = buildImageFindingsModel(detail.result, Array.isArray(detail.editorFindings) ? detail.editorFindings : []);
     fill(container, renderImageFindings(model, groupHeadingLevel(container)));
     showOtherLanguages(container, model);
     renderElementHints(model, container.dataset['language'] ?? '');

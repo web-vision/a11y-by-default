@@ -65,7 +65,7 @@ final class PageModuleSummaryCest
         $I->click('[data-a11y-summary-toggle]');
         // The image of the fixture page has no alternative text.
         $I->seeElement('[data-a11y-image-findings] li');
-        $I->see('Image data', '[data-a11y-image-findings] h2');
+        $I->see('Findings for editors', '[data-a11y-image-findings] h2');
     }
 
     #[Group('axe')]

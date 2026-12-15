@@ -16,6 +16,7 @@ import type {
   ClassificationRule,
   ContentFacts,
   DecorativeImage,
+  EditorFinding,
   EngineResult,
   ScanResult,
 } from './types';
@@ -24,6 +25,8 @@ interface SummarySettings {
   pageUid: number;
   previewUri: string;
   axeJsUrl: string;
+  /** The axe-core locale of the language of the user; empty for the English texts built into axe-core. */
+  axeLocaleUrl: string;
   moduleUrl: string;
   contentFacts: ContentFacts;
   classificationRules: Record<string, ClassificationRule>;
@@ -63,6 +66,7 @@ export function readSettings(appEl: HTMLElement | null = summaryElements()[0] ??
     pageUid: parseInt(appEl.dataset['pageUid'] ?? '0', 10),
     previewUri: appEl.dataset['previewUri'] ?? '',
     axeJsUrl: appEl.dataset['axeJsUrl'] ?? '',
+    axeLocaleUrl: appEl.dataset['axeLocaleUrl'] ?? '',
     moduleUrl: appEl.dataset['moduleUrl'] ?? '',
     contentFacts: JSON.parse(appEl.dataset['contentFacts'] ?? '{}') as ContentFacts,
     classificationRules: JSON.parse(appEl.dataset['classificationRules'] ?? '{}') as Record<string, ClassificationRule>,
@@ -85,6 +89,20 @@ export function filterForAccess(
   }
 
   return issues.filter((issue) => classifier.classify(issue).responsibility === 'editor');
+}
+
+/**
+ * The findings the editor has to fix, whatever the access of the user: the lists in the details show them to
+ * everyone. Notes of issue providers are no findings.
+ */
+export function editorFindings(issues: AccessibilityIssue[], classifier: ViolationClassifier): EditorFinding[] {
+  return issues.flatMap((issue) => {
+    if (issue.note === true) {
+      return [];
+    }
+    const classification = classifier.classify(issue);
+    return classification.responsibility === 'editor' ? [{ issue, classification }] : [];
+  });
 }
 
 const lll = (key: string): string => Typo3Backend.getLabel(key);
@@ -352,7 +370,10 @@ function isInScope(settings: SummarySettings, pageUid: unknown, language: unknow
     : Number(language) === settings.language;
 }
 
-function dispatch(name: string, detail: SummaryScope & { result?: ScanResult }): void {
+function dispatch(
+  name: string,
+  detail: SummaryScope & { result?: ScanResult; editorFindings?: EditorFinding[] },
+): void {
   document.dispatchEvent(new CustomEvent(`a11y-by-default:${name}`, { detail }));
 }
 
@@ -437,7 +458,7 @@ export class PageSummary {
         removeCorePreviewNotice(iframe.contentDocument);
       }
       const contentFactsIndex = buildContentFactsIndex(settings.contentFacts);
-      const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex);
+      const engine = new AxeEngine(iframe, settings.axeJsUrl, contentFactsIndex, settings.axeLocaleUrl);
       const engineResult = await engine.run();
       const ownIssues =
         iframe.contentDocument !== null ? new ImageRulesCheck(lll).run(iframe.contentDocument, contentFactsIndex) : [];
@@ -493,8 +514,13 @@ export class PageSummary {
       incomplete: filterForAccess(result.incomplete, classifier, settings.hasDeveloperCornerAccess),
     };
     renderSummary(this.container, this.shown, settings.moduleUrl, this.reported);
-    // Listeners get the complete result; the access filter only shapes this summary.
-    dispatch('scan-finished', { ...scopeOf(settings), result });
+    // Listeners get the complete result; the access filter only shapes this summary. The findings of the editor
+    // come classified, so the lists need no classification of their own.
+    dispatch('scan-finished', {
+      ...scopeOf(settings),
+      result,
+      editorFindings: editorFindings(result.violations, classifier),
+    });
   }
 }
 

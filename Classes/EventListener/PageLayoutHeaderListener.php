@@ -8,9 +8,11 @@ use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface;
 use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
+use FGTCLB\A11yByDefault\Service\ClassificationRuleTranslator;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\PublicResourceUrlServiceInterface;
+use FGTCLB\A11yByDefault\Service\ScanEngineLocaleService;
 use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
 use FGTCLB\A11yByDefault\Service\ScanExtensions;
 use Psr\Http\Message\ServerRequestInterface;
@@ -18,6 +20,7 @@ use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Site\Entity\SiteInterface;
 
@@ -40,6 +43,9 @@ final class PageLayoutHeaderListener
         private readonly PageModuleLanguagesInterface $pageModuleLanguages,
         private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
         private readonly ScanPreviewUri $scanPreviewUri,
+        private readonly ClassificationRuleTranslator $classificationRuleTranslator,
+        private readonly LanguageServiceFactory $languageServiceFactory,
+        private readonly ScanEngineLocaleService $scanEngineLocaleService,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -152,13 +158,19 @@ final class PageLayoutHeaderListener
             $request,
         );
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
+        $languageService = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
+        $classificationRules = $this->classificationRuleTranslator->translate(
+            $scanExtensions->classificationRules,
+            $languageService,
+        );
 
         return [
             'pageUid' => (string)$pageId,
             'previewUri' => $previewUri,
             'axeJsUrl' => $axeJsUrl,
+            'axeLocaleUrl' => $this->scanEngineLocaleService->getAxeLocaleUrl($languageService, $request),
             'moduleUrl' => $moduleUrl,
-            'classificationRules' => json_encode($scanExtensions->classificationRules, JSON_THROW_ON_ERROR),
+            'classificationRules' => json_encode($classificationRules, JSON_THROW_ON_ERROR),
             // An empty map must stay a JSON object, the scan reads it as a record.
             'issueProviders' => json_encode((object)$scanExtensions->issueProviders, JSON_THROW_ON_ERROR),
             'replacedRules' => json_encode((object)$scanExtensions->replacedRules, JSON_THROW_ON_ERROR),

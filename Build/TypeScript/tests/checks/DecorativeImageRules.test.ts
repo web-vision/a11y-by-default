@@ -9,6 +9,7 @@ import {
   evaluateImageElement,
 } from '../../src/checks/DecorativeImageRules';
 import type { ContentFactsIndex } from '../../src/ContentFacts';
+import { resolveContentMatch } from '../../src/matchers';
 import { matchImageSource } from '../../src/matchers/ImageMatcher';
 import { ViolationClassifier } from '../../src/ViolationClassifier';
 import type { ClassificationRule } from '../../src/types';
@@ -133,6 +134,15 @@ describe('DecorativeImageCheck (HTML CodeSniffer path)', () => {
     expect(issues[0]?.nodes[0]?.contentElementUid).toBe(expected === null ? undefined : 7);
   });
 
+  it('names the file of the image, so a finding of the image data checks can stand in for it', () => {
+    const [issue] = new DecorativeImageCheck(resolveLabel).run(
+      makeDocument('<img src="/a.jpg" alt="">'),
+      makeIndex(makeFact({ isDecorative: false })),
+    );
+
+    expect(issue?.nodes[0]?.fileName).toBe('a.jpg');
+  });
+
   it('reports serious issues with the labels of the rule', () => {
     const [issue] = new DecorativeImageCheck(resolveLabel).run(
       makeDocument('<img src="/a.jpg" alt="Cat">'),
@@ -145,6 +155,16 @@ describe('DecorativeImageCheck (HTML CodeSniffer path)', () => {
       help: `label:rule.${DECORATIVE_IGNORED_RULE_ID}.help`,
       description: `label:rule.${DECORATIVE_IGNORED_RULE_ID}.description`,
     });
+  });
+});
+
+describe('resolveContentMatch for the decorative rules (axe path)', () => {
+  it('names the file of the image, so a finding of the image data checks can stand in for it', () => {
+    const img = makeDocument('<img src="/a.jpg" alt="">').querySelector('img');
+
+    const match = resolveContentMatch(ALT_EMPTY_NOT_DECORATIVE_RULE_ID, img, makeIndex(makeFact()));
+
+    expect(match).toEqual({ contentElementUid: 7, dataAvailable: false, fileName: 'a.jpg' });
   });
 });
 

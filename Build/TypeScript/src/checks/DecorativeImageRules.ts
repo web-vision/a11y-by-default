@@ -155,6 +155,7 @@ export class DecorativeImageCheck {
         target: [buildSelector(img)],
         contentElementUid: match.contentElementUid,
         dataAvailable: verdict.dataAvailable,
+        fileName: match.fileName,
       };
       issues.push({ id: verdict.ruleId, ...describeDecorativeRule(verdict.ruleId, this.resolveLabel), nodes: [node] });
     });
