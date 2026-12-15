@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>請於頁面樹中選取一個頁面，以進行無障礙檢查。</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>呢個頁面並不存在，或者你並無存取權限。</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>呢個頁面並無前台，所以無任何內容需要檢查。請於頁面樹中選取另一個頁面。</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>呢個頁面係捷徑，本身並無可檢查嘅內容。請改為檢查佢所指向嘅頁面：</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>呢個頁面係捷徑，但無法確定佢指向邊個頁面，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>呢個頁面係指向隨機子頁面嘅捷徑，本身並無可檢查嘅內容。請改為檢查佢嘅子頁面。</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>呢個頁面顯示另一個頁面嘅內容，本身並無可檢查嘅內容。請改為檢查被掛載嘅頁面：</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>呢個頁面顯示另一個頁面嘅內容，但無法確定係邊個頁面，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>呢個頁面連結至另一個頁面，本身並無可檢查嘅內容。請改為檢查被連結嘅頁面：</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>呢個頁面連結至另一個頁面，但無法確定係邊個頁面，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>呢個頁面連結至檔案 %s，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>呢個頁面連結至電郵地址 %s，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>呢個頁面連結至外部網址 %s，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>呢個頁面連結至電話號碼 %s，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>呢個頁面連結至 %s，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>呢個頁面係一個並無目標嘅連結，所以呢度並無可檢查嘅內容。</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>執行無障礙掃描</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>已檢查語言：%s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>無障礙掃描未能完成，請再試一次。</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>未能檢查呢個頁面：佢嘅預覽顯示咗錯誤頁面（HTTP 狀態碼 {0}）。請修正錯誤（例如先於前台查看該頁面），然後再檢查一次。</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>呢個頁面暫時未有可用嘅預覽網址，請確認該頁面已設定有效嘅網站配置。</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>輸出嘅 alt 文字係檔案名稱，但儲存嘅文字並非檔案名稱，或者圖片並無連結至可編輯內容。請檢查範本是否將檔案名稱用作 alt 屬性嘅後備值（開發人員任務）。</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>alt 文字重複了圖說（caption）或圖片旁邊嘅文字。請於圖片設定入面描述圖片顯示嘅內容，而唔係重複呢段文字。</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>輸出嘅 alt 文字重複了圖片旁邊嘅文字，而且圖片並無連結至可編輯內容。請檢查範本是否將同一段文字輸出咗兩次（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>有一個標題並無文字。如果內容元素嘅文字入面有空白標題，請將佢刪除或者加上文字。如果標題來自空白嘅標題欄位，範本就唔應該輸出佢（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>有一個連結並無說明其目標嘅文字。請於內容元素入面編輯該連結，並加上具描述性嘅文字；由圖片組成嘅連結，需要為圖片加上 alt 文字。如果該連結係範本嘅圖示，就需要由範本補上文字（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>有一個清單包含唔係清單項目嘅條目。請於原始碼檢視入面開啟內容元素嘅文字，將每個條目放入各自嘅清單項目，或者將清單改為段落。</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>呢個清單並無連結至可編輯內容。於範本入面，ul 或 ol 元素只可以包含 li 元素（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>有一個清單項目位於清單之外。請於原始碼檢視入面開啟內容元素嘅文字，將該項目放入項目符號清單或編號清單，或者將佢改為段落。</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>呢個清單項目並無連結至可編輯內容。請於範本入面將每個 li 元素放入 ul 或 ol 元素之內（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>有一個定義清單包含術語同描述以外嘅元素。請於原始碼檢視入面開啟內容元素嘅文字並更正該清單，或者將佢改為段落。</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>呢個定義清單並無連結至可編輯內容。於範本入面，dl 元素只可以包含 dt 同 dd 元素，有需要時可以用 div 元素分組（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>表格入面有一個標題格並無文字。請為內容元素表格入面每個標題格加上文字，或者將佢改為普通資料格。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>呢個表格並無連結至可編輯內容。請為範本入面每個標題格（th）加上文字（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>表格嘅摘要重複了表格標題。請於原始碼檢視入面開啟內容元素嘅文字，刪除表格嘅 summary 屬性，或者改用佢描述表格嘅結構。</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>呢個表格並無連結至可編輯內容。於範本入面，summary 屬性唔可以重複表格標題（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>有部分文字被標示為無效嘅語言。請於原始碼檢視入面開啟內容元素嘅文字，將 lang 屬性改正為有效嘅語言代碼，例如「en」或「de」。</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>呢個元素並無連結至可編輯內容。請於範本嘅 lang 屬性入面使用有效嘅 BCP 47 語言標籤（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>有一段嵌入式影片並無標題。請於內容元素嘅媒體設定入面，為影片輸入一個說明其內容嘅標題。</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>有影片或音訊檔案會自動播放聲音。請於內容元素嘅媒體設定入面，為呢個檔案關閉「自動播放」（Autoplay）。</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>呢個媒體元素並無連結至可編輯內容。請唔好於範本入面自動播放聲音，或者讓訪客可以停止播放（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>呢段標記來自「純 HTML」（Plain HTML）內容元素。請於該處修正，或者請開發人員協助。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>儲存內容元素嘅文字時，角色（role）、ARIA 屬性同 tabindex 都會被移除，所以呢段標記來自範本或擴充套件。請於該處修正（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>表單欄位同按鈕來自範本或表單擴充套件；內容元素嘅文字唔可以包含佢哋。請於該處修正該欄位或按鈕（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>內容元素嘅文字唔可以包含呢個元素，所以佢來自範本或擴充套件。請於該處修正（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>呢個媒體輸出時並無字幕。範本需要為佢提供字幕軌（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>問題源於網站嘅 CSS。請調整樣式（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>表格範本會設定儲存格嘅 headers 同 scope 屬性。請於該處修正（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>呢項設定由頁面範本或網站配置決定。請於該處修正（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>地標（landmark）同跳過連結（skip link）來自頁面範本。請於該處調整結構（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>問題源於範本。請於該處修正（開發人員任務）。</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>請編輯該內容元素，調整其標題版面（Header Layout），確保標題層級唔會跳級。</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>呢個標題係由頁面範本輸出，而唔係由內容元素輸出。請於 Fluid 範本入面調整標題結構（開發人員任務）。</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>呢個頁面並無主標題（H1）。請編輯頁面開頭嘅內容元素，並設定其標題版面（Header Layout），令佢嘅標題成為 H1。如果頁面上並無任何內容元素可以顯示 H1，就需要由頁面範本輸出一個（開發人員任務）。</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

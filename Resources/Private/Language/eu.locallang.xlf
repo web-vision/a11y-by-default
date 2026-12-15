@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Mesedez, hautatu orri bat orri-zuhaitzetik irisgarritasun-egiaztapena exekutatzeko.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Orri hau ez da existitzen, edo ez duzu orri honetarako sarbiderik.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Orri honek ez du frontendik; beraz, ez dago egiaztatzeko ezer. Hautatu beste orri bat orri-zuhaitzean.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Orri hau lasterbide bat da, eta ez du egiaztatzeko eduki propiorik. Horren ordez, egiaztatu lasterbideak daraman orria:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Orri hau lasterbide bat da, baina ezin da zehaztu zein orritara daraman. Hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Orri hau ausazko azpiorri baterako lasterbide bat da, eta ez du egiaztatzeko eduki propiorik. Horren ordez, egiaztatu bere azpiorriak.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Orri honek beste orri baten edukia erakusten du, eta ez du egiaztatzeko eduki propiorik. Horren ordez, egiaztatu muntatutako orria:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Orri honek beste orri baten edukia erakusten du, baina ezin da zehaztu zein orri den. Hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Orri honek beste orri batera estekatzen du, eta ez du egiaztatzeko eduki propiorik. Horren ordez, egiaztatu estekatutako orria:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Orri honek beste orri batera estekatzen du, baina ezin da zehaztu zein orri den. Hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Orri honek fitxategi honetara estekatzen du: %s. Beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Orri honek helbide elektroniko honetara estekatzen du: %s. Beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Orri honek kanpoko helbide honetara estekatzen du: %s. Beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Orri honek telefono-zenbaki honetara estekatzen du: %s. Beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Orri honen estekaren helburua: %s. Beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Orri hau helbururik gabeko esteka bat da; beraz, hemen ez dago egiaztatzeko ezer.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Exekutatu irisgarritasun-analisia</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Egiaztatutako hizkuntza: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Ezin izan da irisgarritasun-analisia osatu. Mesedez, saiatu berriro.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Ezin izan da orri hau egiaztatu: bere aurrebistak errore-orri bat erakusten du (HTTP egoera {0}). Konpondu errorea, adibidez orriari frontendean begiratu ondoren, eta egiaztatu berriro.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Orri honentzako ez dago aurrebista URLrik erabilgarri. Ziurtatu orriak baliozko gune-konfigurazioa duela.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Bistaratutako alt testua fitxategi-izena da, nahiz eta gordetakoa ez izan, edo irudia editatu daitekeen edukira estekatuta ez egon. Egiaztatu ea txantiloiak fitxategi-izena alt atributuaren ordezko gisa erabiltzen duen (garatzaile-eginkizuna).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt testuak irudi-oina edo irudiaren ondoko testua errepikatzen du. Irudi-ezarpenetan, deskribatu irudiak zer erakusten duen, testu hori errepikatu beharrean.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Bistaratutako alt testuak irudiaren ondoko testu bat errepikatzen du, eta irudia ez dago editatu daitekeen edukira estekatuta. Egiaztatu ea txantiloiak testu bera bi aldiz ateratzen duen (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Izenburu batek ez du testurik. Eduki-elementuaren testuak izenburu huts bat badu, kendu edo eman testu bat. Izenburua goiburu-eremu huts batetik badator, txantiloiak ez du atera behar (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Esteka batek ez du bere helburua izendatzen duen testurik. Editatu esteka eduki-elementuan eta eman testu deskribatzaile bat; irudi batez osatutako esteka batek alt testua behar du irudiarentzat. Esteka txantiloiaren ikono bat bada, txantiloiak testu bat gehitu behar du (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Zerrenda batek zerrenda-elementu ez diren sarrerak ditu. Ireki eduki-elementuaren testua iturburu-kodearen ikuspegian eta jarri sarrera bakoitza bere zerrenda-elementuan, edo bihurtu zerrenda paragrafo.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Zerrenda hau ez dago editatu daitekeen edukira estekatuta. Txantiloian, ul edo ol elementu batek li elementuak soilik izan ditzake (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Zerrenda-elementu bat zerrenda batetik kanpo dago. Ireki eduki-elementuaren testua iturburu-kodearen ikuspegian eta jarri elementua buletdun zerrenda edo zenbakidun zerrenda batean, edo bihurtu paragrafo.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Zerrenda-elementu hau ez dago editatu daitekeen edukira estekatuta. Txantiloian, jarri li elementu bakoitza ul edo ol elementu baten barruan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Definizio-zerrenda batek terminoak eta deskribapenak ez diren beste elementu batzuk ditu. Ireki eduki-elementuaren testua iturburu-kodearen ikuspegian eta zuzendu zerrenda, edo bihurtu paragrafo.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Definizio-zerrenda hau ez dago editatu daitekeen edukira estekatuta. Txantiloian, dl elementu batek dt eta dd elementuak soilik izan ditzake, behar izanez gero div elementuetan taldekatuta (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Taula bateko goiburu-gelaxka batek ez du testurik. Eman testua eduki-elementuko taularen goiburu-gelaxka guztiei, edo bihurtu gelaxka arrunt.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Taula hau ez dago editatu daitekeen edukira estekatuta. Txantiloian, eman testua goiburu-gelaxka (th) guztiei (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Taula baten laburpenak bere epigrafea errepikatzen du. Ireki eduki-elementuaren testua iturburu-kodearen ikuspegian eta kendu taularen summary atributua, edo erabili taularen egitura deskribatzeko.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Taula hau ez dago editatu daitekeen edukira estekatuta. Txantiloian, summary atributuak ez du epigrafea errepikatu behar (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Testuaren zati bat baliogabeko hizkuntza batekin markatuta dago. Ireki eduki-elementuaren testua iturburu-kodearen ikuspegian eta zuzendu lang atributua baliozko hizkuntza-kode batekin, adibidez “en” edo “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Elementu hau ez dago editatu daitekeen edukira estekatuta. Erabili baliozko BCP 47 hizkuntza-etiketa bat txantiloiaren lang atributuan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Txertatutako bideo batek ez du izenbururik. Eduki-elementuaren multimedia-ezarpenetan, idatzi bideoarentzat zer erakusten duen adierazten duen izenburu bat.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Bideo edo audio-fitxategi batek soinua automatikoki erreproduzitzen du. Eduki-elementuaren multimedia-ezarpenetan, desaktibatu “Autoplay” fitxategi honentzat.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Multimedia-elementu hau ez dago editatu daitekeen edukira estekatuta. Ez abiarazi soinua automatikoki txantiloian, edo utzi bisitariei gelditzen (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Markaketa “Plain HTML” eduki-elementutik dator. Zuzendu bertan, edo eskatu laguntza garatzaile bati.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Eduki-elementu baten testua gordetzean rolak, ARIA atributuak eta tabindex kentzen dira; beraz, markaketa hau txantiloi edo hedapen batetik dator. Zuzendu bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Formulario-eremuak eta botoiak txantiloi batetik edo formulario-hedapen batetik datoz; eduki-elementu baten testuak ezin ditu horiek izan. Zuzendu eremua edo botoia bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Eduki-elementu baten testuak ezin du elementu hau izan; beraz, txantiloi edo hedapen batetik dator. Zuzendu bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Multimedia-elementua azpititulurik gabe ateratzen da. Txantiloiak azpititulu-pista bat eskaini behar du horretarako (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Arrazoia gunearen CSS kodean dago. Doitu estiloak (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Taula-txantiloiak ezartzen ditu gelaxken headers eta scope atributuak. Zuzendu bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Orriaren txantiloiak edo gune-konfigurazioak ezartzen du hau. Zuzendu bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Erreferentzia-eskualdeak eta saltatzeko estekak orriaren txantiloitik datoz. Doitu egitura bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Arrazoia txantiloian dago. Zuzendu bertan (garatzaile-eginkizuna).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Editatu eduki-elementua eta aldatu bere goiburu-diseinua, izenburu-mailek urrats bat ere ez salta dezaten.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Izenburu hau orriaren txantiloiak errendatzen du, eduki-elementu batek beharrean. Doitu izenburuen egitura Fluid txantiloian (garatzaile-eginkizuna).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Orriak ez du izenburu nagusirik (H1). Editatu orriari hasiera ematen dion eduki-elementua eta ezarri bere goiburu-diseinua, izenburua H1 bihur dadin. Orriko eduki-elementu batek ere ezin badu H1 bat erakutsi, orriaren txantiloiak errendatu behar du (garatzaile-eginkizuna).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

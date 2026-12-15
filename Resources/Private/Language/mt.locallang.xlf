@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Jekk jogħġbok agħżel paġna mis-siġra tal-paġni biex tibda l-verifika tal-aċċessibbiltà.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Din il-paġna ma teżistix, jew m'għandekx aċċess għaliha.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Din il-paġna m'għandhiex frontend, għalhekk m'hemm xejn x'jiġi ċċekkjat. Agħżel paġna oħra mis-siġra tal-paġni.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Din il-paġna hija shortcut u m'għandhiex kontenut tagħha stess x'jiġi ċċekkjat. Minflok, iċċekkja l-paġna li twassal għaliha:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Din il-paġna hija shortcut, iżda l-paġna li twassal għaliha ma tistax tiġi determinata. M'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Din il-paġna hija shortcut għal sottopaġna magħżula b'mod każwali u m'għandhiex kontenut tagħha stess x'jiġi ċċekkjat. Minflok, iċċekkja s-sottopaġni tagħha.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Din il-paġna turi l-kontenut ta' paġna oħra u m'għandhiex kontenut tagħha stess x'jiġi ċċekkjat. Minflok, iċċekkja l-paġna mmuntata:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Din il-paġna turi l-kontenut ta' paġna oħra, iżda dik il-paġna ma tistax tiġi determinata. M'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Din il-paġna hija link għal paġna oħra u m'għandhiex kontenut tagħha stess x'jiġi ċċekkjat. Minflok, iċċekkja l-paġna fejn iwassal il-link:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Din il-paġna hija link għal paġna oħra, iżda dik il-paġna ma tistax tiġi determinata. M'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link għall-fajl %s, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link għall-indirizz tal-e-mail %s, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link għall-indirizz estern %s, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link għan-numru tat-telefon %s, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link għal %s, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Din il-paġna hija link mingħajr destinazzjoni, għalhekk m'hemm xejn x'jiġi ċċekkjat hawn.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Ibda l-Iskanjar tal-Aċċessibbiltà</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Lingwa skanjata: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>L-iskanjar tal-aċċessibbiltà ma setax jitlesta. Jekk jogħġbok erġa' pprova.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Din il-paġna ma setgħetx tiġi ċċekkjata: il-previżjoni tagħha turi paġna ta' żball (status HTTP {0}). Irranġa l-iżball, pereżempju wara li tagħti ħarsa lejn il-paġna fil-frontend, u mbagħad iċċekkja mill-ġdid.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Ma hemm ebda URL ta' previżjoni disponibbli għal din il-paġna. Iżgura li l-paġna għandha konfigurazzjoni tas-sit valida.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>It-test alt rendrut huwa isem tal-fajl, għalkemm it-test maħżun mhuwiex, jew l-immaġni mhijiex marbuta ma' kontenut editabbli. Iċċekkja jekk it-template jużax l-isem tal-fajl bħala alternattiva għall-attribut alt (xogħol tal-iżviluppatur).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>It-test alt jirrepeti l-caption jew it-test ħdejn l-immaġni. Fl-impostazzjonijiet tal-immaġni, iddeskrivi x'turi l-immaġni minflok tirrepeti dak it-test.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>It-test alt rendrut jirrepeti test ħdejn l-immaġni, u l-immaġni mhijiex marbuta ma' kontenut editabbli. Iċċekkja jekk it-template joħroġx l-istess test darbtejn (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Intestatura m'għandhiex test. Jekk it-test tal-element tal-kontenut fih intestatura vojta, neħħiha jew agħtiha test. Jekk l-intestatura ġejja minn qasam tal-intestatura vojt, it-template m'għandux joħroġha (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Link m'għandux test li jsemmi d-destinazzjoni tiegħu. Editja l-link fl-element tal-kontenut u agħtih test deskrittiv; link magħmul minn immaġni jeħtieġ test alt għall-immaġni. Jekk il-link huwa ikona tat-template, it-template għandu jżid test (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Lista fiha entrati li mhumiex elementi tal-lista. Iftaħ it-test tal-element tal-kontenut fil-veduta tas-sors u poġġi kull entrata f'element tal-lista għaliha, jew ibdel il-lista f'paragrafi.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Din il-lista mhix marbuta ma' kontenut editabbli. Fit-template, element ul jew ol jista' jkun fih biss elementi li (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Element tal-lista jinsab barra minn lista. Iftaħ it-test tal-element tal-kontenut fil-veduta tas-sors u poġġi l-element f'lista bil-bullets jew f'lista numerata, jew ibdlu f'paragrafu.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Dan l-element tal-lista mhux marbut ma' kontenut editabbli. Fit-template, poġġi kull element li ġo element ul jew ol (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Lista ta' definizzjonijiet fiha elementi oħra minbarra termini u deskrizzjonijiet. Iftaħ it-test tal-element tal-kontenut fil-veduta tas-sors u kkoreġi l-lista, jew ibdilha f'paragrafi.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Din il-lista ta' definizzjonijiet mhix marbuta ma' kontenut editabbli. Fit-template, element dl jista' jkun fih biss elementi dt u dd, miġbura f'elementi div jekk meħtieġ (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Ċellola tal-intestatura ta' tabella m'għandhiex test. Agħti test lil kull ċellola tal-intestatura tat-tabella fl-element tal-kontenut, jew agħmilha ċellola normali.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Din it-tabella mhix marbuta ma' kontenut editabbli. Agħti test lil kull ċellola tal-intestatura (th) fit-template (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Is-sommarju ta' tabella jirrepeti l-caption tagħha. Iftaħ it-test tal-element tal-kontenut fil-veduta tas-sors u neħħi l-attribut summary tat-tabella, jew użah biex tiddeskrivi l-istruttura tat-tabella.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Din it-tabella mhix marbuta ma' kontenut editabbli. Fit-template, l-attribut summary m'għandux jirrepeti l-caption (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Parti mit-test hija mmarkata b'lingwa invalida. Iftaħ it-test tal-element tal-kontenut fil-veduta tas-sors u kkoreġi l-attribut lang għal kodiċi tal-lingwa validu bħal “en” jew “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Dan l-element mhux marbut ma' kontenut editabbli. Uża tag tal-lingwa BCP 47 validu fl-attribut lang tat-template (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Video inkorporat m'għandux titolu. Fl-impostazzjonijiet tal-midja tal-element tal-kontenut, daħħal titolu għall-video li jgħid x'juri.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Video jew fajl tal-awdjo jdoqq il-ħoss awtomatikament. Fl-impostazzjonijiet tal-midja tal-element tal-kontenut, itfi “Autoplay” għal dan il-fajl.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Dan l-element tal-midja mhux marbut ma' kontenut editabbli. Tibdiex il-ħoss awtomatikament fit-template, jew ħalli lill-viżitaturi jwaqqfuh (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Il-markup ġej mill-element tal-kontenut “Plain HTML”. Ikkoreġih hemmhekk, jew itlob l-għajnuna ta' żviluppatur.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Ir-rwoli, l-attributi ARIA u tabindex jitneħħew meta jiġi ssejvjat it-test ta' element tal-kontenut, għalhekk dan il-markup ġej minn template jew minn estensjoni. Ikkoreġih hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>L-oqsma tal-formola u l-buttuni ġejjin minn template jew minn estensjoni tal-formoli; it-test ta' element tal-kontenut ma jistax jinkludihom. Ikkoreġi l-qasam jew il-buttuna hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>It-test ta' element tal-kontenut ma jistax jinkludi dan l-element, għalhekk ġej minn template jew minn estensjoni. Ikkoreġih hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Il-midja tiġi rrendruta mingħajr sottotitoli. It-template għandu joffri track tas-sottotitoli għaliha (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Il-kawża tinsab fis-CSS tas-sit. Aġġusta l-istili (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>It-template tat-tabella jissettja l-attributi headers u scope taċ-ċelloli. Ikkoreġihom hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Dan huwa ssettjat mit-template tal-paġna jew mill-konfigurazzjoni tas-sit. Ikkoreġih hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Il-landmarks u l-links biex taqbeż in-navigazzjoni jiġu mit-template tal-paġna. Aġġusta l-istruttura hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Il-kawża tinsab fit-template. Ikkoreġiha hemmhekk (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Editja l-element tal-kontenut u biddel il-Layout tal-Intestatura tiegħu sabiex il-livelli tal-intestaturi ma jaqbżu ebda pass.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Din l-intestatura hija rrendruta mit-template tal-paġna minflok minn element tal-kontenut. Aġġusta l-istruttura tal-intestaturi fit-template Fluid (xogħol tal-iżviluppatur).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Il-paġna m'għandhiex intestatura ewlenija (H1). Editja l-element tal-kontenut li jintroduċi l-paġna u issettja l-Layout tal-Intestatura tiegħu sabiex l-intestatura tiegħu ssir l-H1. Jekk l-ebda element tal-kontenut fil-paġna ma jista' juri H1, it-template tal-paġna għandu jirrendrja waħda (xogħol tal-iżviluppatur).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

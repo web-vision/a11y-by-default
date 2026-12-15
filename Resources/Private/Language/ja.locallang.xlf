@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>アクセシビリティチェックを実行するには、ページツリーからページを選択してください。</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>このページは存在しないか、アクセス権がありません。</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>このページにはフロントエンドがないため、チェックする対象がありません。ページツリーで別のページを選択してください。</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>このページはショートカットで、チェックできる独自のコンテンツがありません。代わりにリンク先のページをチェックしてください:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>このページはショートカットですが、リンク先のページを特定できません。ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>このページはランダムなサブページへのショートカットで、チェックできる独自のコンテンツがありません。代わりにサブページをチェックしてください。</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>このページは別のページのコンテンツを表示しており、チェックできる独自のコンテンツがありません。代わりにマウントされたページをチェックしてください:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>このページは別のページのコンテンツを表示していますが、そのページを特定できません。ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>このページは別のページへのリンクで、チェックできる独自のコンテンツがありません。代わりにリンク先のページをチェックしてください:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>このページは別のページへのリンクですが、そのページを特定できません。ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>このページはファイル %s へのリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>このページはメールアドレス %s へのリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>このページは外部アドレス %s へのリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>このページは電話番号 %s へのリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>このページは %s へのリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>このページはリンク先のないリンクのため、ここでチェックする対象はありません。</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>アクセシビリティスキャンを実行</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>スキャンした言語: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>アクセシビリティスキャンを完了できませんでした。もう一度お試しください。</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>このページをチェックできませんでした。プレビューにエラーページが表示されています（HTTPステータス {0}）。フロントエンドでページを確認するなどしてエラーを修正し、もう一度チェックしてください。</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>このページのプレビューURLがありません。ページに有効なサイト設定があることを確認してください。</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>表示されているalt テキストはファイル名です。保存されたテキストはファイル名ではないか、画像が編集可能なコンテンツにリンクされていません。テンプレートがalt 属性の代わりにファイル名を使っていないか確認してください（開発者タスク）。</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>alt テキストがキャプションまたは画像の隣のテキストを繰り返しています。そのテキストを繰り返すのではなく、画像設定で画像に何が写っているかを説明してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>出力されたalt テキストが画像の隣のテキストを繰り返しており、画像は編集可能なコンテンツにリンクされていません。テンプレートが同じテキストを二重に出力していないか確認してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>テキストのない見出しがあります。コンテンツ要素のテキストに空の見出しが含まれている場合は、削除するかテキストを入力してください。見出しが空の見出しフィールドに由来する場合は、テンプレートでそれを出力しないようにする必要があります（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>リンク先を示すテキストがないリンクがあります。コンテンツ要素でリンクを編集し、内容がわかるテキストを付けてください。画像だけのリンクの場合は、その画像にalt テキストが必要です。リンクがテンプレートのアイコンの場合は、テンプレートでテキストを追加する必要があります（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>リストに、リスト項目ではない要素が含まれています。コンテンツ要素のテキストをソース表示で開き、各項目をそれぞれ独立したリスト項目にするか、リストを段落に変換してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>このリストは編集可能なコンテンツにリンクされていません。テンプレートでは、ul要素またはol要素の中にはli要素だけを含めることができます（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>リストの外にリスト項目があります。コンテンツ要素のテキストをソース表示で開き、その項目を箇条書きまたは番号付きリストに入れるか、段落に変換してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>このリスト項目は編集可能なコンテンツにリンクされていません。テンプレートで、すべてのli要素をul要素またはol要素の中に入れてください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>定義リストに、用語と説明以外の要素が含まれています。コンテンツ要素のテキストをソース表示で開き、リストを修正するか、段落に変換してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>この定義リストは編集可能なコンテンツにリンクされていません。テンプレートでは、dl要素の中にはdt要素とdd要素だけを含めることができます。必要に応じてdiv要素でグループ化できます（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>テーブルの見出しセルにテキストがありません。コンテンツ要素内のテーブルのすべての見出しセルにテキストを入力するか、通常のセルに変更してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>このテーブルは編集可能なコンテンツにリンクされていません。テンプレート内のすべての見出しセル（th）にテキストを入れてください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>テーブルの概要（summary）がキャプションを繰り返しています。コンテンツ要素のテキストをソース表示で開き、テーブルのsummary属性を削除するか、テーブルの構造を説明する内容にしてください。</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>このテーブルは編集可能なコンテンツにリンクされていません。テンプレートでは、summary属性がキャプションを繰り返さないようにしてください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>テキストの一部に無効な言語が指定されています。コンテンツ要素のテキストをソース表示で開き、lang属性を「en」や「de」などの有効な言語コードに修正してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>この要素は編集可能なコンテンツにリンクされていません。テンプレートのlang属性には有効なBCP 47言語タグを使用してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>埋め込み動画にタイトルがありません。コンテンツ要素のメディア設定で、動画の内容がわかるタイトルを入力してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>動画または音声ファイルが自動的に音声を再生します。コンテンツ要素のメディア設定で、このファイルの「Autoplay」をオフにしてください。</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>このメディア要素は編集可能なコンテンツにリンクされていません。テンプレートで音声を自動再生しないようにするか、訪問者が停止できるようにしてください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>このマークアップはコンテンツ要素「Plain HTML」に由来しています。そこで修正するか、開発者に相談してください。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>ロール、ARIA属性、tabindexはコンテンツ要素のテキストを保存する際に削除されるため、このマークアップはテンプレートまたは拡張機能に由来しています。そこで修正してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>フォームフィールドとボタンはテンプレートまたはフォーム拡張機能に由来しており、コンテンツ要素のテキストには含めることができません。フィールドまたはボタンはそこで修正してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>コンテンツ要素のテキストにはこの要素を含めることができないため、テンプレートまたは拡張機能に由来しています。そこで修正してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>メディアが字幕なしで出力されています。テンプレートで字幕トラックを提供する必要があります（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>原因はサイトのCSSにあります。スタイルを調整してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>セルのheaders属性とscope属性はテーブルテンプレートで設定されています。そこで修正してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>これはページテンプレートまたはサイト設定で設定されています。そこで修正してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>ランドマークとスキップリンクはページテンプレートに由来しています。そこで構造を調整してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>原因はテンプレートにあります。そこで修正してください（開発者タスク）。</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>コンテンツ要素を編集し、見出しレベルが飛ばないように見出しレイアウトを変更してください。</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>この見出しはコンテンツ要素ではなくページテンプレートによって出力されています。Fluidテンプレート内の見出し構造を調整してください（開発者タスク）。</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>ページにメインの見出し（H1）がありません。ページの冒頭となるコンテンツ要素を編集し、その見出しがH1になるように見出しレイアウトを設定してください。ページ内のどのコンテンツ要素もH1を表示できない場合は、ページテンプレートでH1を出力する必要があります（開発者タスク）。</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

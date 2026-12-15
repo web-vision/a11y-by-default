@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Kies asseblief 'n bladsy uit die bladsyboom om die toeganklikheidstoets uit te voer.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Hierdie bladsy bestaan nie, of jy het nie toegang daartoe nie.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Hierdie bladsy het geen voorkant nie, so daar is niks om te toets nie. Kies 'n ander bladsy in die bladsyboom.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Hierdie bladsy is 'n kortpad en het geen eie inhoud om te toets nie. Toets eerder die bladsy waarheen dit lei:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Hierdie bladsy is 'n kortpad, maar die bladsy waarheen dit lei, kan nie bepaal word nie. Hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Hierdie bladsy is 'n kortpad na 'n willekeurige subbladsy en het geen eie inhoud om te toets nie. Toets eerder sy subbladsye.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Hierdie bladsy wys die inhoud van 'n ander bladsy en het geen eie inhoud om te toets nie. Toets eerder die ingevoegde bladsy:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Hierdie bladsy wys die inhoud van 'n ander bladsy, maar daardie bladsy kan nie bepaal word nie. Hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Hierdie bladsy skakel na 'n ander bladsy en het geen eie inhoud om te toets nie. Toets eerder die gekoppelde bladsy:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na 'n ander bladsy, maar daardie bladsy kan nie bepaal word nie. Hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na die lêer %s, so hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na die e-posadres %s, so hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na die eksterne adres %s, so hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na die telefoonnommer %s, so hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Hierdie bladsy skakel na %s, so hier is niks om te toets nie.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Hierdie bladsy is 'n skakel sonder 'n teiken, so hier is niks om te toets nie.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Voer toeganklikheidskandering uit</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Geskandeerde taal: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Die toeganklikheidskandering kon nie voltooi word nie. Probeer asseblief weer.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Hierdie bladsy kon nie getoets word nie: die voorskou wys 'n foutbladsy (HTTP-status {0}). Herstel die fout, byvoorbeeld nadat jy na die bladsy in die voorkant gekyk het, en toets dan weer.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Geen voorskou-URL beskikbaar vir hierdie bladsy nie. Maak seker die bladsy het 'n geldige werfkonfigurasie.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Die weergegewe alt-teks is 'n lêernaam, hoewel die gestoorde teks nie een is nie of die beeld nie aan redigeerbare inhoud gekoppel is nie. Kontroleer of die sjabloon vir die alt-attribuut op die lêernaam terugval ('n ontwikkelaartaak).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Die alt-teks herhaal die onderskrif of die teks langs die beeld. Beskryf in die beeldinstellings wat die beeld wys, eerder as om daardie teks te herhaal.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Die weergegewe alt-teks herhaal 'n teks langs die beeld, en die beeld is nie aan redigeerbare inhoud gekoppel nie. Kontroleer of die sjabloon dieselfde teks twee keer lewer ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>'n Opskrif het geen teks nie. As die teks van die inhoudselement 'n leë opskrif bevat, verwyder dit of gee dit 'n teks. As die opskrif uit 'n leë opskrifveld kom, mag die sjabloon dit nie lewer nie ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>'n Skakel het geen teks wat sy teiken noem nie. Redigeer die skakel in die inhoudselement en gee dit 'n beskrywende teks; 'n skakel wat uit 'n beeld bestaan, het 'n alt-teks vir die beeld nodig. As die skakel 'n ikoon van die sjabloon is, moet die sjabloon 'n teks byvoeg ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>'n Lys bevat inskrywings wat nie lysitems is nie. Maak die teks van die inhoudselement in die bronkode-aansig oop en plaas elke inskrywing in 'n eie lysitem, of maak paragrawe van die lys.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Hierdie lys is nie aan redigeerbare inhoud gekoppel nie. In die sjabloon mag 'n ul- of ol-element slegs li-elemente bevat ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>'n Lysitem staan buite 'n lys. Maak die teks van die inhoudselement in die bronkode-aansig oop en plaas die item in 'n kolpuntlys of genommerde lys, of maak 'n paragraaf daarvan.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Hierdie lysitem is nie aan redigeerbare inhoud gekoppel nie. Plaas in die sjabloon elke li-element in 'n ul- of ol-element ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>'n Definisielys bevat ander elemente as terme en beskrywings. Maak die teks van die inhoudselement in die bronkode-aansig oop en korrigeer die lys, of maak paragrawe daarvan.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Hierdie definisielys is nie aan redigeerbare inhoud gekoppel nie. In die sjabloon mag 'n dl-element slegs dt- en dd-elemente bevat, indien nodig in div-elemente gegroepeer ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>'n Opskrifsel van 'n tabel het geen teks nie. Gee elke opskrifsel van die tabel in die inhoudselement 'n teks, of maak dit 'n gewone sel.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Hierdie tabel is nie aan redigeerbare inhoud gekoppel nie. Gee elke opskrifsel (th) in die sjabloon 'n teks ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Die opsomming van 'n tabel herhaal sy onderskrif. Maak die teks van die inhoudselement in die bronkode-aansig oop en verwyder die summary-attribuut van die tabel, of laat dit die struktuur van die tabel beskryf.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Hierdie tabel is nie aan redigeerbare inhoud gekoppel nie. In die sjabloon mag die summary-attribuut nie die onderskrif herhaal nie ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>'n Deel van die teks is met 'n ongeldige taal gemerk. Maak die teks van die inhoudselement in die bronkode-aansig oop en korrigeer die lang-attribuut na 'n geldige taalkode soos “en” of “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Hierdie element is nie aan redigeerbare inhoud gekoppel nie. Gebruik 'n geldige BCP 47-taalkode in die lang-attribuut van die sjabloon ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>'n Ingebedde video het geen titel nie. Voer in die media-instellings van die inhoudselement 'n titel vir die video in wat sê wat dit wys.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>'n Video of 'n klanklêer speel outomaties klank. Skakel “Autoplay” vir hierdie lêer af in die media-instellings van die inhoudselement.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Hierdie media-element is nie aan redigeerbare inhoud gekoppel nie. Moenie klank outomaties in die sjabloon begin nie, of laat besoekers dit stop ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Die opmaak kom uit die inhoudselement “Plain HTML”. Korrigeer dit daar, of vra 'n ontwikkelaar om hulp.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Rolle, ARIA-attribute en tabindex word verwyder wanneer die teks van 'n inhoudselement gestoor word, so hierdie opmaak kom uit 'n sjabloon of 'n uitbreiding. Korrigeer dit daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Vormvelde en knoppies kom uit 'n sjabloon of 'n vormuitbreiding; die teks van 'n inhoudselement kan dit nie bevat nie. Korrigeer die veld of knoppie daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Die teks van 'n inhoudselement kan nie hierdie element bevat nie, so dit kom uit 'n sjabloon of 'n uitbreiding. Korrigeer dit daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Die media word sonder onderskrifte gelewer. Die sjabloon moet 'n onderskrifsnit daarvoor bied ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Die oorsaak lê in die CSS van die webwerf. Pas die style aan ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Die tabelsjabloon stel die headers- en scope-attribute van die selle in. Korrigeer dit daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Die bladsjabloon of die werfkonfigurasie stel dit in. Korrigeer dit daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmarks en oorslaanskakels kom uit die bladsjabloon. Pas die struktuur daar aan ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Die oorsaak lê in die sjabloon. Korrigeer dit daar ('n ontwikkelaartaak).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Redigeer die inhoudselement en verander die opskrif-uitleg sodat opskrifvlakke nie 'n stap oorslaan nie.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Hierdie opskrif word deur die bladsjabloon weergegee eerder as 'n inhoudselement. Pas die opskrifstruktuur in die Fluid-sjabloon aan ('n ontwikkelaartaak).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Die bladsy het geen hoofopskrif (H1) nie. Redigeer die inhoudselement waarmee die bladsy begin en stel sy opskrif-uitleg so in dat sy opskrif die H1 word. As geen inhoudselement op die bladsy 'n H1 kan wys nie, moet die bladsjabloon een lewer ('n ontwikkelaartaak).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

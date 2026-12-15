@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Välj en sida i sidträdet för att köra tillgänglighetskontrollen.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Den här sidan finns inte, eller så har du inte åtkomst till den.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Den här sidan har ingen frontend, så det finns inget att kontrollera. Välj en annan sida i sidträdet.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Den här sidan är en genväg och har inget eget innehåll att kontrollera. Kontrollera i stället sidan som den leder till:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Den här sidan är en genväg, men sidan som den leder till kan inte fastställas. Det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Den här sidan är en genväg till en slumpmässig undersida och har inget eget innehåll att kontrollera. Kontrollera i stället dess undersidor.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Den här sidan visar innehållet från en annan sida och har inget eget innehåll att kontrollera. Kontrollera i stället den monterade sidan:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Den här sidan visar innehållet från en annan sida, men den sidan kan inte fastställas. Det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Den här sidan länkar till en annan sida och har inget eget innehåll att kontrollera. Kontrollera i stället den länkade sidan:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Den här sidan länkar till en annan sida, men den sidan kan inte fastställas. Det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Den här sidan länkar till filen %s, så det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Den här sidan länkar till e-postadressen %s, så det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Den här sidan länkar till den externa adressen %s, så det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Den här sidan länkar till telefonnumret %s, så det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Den här sidan länkar till %s, så det finns inget att kontrollera här.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Den här sidan är en länk utan mål, så det finns inget att kontrollera här.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Kör tillgänglighetsgranskning</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Skannat språk: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Tillgänglighetsgranskningen kunde inte slutföras. Försök igen.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Den här sidan kunde inte kontrolleras: förhandsgranskningen visar en felsida (HTTP-status {0}). Åtgärda felet, till exempel efter att ha tittat på sidan i frontend, och kontrollera sedan igen.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Ingen förhandsgranskningsadress finns tillgänglig för denna sida. Kontrollera att sidan har en giltig webbplatskonfiguration.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Den renderade alt-texten är ett filnamn, även om den sparade texten inte är det eller bilden inte är kopplad till redigerbart innehåll. Kontrollera om mallen använder filnamnet som reserv för alt-attributet (utvecklaruppgift).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt-texten upprepar bildtexten eller texten bredvid bilden. Beskriv i bildinställningarna vad bilden visar i stället för att upprepa den texten.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Den renderade alt-texten upprepar en text bredvid bilden, och bilden är inte kopplad till redigerbart innehåll. Kontrollera om mallen skriver ut samma text två gånger (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>En rubrik saknar text. Om innehållselementets text innehåller en tom rubrik, ta bort den eller ge den en text. Om rubriken kommer från ett tomt rubrikfält får mallen inte skriva ut den (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>En länk saknar text som anger vart den leder. Redigera länken i innehållselementet och ge den en beskrivande text; en länk som består av en bild behöver en alt-text för bilden. Om länken är en ikon i mallen måste mallen lägga till en text (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>En lista innehåller poster som inte är listpunkter. Öppna innehållselementets text i källkodsvyn och lägg varje post i en egen listpunkt, eller gör om listan till stycken.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Den här listan är inte kopplad till redigerbart innehåll. I mallen får ett ul- eller ol-element bara innehålla li-element (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>En listpunkt står utanför en lista. Öppna innehållselementets text i källkodsvyn och lägg punkten i en punktlista eller numrerad lista, eller gör om den till ett stycke.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Den här listpunkten är inte kopplad till redigerbart innehåll. Lägg i mallen varje li-element i ett ul- eller ol-element (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>En definitionslista innehåller andra element än termer och beskrivningar. Öppna innehållselementets text i källkodsvyn och rätta listan, eller gör om den till stycken.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Den här definitionslistan är inte kopplad till redigerbart innehåll. I mallen får ett dl-element bara innehålla dt- och dd-element, vid behov grupperade i div-element (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>En rubrikcell i en tabell saknar text. Ge varje rubrikcell i tabellen i innehållselementet en text, eller gör den till en vanlig cell.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Den här tabellen är inte kopplad till redigerbart innehåll. Ge varje rubrikcell (th) i mallen en text (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>En tabells sammanfattning upprepar dess tabellrubrik. Öppna innehållselementets text i källkodsvyn och ta bort tabellens summary-attribut, eller låt det beskriva tabellens struktur.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Den här tabellen är inte kopplad till redigerbart innehåll. I mallen får summary-attributet inte upprepa tabellrubriken (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>En del av texten är märkt med ett ogiltigt språk. Öppna innehållselementets text i källkodsvyn och rätta lang-attributet till en giltig språkkod som ”en” eller ”de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Det här elementet är inte kopplat till redigerbart innehåll. Använd en giltig BCP 47-språktagg i mallens lang-attribut (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>En inbäddad video saknar titel. Ange i medieinställningarna för innehållselementet en titel för videon som säger vad den visar.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>En video eller en ljudfil spelar upp ljud automatiskt. Stäng av ”Autoplay” för den här filen i medieinställningarna för innehållselementet.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Det här medieelementet är inte kopplat till redigerbart innehåll. Starta inte ljud automatiskt i mallen, eller låt besökarna stoppa det (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Koden kommer från innehållselementet ”Plain HTML”. Rätta den där, eller be en utvecklare om hjälp.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Roller, ARIA-attribut och tabindex tas bort när texten i ett innehållselement sparas, så den här koden kommer från en mall eller ett tillägg. Rätta den där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Formulärfält och knappar kommer från en mall eller ett formulärtillägg; texten i ett innehållselement kan inte innehålla dem. Rätta fältet eller knappen där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Texten i ett innehållselement kan inte innehålla det här elementet, så det kommer från en mall eller ett tillägg. Rätta det där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Mediet visas utan undertexter. Mallen måste erbjuda ett undertextspår för det (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Orsaken finns i webbplatsens CSS. Justera stilarna (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Tabellmallen anger cellernas headers- och scope-attribut. Rätta dem där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Sidmallen eller webbplatskonfigurationen anger detta. Rätta det där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmärken och hopplänkar kommer från sidmallen. Justera strukturen där (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Orsaken finns i mallen. Rätta den där (utvecklaruppgift).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Redigera innehållselementet och ändra dess rubriklayout så att rubriknivåerna inte hoppar över ett steg.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Denna rubrik renderas av sidmallen istället för ett innehållselement. Justera rubrikstrukturen i Fluid-mallen (utvecklaruppgift).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Sidan har ingen huvudrubrik (H1). Redigera innehållselementet som inleder sidan och ställ in dess rubriklayout så att rubriken blir H1. Om inget innehållselement på sidan kan visa en H1 måste sidmallen skriva ut en (utvecklaruppgift).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Hitamo urupapuro mu giti cy'amapaji kugira ngo ukore igenzura ry'ubushobozi bwo kwinjira.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Uru rupapuro ntirubaho, cyangwa nta burenganzira ufite bwo kurugeraho.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Uru rupapuro ntirufite igice kigaragara ku rubuga (frontend), bityo nta kintu cyo kugenzura. Hitamo urundi rupapuro mu giti cy'amapaji.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Uru rupapuro ni inzira y'ubusamo (shortcut) kandi nta bikubiye byarwo bwite rufite byo kugenzura. Ahubwo genzura urupapuro rujyanaho:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Uru rupapuro ni inzira y'ubusamo, ariko urupapuro rujyanaho ntirushobora kumenyekana. Nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Uru rupapuro ni inzira y'ubusamo ijyana ku rupapuro rwarwo rw'imbere rutoranywa uko byizanye, kandi nta bikubiye byarwo bwite rufite byo kugenzura. Ahubwo genzura amapaji yarwo y'imbere.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Uru rupapuro rugaragaza ibikubiye mu rundi rupapuro kandi nta bikubiye byarwo bwite rufite byo kugenzura. Ahubwo genzura urupapuro rwometswemo:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Uru rupapuro rugaragaza ibikubiye mu rundi rupapuro, ariko urwo rupapuro ntirushobora kumenyekana. Nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Uru rupapuro rufite umuyoboro ujya ku rundi rupapuro kandi nta bikubiye byarwo bwite rufite byo kugenzura. Ahubwo genzura urupapuro umuyoboro ujyaho:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya ku rundi rupapuro, ariko urwo rupapuro ntirushobora kumenyekana. Nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya ku idosiye %s, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya kuri aderesi ya imeyili %s, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya kuri aderesi yo hanze %s, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya kuri nimero ya telefoni %s, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Uru rupapuro rufite umuyoboro ujya kuri %s, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Uru rupapuro ni umuyoboro udafite aho ujya, bityo nta kintu cyo kugenzura hano.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Tangira Igenzura ry'Ubushobozi bwo Kwinjira</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Ururimi rwagenzuwe: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Igenzura ry'ubushobozi bwo kwinjira ntiryashoboye kurangira. Ongera ugerageze.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Uru rupapuro ntirwashoboye kugenzurwa: incamake yarwo igaragaza urupapuro rw'ikosa (imimerere ya HTTP {0}). Kosora ikosa, urugero nyuma yo kureba urupapuro ku rubuga (frontend), hanyuma wongere ugenzure.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Nta rondamashusho (URL) riboneka kuri uru rupapuro. Genzura ko urupapuro rufite igenamiterere ry'urubuga ryemewe.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Alt text yagaragajwe ni izina ry'idosiye, nubwo alt text yabitswe atari ryo cyangwa ifoto itahujwe n'ibikubiye bishobora guhindurwa. Reba niba icyitegererezo gikoresha izina ry'idosiye nk'ubundi buryo kuri attribute ya alt (umurimo w'umukora porogaramu).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt text isubiramo ibisobanuro biri munsi y'ifoto cyangwa inyandiko iri iruhande rw'ifoto. Mu igenamiterere ry'ifoto, sobanura icyo ifoto yerekana aho gusubiramo iyo nyandiko.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Alt text yagaragajwe isubiramo inyandiko iri iruhande rw'ifoto, kandi ifoto ntihuye n'ibikubiye bishobora guhindurwa. Reba niba icyitegererezo kigaragaza inyandiko imwe kabiri (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Umutwe umwe nta nyandiko ufite. Niba inyandiko y'igice cy'ibikubiye irimo umutwe urimo ubusa, uwukureho cyangwa uwuhe inyandiko. Niba umutwe uturuka mu mwanya w'umutwe urimo ubusa, icyitegererezo ntigikwiye kuwugaragaza (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Umuyoboro umwe nta nyandiko ufite ivuga aho ujya. Hindura umuyoboro mu gice cy'ibikubiye maze uwuhe inyandiko isobanura; umuyoboro ugizwe n'ifoto ukeneye alt text y'ifoto. Niba umuyoboro ari agashushondanga (icon) k'icyitegererezo, icyitegererezo kigomba kongeraho inyandiko (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Urutonde rurimo ibintu bitari ingingo z'urutonde. Fungura inyandiko y'igice cy'ibikubiye mu kureba kode y'inkomoko, maze ushyire buri kintu mu ngingo yacyo bwite y'urutonde, cyangwa uhindure urutonde ibika.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Uru rutonde ntiruhuye n'ibikubiye bishobora guhindurwa. Mu cyitegererezo, igice ul cyangwa ol kigomba kubamo ibice li gusa (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Ingingo y'urutonde iri hanze y'urutonde. Fungura inyandiko y'igice cy'ibikubiye mu kureba kode y'inkomoko, maze ushyire iyo ngingo mu rutonde rw'utudomo cyangwa urutonde rufite imibare, cyangwa uyihindure igika.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Iyi ngingo y'urutonde ntihuye n'ibikubiye bishobora guhindurwa. Mu cyitegererezo, shyira buri gice li mu gice ul cyangwa ol (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Urutonde rw'ibisobanuro rurimo ibindi bice bitari amagambo n'ibisobanuro byayo. Fungura inyandiko y'igice cy'ibikubiye mu kureba kode y'inkomoko, maze ukosore urutonde, cyangwa uruhindure ibika.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Uru rutonde rw'ibisobanuro ntiruhuye n'ibikubiye bishobora guhindurwa. Mu cyitegererezo, igice dl kigomba kubamo ibice dt na dd gusa, bishyizwe mu matsinda mu bice div niba bikenewe (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Akadirishti k'umutwe k'imbonerahamwe nta nyandiko gafite. Ha buri kadirishti k'umutwe k'imbonerahamwe iri mu gice cy'ibikubiye inyandiko, cyangwa ugahindure akadirishti gasanzwe.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Iyi mbonerahamwe ntihuye n'ibikubiye bishobora guhindurwa. Ha buri kadirishti k'umutwe (th) kari mu cyitegererezo inyandiko (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Ibisobanuro bigufi (summary) by'imbonerahamwe bisubiramo umutwe wayo. Fungura inyandiko y'igice cy'ibikubiye mu kureba kode y'inkomoko, maze ukureho attribute ya summary y'imbonerahamwe, cyangwa uyikoreshe usobanura imiterere y'imbonerahamwe.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Iyi mbonerahamwe ntihuye n'ibikubiye bishobora guhindurwa. Mu cyitegererezo, attribute ya summary ntigomba gusubiramo umutwe w'imbonerahamwe (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Igice cy'inyandiko cyashyizweho ururimi rutemewe. Fungura inyandiko y'igice cy'ibikubiye mu kureba kode y'inkomoko, maze ukosore attribute ya lang uyishyiremo kode y'ururimi yemewe nka “en” cyangwa “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Iki gice ntigihuye n'ibikubiye bishobora guhindurwa. Koresha akamenyetso k'ururimi ka BCP 47 kemewe muri attribute ya lang y'icyitegererezo (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Videwo yashyizwe ku rupapuro nta mutwe ifite. Mu igenamiterere rya media ry'igice cy'ibikubiye, andika umutwe wa videwo uvuga icyo yerekana.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Videwo cyangwa idosiye y'amajwi icuranga ijwi ubwayo. Mu igenamiterere rya media ry'igice cy'ibikubiye, zimya “Autoplay” kuri iyi dosiye.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Iki gice cya media ntigihuye n'ibikubiye bishobora guhindurwa. Ntutangize ijwi ubwaryo mu cyitegererezo, cyangwa wemerere abasura urubuga kurihagarika (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Iyi markup ituruka mu gice cy'ibikubiye “Plain HTML”. Yikosore aho, cyangwa usabe umukora porogaramu ubufasha.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Inshingano (roles), attribute za ARIA na tabindex bikurwaho iyo inyandiko y'igice cy'ibikubiye ibitswe, bityo iyi markup ituruka mu cyitegererezo cyangwa mu mugereka (extension). Yikosore aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Imyanya y'ifishi n'utubuto bituruka mu cyitegererezo cyangwa mu mugereka w'amafishi; inyandiko y'igice cy'ibikubiye ntishobora kubibamo. Kosora uwo mwanya cyangwa ako kabuto aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Inyandiko y'igice cy'ibikubiye ntishobora kubamo iki gice, bityo gituruka mu cyitegererezo cyangwa mu mugereka (extension). Gikosore aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Media igaragazwa idafite insobanuro zanditse (subtitles). Icyitegererezo kigomba kuyiha umurongo w'insobanuro zanditse (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Impamvu iri muri CSS y'urubuga. Hindura imisusire (styles) (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Icyitegererezo cy'imbonerahamwe gishyiraho attribute za headers na scope z'utudirishti. Zikosore aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Ibi bishyirwaho n'icyitegererezo cy'urupapuro cyangwa igenamiterere ry'urubuga. Bikosore aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmarks n'imiyoboro yo gusimbuka bituruka mu cyitegererezo cy'urupapuro. Hindura imiterere aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Impamvu iri mu cyitegererezo. Ikosore aho (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Hindura igice cy'ibikubiye kandi uhindure Imiterere y'Umutwe kugira ngo urwego rw'imitwe rutasimbuka intambwe.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Uyu mutwe ugaragazwa n'icyitegererezo cy'urupapuro aho kuba igice cy'ibikubiye. Hindura imiterere y'imitwe mu cyitegererezo cya Fluid (umurimo w'umukora porogaramu).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Urupapuro ntirufite umutwe mukuru (H1). Hindura igice cy'ibikubiye gitangira urupapuro, maze ushyireho Imiterere y'Umutwe yacyo kugira ngo umutwe wacyo ube H1. Niba nta gice cy'ibikubiye kiri ku rupapuro gishobora kugaragaza H1, icyitegererezo cy'urupapuro kigomba kuyigaragaza (umurimo w'umukora porogaramu).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

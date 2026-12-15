@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Моля, изберете страница от дървото на страниците, за да стартирате проверката за достъпност.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Тази страница не съществува или нямате достъп до нея.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Тази страница няма фронтенд, така че няма какво да се проверява. Изберете друга страница от дървото на страниците.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Тази страница е пряк път и няма собствено съдържание за проверка. Вместо нея проверете страницата, към която води:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Тази страница е пряк път, но страницата, към която води, не може да бъде определена. Тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Тази страница е пряк път към случайна подстраница и няма собствено съдържание за проверка. Вместо нея проверете подстраниците ѝ.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Тази страница показва съдържанието на друга страница и няма собствено съдържание за проверка. Вместо нея проверете монтираната страница:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Тази страница показва съдържанието на друга страница, но тази страница не може да бъде определена. Тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Тази страница е връзка към друга страница и няма собствено съдържание за проверка. Вместо нея проверете свързаната страница:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Тази страница е връзка към друга страница, но тази страница не може да бъде определена. Тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Тази страница е връзка към файла %s, така че тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Тази страница е връзка към имейл адреса %s, така че тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Тази страница е връзка към външния адрес %s, така че тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Тази страница е връзка към телефонния номер %s, така че тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Тази страница е връзка към %s, така че тук няма какво да се проверява.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Тази страница е връзка без цел, така че тук няма какво да се проверява.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Стартиране на проверка за достъпност</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Проверен език: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Проверката за достъпност не можа да бъде завършена. Моля, опитайте отново.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Тази страница не можа да бъде проверена: прегледът ѝ показва страница с грешка (HTTP статус {0}). Отстранете грешката, например след като разгледате страницата във фронтенда, и след това проверете отново.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Няма наличен URL адрес за преглед на тази страница. Уверете се, че страницата има валидна конфигурация на сайта.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Визуализираният alt текст е име на файл, въпреки че съхраненият текст не е такъв или изображението не е свързано с редактируемо съдържание. Проверете дали шаблонът използва името на файла като резервен вариант за атрибута alt (задача за разработчик).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt текстът повтаря надписа или текста до изображението. Вместо да повтаряте този текст, опишете в настройките на изображението какво показва то.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Изведеният alt текст повтаря текст до изображението, а изображението не е свързано с редактируемо съдържание. Проверете дали шаблонът не извежда един и същ текст два пъти (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Заглавие няма текст. Ако текстът на съдържателния елемент съдържа празно заглавие, премахнете го или му добавете текст. Ако заглавието идва от празно поле за заглавие, шаблонът не трябва да го извежда (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Връзка няма текст, който назовава целта ѝ. Редактирайте връзката в съдържателния елемент и ѝ дайте описателен текст; връзка, която се състои от изображение, изисква alt текст за изображението. Ако връзката е икона от шаблона, шаблонът трябва да добави текст (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Списък съдържа записи, които не са елементи на списъка. Отворете текста на съдържателния елемент в изгледа на изходния код и поставете всеки запис в отделен елемент на списъка или превърнете списъка в абзаци.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Този списък не е свързан с редактируемо съдържание. В шаблона елемент ul или ol може да съдържа само елементи li (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Елемент на списък се намира извън списък. Отворете текста на съдържателния елемент в изгледа на изходния код и поставете елемента в маркиран или номериран списък или го превърнете в абзац.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Този елемент на списък не е свързан с редактируемо съдържание. В шаблона поставете всеки елемент li в елемент ul или ol (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Списък с определения съдържа елементи, различни от термини и описания. Отворете текста на съдържателния елемент в изгледа на изходния код и коригирайте списъка или го превърнете в абзаци.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Този списък с определения не е свързан с редактируемо съдържание. В шаблона елемент dl може да съдържа само елементи dt и dd, при нужда групирани в елементи div (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Заглавна клетка на таблица няма текст. Задайте текст на всяка заглавна клетка на таблицата в съдържателния елемент или я превърнете в обикновена клетка.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Тази таблица не е свързана с редактируемо съдържание. Задайте текст на всяка заглавна клетка (th) в шаблона (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Резюмето на таблица повтаря нейния надпис. Отворете текста на съдържателния елемент в изгледа на изходния код и премахнете атрибута summary на таблицата или опишете в него структурата на таблицата.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Тази таблица не е свързана с редактируемо съдържание. В шаблона атрибутът summary не трябва да повтаря надписа на таблицата (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Част от текста е маркирана с невалиден език. Отворете текста на съдържателния елемент в изгледа на изходния код и коригирайте атрибута lang с валиден езиков код, например „en“ или „de“.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Този елемент не е свързан с редактируемо съдържание. Използвайте валиден езиков етикет по BCP 47 в атрибута lang в шаблона (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Вградено видео няма заглавие. В настройките за медия на съдържателния елемент въведете заглавие на видеото, което казва какво показва то.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Видео или аудиофайл възпроизвежда звук автоматично. В настройките за медия на съдържателния елемент изключете „Autoplay“ за този файл.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Този медиен елемент не е свързан с редактируемо съдържание. Не стартирайте звук автоматично в шаблона или позволете на посетителите да го спрат (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Тази маркировка идва от съдържателния елемент „Plain HTML“. Коригирайте я там или потърсете помощ от разработчик.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Ролите, ARIA атрибутите и tabindex се премахват при запазване на текста на съдържателен елемент, така че тази маркировка идва от шаблон или разширение. Коригирайте я там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Полетата на формуляри и бутоните идват от шаблон или разширение за формуляри; текстът на съдържателен елемент не може да ги съдържа. Коригирайте полето или бутона там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Текстът на съдържателен елемент не може да съдържа този елемент, така че той идва от шаблон или разширение. Коригирайте го там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Медията се извежда без субтитри. Шаблонът трябва да предложи писта със субтитри за нея (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Причината е в CSS на сайта. Коригирайте стиловете (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Шаблонът на таблицата задава атрибутите headers и scope на клетките. Коригирайте ги там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Това се задава от шаблона на страницата или от конфигурацията на сайта. Коригирайте го там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmark регионите и връзките за пропускане идват от шаблона на страницата. Коригирайте структурата там (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Причината е в шаблона. Коригирайте я там (задача за разработчик).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Редактирайте съдържателния елемент и променете оформлението на заглавието, така че нивата на заглавията да не пропускат стъпка.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Това заглавие се визуализира от шаблона на страницата, а не от съдържателен елемент. Коригирайте структурата на заглавията в шаблона Fluid (задача за разработчик).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Страницата няма основно заглавие (H1). Редактирайте съдържателния елемент, с който започва страницата, и задайте оформлението на заглавието му така, че заглавието да стане H1. Ако никой съдържателен елемент на страницата не може да покаже H1, шаблонът на страницата трябва да изведе такова (задача за разработчик).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

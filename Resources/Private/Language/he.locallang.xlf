@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>יש לבחור עמוד מעץ העמודים כדי להפעיל את בדיקת הנגישות.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>עמוד זה אינו קיים, או שאין לך גישה אליו.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>לעמוד זה אין תצוגה באתר (frontend), ולכן אין מה לבדוק. בחר עמוד אחר בעץ העמודים.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>עמוד זה הוא קיצור דרך, ואין לו תוכן משלו לבדיקה. במקום זאת, בדוק את העמוד שאליו הוא מוביל:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>עמוד זה הוא קיצור דרך, אך לא ניתן לקבוע לאיזה עמוד הוא מוביל. אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>עמוד זה הוא קיצור דרך לעמוד משנה אקראי, ואין לו תוכן משלו לבדיקה. במקום זאת, בדוק את עמודי המשנה שלו.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>עמוד זה מציג את התוכן של עמוד אחר, ואין לו תוכן משלו לבדיקה. במקום זאת, בדוק את העמוד המשולב:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>עמוד זה מציג את התוכן של עמוד אחר, אך לא ניתן לקבוע איזה עמוד זה. אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>עמוד זה מקשר לעמוד אחר, ואין לו תוכן משלו לבדיקה. במקום זאת, בדוק את העמוד המקושר:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>עמוד זה מקשר לעמוד אחר, אך לא ניתן לקבוע איזה עמוד זה. אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>עמוד זה מקשר לקובץ %s, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>עמוד זה מקשר לכתובת הדוא״ל %s, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>עמוד זה מקשר לכתובת החיצונית %s, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>עמוד זה מקשר למספר הטלפון %s, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>עמוד זה מקשר אל %s, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>עמוד זה הוא קישור ללא יעד, ולכן אין כאן מה לבדוק.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>הפעל סריקת נגישות</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>השפה שנבדקה: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>לא ניתן היה להשלים את סריקת הנגישות. נסה שוב.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>לא ניתן היה לבדוק עמוד זה: התצוגה המקדימה שלו מציגה עמוד שגיאה (סטטוס HTTP {0}). תקן את השגיאה, למשל לאחר עיון בעמוד בתצוגה באתר (frontend), ולאחר מכן בדוק שוב.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>אין כתובת URL לתצוגה מקדימה עבור עמוד זה. יש לוודא שלעמוד קיימת תצורת אתר תקינה.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>הטקסט החלופי המוצג הוא שם קובץ, אף שהטקסט השמור אינו כזה, או שהתמונה אינה מקושרת לתוכן הניתן לעריכה. בדוק אם התבנית משתמשת בשם הקובץ כגיבוי לתכונת alt (משימת מפתח).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>הטקסט החלופי חוזר על כיתוב התמונה או על הטקסט שלצד התמונה. בהגדרות התמונה, תאר מה התמונה מציגה במקום לחזור על טקסט זה.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>הטקסט החלופי המוצג חוזר על טקסט שלצד התמונה, והתמונה אינה מקושרת לתוכן הניתן לעריכה. בדוק אם התבנית מפיקה את אותו טקסט פעמיים (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>לכותרת אין טקסט. אם הטקסט של אלמנט התוכן מכיל כותרת ריקה, הסר אותה או הוסף לה טקסט. אם הכותרת מגיעה משדה כותרת ריק, אסור שהתבנית תפיק אותה (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>לקישור אין טקסט שמציין את יעדו. ערוך את הקישור באלמנט התוכן ותן לו טקסט תיאורי; קישור שמורכב מתמונה זקוק לטקסט חלופי לתמונה. אם הקישור הוא סמל (אייקון) של התבנית, התבנית צריכה להוסיף טקסט (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>רשימה מכילה ערכים שאינם פריטי רשימה. פתח את הטקסט של אלמנט התוכן בתצוגת קוד המקור והכנס כל ערך לפריט רשימה נפרד, או הפוך את הרשימה לפסקאות.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>רשימה זו אינה מקושרת לתוכן הניתן לעריכה. בתבנית, אלמנט ul או ol יכול להכיל רק אלמנטי li (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>פריט רשימה נמצא מחוץ לרשימה. פתח את הטקסט של אלמנט התוכן בתצוגת קוד המקור והכנס את הפריט לרשימת תבליטים או לרשימה ממוספרת, או הפוך אותו לפסקה.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>פריט רשימה זה אינו מקושר לתוכן הניתן לעריכה. בתבנית, הכנס כל אלמנט li לתוך אלמנט ul או ol (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>רשימת הגדרות מכילה אלמנטים שאינם מונחים ותיאורים. פתח את הטקסט של אלמנט התוכן בתצוגת קוד המקור ותקן את הרשימה, או הפוך אותה לפסקאות.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>רשימת הגדרות זו אינה מקושרת לתוכן הניתן לעריכה. בתבנית, אלמנט dl יכול להכיל רק אלמנטי dt ו-dd, המקובצים לפי הצורך באלמנטי div (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>לתא כותרת בטבלה אין טקסט. תן טקסט לכל תא כותרת בטבלה שבאלמנט התוכן, או הפוך אותו לתא רגיל.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>טבלה זו אינה מקושרת לתוכן הניתן לעריכה. תן טקסט לכל תא כותרת (th) בתבנית (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>התקציר של טבלה חוזר על הכיתוב שלה. פתח את הטקסט של אלמנט התוכן בתצוגת קוד המקור והסר את תכונת ה-summary של הטבלה, או השתמש בה לתיאור מבנה הטבלה.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>טבלה זו אינה מקושרת לתוכן הניתן לעריכה. בתבנית, אסור שתכונת ה-summary תחזור על הכיתוב של הטבלה (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>חלק מהטקסט מסומן בשפה לא תקינה. פתח את הטקסט של אלמנט התוכן בתצוגת קוד המקור ותקן את תכונת ה-lang לקוד שפה תקין, כגון "en" או "de".</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>אלמנט זה אינו מקושר לתוכן הניתן לעריכה. השתמש בתגית שפה תקנית לפי BCP 47 בתכונת ה-lang של התבנית (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>לסרטון מוטמע אין כותרת. בהגדרות המדיה של אלמנט התוכן, הזן לסרטון כותרת שמתארת מה הוא מציג.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>סרטון או קובץ שמע משמיעים צליל באופן אוטומטי. בהגדרות המדיה של אלמנט התוכן, כבה את "Autoplay" עבור קובץ זה.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>אלמנט מדיה זה אינו מקושר לתוכן הניתן לעריכה. אל תפעיל צליל באופן אוטומטי בתבנית, או אפשר למבקרים לעצור אותו (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>הסימון מגיע מאלמנט התוכן "Plain HTML". תקן אותו שם, או בקש עזרה ממפתח.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>תפקידים (roles), תכונות ARIA ו-tabindex מוסרים בעת שמירת הטקסט של אלמנט תוכן, ולכן סימון זה מגיע מתבנית או מהרחבה. תקן אותו שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>שדות טופס וכפתורים מגיעים מתבנית או מהרחבת טפסים; הטקסט של אלמנט תוכן אינו יכול להכיל אותם. תקן את השדה או את הכפתור שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>הטקסט של אלמנט תוכן אינו יכול להכיל אלמנט זה, ולכן הוא מגיע מתבנית או מהרחבה. תקן אותו שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>המדיה מוצגת ללא כתוביות. התבנית צריכה לספק עבורה רצועת כתוביות (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>הסיבה נמצאת ב-CSS של האתר. התאם את הסגנונות (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>תבנית הטבלה מגדירה את התכונות headers ו-scope של התאים. תקן אותן שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>תבנית העמוד או תצורת האתר קובעות זאת. תקן זאת שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>אזורי landmark וקישורי דילוג מגיעים מתבנית העמוד. התאם את המבנה שם (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>הסיבה נמצאת בתבנית. תקן אותה שם (משימת מפתח).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>ערוך את אלמנט התוכן ושנה את פריסת הכותרת שלו כך שרמות הכותרות לא ידלגו על שלב.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>כותרת זו מוצגת על ידי תבנית העמוד ולא על ידי אלמנט תוכן. התאם את מבנה הכותרות בתבנית Fluid (משימת מפתח).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>לעמוד אין כותרת ראשית (H1). ערוך את אלמנט התוכן שפותח את העמוד, והגדר את פריסת הכותרת שלו כך שהכותרת שלו תהיה ה-H1. אם אף אלמנט תוכן בעמוד אינו יכול להציג H1, תבנית העמוד צריכה להפיק אותה (משימת מפתח).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

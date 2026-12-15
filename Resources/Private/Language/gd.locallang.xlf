@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Feuch an tagh thu duilleag bhon chraobh dhuilleagan gus an sgrùdadh so-ruigsinneachd a ruith.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Chan eil an duilleag seo ann, no chan eil cothrom agad oirre.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Chan eil frontend aig an duilleag seo, mar sin chan eil dad ri sgrùdadh. Tagh duilleag eile sa chraobh dhuilleagan.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>'S e ath-ghoirid a th' anns an duilleag seo agus chan eil susbaint aice fhèin ri sgrùdadh. Sgrùd an duilleag cheann-uidhe na h-àite:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>'S e ath-ghoirid a th' anns an duilleag seo, ach cha ghabh an duilleag cheann-uidhe aice a dhearbhadh. Chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>'S e ath-ghoirid gu fo-dhuilleag air thuaiream a th' anns an duilleag seo agus chan eil susbaint aice fhèin ri sgrùdadh. Sgrùd na fo-dhuilleagan aice na h-àite.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Tha an duilleag seo a' sealltainn susbaint duilleige eile agus chan eil susbaint aice fhèin ri sgrùdadh. Sgrùd an duilleag a tha i a' sealltainn na h-àite:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Tha an duilleag seo a' sealltainn susbaint duilleige eile, ach cha ghabh an duilleag sin a dhearbhadh. Chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Tha an duilleag seo a' ceangal ri duilleag eile agus chan eil susbaint aice fhèin ri sgrùdadh. Sgrùd an duilleag cheangailte na h-àite:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ri duilleag eile, ach cha ghabh an duilleag sin a dhearbhadh. Chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ris an fhaidhle %s, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ris an t-seòladh puist-d %s, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ris an t-seòladh chèin %s, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ris an àireamh fòn %s, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Tha an duilleag seo a' ceangal ri %s, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>'S e ceangal gun cheann-uidhe a th' anns an duilleag seo, mar sin chan eil dad ri sgrùdadh an-seo.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Ruith Sganadh So-ruigsinneachd</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Cànan a chaidh a sganadh: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Cha b' urrainn an sganadh so-ruigsinneachd a choileanadh. Feuch ris a-rithist.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Cha b' urrainn an duilleag seo a sgrùdadh: tha an ro-shealladh aice a' sealltainn duilleag mearachd (staid HTTP {0}). Càraich a' mhearachd, mar eisimpleir an dèidh sùil a thoirt air an duilleag san frontend, agus sgrùd a-rithist i.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Chan eil URL ro-shealladh ri fhaotainn airson na duilleige seo. Dèan cinnteach gu bheil rèiteachadh làraich dligheach aig an duilleag.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>'S e ainm faidhle a th' anns an teacsa alt a chaidh a thoirt gu buil, ged nach e ainm faidhle a th' anns an teacsa a chaidh a stòradh no nach eil an ìomhaigh ceangailte ri susbaint a ghabhas deasachadh. Thoir sùil a bheil an teamplaid a' tilleadh gu ainm an fhaidhle airson na buaidh alt (obair luchd-leasachaidh).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Tha an teacsa alt ag ath-aithris a' chaipsein no an teacsa ri taobh na h-ìomhaigh. Ann an roghainnean na h-ìomhaigh, mìnich dè a tha an ìomhaigh a' sealltainn an àite an teacsa sin ath-aithris.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Tha an teacsa alt a chaidh a thoirt gu buil ag ath-aithris teacsa ri taobh na h-ìomhaigh, agus chan eil an ìomhaigh ceangailte ri susbaint a ghabhas deasachadh. Thoir sùil a bheil an teamplaid a' toirt a-mach an aon teacsa dà thuras (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Chan eil teacsa aig bann-cinn. Ma tha bann-cinn falamh ann an teacsa na h-eileamaid susbaint, thoir air falbh e no thoir teacsa dha. Ma thig am bann-cinn bho raon bann-cinn falamh, cha bu chòir don teamplaid a thoirt a-mach (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Chan eil teacsa aig ceangal a dh'ainmicheas a cheann-uidhe. Deasaich an ceangal san eileamaid susbaint agus thoir teacsa tuairisgeulach dha; ma tha an ceangal na ìomhaigh, feumaidh an ìomhaigh teacsa alt. Mas e ìomhaigheag den teamplaid a th' anns a' cheangal, feumaidh an teamplaid teacsa a chur ris (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Tha liosta a' gabhail a-steach innteartan nach eil nan nithean liosta. Fosgail teacsa na h-eileamaid susbaint ann an sealladh a' chòd tùsail agus cuir gach innteart na nì liosta fhèin, no dèan paragrafan den liosta.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Chan eil an liosta seo ceangailte ri susbaint a ghabhas deasachadh. San teamplaid, chan fhaod ach eileamaidean li a bhith ann an eileamaid ul no ol (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Tha nì liosta taobh a-muigh liosta. Fosgail teacsa na h-eileamaid susbaint ann an sealladh a' chòd tùsail agus cuir an nì ann an liosta pheilearan no liosta àireamhaichte, no dèan paragraf dheth.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Chan eil an nì liosta seo ceangailte ri susbaint a ghabhas deasachadh. San teamplaid, cuir gach eileamaid li ann an eileamaid ul no ol (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Tha liosta mhìneachaidhean a' gabhail a-steach eileamaidean eile seach briathran agus tuairisgeulan. Fosgail teacsa na h-eileamaid susbaint ann an sealladh a' chòd tùsail agus ceartaich an liosta, no dèan paragrafan dhith.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Chan eil an liosta mhìneachaidhean seo ceangailte ri susbaint a ghabhas deasachadh. San teamplaid, chan fhaod ach eileamaidean dt agus dd a bhith ann an eileamaid dl, air an cruinneachadh ann an eileamaidean div ma bhios feum (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Chan eil teacsa aig cealla bann-cinn ann an clàr. Thoir teacsa do gach cealla bann-cinn den chlàr san eileamaid susbaint, no dèan cealla àbhaisteach dhith.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Chan eil an clàr seo ceangailte ri susbaint a ghabhas deasachadh. Thoir teacsa do gach cealla bann-cinn (th) san teamplaid (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Tha geàrr-chunntas clàir ag ath-aithris a' chaipsein aige. Fosgail teacsa na h-eileamaid susbaint ann an sealladh a' chòd tùsail agus thoir air falbh buadh summary a' chlàir, no leig leis cunntas a thoirt air structar a' chlàir.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Chan eil an clàr seo ceangailte ri susbaint a ghabhas deasachadh. San teamplaid, chan fhaod am buadh summary an caipsean ath-aithris (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Tha pàirt den teacsa comharraichte le cànan mì-dhligheach. Fosgail teacsa na h-eileamaid susbaint ann an sealladh a' chòd tùsail agus ceartaich am buadh lang gu còd cànain dligheach mar “en” no “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Chan eil an eileamaid seo ceangailte ri susbaint a ghabhas deasachadh. Cleachd taga cànain dligheach BCP 47 ann am buadh lang an teamplaid (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Chan eil tiotal aig bhidio leabaichte. Ann an roghainnean meadhain na h-eileamaid susbaint, cuir a-steach tiotal airson na bhidio a dh'innseas dè a tha i a' sealltainn.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Tha bhidio no faidhle fuaime a' cluich fuaim gu fèin-obrachail. Ann an roghainnean meadhain na h-eileamaid susbaint, cuir dheth “Autoplay” airson an fhaidhle seo.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Chan eil an eileamaid meadhain seo ceangailte ri susbaint a ghabhas deasachadh. Na tòisich fuaim gu fèin-obrachail san teamplaid, no leig le luchd-tadhail a stad (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Tha am markup a' tighinn on eileamaid susbaint “Plain HTML”. Ceartaich e an sin, no iarr cuideachadh air neach-leasachaidh.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Thèid dreuchdan, buadhan ARIA agus tabindex a thoirt air falbh nuair a thèid teacsa eileamaid susbaint a shàbhaladh, mar sin tha am markup seo a' tighinn bho theamplaid no bho leudachan. Ceartaich e an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Tha raointean foirm agus putanan a' tighinn bho theamplaid no bho leudachan fhoirmean; chan urrainn dhaibh a bhith ann an teacsa eileamaid susbaint. Ceartaich an raon no am putan an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Chan urrainn don eileamaid seo a bhith ann an teacsa eileamaid susbaint, mar sin tha i a' tighinn bho theamplaid no bho leudachan. Ceartaich i an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Thèid am meadhan a thoirt a-mach gun fho-thiotalan. Feumaidh an teamplaid slighe fho-thiotalan a thabhann dha (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Tha an adhbhar ann an CSS na làraich. Atharraich na stoidhlichean (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Tha teamplaid a' chlàir a' suidheachadh buadhan headers agus scope nan ceallan. Ceartaich iad an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Tha an teamplaid duilleige no rèiteachadh na làraich a' suidheachadh seo. Ceartaich e an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Tha comharran-tìre agus ceanglaichean leum a' tighinn on teamplaid duilleige. Atharraich an structar an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Tha an adhbhar san teamplaid. Ceartaich e an sin (obair luchd-leasachaidh).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Deasaich eileamaid na susbaint agus atharraich a Cho-dhealbhachd Bann-cinn ionns nach gearr ìrean nam bann-cinn ceum sam bith às.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Tha am bann-cinn seo air a thoirt gu buil leis an teamplaid duilleige seach le eileamaid susbaint. Atharraich structar nam bann-cinn san teamplaid Fluid (obair luchd-leasachaidh).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Chan eil prìomh bhann-cinn (H1) aig an duilleag. Deasaich an eileamaid susbaint a tha a' toirt a-steach na duilleige agus atharraich a Co-dhealbhachd Bann-cinn ionnas gum bi am bann-cinn aice na H1. Mura h-urrainn do dh'eileamaid susbaint sam bith air an duilleag H1 a shealltainn, feumaidh an teamplaid duilleige fear a thoirt gu buil (obair luchd-leasachaidh).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

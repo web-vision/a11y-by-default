@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Ligipääsetavuse kontrolli käivitamiseks valige lehepuust leht.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Seda lehte ei ole olemas või teil puudub sellele juurdepääs.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Sellel lehel ei ole frontend-vaadet, seega pole midagi kontrollida. Valige lehepuust mõni teine leht.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>See leht on otsetee ja sellel puudub oma sisu, mida kontrollida. Kontrollige selle asemel lehte, kuhu see viib:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>See leht on otsetee, kuid lehte, kuhu see viib, ei saa kindlaks teha. Siin pole midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>See leht on otsetee juhuslikule alamlehele ja sellel puudub oma sisu, mida kontrollida. Kontrollige selle asemel selle alamlehti.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>See leht kuvab teise lehe sisu ja sellel puudub oma sisu, mida kontrollida. Kontrollige selle asemel haagitud lehte:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>See leht kuvab teise lehe sisu, kuid seda lehte ei saa kindlaks teha. Siin pole midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>See leht viitab teisele lehele ja sellel puudub oma sisu, mida kontrollida. Kontrollige selle asemel lingitud lehte:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>See leht viitab teisele lehele, kuid seda lehte ei saa kindlaks teha. Siin pole midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>See leht viitab failile %s, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>See leht viitab e-posti aadressile %s, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>See leht viitab välisele aadressile %s, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>See leht viitab telefoninumbrile %s, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>See leht viitab sihtkohale %s, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>See leht on sihtkohata link, seega pole siin midagi kontrollida.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Käivita ligipääsetavuse kontroll</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Kontrollitud keel: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Ligipääsetavuse kontrolli ei saanud lõpule viia. Palun proovige uuesti.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Seda lehte ei saanud kontrollida: selle eelvaade näitab vealehte (HTTP olek {0}). Parandage viga – vaadake näiteks esmalt lehte frontendis – ja kontrollige seejärel uuesti.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Sellel lehel puudub eelvaate URL. Veenduge, et lehel on kehtiv saidi konfiguratsioon.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Kuvatav alt-tekst on failinimi, kuigi salvestatud tekst ei ole, või pilt ei ole seotud muudetava sisuga. Kontrollige, kas mall kasutab alt-atribuudi varuna failinime (arendaja ülesanne).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt-tekst kordab pildiallkirja või pildi kõrval olevat teksti. Kirjeldage pildi seadetes, mida pilt näitab, selle asemel et seda teksti korrata.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Kuvatav alt-tekst kordab pildi kõrval olevat teksti ja pilt ei ole seotud muudetava sisuga. Kontrollige, kas mall väljastab sama teksti kaks korda (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Pealkirjal puudub tekst. Kui sisuelemendi tekstis on tühi pealkiri, eemaldage see või lisage sellele tekst. Kui pealkiri tuleb tühjast pealkirjaväljast, ei tohi mall seda väljastada (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Lingil puudub tekst, mis nimetaks selle sihtkohta. Muutke linki sisuelemendis ja andke sellele kirjeldav tekst; kui link koosneb pildist, vajab pilt alt-teksti. Kui link on malli ikoon, peab mall sellele teksti lisama (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Loend sisaldab kirjeid, mis ei ole loendi üksused. Avage sisuelemendi tekst lähtekoodi vaates ja paigutage iga kirje eraldi loendi üksusesse või muutke loend lõikudeks.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>See loend ei ole seotud muudetava sisuga. Mallis tohib ul- või ol-element sisaldada ainult li-elemente (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Loendi üksus asub väljaspool loendit. Avage sisuelemendi tekst lähtekoodi vaates ja paigutage üksus täpp- või nummerdatud loendisse või muutke see lõiguks.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>See loendi üksus ei ole seotud muudetava sisuga. Paigutage mallis iga li-element ul- või ol-elemendi sisse (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Definitsioonide loend sisaldab muid elemente peale terminite ja kirjelduste. Avage sisuelemendi tekst lähtekoodi vaates ja parandage loend või muutke see lõikudeks.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>See definitsioonide loend ei ole seotud muudetava sisuga. Mallis tohib dl-element sisaldada ainult dt- ja dd-elemente, vajaduse korral div-elementidesse rühmitatuna (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Tabeli päiselahtril puudub tekst. Andke sisuelemendi tabeli igale päiselahtrile tekst või muutke see tavaliseks lahtriks.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>See tabel ei ole seotud muudetava sisuga. Andke mallis igale päiselahtrile (th) tekst (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Tabeli kokkuvõte kordab tabeli pealdist. Avage sisuelemendi tekst lähtekoodi vaates ja eemaldage tabeli summary-atribuut või kirjeldage selles tabeli ülesehitust.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>See tabel ei ole seotud muudetava sisuga. Mallis ei tohi summary-atribuut korrata tabeli pealdist (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Osa tekstist on märgistatud kehtetu keelega. Avage sisuelemendi tekst lähtekoodi vaates ja parandage lang-atribuut kehtivaks keelekoodiks, nagu „en“ või „de“.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>See element ei ole seotud muudetava sisuga. Kasutage malli lang-atribuudis kehtivat BCP 47 keelesilti (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Manustatud videol puudub pealkiri. Sisestage sisuelemendi meediaseadetes videole pealkiri, mis ütleb, mida see näitab.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Video või helifail esitab heli automaatselt. Lülitage sisuelemendi meediaseadetes selle faili puhul „Autoplay“ välja.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>See meediaelement ei ole seotud muudetava sisuga. Ärge käivitage mallis heli automaatselt või laske külastajatel see peatada (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Märgistus pärineb sisuelemendist „Plain HTML“. Parandage see seal või paluge abi arendajalt.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Rollid, ARIA-atribuudid ja tabindex eemaldatakse sisuelemendi teksti salvestamisel, seega pärineb see märgistus mallist või laiendusest. Parandage see seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Vormiväljad ja nupud pärinevad mallist või vormilaiendusest; sisuelemendi tekst ei saa neid sisaldada. Parandage väli või nupp seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Sisuelemendi tekst ei saa seda elementi sisaldada, seega pärineb see mallist või laiendusest. Parandage see seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Meedium väljastatakse ilma subtiitriteta. Mall peab pakkuma selle jaoks subtiitrite rada (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Põhjus on saidi CSS-is. Kohandage stiile (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Tabeli mall määrab lahtrite headers- ja scope-atribuudid. Parandage need seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Selle määrab lehe mall või saidi konfiguratsioon. Parandage see seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Maamärgid ja vahelejätmise lingid pärinevad lehe mallist. Kohandage struktuuri seal (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Põhjus on mallis. Parandage see seal (arendaja ülesanne).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Muutke sisuelementi ja selle päise paigutust nii, et pealkirjatasemed ei jätaks vahele ühtegi astet.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Selle pealkirja kuvab lehe mall, mitte sisuelement. Kohandage pealkirjade struktuuri Fluid-mallis (arendaja ülesanne).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Lehel puudub põhipealkiri (H1). Muutke sisuelementi, millega leht algab, ja määrake selle päise paigutus nii, et selle pealkirjast saaks H1. Kui ükski lehe sisuelement ei saa H1-pealkirja kuvada, peab selle väljastama lehe mall (arendaja ülesanne).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

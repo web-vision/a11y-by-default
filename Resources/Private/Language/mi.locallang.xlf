@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Tēnā kōwhiria he whārangi mai i te rākau whārangi kia oti ai te arotake ura urunga.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Kāore he whārangi pēnei, kāore rānei ō mana ki te uru atu ki a ia.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Kāore he pito mua (frontend) o tēnei whārangi, nā reira kāore he mea hei arotake. Kōwhiria he whārangi kē i te rākau whārangi.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>He pokatata tēnei whārangi, ā, kāore ōna ihirangi ake hei arotake. Arotakehia kē te whārangi e ahu atu ai ia:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>He pokatata tēnei whārangi, engari kāore e taea te whakatau ko tēhea te whārangi e ahu atu ai ia. Kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>He pokatata tēnei whārangi ki tētahi whārangi iti matapōkere, ā, kāore ōna ihirangi ake hei arotake. Arotakehia kē ōna whārangi iti.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Ka whakaatu tēnei whārangi i ngā ihirangi o tētahi atu whārangi, ā, kāore ōna ihirangi ake hei arotake. Arotakehia kē te whārangi kua whakaurua:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ka whakaatu tēnei whārangi i ngā ihirangi o tētahi atu whārangi, engari kāore e taea te whakatau ko tēhea whārangi tērā. Kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Ka hono tēnei whārangi ki tētahi atu whārangi, ā, kāore ōna ihirangi ake hei arotake. Arotakehia kē te whārangi e honoa ana:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki tētahi atu whārangi, engari kāore e taea te whakatau ko tēhea whārangi tērā. Kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki te kōnae %s, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki te wāhitau īmēra %s, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki te wāhitau o waho %s, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki te nama waea %s, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Ka hono tēnei whārangi ki %s, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>He hononga tēnei whārangi kāore he ūnga, nā reira kāore he mea hei arotake i konei.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Whakahaerehia te Mātai Urunga</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Te reo i mātaihia: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Kāore i taea te whakaoti i te mātai urunga. Tēnā whakamātauria anō.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Kāore i taea te arotake i tēnei whārangi: e whakaatu ana tōna arokite i tētahi whārangi hapa (tūnga HTTP {0}). Whakatikahia te hapa, hei tauira i muri i tō tirohanga ki te whārangi i te pito mua, kātahi ka arotake anō.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Kāore he URL arokite e wātea ana mō tēnei whārangi. Whakaūhia kei te whai whakaritenga pae whaimana te whārangi.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Ko te ingoa kōnae te kuputuhi alt e whakaatuhia ana, ahakoa kāore te kupu kua penapenatia i te ingoa kōnae, kāore rānei te whakaahua e hono ana ki ngā ihirangi ka taea te whakatika. Tirohia mēnā ka hoki te momo tīkanga ki te ingoa kōnae mō te āhuatanga alt (mahi mā te kaiwhakawhanake).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Ka whakahoki anō te kuputuhi alt i te tapanga whakaahua, i te kuputuhi rānei i te taha o te whakaahua. I ngā tautuhinga whakaahua, whakaahuatia te mea e whakaatu ana te whakaahua, kaua e whakahoki anō i taua kuputuhi.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Ka whakahoki anō te kuputuhi alt e whakaatuhia ana i tētahi kuputuhi i te taha o te whakaahua, ā, kāore te whakaahua i hono ki te ihirangi taea te whakatika. Tirohia mēnā ka whakaputa te momo tīkanga i taua kuputuhi kotahi kia rua ngā wā (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Kāore he kuputuhi o tētahi pane. Mēnā he pane kau kei roto i te kuputuhi o te huānga ihirangi, tangohia, hoatu rānei he kuputuhi ki a ia. Mēnā i ahu mai te pane i tētahi āpure pane kau, kaua te momo tīkanga e whakaputa i a ia (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Kāore he kuputuhi o tētahi hononga e whakaingoa ana i tōna ūnga. Whakatikahia te hononga i te huānga ihirangi, ā, hoatu he kuputuhi whakamārama ki a ia; ki te mea he whakaahua te hononga, me whai kuputuhi alt te whakaahua. Mēnā he ata (icon) nō te momo tīkanga te hononga, me tāpiri he kuputuhi e te momo tīkanga (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Kei roto i tētahi rārangi ētahi tāurunga ehara i te tūemi rārangi. Whakatuwheratia te kuputuhi o te huānga ihirangi i te tirohanga waehere mātāpuna, ā, whakanohoia ia tāurunga ki tōna ake tūemi rārangi, hurihia rānei te rārangi hei kōwae.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Kāore tēnei rārangi i hono ki te ihirangi taea te whakatika. I te momo tīkanga, me noho ko ngā huānga li anake i roto i tētahi huānga ul, ol rānei (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Kei waho i tētahi rārangi tētahi tūemi rārangi. Whakatuwheratia te kuputuhi o te huānga ihirangi i te tirohanga waehere mātāpuna, ā, whakanohoia te tūemi ki tētahi rārangi matatā, rārangi tau rānei, hurihia rānei hei kōwae.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Kāore tēnei tūemi rārangi i hono ki te ihirangi taea te whakatika. I te momo tīkanga, whakanohoia ia huānga li ki roto i tētahi huānga ul, ol rānei (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Kei roto i tētahi rārangi whakamārama kupu ētahi huānga atu i ngā kupu me ō rātou whakamārama. Whakatuwheratia te kuputuhi o te huānga ihirangi i te tirohanga waehere mātāpuna, ā, whakatikahia te rārangi, hurihia rānei hei kōwae.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Kāore tēnei rārangi whakamārama kupu i hono ki te ihirangi taea te whakatika. I te momo tīkanga, me noho ko ngā huānga dt me dd anake i roto i tētahi huānga dl, ka whakarōpūtia ki ngā huānga div ina hiahiatia (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Kāore he kuputuhi o tētahi pūkoro pane o tētahi ripanga. Hoatu he kuputuhi ki ia pūkoro pane o te ripanga i te huānga ihirangi, hurihia rānei hei pūkoro noa.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Kāore tēnei ripanga i hono ki te ihirangi taea te whakatika. Hoatu he kuputuhi ki ia pūkoro pane (th) i te momo tīkanga (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Ka whakahoki anō te whakarāpopototanga o tētahi ripanga i tōna tapanga. Whakatuwheratia te kuputuhi o te huānga ihirangi i te tirohanga waehere mātāpuna, ā, tangohia te āhuatanga summary o te ripanga, whakamahia rānei hei whakamārama i te hanganga o te ripanga.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Kāore tēnei ripanga i hono ki te ihirangi taea te whakatika. I te momo tīkanga, kaua te āhuatanga summary e whakahoki anō i te tapanga (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Kua tohua tētahi wāhanga o te kuputuhi ki tētahi reo kāore i te whaimana. Whakatuwheratia te kuputuhi o te huānga ihirangi i te tirohanga waehere mātāpuna, ā, whakatikahia te āhuatanga lang ki tētahi waehere reo whaimana pēnei i “en”, “de” rānei.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Kāore tēnei huānga i hono ki te ihirangi taea te whakatika. Whakamahia he tūtohu reo BCP 47 whaimana i te āhuatanga lang o te momo tīkanga (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Kāore he taitara o tētahi ataata kua tāmautia. I ngā tautuhinga pāpāho o te huānga ihirangi, tāurutia he taitara mō te ataata e kī ana he aha tāna e whakaatu ana.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Ka whakatangi aunoa tētahi ataata, kōnae ororongo rānei i te oro. I ngā tautuhinga pāpāho o te huānga ihirangi, whakawetohia te “Autoplay” mō tēnei kōnae.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Kāore tēnei huānga pāpāho i hono ki te ihirangi taea te whakatika. Kaua e tīmata aunoa te oro i te momo tīkanga, tukuna rānei ngā manuhiri kia whakamutu i a ia (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>I ahu mai te tohu (markup) i te huānga ihirangi “Plain HTML”. Whakatikahia i reira, tonoa rānei he kaiwhakawhanake hei āwhina.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Ka tangohia ngā tūranga (roles), ngā āhuatanga ARIA me te tabindex ina penapenatia te kuputuhi o tētahi huānga ihirangi, nā reira i ahu mai tēnei tohu (markup) i tētahi momo tīkanga, i tētahi toronga rānei. Whakatikahia i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>I ahu mai ngā āpure puka me ngā pātene i tētahi momo tīkanga, i tētahi toronga puka rānei; kāore e taea e te kuputuhi o tētahi huānga ihirangi te pupuri. Whakatikahia te āpure, te pātene rānei i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Kāore e taea e te kuputuhi o tētahi huānga ihirangi te pupuri i tēnei huānga, nā reira i ahu mai i tētahi momo tīkanga, i tētahi toronga rānei. Whakatikahia i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Ka whakaputaina te pāpāho me te kore kupu hauraro. Me tuku e te momo tīkanga he ara kupu hauraro mōna (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Kei te CSS o te pae te take. Whakatikahia ngā kāhua (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Ka tautuhia e te momo tīkanga ripanga ngā āhuatanga headers me scope o ngā pūkoro. Whakatikahia i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Nā te momo tīkanga whārangi, nā te whakaritenga pae rānei tēnei i tautuhi. Whakatikahia i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>I ahu mai ngā rohe tohu (landmarks) me ngā hononga peke i te momo tīkanga whārangi. Whakatikahia te hanganga i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Kei te momo tīkanga te take. Whakatikahia i reira (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Whakatikahia te huānga ihirangi, whakarērekētia tāna Whakatakotoranga Pane kia kore ai ngā taumata pane e peke i tētahi taumata.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Ka whakaahuahia tēnei pane e te momo tīkanga whārangi, ehara i te huānga ihirangi. Whakatikahia te hanganga pane i te momo tīkanga Fluid (mahi mā te kaiwhakawhanake).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Kāore he pane matua (H1) o te whārangi. Whakatikahia te huānga ihirangi e tīmata ana i te whārangi, ā, tautuhia tāna Whakatakotoranga Pane kia noho tōna pane hei H1. Ki te kore he huānga ihirangi i te whārangi e taea te whakaatu i tētahi H1, me whakaputa tētahi e te momo tīkanga whārangi (mahi mā te kaiwhakawhanake).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

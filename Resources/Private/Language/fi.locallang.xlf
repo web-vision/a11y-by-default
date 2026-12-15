@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Valitse sivu sivupuusta suorittaaksesi saavutettavuustarkistuksen.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Tätä sivua ei ole olemassa, tai sinulla ei ole siihen käyttöoikeutta.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Tällä sivulla ei ole frontend-näkymää, joten tarkistettavaa ei ole. Valitse sivupuusta toinen sivu.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Tämä sivu on oikopolku, eikä sillä ole omaa tarkistettavaa sisältöä. Tarkista sen sijaan sivu, johon se johtaa:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Tämä sivu on oikopolku, mutta sivua, johon se johtaa, ei voida määrittää. Täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Tämä sivu on oikopolku satunnaiselle alasivulle, eikä sillä ole omaa tarkistettavaa sisältöä. Tarkista sen sijaan sen alasivut.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Tämä sivu näyttää toisen sivun sisällön, eikä sillä ole omaa tarkistettavaa sisältöä. Tarkista sen sijaan liitetty sivu:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Tämä sivu näyttää toisen sivun sisällön, mutta kyseistä sivua ei voida määrittää. Täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Tämä sivu linkittää toiselle sivulle, eikä sillä ole omaa tarkistettavaa sisältöä. Tarkista sen sijaan linkitetty sivu:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Tämä sivu linkittää toiselle sivulle, mutta kyseistä sivua ei voida määrittää. Täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Tämä sivu linkittää tiedostoon %s, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Tämä sivu linkittää sähköpostiosoitteeseen %s, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Tämä sivu linkittää ulkoiseen osoitteeseen %s, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Tämä sivu linkittää puhelinnumeroon %s, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Tämä sivu linkittää kohteeseen %s, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Tämä sivu on linkki ilman kohdetta, joten täällä ei ole tarkistettavaa.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Suorita saavutettavuustarkistus</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Tarkistettu kieli: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Saavutettavuustarkistusta ei voitu suorittaa loppuun. Yritä uudelleen.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Tätä sivua ei voitu tarkistaa: sen esikatselu näyttää virhesivun (HTTP-tila {0}). Korjaa virhe – katso sivua esimerkiksi ensin frontendissä – ja tarkista sitten uudelleen.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Tälle sivulle ei ole käytettävissä esikatselu-URL-osoitetta. Varmista, että sivulla on kelvollinen sivustokokoonpano.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Renderöity alt-teksti on tiedostonimi, vaikka tallennettu teksti ei ole, tai kuva ei ole yhdistetty muokattavaan sisältöön. Tarkista, käyttääkö mallipohja tiedostonimeä alt-attribuutin varana (kehittäjän tehtävä).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt-teksti toistaa kuvatekstin tai kuvan vieressä olevan tekstin. Kuvaile kuva-asetuksissa, mitä kuva näyttää, sen sijaan että toistaisit tuon tekstin.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Renderöity alt-teksti toistaa kuvan vieressä olevan tekstin, eikä kuvaa ole yhdistetty muokattavaan sisältöön. Tarkista, tulostaako mallipohja saman tekstin kahdesti (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Otsikossa ei ole tekstiä. Jos sisältöelementin tekstissä on tyhjä otsikko, poista se tai lisää siihen teksti. Jos otsikko tulee tyhjästä otsikkokentästä, mallipohja ei saa tulostaa sitä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Linkissä ei ole tekstiä, joka kertoisi sen kohteen. Muokkaa linkkiä sisältöelementissä ja anna sille kuvaava teksti; jos linkki koostuu kuvasta, kuva tarvitsee alt-tekstin. Jos linkki on mallipohjan kuvake, mallipohjan on lisättävä siihen teksti (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Luettelossa on merkintöjä, jotka eivät ole luettelon kohtia. Avaa sisältöelementin teksti lähdekoodinäkymässä ja sijoita jokainen merkintä omaksi luettelon kohdakseen, tai muuta luettelo kappaleiksi.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Tätä luetteloa ei ole yhdistetty muokattavaan sisältöön. Mallipohjassa ul- tai ol-elementti saa sisältää vain li-elementtejä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Luettelon kohta on luettelon ulkopuolella. Avaa sisältöelementin teksti lähdekoodinäkymässä ja sijoita kohta luettelomerkittyyn tai numeroituun luetteloon, tai muuta se kappaleeksi.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Tätä luettelon kohtaa ei ole yhdistetty muokattavaan sisältöön. Sijoita mallipohjassa jokainen li-elementti ul- tai ol-elementin sisään (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Määritelmäluettelossa on muitakin elementtejä kuin termejä ja kuvauksia. Avaa sisältöelementin teksti lähdekoodinäkymässä ja korjaa luettelo, tai muuta se kappaleiksi.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Tätä määritelmäluetteloa ei ole yhdistetty muokattavaan sisältöön. Mallipohjassa dl-elementti saa sisältää vain dt- ja dd-elementtejä, tarvittaessa div-elementteihin ryhmiteltyinä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Taulukon otsikkosolussa ei ole tekstiä. Anna sisältöelementin taulukon jokaiselle otsikkosolulle teksti, tai muuta se tavalliseksi soluksi.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Tätä taulukkoa ei ole yhdistetty muokattavaan sisältöön. Anna mallipohjassa jokaiselle otsikkosolulle (th) teksti (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Taulukon tiivistelmä toistaa taulukon otsikon. Avaa sisältöelementin teksti lähdekoodinäkymässä ja poista taulukon summary-attribuutti, tai kuvaile siinä taulukon rakenne.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Tätä taulukkoa ei ole yhdistetty muokattavaan sisältöön. Mallipohjassa summary-attribuutti ei saa toistaa taulukon otsikkoa (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Osa tekstistä on merkitty virheellisellä kielellä. Avaa sisältöelementin teksti lähdekoodinäkymässä ja korjaa lang-attribuutin arvoksi kelvollinen kielikoodi, kuten ”en” tai ”de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Tätä elementtiä ei ole yhdistetty muokattavaan sisältöön. Käytä mallipohjan lang-attribuutissa kelvollista BCP 47 -kielitunnistetta (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Upotetulla videolla ei ole otsikkoa. Kirjoita sisältöelementin media-asetuksiin videolle otsikko, joka kertoo, mitä video näyttää.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Video tai äänitiedosto toistaa ääntä automaattisesti. Ota sisältöelementin media-asetuksissa ”Autoplay” pois päältä tältä tiedostolta.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Tätä mediaelementtiä ei ole yhdistetty muokattavaan sisältöön. Älä käynnistä ääntä mallipohjassa automaattisesti, tai anna kävijöiden pysäyttää se (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Merkintäkoodi tulee sisältöelementistä ”Plain HTML”. Korjaa se siellä tai pyydä apua kehittäjältä.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Roolit, ARIA-attribuutit ja tabindex poistetaan, kun sisältöelementin teksti tallennetaan, joten tämä merkintäkoodi tulee mallipohjasta tai laajennuksesta. Korjaa se siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Lomakekentät ja painikkeet tulevat mallipohjasta tai lomakelaajennuksesta; sisältöelementin teksti ei voi sisältää niitä. Korjaa kenttä tai painike siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Sisältöelementin teksti ei voi sisältää tätä elementtiä, joten se tulee mallipohjasta tai laajennuksesta. Korjaa se siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Media tulostetaan ilman tekstitystä. Mallipohjan on tarjottava sille tekstitysraita (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Syy on sivuston CSS:ssä. Säädä tyylejä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Taulukon mallipohja asettaa solujen headers- ja scope-attribuutit. Korjaa ne siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Tämän määrittää sivun mallipohja tai sivustokokoonpano. Korjaa se siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmark-alueet ja ohituslinkit tulevat sivun mallipohjasta. Muokkaa rakennetta siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Syy on mallipohjassa. Korjaa se siellä (kehittäjän tehtävä).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Muokkaa sisältöelementtiä ja muuta sen otsikkoasettelua niin, ettei otsikkotasoissa ole hyppyjä.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Tämän otsikon renderöi sivun mallipohja, ei sisältöelementti. Muokkaa otsikkorakennetta Fluid-mallipohjassa (kehittäjän tehtävä).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Sivulla ei ole pääotsikkoa (H1). Muokkaa sisältöelementtiä, jolla sivu alkaa, ja aseta sen otsikkoasettelu niin, että otsikosta tulee H1. Jos mikään sivun sisältöelementti ei voi näyttää H1-otsikkoa, sivun mallipohjan on tulostettava se (kehittäjän tehtävä).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
