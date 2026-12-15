@@ -100,6 +100,21 @@ final class TextContrastMetadataElementTest extends FunctionalTestCase
         $this->assertInstanceOf(TextContrastMetadataElement::class, $node);
     }
 
+    /**
+     * The dialog reads its labels from TYPO3.lang, which FormEngine fills from these files.
+     */
+    #[Test]
+    public function registersLabelFilesThePageRendererCanRead(): void
+    {
+        $labelFiles = $this->renderResult()['additionalInlineLanguageLabelFiles'] ?? [];
+
+        $this->assertNotSame([], $labelFiles);
+        $languageService = $this->get(LanguageServiceFactory::class)->create('default');
+        foreach ($labelFiles as $labelFile) {
+            $this->assertArrayHasKey('textContrast.dialog.title', $languageService->getLabelsFromResource($labelFile));
+        }
+    }
+
     #[Test]
     public function rendersButtonForImage(): void
     {
@@ -167,7 +182,7 @@ final class TextContrastMetadataElementTest extends FunctionalTestCase
         $result = $this->renderResult();
 
         $this->assertContains('@fgtclb/a11y-by-default/text-contrast.js', $this->javaScriptModuleNames($result));
-        $this->assertContains('LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_textcontrast.xlf', $result['additionalInlineLanguageLabelFiles'] ?? []);
+        $this->assertContains('EXT:a11y_by_default/Resources/Private/Language/locallang_textcontrast.xlf', $result['additionalInlineLanguageLabelFiles'] ?? []);
     }
 
     /**

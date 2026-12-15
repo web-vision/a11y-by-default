@@ -86,8 +86,9 @@ final class AiAltTextWizard extends AbstractNode
 
         $result['javaScriptModules'][] = JavaScriptModuleInstruction::create('@fgtclb/a11y-by-default/generate-alt-text.js');
 
-        // Puts the labels into TYPO3.lang, so the messages of the module follow the backend language too.
-        $result['additionalInlineLanguageLabelFiles'][] = self::LANGUAGE_FILE;
+        // Puts the labels into TYPO3.lang, so the messages of the module follow the backend language too. The page
+        // renderer reads a file path here, not an LLL reference.
+        $result['additionalInlineLanguageLabelFiles'][] = 'EXT:a11y_by_default/Resources/Private/Language/locallang_ai.xlf';
 
         return $result;
     }
