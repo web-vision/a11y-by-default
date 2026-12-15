@@ -16,7 +16,8 @@ Extbase), registered via the ``#[AsController]`` attribute. It leverages
 TYPO3 core's "View page" mechanism (``PreviewUriBuilder``) to obtain a
 preview URL for the selected page, which the frontend JavaScript then loads
 into a hidden iframe and scans in the browser; no scanning happens on the
-server, and no results are ever persisted.
+server, and no results are ever persisted. The iframe lays the page out at
+1280 by 800 pixels, outside the visible area of the backend.
 
 .. _developer-corner-classification:
 

@@ -626,6 +626,18 @@ describe('runAutoScan', () => {
     expect(document.querySelector('iframe')?.title).toBe('Accessibility scan preview');
   });
 
+  it('lays the scanned page out at a desktop width, outside the visible area', () => {
+    setupAppElement();
+    MockAxeEngine.mockImplementation(
+      () => ({ run: jest.fn().mockReturnValue(new Promise(() => {})) }) as unknown as AxeEngine,
+    );
+    runAutoScan();
+    const iframe = document.querySelector('iframe');
+    expect(iframe?.style.width).toBe('1280px');
+    expect(iframe?.style.height).toBe('800px');
+    expect(iframe?.style.left).toBe('-10000px');
+  });
+
   it('removes the iframe from the DOM after the scan completes', async () => {
     setupAppElement();
     await runAutoScan();

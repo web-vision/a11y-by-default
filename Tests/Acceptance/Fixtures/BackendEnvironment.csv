@@ -6,6 +6,7 @@
 ,4,2,"Subpage","/page-with-content/subpage",1,0,256,1,31,0,0,31,0,0,0,0
 ,5,1,"Translated page","/translated-page",1,0,768,1,31,0,0,31,0,0,0,0
 ,6,1,"Uebersetzte Seite","/uebersetzte-seite",1,0,768,1,31,0,0,31,0,0,1,5
+,7,1,"Page with a wide layout","/page-with-a-wide-layout",1,0,1024,1,31,0,0,31,0,0,0,0
 "sys_template",,,,,,,,
 ,"uid","pid","title","root","clear","constants","config","sorting"
 ,1,1,"Acceptance site",1,3,"","@import 'EXT:fluid_styled_content/Configuration/TypoScript/setup.typoscript'
@@ -47,6 +48,7 @@ page.10 < styles.content.get
 ,2,2,"image","Image without alternative text",2,"",1,512,0,0
 ,3,5,"image","Image without alternative text",1,"",1,256,0,0
 ,4,5,"text","Deutscher Text",1,"<p>Die Uebersetzung der Seite hat kein Bild.</p>",0,256,0,1
+,5,7,"html","",0,"<style>.a11y-wide-layout{color:#000;background:#fff}@media (min-width:1000px){.a11y-wide-layout{color:#bbb}}</style><p class=""a11y-wide-layout"">This text lacks contrast on a desktop screen only.</p>",0,256,0,0
 "sys_file_reference",,,,,,,
 ,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","sorting_foreign"
 ,1,2,1,2,"tt_content","image",256

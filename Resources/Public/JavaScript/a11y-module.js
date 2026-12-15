@@ -1472,14 +1472,28 @@ function removeCorePreviewNotice(page) {
     page.getElementById('typo3-preview-info')?.remove();
 }
 
+/**
+ * The size the page is laid out at for the scan. Contrast, target size and overlap depend on the layout, so the scan
+ * sees the page at a common desktop size, as visitors do.
+ */
+const SCAN_VIEWPORT = { width: 1280, height: 800 };
+/**
+ * The hidden frame the page is scanned in: at the size of SCAN_VIEWPORT, but outside the visible area of the backend
+ * and out of the accessibility tree and the tab order.
+ */
+function createScanFrame(previewUri, title) {
+    const iframe = document.createElement('iframe');
+    iframe.src = previewUri;
+    iframe.style.cssText = `position:absolute;width:${SCAN_VIEWPORT.width}px;height:${SCAN_VIEWPORT.height}px;left:-10000px;top:0;`;
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.title = title;
+    return iframe;
+}
+
 class ScanRunner {
     async run(settings, engine) {
-        const iframe = document.createElement('iframe');
-        iframe.src = settings.previewUri;
-        iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
-        iframe.setAttribute('aria-hidden', 'true');
-        iframe.setAttribute('tabindex', '-1');
-        iframe.title = Typo3Backend.getLabel('module.scanPreviewTitle');
+        const iframe = createScanFrame(settings.previewUri, Typo3Backend.getLabel('module.scanPreviewTitle'));
         document.body.appendChild(iframe);
         const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
         try {

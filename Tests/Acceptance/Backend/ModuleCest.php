@@ -24,6 +24,7 @@ use FGTCLB\A11yByDefault\Tests\Acceptance\Support\BackendTester;
 final class ModuleCest
 {
     private const PAGE_WITH_CONTENT = 2;
+    private const PAGE_WITH_A_WIDE_LAYOUT = 7;
 
     public function adminOpensTheModuleAndRunsAScan(BackendTester $I): void
     {
@@ -40,6 +41,19 @@ final class ModuleCest
         $this->waitForFinishedScan($I, 2);
         $I->dontSeeElement('#a11y-results typo3-backend-progress-bar');
         $I->dontSeeElement('#a11y-results .callout-danger');
+    }
+
+    /**
+     * The page is laid out at a desktop width, as visitors see it: the text of the page lacks contrast from a width of
+     * 1000 pixels on only.
+     */
+    public function scanSeesThePageAtADesktopWidth(BackendTester $I): void
+    {
+        $I->useExistingSession('admin');
+        $I->openModule('web_a11y_by_default', self::PAGE_WITH_A_WIDE_LAYOUT, '#a11y-app');
+        $this->waitForFinishedScan($I, 1);
+
+        $I->seeElementInDOM('section[aria-labelledby="a11y-violations-heading"] a[href*="/color-contrast"]');
     }
 
     /**

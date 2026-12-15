@@ -920,6 +920,25 @@ function replaceProviderIssues(previous, identifier, fetched) {
     };
 }
 
+/**
+ * The size the page is laid out at for the scan. Contrast, target size and overlap depend on the layout, so the scan
+ * sees the page at a common desktop size, as visitors do.
+ */
+const SCAN_VIEWPORT = { width: 1280, height: 800 };
+/**
+ * The hidden frame the page is scanned in: at the size of SCAN_VIEWPORT, but outside the visible area of the backend
+ * and out of the accessibility tree and the tab order.
+ */
+function createScanFrame(previewUri, title) {
+    const iframe = document.createElement('iframe');
+    iframe.src = previewUri;
+    iframe.style.cssText = `position:absolute;width:${SCAN_VIEWPORT.width}px;height:${SCAN_VIEWPORT.height}px;left:-10000px;top:0;`;
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.title = title;
+    return iframe;
+}
+
 const SEVERITY_LEVELS = ['critical', 'serious', 'moderate', 'minor'];
 /**
  * Color per impact, red to grey: critical red, serious orange, moderate yellow, minor grey. The core has no
@@ -1281,12 +1300,7 @@ class PageSummary {
         if (settings === null || !this.canScan()) {
             return;
         }
-        const iframe = document.createElement('iframe');
-        iframe.src = settings.previewUri;
-        iframe.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;top:-9999px;';
-        iframe.setAttribute('aria-hidden', 'true');
-        iframe.setAttribute('tabindex', '-1');
-        iframe.title = lll('module.scanPreviewTitle');
+        const iframe = createScanFrame(settings.previewUri, lll('module.scanPreviewTitle'));
         document.body.appendChild(iframe);
         const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
         try {
