@@ -65,6 +65,9 @@ final class BackendEnvironment extends TestingFrameworkBackendEnvironment
             self::EXTENSION_PATH . '/Tests/Acceptance/Fixtures/Files/a11y-example.jpg' => [
                 'fileadmin/a11y-example.jpg',
             ],
+            self::EXTENSION_PATH . '/Tests/Acceptance/Fixtures/additional.php' => [
+                'typo3conf/system/additional.php',
+            ],
         ],
     ];
 
