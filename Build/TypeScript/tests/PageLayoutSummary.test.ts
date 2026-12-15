@@ -1,7 +1,14 @@
 jest.mock('../src/engines/AxeEngine');
 
 import { AxeEngine } from '../src/engines/AxeEngine';
-import { countByImpact, filterForAccess, readSettings, renderSummary, runAutoScan } from '../src/PageLayoutSummary';
+import {
+  countByImpact,
+  editorFindings,
+  filterForAccess,
+  readSettings,
+  renderSummary,
+  runAutoScan,
+} from '../src/PageLayoutSummary';
 import { ViolationClassifier } from '../src/ViolationClassifier';
 import type { AccessibilityIssue, ClassificationRule, ScanResult } from '../src/types';
 
@@ -114,6 +121,7 @@ describe('readSettings', () => {
       pageUid: 42,
       previewUri: '/preview/42',
       axeJsUrl: '/axe.min.js',
+      axeLocaleUrl: '',
       moduleUrl: '/typo3/module?id=42',
       contentFacts: {},
       classificationRules: TEST_CLASSIFICATION_RULES,
@@ -124,6 +132,12 @@ describe('readSettings', () => {
       language: null,
       languageTitle: '',
     });
+  });
+
+  it('parses the axe locale of the language of the user', () => {
+    const el = setupAppElement();
+    el.dataset['axeLocaleUrl'] = '/axe-locales/de.json';
+    expect(readSettings()?.axeLocaleUrl).toBe('/axe-locales/de.json');
   });
 
   it('parses the issue providers and replaced rules', () => {
@@ -331,6 +345,20 @@ describe('runAutoScan', () => {
   it('returns without error when app element is absent', async () => {
     await expect(runAutoScan()).resolves.toBeUndefined();
     expect(MockAxeEngine).not.toHaveBeenCalled();
+  });
+
+  it('scans with the axe locale, so the rule texts are in the language of the user', async () => {
+    const el = setupAppElement();
+    el.dataset['axeLocaleUrl'] = '/axe-locales/de.json';
+
+    await runAutoScan();
+
+    expect(MockAxeEngine).toHaveBeenCalledWith(
+      expect.anything(),
+      '/axe.min.js',
+      expect.anything(),
+      '/axe-locales/de.json',
+    );
   });
 
   it('scans the page without the preview badge of the core', async () => {
@@ -624,6 +652,42 @@ describe('runAutoScan', () => {
     ]);
   });
 
+  it('hands the findings of the editor with their classification to the lists, whatever the access', async () => {
+    setupAppElement({
+      classificationRules: JSON.stringify({
+        'editor-rule': { responsibility: 'editor', hint: 'Editor hint' },
+        'developer-rule': { responsibility: 'developer', hint: 'Developer hint' },
+        'image-check/other-languages': { responsibility: 'editor', hint: 'Note' },
+      }),
+      hasDeveloperCornerAccess: '1',
+    });
+    MockAxeEngine.mockImplementation(
+      () =>
+        ({
+          run: jest.fn().mockResolvedValue({
+            ...EMPTY_RESULT,
+            violations: [
+              makeIssue('critical', 'editor-rule'),
+              makeIssue('serious', 'developer-rule'),
+              { ...makeIssue('minor', 'image-check/other-languages'), nodes: [], note: true, count: 3 },
+            ],
+          }),
+        }) as unknown as AxeEngine,
+    );
+    const listener = jest.fn();
+    document.addEventListener('a11y-by-default:scan-finished', listener);
+    await runAutoScan();
+    document.removeEventListener('a11y-by-default:scan-finished', listener);
+
+    const detail = (listener.mock.calls[0][0] as CustomEvent).detail;
+    expect(detail.editorFindings).toEqual([
+      {
+        issue: expect.objectContaining({ id: 'editor-rule' }),
+        classification: { responsibility: 'editor', hint: 'Editor hint', contentElementUid: 1 },
+      },
+    ]);
+  });
+
   it('dispatches the scan-finished event after the summary is rendered', async () => {
     setupAppElement();
     let renderedAtDispatch = false;
@@ -694,5 +758,24 @@ describe('runAutoScan', () => {
     const el = document.getElementById('a11y-page-summary-app');
     expect(el?.querySelector('.text-bg-danger')).not.toBeNull();
     expect(el?.querySelector('.a11y-severity-serious')).not.toBeNull();
+  });
+});
+
+describe('editorFindings', () => {
+  it('keeps the findings the classifier gives the editor, in their order, with the classification', () => {
+    const classifier = new ViolationClassifier({
+      ...TEST_CLASSIFICATION_RULES,
+      'developer-rule': { responsibility: 'developer', hint: 'Developer hint' },
+      'page-rule': { responsibility: 'editor', hint: 'Page hint' },
+    });
+    const pageIssue = { ...makeIssue('moderate', 'page-rule'), nodes: [] };
+
+    const findings = editorFindings(
+      [makeIssue('serious'), makeIssue('critical', 'developer-rule'), makeIssue('minor', 'unknown-rule'), pageIssue],
+      classifier,
+    );
+
+    expect(findings.map((finding) => finding.issue.id)).toEqual(['test-rule', 'page-rule']);
+    expect(findings[1]?.classification).toEqual({ responsibility: 'editor', hint: 'Page hint' });
   });
 });

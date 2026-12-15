@@ -8,6 +8,8 @@ import { matchTable } from './TableMatcher';
 export interface ContentMatchResult {
   contentElementUid?: number;
   dataAvailable?: boolean;
+  /** The stored file name of the content element image the node shows. */
+  fileName?: string;
 }
 
 const HEADING_RULES = new Set(['heading-order']);
@@ -28,14 +30,18 @@ function resolveImageMatch(ruleId: string, element: Element, index: ContentFacts
   }
 
   // A decorative image has no alt text to maintain, so an engine finding on it is not the editor's.
-  return { contentElementUid: match.contentElementUid, dataAvailable: match.hasAltData || match.isDecorative };
+  return {
+    contentElementUid: match.contentElementUid,
+    dataAvailable: match.hasAltData || match.isDecorative,
+    fileName: match.fileName,
+  };
 }
 
 function resolveDecorativeImageMatch(element: Element, index: ContentFactsIndex): ContentMatchResult {
   const match = matchImageSource(element.getAttribute('src') ?? '', index);
   const verdict = evaluateImageElement(element, index);
   return match !== undefined && verdict !== null
-    ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable }
+    ? { contentElementUid: match.contentElementUid, dataAvailable: verdict.dataAvailable, fileName: match.fileName }
     : {};
 }
 

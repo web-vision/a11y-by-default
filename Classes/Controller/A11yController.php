@@ -6,13 +6,13 @@ namespace FGTCLB\A11yByDefault\Controller;
 
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
 use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
+use FGTCLB\A11yByDefault\Service\ClassificationRuleTranslator;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
 use FGTCLB\A11yByDefault\Service\DeveloperCornerAccessService;
 use FGTCLB\A11yByDefault\Service\IssueClassificationService;
 use FGTCLB\A11yByDefault\Service\ModuleBreadcrumbServiceInterface;
 use FGTCLB\A11yByDefault\Service\ScanEngineLocaleService;
 use FGTCLB\A11yByDefault\Service\ScanExtensionCollector;
-use FGTCLB\A11yByDefault\Service\ScanExtensions;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Attribute\AsController;
@@ -44,6 +44,7 @@ final class A11yController
         private readonly ScanExtensionCollector $scanExtensionCollector,
         private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
         private readonly ScanPreviewUri $scanPreviewUri,
+        private readonly ClassificationRuleTranslator $classificationRuleTranslator,
     ) {}
 
     public function index(ServerRequestInterface $request): ResponseInterface
@@ -67,7 +68,7 @@ final class A11yController
 
         $languageService = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
         $scanExtensions = $this->scanExtensionCollector->collect($pageUid, $request);
-        $resolvedRules = $this->resolveClassificationRules($scanExtensions, $languageService);
+        $resolvedRules = $this->classificationRuleTranslator->translate($scanExtensions->classificationRules, $languageService);
         $contextualEditModuleUrl = $this->buildContextualEditModuleUrl();
         $hasDeveloperCornerAccess = $this->developerCornerAccessService->hasAccess($GLOBALS['BE_USER']);
 
@@ -133,27 +134,5 @@ final class A11yController
         }
 
         return (string)$this->uriBuilder->buildUriFromRoute('record_edit_contextual');
-    }
-
-    /**
-     * @return array<string, array{responsibility: string, hint: string, developerHint?: string, pageLevel?: bool}>
-     */
-    private function resolveClassificationRules(ScanExtensions $scanExtensions, LanguageService $languageService): array
-    {
-        $resolvedRules = [];
-        foreach ($scanExtensions->classificationRules as $ruleId => $rule) {
-            $resolvedRules[$ruleId] = [
-                'responsibility' => $rule['responsibility'],
-                'hint' => $languageService->sL($rule['hint']),
-            ];
-            if (isset($rule['developerHint'])) {
-                $resolvedRules[$ruleId]['developerHint'] = $languageService->sL($rule['developerHint']);
-            }
-            if (isset($rule['pageLevel'])) {
-                $resolvedRules[$ruleId]['pageLevel'] = $rule['pageLevel'];
-            }
-        }
-
-        return $resolvedRules;
     }
 }

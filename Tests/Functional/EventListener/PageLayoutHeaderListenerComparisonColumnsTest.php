@@ -127,7 +127,7 @@ YAML, true);
         // The column header of TYPO3 13.4 ends in the language title (h2), the one of 14.3 in the page title (h1);
         // the heading of the list follows one level below.
         $level = class_exists(PageContextFactory::class) ? 2 : 3;
-        $this->assertSame(2, preg_match_all('#<h' . $level . ' class="h6">Image data</h' . $level . '>#', $content));
+        $this->assertSame(2, preg_match_all('#<h' . $level . ' class="h6">Findings for editors</h' . $level . '>#', $content));
         $this->assertSame(2, substr_count($content, 'data-group-heading-level="' . ($level + 1) . '"'));
         // The buttons of the columns have the same label, so each names its language for screen readers.
         $this->assertSame(2, preg_match_all('#<span class="visually-hidden">\(German\)</span>#', $content));

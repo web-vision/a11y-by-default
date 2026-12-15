@@ -8,7 +8,7 @@ import {
 } from './imageFindingsView';
 import { Typo3Backend } from '../backend/Typo3Backend';
 import type { ImageFindingsModel } from './imageFindingsModel';
-import type { ScanResult } from '../types';
+import type { EditorFinding, ScanResult } from '../types';
 
 const CONTAINER = '[data-a11y-image-findings]';
 
@@ -168,6 +168,8 @@ interface ScanEventDetail {
   /** Set by the summary of a language column in the language comparison view. */
   language?: number;
   result?: ScanResult;
+  /** The findings of the scan the summary classified for the editor. */
+  editorFindings?: EditorFinding[];
 }
 
 export function onScanFinished(detail: ScanEventDetail | null | undefined): void {
@@ -178,7 +180,10 @@ export function onScanFinished(detail: ScanEventDetail | null | undefined): void
   if (container === null) {
     return;
   }
-  const model = buildImageFindingsModel(detail.result);
+  const model = buildImageFindingsModel(
+    detail.result,
+    Array.isArray(detail.editorFindings) ? detail.editorFindings : [],
+  );
   fill(container, renderImageFindings(model, groupHeadingLevel(container)));
   showOtherLanguages(container, model);
   renderElementHints(model, container.dataset['language'] ?? '');

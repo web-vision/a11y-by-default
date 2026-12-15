@@ -1,7 +1,7 @@
 import { onRecheck, onScanFailed, onScanFinished } from '../../src/imagecheck/ImageFindings';
 import { buildImageFindingsModel } from '../../src/imagecheck/imageFindingsModel';
 import { renderImageFindings } from '../../src/imagecheck/imageFindingsView';
-import type { AccessibilityIssue, ScanResult } from '../../src/types';
+import type { AccessibilityIssue, EditorFinding, ScanResult } from '../../src/types';
 
 function imageIssue(id: string, impact: string, uid: number, editable = true): AccessibilityIssue {
   return {
@@ -43,6 +43,9 @@ beforeEach(() => {
       'list.element.other': 'Other records',
       'list.file': 'File: %s',
       'list.language': 'Language: %s',
+      'list.page': 'Page',
+      'list.element.uid': 'Content element %d',
+      'module.results.editContentElement': 'Edit content element %s',
       'panel.incomplete': 'Incomplete.',
       'panel.fromDefaultLanguage': 'Comes from the <default> language record.',
       'list.otherLanguages.one': '1 more finding in another language',
@@ -337,5 +340,137 @@ describe('check again', () => {
     expect(container().querySelector('[data-a11y-image-findings-live]')?.textContent).toBe(
       'Could not be checked again.',
     );
+  });
+});
+
+function scanIssue(id: string, impact: string, uid?: number): AccessibilityIssue {
+  return {
+    id,
+    impact,
+    description: `Description of ${id}`,
+    help: `Help <${id}>`,
+    helpUrl: 'https://dequeuniversity.com/rules/axe/4.10/' + id,
+    tags: [],
+    nodes:
+      uid === undefined
+        ? [{ html: '<html>', target: ['html'] }]
+        : [{ html: '<h2></h2>', target: ['h2'], contentElementUid: uid, dataAvailable: false }],
+  };
+}
+
+function forEditor(issue: AccessibilityIssue, uid?: number): EditorFinding {
+  return {
+    issue,
+    classification: {
+      responsibility: 'editor',
+      hint: `Hint for <${issue.id}>`,
+      ...(uid !== undefined ? { contentElementUid: uid } : {}),
+    },
+  };
+}
+
+describe('editorial findings of the scan', () => {
+  beforeEach(() => {
+    (window as unknown as Record<string, unknown>).TYPO3 = {
+      ...((window as unknown as Record<string, unknown>).TYPO3 as Record<string, unknown>),
+      settings: { FormEngine: { moduleUrl: '/typo3/record/edit?token=1' } },
+    };
+  });
+
+  it('puts a scan finding of the editor into the group of its content element, next to the image findings', () => {
+    const heading = scanIssue('heading-order', 'moderate', 5);
+    const model = buildImageFindingsModel(result([imageIssue('image-check/missing-alt-text', 'serious', 5), heading]), [
+      forEditor(heading, 5),
+    ]);
+
+    expect(model.count).toBe(2);
+    expect(model.groups).toHaveLength(1);
+    expect(model.groups[0]?.findings.map((finding) => finding.message)).toEqual([
+      'Alt text is missing',
+      'Help <heading-order>',
+    ]);
+    expect(model.groups[0]?.findings[1]).toMatchObject({ hint: 'Hint for <heading-order>', editable: true });
+  });
+
+  it('collects the findings without a content element in a group of the page, without an edit link', () => {
+    const noH1 = scanIssue('page-has-heading-one', 'moderate');
+    const model = buildImageFindingsModel(result([noH1]), [forEditor(noH1)]);
+
+    expect(model.count).toBe(1);
+    expect(model.groups).toHaveLength(1);
+    expect(model.groups[0]).toMatchObject({ page: true, contentElementUid: 0 });
+    const html = renderImageFindings(model);
+    expect(html).toContain('>Page</h3>');
+    expect(html).toContain('Help &lt;page-has-heading-one&gt;');
+    expect(html).toContain('Hint for &lt;page-has-heading-one&gt;');
+    expect(html).toContain('Moderate');
+    expect(html).not.toContain('edit[');
+  });
+
+  it('keeps the page apart from the image findings without a content element', () => {
+    const noH1 = scanIssue('page-has-heading-one', 'moderate');
+    const model = buildImageFindingsModel(result([imageIssue('image-check/missing-alt-text', 'serious', 0), noH1]), [
+      forEditor(noH1),
+    ]);
+
+    expect(model.groups).toHaveLength(2);
+    const html = renderImageFindings(model);
+    expect(html).toContain('Other records');
+    expect(html).toContain('>Page</h3>');
+  });
+
+  it('offers the edit link of the content element for a scan finding', () => {
+    const heading = scanIssue('heading-order', 'moderate', 5);
+    const html = renderImageFindings(buildImageFindingsModel(result([heading]), [forEditor(heading, 5)]));
+
+    expect(html).toContain('edit[tt_content][5]=edit');
+    expect(html).toContain('>Content element 5</h3>');
+  });
+
+  it('lists a finding of the image data once, even when the summary hands it in as editor finding', () => {
+    const image = imageIssue('image-check/missing-alt-text', 'serious', 5);
+    const model = buildImageFindingsModel(result([image]), [forEditor(image, 5)]);
+
+    expect(model.count).toBe(1);
+  });
+
+  it('fills the list from the editor findings of the event and counts them in the status', () => {
+    const heading = scanIssue('heading-order', 'moderate', 5);
+    const developer = scanIssue('region', 'moderate');
+    onScanFinished({
+      pageUid: 2,
+      result: result([imageIssue('image-check/missing-alt-text', 'serious', 8), heading, developer]),
+      editorFindings: [forEditor(heading, 5)],
+    });
+
+    const body = document.querySelector('[data-a11y-image-findings-body]');
+    expect(body?.textContent).toContain('Help <heading-order>');
+    expect(body?.textContent).not.toContain('Help <region>');
+    expect(document.querySelector('[data-a11y-image-findings-status]')?.textContent).toBe('Image findings: 2');
+  });
+
+  it('counts the scan findings in the notice at the content element', () => {
+    const heading = scanIssue('heading-order', 'moderate', 5);
+    onScanFinished({
+      pageUid: 2,
+      result: result([imageIssue('image-check/missing-alt-text', 'serious', 5), heading]),
+      editorFindings: [forEditor(heading, 5)],
+    });
+
+    const hint = document.querySelector('#element-tt_content-5 [data-a11y-element-hint]');
+    expect(hint?.querySelector('button')?.textContent).toContain('2 accessibility findings');
+    expect(hint?.querySelector('ul')?.textContent).toContain('Hint for <heading-order>');
+  });
+
+  it('shows only the image findings when the event has no editor findings', () => {
+    onScanFinished({
+      pageUid: 2,
+      result: result([
+        imageIssue('image-check/missing-alt-text', 'serious', 5),
+        scanIssue('heading-order', 'moderate', 5),
+      ]),
+    });
+
+    expect(document.querySelectorAll('[data-a11y-image-findings-body] li li')).toHaveLength(1);
   });
 });

@@ -24,20 +24,32 @@ function renderFinding(finding: ImageFinding, showLanguage: boolean): string {
       ? `<span class="text-body-secondary small d-block">${Html.escape(lll('list.language').replace('%s', () => finding.language))}</span>`
       : '';
 
+  const hint =
+    finding.hint !== '' ? `<span class="text-body-secondary small d-block">${Html.escape(finding.hint)}</span>` : '';
+
   return `<li class="d-flex gap-2 align-items-start flex-wrap mb-2">
       <span class="badge ${severityBadgeClass(finding.impact)}"><typo3-backend-icon identifier="${severityIcon(finding.impact)}" size="small" aria-hidden="true"></typo3-backend-icon> ${Html.escape(lll(`module.filters.severity.${finding.impact}`))}</span>
-      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${file}${language}</span>
+      <span class="flex-grow-1">${Html.escape(finding.message)}${hidden}${fromDefaultLanguage}${hint}${file}${language}</span>
       ${editLink}
     </li>`;
 }
 
+function groupTitle(group: ElementGroup): string {
+  if (group.page) {
+    return lll('list.page');
+  }
+  if (group.contentElementUid <= 0) {
+    return lll('list.element.other');
+  }
+  return group.contentElement !== ''
+    ? lll('list.element').replace('%s', () => group.contentElement)
+    : lll('list.element.uid').replace('%d', String(group.contentElementUid));
+}
+
 function renderGroup(group: ElementGroup, showLanguage: boolean, headingLevel: number): string {
-  const first = group.findings[0];
-  const title =
-    group.contentElementUid > 0 && group.contentElement !== ''
-      ? lll('list.element').replace('%s', () => group.contentElement)
-      : lll('list.element.other');
-  const item = first !== undefined && first.item !== '' ? ` – ${first.item}` : '';
+  const withItem = group.findings.find((finding) => finding.item !== '');
+  const title = groupTitle(group);
+  const item = withItem !== undefined ? ` – ${withItem.item}` : '';
 
   return `<li class="mb-3">
       <h${headingLevel} class="h6">${Html.escape(title)}${Html.escape(item)}</h${headingLevel}>

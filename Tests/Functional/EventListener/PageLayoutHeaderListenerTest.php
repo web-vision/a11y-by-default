@@ -156,6 +156,28 @@ final class PageLayoutHeaderListenerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function headerContainsTheAxeLocaleOfTheLanguageOfTheUser(): void
+    {
+        $GLOBALS['BE_USER']->user['lang'] = 'de';
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertMatchesRegularExpression(
+            '#data-axe-locale-url="[^"]*/Resources/Public/JavaScript/Vendor/axe-locales/de\.json[^"]*"#',
+            $event->getHeaderContent(),
+        );
+    }
+
+    #[Test]
+    public function headerContainsNoAxeLocaleForAnEnglishUser(): void
+    {
+        $listener = $this->get(PageLayoutHeaderListener::class);
+        $event = $this->createEvent(['id' => 1]);
+        $listener($event);
+        $this->assertStringContainsString('data-axe-locale-url=""', $event->getHeaderContent());
+    }
+
+    #[Test]
     public function headerContainsClassificationRules(): void
     {
         $listener = $this->get(PageLayoutHeaderListener::class);

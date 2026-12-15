@@ -64,17 +64,18 @@ final class PageLayoutHeaderListenerScanExtensionTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function headerKeepsLabelReferencesOfRulesFromListenersUnresolved(): void
+    public function headerTranslatesTheHintsOfTheClassificationRules(): void
     {
-        $rules = $this->decodeAttribute($this->renderHeader(), 'data-classification-rules');
+        $content = $this->renderHeader();
+        $rules = $this->decodeAttribute($content, 'data-classification-rules');
 
-        $this->assertSame(
-            [
-                'responsibility' => 'editor',
-                'hint' => 'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang.xlf:hint.area-alt',
-            ],
-            $rules['test/label-rule'] ?? null,
-        );
+        $this->assertSame('editor', $rules['test/label-rule']['responsibility'] ?? null);
+        $this->assertNotSame('', $rules['test/label-rule']['hint'] ?? '');
+        $this->assertStringNotContainsString('LLL:', $rules['test/label-rule']['hint'] ?? '');
+        foreach ($rules as $ruleId => $rule) {
+            $this->assertStringNotContainsString('LLL:', $rule['hint'], $ruleId);
+            $this->assertStringNotContainsString('LLL:', $rule['developerHint'] ?? '', $ruleId);
+        }
     }
 
     private function renderHeader(): string

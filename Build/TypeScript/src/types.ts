@@ -23,7 +23,7 @@ export interface IssueNode {
   failureSummary?: string;
   contentElementUid?: number;
   dataAvailable?: boolean;
-  /** The stored file name of the content element image an own image rule matched the node to. */
+  /** The stored file name of the content element image an image rule matched the node to. */
   fileName?: string;
   record?: { table: string; uid: number };
 }
@@ -102,6 +102,15 @@ export interface Classification {
   hint: string;
   contentElementUid?: number;
   record?: { table: string; uid: number };
+}
+
+/**
+ * A finding of the scan that the classifier gives the editor, with its classification. The summary of the page
+ * module classifies once and hands these to the lists in its details with the `scan-finished` event.
+ */
+export interface EditorFinding {
+  issue: AccessibilityIssue;
+  classification: Classification;
 }
 
 export interface ModuleSettings {
