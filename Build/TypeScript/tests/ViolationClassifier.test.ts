@@ -160,3 +160,43 @@ describe('ViolationClassifier', () => {
     });
   });
 });
+
+describe('ViolationClassifier for raw HTML', () => {
+  beforeEach(() => {
+    (window as unknown as Record<string, unknown>).TYPO3 = {
+      lang: { 'hint.raw-html': 'The markup comes from a raw HTML element.' },
+    };
+  });
+
+  afterEach(() => {
+    delete (window as unknown as Record<string, unknown>).TYPO3;
+  });
+
+  const rawNode = { html: '<p>Text</p>', target: ['p'], contentElementUid: 7, rawMarkup: true };
+
+  it.each(['color-contrast', 'unlisted-rule', 'empty-heading'])(
+    'gives a finding of %s in a raw HTML element to the editor',
+    (ruleId) => {
+      const classifier = new ViolationClassifier({
+        'color-contrast': { responsibility: 'developer', hint: 'Adjust CSS colors.' },
+        'empty-heading': { responsibility: 'editor', hint: 'Give the heading a text.', developerHint: 'Template.' },
+      });
+
+      expect(classifier.classify(makeIssue({ id: ruleId, nodes: [rawNode] }))).toEqual({
+        responsibility: 'editor',
+        hint: 'The markup comes from a raw HTML element.',
+        contentElementUid: 7,
+      });
+    },
+  );
+
+  it('keeps a page level rule with the rule', () => {
+    const classifier = new ViolationClassifier({
+      'page-has-heading-one': { responsibility: 'editor', hint: 'Add a main heading.', pageLevel: true },
+    });
+
+    expect(classifier.classify(makeIssue({ id: 'page-has-heading-one', nodes: [rawNode] })).hint).toBe(
+      'Add a main heading.',
+    );
+  });
+});

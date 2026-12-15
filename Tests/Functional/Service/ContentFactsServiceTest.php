@@ -46,6 +46,30 @@ final class ContentFactsServiceTest extends FunctionalTestCase
         $this->assertSame([11, 12], array_keys($facts));
     }
 
+    /**
+     * The markup of the element "Plain HTML" passes no rich text processing, so whoever writes it answers for it.
+     */
+    #[Test]
+    public function getContentFactsFlagsTheRawMarkupOfAPlainHtmlElement(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_raw_markup.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
+
+        $this->assertTrue($facts[61]['rawMarkup']);
+        $this->assertFalse($facts[62]['rawMarkup']);
+    }
+
+    #[Test]
+    public function getContentFactsHasTheMarkupOfAPlainHtmlElement(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/content_facts_raw_markup.csv');
+
+        $facts = $this->get(ContentFactsService::class)->getContentFacts(1, 0);
+
+        $this->assertContains('<div role="note">Raw markup</div>', $facts[61]['markup']);
+    }
+
     #[Test]
     public function getContentFactsExtractsHeaderFieldAsHeading(): void
     {

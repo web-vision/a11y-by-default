@@ -6,6 +6,17 @@ export class ViolationClassifier {
 
   classify(violation: AccessibilityIssue): Classification {
     const rule = this.rules[violation.id];
+    // Whoever writes the markup of a raw HTML element answers for all of it, whatever the rule.
+    const rawMarkup = rule?.pageLevel === true ? undefined : violation.nodes.find((node) => node.rawMarkup === true);
+    if (rawMarkup?.contentElementUid !== undefined) {
+      return {
+        responsibility: 'editor',
+        hint: Typo3Backend.getLabel('hint.raw-html'),
+        contentElementUid: rawMarkup.contentElementUid,
+        ...(rawMarkup.record !== undefined ? { record: rawMarkup.record } : {}),
+      };
+    }
+
     if (rule === undefined) {
       return { responsibility: 'unknown', hint: Typo3Backend.getLabel('hint.unclassified') };
     }

@@ -63,6 +63,12 @@ of an empty header field, belongs to no content element and stays a developer
 finding. The rule of the finding still decides who fixes it: a contrast problem
 inside a content element stays a developer finding.
 
+The element **Plain HTML** (``CType`` ``html``) is the exception. Its markup
+passes no processing of the rich text editor, so any rule can report it. A
+finding assigned to such an element goes to the editor whatever its rule,
+with a hint that the markup comes from that element. Rules that judge the
+page as a whole keep their own responsibility.
+
 Every rule of the bundled axe-core that runs by default has a
 responsibility. A rule goes to the editor only where an editor with the
 standard permissions can cause the problem in content: the rich text editor

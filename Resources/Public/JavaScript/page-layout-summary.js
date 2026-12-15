@@ -188,10 +188,12 @@ const EMPTY_CONTENT_FACTS_INDEX = {
     tables: [],
     contentElementUids: new Set(),
     storedMarkup: new Map(),
+    rawMarkupUids: new Set(),
 };
 function buildContentFactsIndex(facts) {
     const contentElementUids = new Set();
     const storedMarkup = new Map();
+    const rawMarkupUids = new Set();
     const index = {
         headings: [],
         links: [],
@@ -199,10 +201,14 @@ function buildContentFactsIndex(facts) {
         tables: [],
         contentElementUids,
         storedMarkup,
+        rawMarkupUids,
     };
     for (const [uidKey, elementFacts] of Object.entries(facts)) {
         const contentElementUid = Number(uidKey);
         contentElementUids.add(contentElementUid);
+        if (elementFacts.rawMarkup === true) {
+            rawMarkupUids.add(contentElementUid);
+        }
         elementFacts.headings.forEach((heading) => index.headings.push({ text: heading.text, contentElementUid }));
         elementFacts.links.forEach((link) => index.links.push({ text: link.text, href: link.href, contentElementUid }));
         elementFacts.images.forEach((image) => index.images.push({ ...image, contentElementUid }));
@@ -564,13 +570,20 @@ function resolveContentMatch(ruleId, element, index) {
     }
     const match = resolveRuleMatch(ruleId, element, index);
     if (match.contentElementUid !== undefined) {
-        return match;
+        return withRawMarkup(match, index);
     }
     const markedUid = findMarkedContentElementUid(element);
     if (markedUid === undefined || !index.contentElementUids.has(markedUid)) {
         return match;
     }
-    return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? []) ? { contentElementUid: markedUid } : match;
+    return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? [])
+        ? withRawMarkup({ contentElementUid: markedUid }, index)
+        : match;
+}
+function withRawMarkup(match, index) {
+    return match.contentElementUid !== undefined && index.rawMarkupUids?.has(match.contentElementUid) === true
+        ? { ...match, rawMarkup: true }
+        : match;
 }
 
 /**
@@ -943,6 +956,16 @@ class ViolationClassifier {
     }
     classify(violation) {
         const rule = this.rules[violation.id];
+        // Whoever writes the markup of a raw HTML element answers for all of it, whatever the rule.
+        const rawMarkup = rule?.pageLevel === true ? undefined : violation.nodes.find((node) => node.rawMarkup === true);
+        if (rawMarkup?.contentElementUid !== undefined) {
+            return {
+                responsibility: 'editor',
+                hint: Typo3Backend.getLabel('hint.raw-html'),
+                contentElementUid: rawMarkup.contentElementUid,
+                ...(rawMarkup.record !== undefined ? { record: rawMarkup.record } : {}),
+            };
+        }
         if (rule === undefined) {
             return { responsibility: 'unknown', hint: Typo3Backend.getLabel('hint.unclassified') };
         }

@@ -12,6 +12,7 @@ export interface ContentMatchResult {
   dataAvailable?: boolean;
   /** The stored file name of the content element image the node shows. */
   fileName?: string;
+  rawMarkup?: boolean;
 }
 
 const HEADING_RULES = new Set(['heading-order']);
@@ -96,12 +97,20 @@ export function resolveContentMatch(
 
   const match = resolveRuleMatch(ruleId, element, index);
   if (match.contentElementUid !== undefined) {
-    return match;
+    return withRawMarkup(match, index);
   }
   const markedUid = findMarkedContentElementUid(element);
   if (markedUid === undefined || !index.contentElementUids.has(markedUid)) {
     return match;
   }
 
-  return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? []) ? { contentElementUid: markedUid } : match;
+  return isStoredMarkup(element, index.storedMarkup.get(markedUid) ?? [])
+    ? withRawMarkup({ contentElementUid: markedUid }, index)
+    : match;
+}
+
+function withRawMarkup(match: ContentMatchResult, index: ContentFactsIndex): ContentMatchResult {
+  return match.contentElementUid !== undefined && index.rawMarkupUids?.has(match.contentElementUid) === true
+    ? { ...match, rawMarkup: true }
+    : match;
 }

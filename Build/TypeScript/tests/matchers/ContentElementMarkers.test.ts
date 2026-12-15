@@ -167,3 +167,34 @@ describe('resolveContentMatch with content element markers', () => {
     expect(classifier.classify(issue('color-contrast', '#text-in-ten')).responsibility).toBe('developer');
   });
 });
+
+describe('resolveContentMatch for a content element of raw HTML', () => {
+  it('flags a node the markers assign to a raw HTML element', () => {
+    const page = renderPage(PAGE);
+    const index = makeIndex([10, 11], { rawMarkupUids: new Set([10]) });
+    expect(resolveContentMatch('color-contrast', elementOf(page, '#text-in-ten'), index)).toEqual({
+      contentElementUid: 10,
+      rawMarkup: true,
+    });
+  });
+
+  it('flags a node a rule matcher assigns to a raw HTML element', () => {
+    const page = renderPage('<h2 id="heading">Known heading</h2>');
+    const index = makeIndex([20], {
+      headings: [{ text: 'Known heading', contentElementUid: 20 }],
+      rawMarkupUids: new Set([20]),
+    });
+    expect(resolveContentMatch('heading-order', elementOf(page, '#heading'), index)).toEqual({
+      contentElementUid: 20,
+      rawMarkup: true,
+    });
+  });
+
+  it('does not flag a node of another content element', () => {
+    const page = renderPage(PAGE);
+    const index = makeIndex([10, 11], { rawMarkupUids: new Set([10]) });
+    expect(resolveContentMatch('empty-heading', elementOf(page, '#in-eleven'), index)).toEqual({
+      contentElementUid: 11,
+    });
+  });
+});

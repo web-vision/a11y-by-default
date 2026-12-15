@@ -314,6 +314,9 @@
             <trans-unit id="hint.no-autoplay-audio.developer">
                 <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
             </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+            </trans-unit>
             <trans-unit id="hint.developer.aria">
                 <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
             </trans-unit>

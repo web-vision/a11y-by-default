@@ -185,6 +185,9 @@ technical details.
 
     The hint of such a finding also names the case in which the template
     causes it.
+*   **Always editor-fixable in the element "Plain HTML":** its markup is not
+    cleaned up like the text of other content elements, so whoever writes it
+    answers for every finding in it, whatever the rule.
 *   **Always editor-fixable:** a page without a main heading
     (``page-has-heading-one``). Edit the content element that introduces the
     page and set its header layout so its heading becomes the H1. The finding

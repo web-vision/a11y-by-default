@@ -28,6 +28,8 @@ export interface ContentFactsIndex {
   contentElementUids: ReadonlySet<number>;
   /** The stored texts per content element, for those that have any. */
   storedMarkup: ReadonlyMap<number, readonly string[]>;
+  /** The content elements of the page that output raw HTML. */
+  rawMarkupUids?: ReadonlySet<number>;
 }
 
 export const EMPTY_CONTENT_FACTS_INDEX: ContentFactsIndex = {
@@ -37,11 +39,13 @@ export const EMPTY_CONTENT_FACTS_INDEX: ContentFactsIndex = {
   tables: [],
   contentElementUids: new Set(),
   storedMarkup: new Map(),
+  rawMarkupUids: new Set(),
 };
 
 export function buildContentFactsIndex(facts: ContentFacts): ContentFactsIndex {
   const contentElementUids = new Set<number>();
   const storedMarkup = new Map<number, readonly string[]>();
+  const rawMarkupUids = new Set<number>();
   const index: ContentFactsIndex = {
     headings: [],
     links: [],
@@ -49,11 +53,15 @@ export function buildContentFactsIndex(facts: ContentFacts): ContentFactsIndex {
     tables: [],
     contentElementUids,
     storedMarkup,
+    rawMarkupUids,
   };
 
   for (const [uidKey, elementFacts] of Object.entries(facts)) {
     const contentElementUid = Number(uidKey);
     contentElementUids.add(contentElementUid);
+    if (elementFacts.rawMarkup === true) {
+      rawMarkupUids.add(contentElementUid);
+    }
     elementFacts.headings.forEach((heading) => index.headings.push({ text: heading.text, contentElementUid }));
     elementFacts.links.forEach((link) => index.links.push({ text: link.text, href: link.href, contentElementUid }));
     elementFacts.images.forEach((image) => index.images.push({ ...image, contentElementUid }));
