@@ -137,6 +137,9 @@
             <trans-unit id="module.error.scanFailed">
                 <source>The accessibility scan could not be completed. Please try again.</source>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
             </trans-unit>

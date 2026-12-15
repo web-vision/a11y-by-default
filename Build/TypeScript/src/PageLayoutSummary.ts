@@ -8,6 +8,7 @@ import { IssueProviderClient } from './scan/IssueProviderClient';
 import type { ProviderFetchResult } from './scan/IssueProviderClient';
 import { mergeScanSources } from './scan/mergeScanSources';
 import { removeCorePreviewNotice } from './scan/removeCorePreviewNotice';
+import { assertPreviewAnswered, PreviewErrorResponse } from './scan/PreviewResponse';
 import { replaceProviderIssues } from './scan/replaceProviderIssues';
 import { SEVERITY_LEVELS, severityBadgeClass } from './Severity';
 import { ViolationClassifier } from './ViolationClassifier';
@@ -454,6 +455,7 @@ export class PageSummary {
         );
       });
 
+      assertPreviewAnswered(iframe);
       if (iframe.contentDocument !== null) {
         removeCorePreviewNotice(iframe.contentDocument);
       }
@@ -469,7 +471,11 @@ export class PageSummary {
       this.parts = { engineResult, ownIssues, provided, decorativeImages };
       this.publish(settings, this.parts);
     } catch (error) {
-      showError(this.container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+      if (error instanceof PreviewErrorResponse) {
+        showError(this.container, lll('module.error.previewStatus').replace('{0}', String(error.status)));
+      } else {
+        showError(this.container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+      }
       // Lists in the details cannot tell a failed scan from a slow one, so they are told.
       dispatch('scan-failed', scopeOf(settings));
     } finally {

@@ -182,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Die Barrierefreiheitsprüfung konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Diese Seite konnte nicht geprüft werden: Ihre Vorschau zeigt eine Fehlerseite (HTTP-Status {0}). Beheben Sie den Fehler, zum Beispiel nach einem Blick auf die Seite im Frontend, und prüfen Sie dann erneut.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Für diese Seite ist keine Vorschau-URL verfügbar. Stellen Sie sicher, dass die Seite zu einer gültigen Site-Konfiguration gehört.</target>

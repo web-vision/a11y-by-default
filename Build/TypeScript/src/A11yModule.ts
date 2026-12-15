@@ -4,6 +4,7 @@ import { ViewTabController } from './filtering/ViewTabController';
 import { ResultsRenderer } from './rendering/ResultsRenderer';
 import { StatusView } from './rendering/StatusView';
 import { ScanRunner } from './scan/ScanRunner';
+import { PreviewErrorResponse } from './scan/PreviewResponse';
 import { ModuleSettingsReader } from './settings/ModuleSettingsReader';
 import { Typo3Backend } from './backend/Typo3Backend';
 import { ViolationClassifier } from './ViolationClassifier';
@@ -65,11 +66,18 @@ export class A11yModule {
       } catch (error) {
         markScan('failed');
         this.showOtherLanguages(null);
-        StatusView.showError(
-          resultsContainer,
-          Typo3Backend.getLabel('module.error.scanFailed'),
-          error instanceof Error ? error.message : '',
-        );
+        if (error instanceof PreviewErrorResponse) {
+          StatusView.showError(
+            resultsContainer,
+            Typo3Backend.getLabel('module.error.previewStatus').replace('{0}', String(error.status)),
+          );
+        } else {
+          StatusView.showError(
+            resultsContainer,
+            Typo3Backend.getLabel('module.error.scanFailed'),
+            error instanceof Error ? error.message : '',
+          );
+        }
       } finally {
         scanButton.removeAttribute('disabled');
       }

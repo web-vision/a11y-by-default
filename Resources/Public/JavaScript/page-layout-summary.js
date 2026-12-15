@@ -869,6 +869,30 @@ function removeCorePreviewNotice(page) {
     page.getElementById('typo3-preview-info')?.remove();
 }
 
+/** The preview of the page answered with an error page; its findings would not be the page's. */
+class PreviewErrorResponse extends Error {
+    constructor(status) {
+        super(`The preview answered with HTTP status ${status}.`);
+        this.status = status;
+        this.name = 'PreviewErrorResponse';
+    }
+}
+/**
+ * Rejects a preview that answered with anything but a success status, read from the navigation timing of the frame.
+ * A browser without the navigation timing or its response status reports none or 0, and the preview is scanned.
+ */
+function assertPreviewAnswered(iframe) {
+    const performance = iframe.contentWindow?.performance;
+    if (typeof performance?.getEntriesByType !== 'function') {
+        return;
+    }
+    const [entry] = performance.getEntriesByType('navigation');
+    const status = entry?.responseStatus;
+    if (typeof status === 'number' && status > 0 && (status < 200 || status >= 300)) {
+        throw new PreviewErrorResponse(status);
+    }
+}
+
 /**
  * Swaps what one provider delivered for a fresh fetch and leaves every other provider untouched. The issues of a
  * provider carry its identifier and a slash as prefix of their rule id (`image-check/missing-alt-text`), the same
@@ -1254,6 +1278,7 @@ class PageSummary {
                     reject(new Error('Iframe failed to load'));
                 }, { once: true });
             });
+            assertPreviewAnswered(iframe);
             if (iframe.contentDocument !== null) {
                 removeCorePreviewNotice(iframe.contentDocument);
             }
@@ -1268,7 +1293,12 @@ class PageSummary {
             this.publish(settings, this.parts);
         }
         catch (error) {
-            showError(this.container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+            if (error instanceof PreviewErrorResponse) {
+                showError(this.container, lll('module.error.previewStatus').replace('{0}', String(error.status)));
+            }
+            else {
+                showError(this.container, lll('module.error.scanFailed'), error instanceof Error ? error.message : '');
+            }
             // Lists in the details cannot tell a failed scan from a slow one, so they are told.
             dispatch('scan-failed', scopeOf(settings));
         }
