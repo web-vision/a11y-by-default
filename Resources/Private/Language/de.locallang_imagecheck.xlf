@@ -63,8 +63,8 @@
                 <target>Das Bild muss redaktionell überarbeitet werden</target>
             </trans-unit>
             <trans-unit id="issue.help.missing-alt-text">
-                <source>Image needs an alternative text or must be marked decorative</source>
-                <target>Das Bild braucht einen alternativen Text oder muss als dekorativ markiert sein</target>
+                <source>Image needs an alternative text</source>
+                <target>Bild braucht einen Alternativtext</target>
             </trans-unit>
             <trans-unit id="issue.help.redundant-alt-title">
                 <source>Image title must not repeat the alternative text</source>

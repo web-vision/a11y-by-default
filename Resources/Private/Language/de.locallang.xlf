@@ -191,8 +191,8 @@
                 <target>Für diese Seite ist keine Vorschau-URL verfügbar. Stellen Sie sicher, dass die Seite zu einer gültigen Site-Konfiguration gehört.</target>
             </trans-unit>
             <trans-unit id="hint.image-alt">
-                <source>Add an image description (alt text) in the content element editor, or switch on "Decorative image" in the image settings if the image only decorates.</source>
-                <target>Bearbeiten Sie das Inhaltselement und tragen Sie beim Bild im Feld „Alternativer Text“ eine Bildbeschreibung ein, oder schalten Sie in den Bildeinstellungen „Dekoratives Bild“ ein, wenn das Bild nur der Gestaltung dient.</target>
+                <source>Describe in the image settings what the image shows and what it means on this page. Only an image that carries no information at all, such as an ornament or a background pattern, may be marked as "Decorative image" instead.</source>
+                <target>Beschreiben Sie in den Bildeinstellungen, was das Bild zeigt und was es auf dieser Seite bedeutet. Nur ein Bild ganz ohne Information, etwa ein Ornament oder ein Hintergrundmuster, darf stattdessen als „Dekoratives Bild“ markiert werden.</target>
             </trans-unit>
             <trans-unit id="hint.image-alt.developer">
                 <source>This image is not linked to editable content, or its alt text is set but not rendered. Check the template's image rendering (developer task).</source>
