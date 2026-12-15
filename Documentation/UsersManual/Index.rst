@@ -32,6 +32,31 @@ visitor with your own access rights, inside your current backend session. You
 can re-run the scan at any time with the **Run Accessibility Scan** button, for
 example after switching the scanning engine.
 
+.. _users-manual-pages-not-checked:
+
+Pages that are not checked
+==========================
+
+Some pages have no content of their own to check. For them the module shows a
+notice instead of the scan, and you select the page that has the content.
+
+*   **Folders, spacers and other pages without frontend:** the notice asks you
+    to select another page in the page tree. A page counts as without frontend
+    when TYPO3 offers no **View** button for it, or when its page type no
+    longer exists, like the former recycler.
+*   **Shortcuts:** the notice links to the page the shortcut leads to. Select
+    the link to check that page, in the same language. In TYPO3 13 a shortcut
+    to a random subpage has no link: check its subpages.
+*   **Mount points** that show the content of the mounted page: the notice
+    links to the mounted page. A mount point that shows its own content is
+    checked like any page.
+*   **Links:** the notice names the file, the e-mail address, the external
+    address or the telephone number the page links to, or links to the linked
+    page.
+
+When the notice cannot name the target, for example because the page it leads
+to was deleted, it says so. Fix the page properties in that case.
+
 .. _users-manual-language:
 
 Choosing the language
@@ -280,6 +305,11 @@ Accessibility module for that page.
    :width: 100%
 
    The Page module hint for a page with open accessibility findings.
+
+Pages without content of their own, such as folders, shortcuts, links and
+mount points that show another page, have no hint
+(:ref:`users-manual-pages-not-checked`). A folder, a spacer and a mount point
+get one line that says why there is nothing to check.
 
 .. _users-manual-access:
 

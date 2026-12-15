@@ -6,6 +6,66 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Bitte wählen Sie eine Seite aus dem Seitenbaum aus, um die Barrierefreiheitsprüfung auszuführen.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Diese Seite existiert nicht, oder Sie haben keinen Zugriff auf sie.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Diese Seite hat kein Frontend, daher gibt es nichts zu prüfen. Wählen Sie im Seitenbaum eine andere Seite aus.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Diese Seite ist eine Verknüpfung und hat keine eigenen Inhalte, die geprüft werden können. Prüfen Sie stattdessen die Seite, zu der sie führt:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Diese Seite ist eine Verknüpfung, aber die Seite, zu der sie führt, lässt sich nicht ermitteln. Hier gibt es nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Diese Seite ist eine Verknüpfung zu einer zufälligen Unterseite und hat keine eigenen Inhalte, die geprüft werden können. Prüfen Sie stattdessen ihre Unterseiten.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Diese Seite zeigt die Inhalte einer anderen Seite und hat keine eigenen Inhalte, die geprüft werden können. Prüfen Sie stattdessen die eingebundene Seite:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Diese Seite zeigt die Inhalte einer anderen Seite, aber diese Seite lässt sich nicht ermitteln. Hier gibt es nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Diese Seite verlinkt auf eine andere Seite und hat keine eigenen Inhalte, die geprüft werden können. Prüfen Sie stattdessen die verlinkte Seite:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf eine andere Seite, aber diese Seite lässt sich nicht ermitteln. Hier gibt es nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf die Datei %s, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf die E-Mail-Adresse %s, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf die externe Adresse %s, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf die Telefonnummer %s, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Diese Seite verlinkt auf %s, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Diese Seite ist ein Link ohne Ziel, daher gibt es hier nichts zu prüfen.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Barrierefreiheitsprüfung ausführen</target>

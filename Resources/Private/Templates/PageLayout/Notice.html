@@ -1,0 +1,13 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>Above a page without content of its own that the page module of the core says nothing about. -1 is
+ContextualFeedbackSeverity::INFO; the constants of the infobox are deprecated in TYPO3 14.</f:comment>
+<f:be.infobox state="-1">
+    <p>
+        <f:translate key="{notice.label}" arguments="{notice.arguments}" />
+        <f:if condition="{notice.targetUri}">
+            <a href="{notice.targetUri}">{notice.targetTitle}</a>
+        </f:if>
+    </p>
+</f:be.infobox>
+</html>

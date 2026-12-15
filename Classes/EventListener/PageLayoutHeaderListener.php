@@ -6,6 +6,9 @@ namespace FGTCLB\A11yByDefault\EventListener;
 
 use FGTCLB\A11yByDefault\Backend\A11yModuleAccess;
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
+use FGTCLB\A11yByDefault\Backend\PageContent\ModuleNoticeFactory;
+use FGTCLB\A11yByDefault\Backend\PageContent\PageContentKind;
+use FGTCLB\A11yByDefault\Backend\PageContent\PageContentSourceResolver;
 use FGTCLB\A11yByDefault\Backend\PageModuleLanguagesInterface;
 use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
 use FGTCLB\A11yByDefault\Service\ClassificationRuleTranslator;
@@ -46,6 +49,8 @@ final class PageLayoutHeaderListener
         private readonly ClassificationRuleTranslator $classificationRuleTranslator,
         private readonly LanguageServiceFactory $languageServiceFactory,
         private readonly ScanEngineLocaleService $scanEngineLocaleService,
+        private readonly PageContentSourceResolver $pageContentSourceResolver,
+        private readonly ModuleNoticeFactory $moduleNoticeFactory,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -61,6 +66,22 @@ final class PageLayoutHeaderListener
         // scripts nor the content facts are loaded.
         $backendUser = $GLOBALS['BE_USER'] ?? null;
         if (!$backendUser instanceof BackendUserAuthentication || !$this->moduleAccess->isGranted($backendUser)) {
+            return;
+        }
+
+        // A page without content of its own gets no scan. The page module of the core already says where the content
+        // of a shortcut or a link is; for a mount point and a page without frontend it says nothing, so one line does.
+        $contentSource = $this->pageContentSourceResolver->resolve($pageId);
+        if (!$contentSource->isScannable()) {
+            if (in_array($contentSource->kind, [PageContentKind::MountPoint, PageContentKind::NoFrontend], true)) {
+                $view = $this->backendViewFactory->create($request, ['fgtclb/a11y-by-default']);
+                $view->assign('notice', $this->moduleNoticeFactory->forPage(
+                    $contentSource,
+                    $this->findScanLanguage($request, $backendUser) ?? 0,
+                    $backendUser,
+                ));
+                $event->addHeaderContent($view->render('PageLayout/Notice'));
+            }
             return;
         }
 

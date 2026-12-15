@@ -24,6 +24,12 @@ the **Accessibility** module (:ref:`users-manual-access`).
 Good to know: findings that a developer has to fix, for example in a template,
 are not in this list. They are in the **Accessibility** module.
 
+Folders, spacers, shortcuts, links and mount points that show another page
+have no summary, no list and no notices at the content elements: they have no
+content of their own to check (:ref:`users-manual-pages-not-checked`). Where
+the **Page** module of TYPO3 says nothing about such a page, one line says why
+there is nothing to check.
+
 The language of the page module
 ===============================
 
