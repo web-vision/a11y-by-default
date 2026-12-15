@@ -33,6 +33,7 @@ function mockTYPO3Lang(): void {
       'module.results.incomplete': 'Needs review',
       'module.results.empty': 'No accessibility issues found.',
       'module.error.scanFailed': 'The scan could not be completed.',
+      'module.error.previewStatus': 'The preview answered with status {0}.',
       'module.error.noPreview': 'No preview URL available for this page.',
       'module.filters.severity.critical': 'Critical',
       'module.filters.severity.serious': 'Serious',
@@ -222,6 +223,27 @@ describe('initialize', () => {
     const callout = document.getElementById('a11y-results')?.querySelector('.callout-danger');
     expect(callout?.textContent).toContain('The scan could not be completed.');
     expect(callout?.textContent).toContain('Scan error');
+  });
+
+  it('reports the status of an error page instead of scanning it', async () => {
+    setupMainDom();
+    const origAppend = Node.prototype.appendChild;
+    jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
+      const result = origAppend.call(this, node);
+      if (node instanceof HTMLIFrameElement) {
+        Object.defineProperty(node, 'contentWindow', {
+          value: { performance: { getEntriesByType: () => [{ responseStatus: 500 }] } },
+        });
+        queueMicrotask(() => node.dispatchEvent(new Event('load')));
+      }
+      return result;
+    });
+    initialize();
+    await flushPromises();
+    const callout = document.getElementById('a11y-results')?.querySelector('.callout-danger');
+    expect(callout?.textContent).toContain('The preview answered with status 500.');
+    expect(callout?.textContent).not.toContain('The scan could not be completed.');
+    expect(MockAxeEngine).not.toHaveBeenCalled();
   });
 
   it('gives the hidden preview iframe a translated title', () => {

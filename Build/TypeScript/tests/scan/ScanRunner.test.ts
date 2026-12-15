@@ -32,6 +32,7 @@ const engineViolation = {
 
 function mockIframeLoad(
   html = '<html><body><img src="a.jpg" alt="Cat" title="cat"><img src="b.jpg" alt="IMG_1234"></body></html>',
+  responseStatus = 200,
 ): void {
   const origAppend = Node.prototype.appendChild;
   jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
@@ -39,6 +40,9 @@ function mockIframeLoad(
     if (node instanceof HTMLIFrameElement) {
       Object.defineProperty(node, 'contentDocument', {
         value: new DOMParser().parseFromString(html, 'text/html'),
+      });
+      Object.defineProperty(node, 'contentWindow', {
+        value: { performance: { getEntriesByType: () => [{ responseStatus }] } },
       });
       queueMicrotask(() => node.dispatchEvent(new Event('load')));
     }
@@ -67,6 +71,15 @@ describe('ScanRunner', () => {
   afterEach(() => {
     jest.restoreAllMocks();
     document.querySelectorAll('iframe').forEach((f) => f.remove());
+  });
+
+  it.each<ScanEngine>(['axe', 'htmlcs'])('does not scan an error page of the preview with %s', async (engine) => {
+    jest.restoreAllMocks();
+    mockIframeLoad('<html><body><h1>Oops, an error occurred!</h1></body></html>', 500);
+
+    await expect(new ScanRunner().run(settings, engine)).rejects.toMatchObject({ status: 500 });
+    expect(AxeEngine).not.toHaveBeenCalled();
+    expect(HtmlCsEngine).not.toHaveBeenCalled();
   });
 
   it.each<ScanEngine>(['axe', 'htmlcs'])('appends the own image rule issues for the %s engine', async (engine) => {

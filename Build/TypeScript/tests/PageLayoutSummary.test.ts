@@ -43,6 +43,7 @@ function mockTYPO3Lang(): void {
       'module.results.incomplete': 'Needs review',
       'module.results.providerFailed': 'Additional checks could not be loaded: %s',
       'module.error.scanFailed': 'The scan could not be completed.',
+      'module.error.previewStatus': 'The preview answered with status {0}.',
       'module.filters.severity.critical': 'Critical',
       'module.filters.severity.serious': 'Serious',
       'module.filters.severity.moderate': 'Moderate',
@@ -433,6 +434,28 @@ describe('runAutoScan', () => {
     expect(el?.querySelector('.callout-warning')).not.toBeNull();
     expect(el?.querySelector('.text-bg-danger')).not.toBeNull();
     expect(el?.querySelector('.a11y-severity-serious')).not.toBeNull();
+  });
+
+  it('reports the status of an error page instead of scanning it', async () => {
+    setupAppElement({ hasDeveloperCornerAccess: '1' });
+    const origAppend = Node.prototype.appendChild;
+    jest.spyOn(document.body, 'appendChild').mockImplementation(function (this: Node, node: Node): Node {
+      const result = origAppend.call(this, node);
+      if (node instanceof HTMLIFrameElement) {
+        Object.defineProperty(node, 'contentDocument', {
+          value: new DOMParser().parseFromString('<html><body><h1>Oops</h1></body></html>', 'text/html'),
+        });
+        Object.defineProperty(node, 'contentWindow', {
+          value: { performance: { getEntriesByType: () => [{ responseStatus: 500 }] } },
+        });
+        queueMicrotask(() => node.dispatchEvent(new Event('load')));
+      }
+      return result;
+    });
+    await runAutoScan();
+    const el = document.getElementById('a11y-page-summary-app');
+    expect(el?.querySelector('.callout-danger')?.textContent).toContain('The preview answered with status 500.');
+    expect(AxeEngine).not.toHaveBeenCalled();
   });
 
   it('includes the own image rule issues found in the preview document', async () => {

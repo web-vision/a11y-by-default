@@ -1426,6 +1426,30 @@ function mergeScanSources(engineResult, ownIssues, provided, replacedRules) {
     };
 }
 
+/** The preview of the page answered with an error page; its findings would not be the page's. */
+class PreviewErrorResponse extends Error {
+    constructor(status) {
+        super(`The preview answered with HTTP status ${status}.`);
+        this.status = status;
+        this.name = 'PreviewErrorResponse';
+    }
+}
+/**
+ * Rejects a preview that answered with anything but a success status, read from the navigation timing of the frame.
+ * A browser without the navigation timing or its response status reports none or 0, and the preview is scanned.
+ */
+function assertPreviewAnswered(iframe) {
+    const performance = iframe.contentWindow?.performance;
+    if (typeof performance?.getEntriesByType !== 'function') {
+        return;
+    }
+    const [entry] = performance.getEntriesByType('navigation');
+    const status = entry?.responseStatus;
+    if (typeof status === 'number' && status > 0 && (status < 200 || status >= 300)) {
+        throw new PreviewErrorResponse(status);
+    }
+}
+
 /**
  * Takes the badge out that the core adds to a preview of the frontend (`#typo3-preview-info`): to a page in a
  * workspace, and to a hidden or access restricted page in the live workspace. It is not part of the page, and every
@@ -1447,6 +1471,7 @@ class ScanRunner {
         const providerFetch = new IssueProviderClient().fetchAll(settings.issueProviders);
         try {
             await this.waitForLoad(iframe);
+            assertPreviewAnswered(iframe);
             if (iframe.contentDocument !== null) {
                 removeCorePreviewNotice(iframe.contentDocument);
             }
@@ -1587,7 +1612,12 @@ class A11yModule {
             catch (error) {
                 markScan('failed');
                 this.showOtherLanguages(null);
-                StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.scanFailed'), error instanceof Error ? error.message : '');
+                if (error instanceof PreviewErrorResponse) {
+                    StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.previewStatus').replace('{0}', String(error.status)));
+                }
+                else {
+                    StatusView.showError(resultsContainer, Typo3Backend.getLabel('module.error.scanFailed'), error instanceof Error ? error.message : '');
+                }
             }
             finally {
                 scanButton.removeAttribute('disabled');

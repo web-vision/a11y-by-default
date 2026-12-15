@@ -6,6 +6,7 @@ import { AxeEngine } from '../engines/AxeEngine';
 import { HtmlCsEngine } from '../engines/HtmlCsEngine';
 import { IssueProviderClient } from './IssueProviderClient';
 import { mergeScanSources } from './mergeScanSources';
+import { assertPreviewAnswered } from './PreviewResponse';
 import { removeCorePreviewNotice } from './removeCorePreviewNotice';
 import type { ModuleSettings, ScanEngine, ScanResult } from '../types';
 
@@ -23,6 +24,7 @@ export class ScanRunner {
 
     try {
       await this.waitForLoad(iframe);
+      assertPreviewAnswered(iframe);
       if (iframe.contentDocument !== null) {
         removeCorePreviewNotice(iframe.contentDocument);
       }
