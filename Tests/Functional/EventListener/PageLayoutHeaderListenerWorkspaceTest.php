@@ -7,6 +7,7 @@ namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 use Composer\InstalledVersions;
 use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
 use FGTCLB\A11yByDefault\Frontend\ScanSignature;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
@@ -113,21 +114,29 @@ YAML, true);
     }
 
     /**
-     * As in the live workspace: without an address the summary runs no checks.
+     * As in the live workspace: a page without frontend gets no summary, only the line that says why.
      */
     #[Test]
-    public function scansNothingForAFolderInAWorkspace(): void
+    #[DataProvider('foldersInAWorkspace')]
+    public function rendersNoSummaryForAFolderInAWorkspace(int $pageId): void
     {
         $GLOBALS['BE_USER']->workspace = 1;
         $this->get(Context::class)->setAspect('workspace', new WorkspaceAspect(1));
         $request = (new ServerRequest('https://example.com/'))
-            ->withQueryParams(['id' => 20])
+            ->withQueryParams(['id' => $pageId])
             ->withAttribute('route', new Route('/module/web/list', ['_identifier' => 'web_list', 'packageName' => 'typo3/cms-backend']))
             ->withAttribute('moduleData', new ModuleData('web_list', []));
 
         $content = $this->renderHeader($this->withBackendAttributes($request));
 
-        $this->assertSame('', $this->attribute($content, 'data-preview-uri'));
+        $this->assertStringNotContainsString('data-a11y-summary', $content);
+        $this->assertStringContainsString('This page has no frontend, so there is nothing to check.', $content);
+    }
+
+    public static function foldersInAWorkspace(): \Generator
+    {
+        yield 'folder in every workspace' => ['pageId' => 20];
+        yield 'page that is a folder in the workspace only' => ['pageId' => 25];
     }
 
     private function withBackendAttributes(ServerRequestInterface $request): ServerRequestInterface

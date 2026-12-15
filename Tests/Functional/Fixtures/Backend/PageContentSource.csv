@@ -1,0 +1,38 @@
+"pages",,,,,,,,,,,,,,,,,
+,"uid","pid","sorting","title","doktype","slug","is_siteroot","hidden","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","shortcut","shortcut_mode","mount_pid","mount_pid_ol"
+,1,0,256,"Root",1,"/",1,0,1,0,31,0,31,0,0,0,0
+,10,1,256,"Folder",254,"/folder",0,0,1,0,31,0,31,0,0,0,0
+,11,1,512,"Spacer",199,"/spacer",0,0,1,0,31,0,31,0,0,0,0
+,12,1,768,"Recycler",255,"/recycler",0,0,1,0,31,0,31,0,0,0,0
+,13,1,1024,"Shortcut to a page",4,"/shortcut-to-a-page",0,0,1,0,31,0,31,1,0,0,0
+,14,1,1280,"Shortcut to the first subpage",4,"/shortcut-to-the-first-subpage",0,0,1,0,31,0,31,0,1,0,0
+,40,14,256,"Hidden subpage",1,"/shortcut-to-the-first-subpage/hidden-subpage",0,1,1,0,31,0,31,0,0,0,0
+,41,14,512,"First visible subpage",1,"/shortcut-to-the-first-subpage/first-visible-subpage",0,0,1,0,31,0,31,0,0,0,0
+,15,1,1536,"Shortcut to a missing subpage",4,"/shortcut-to-a-missing-subpage",0,0,1,0,31,0,31,0,1,0,0
+,16,1,1792,"Shortcut to a random subpage",4,"/shortcut-to-a-random-subpage",0,0,1,0,31,0,31,0,2,0,0
+,42,16,256,"Random subpage",1,"/shortcut-to-a-random-subpage/random-subpage",0,0,1,0,31,0,31,0,0,0,0
+,17,1,2048,"Shortcut to the parent page",4,"/shortcut-to-the-parent-page",0,0,1,0,31,0,31,0,3,0,0
+,18,1,2304,"Shortcut to a missing page",4,"/shortcut-to-a-missing-page",0,0,1,0,31,0,31,999,0,0,0
+,22,1,2560,"Shortcut without target",4,"/shortcut-without-target",0,0,1,0,31,0,31,0,0,0,0
+,19,1,2816,"Mount showing the mounted page",7,"/mount-showing-the-mounted-page",0,0,1,0,31,0,31,0,0,1,1
+,20,1,3072,"Mount showing its own content",7,"/mount-showing-its-own-content",0,0,1,0,31,0,31,0,0,1,0
+,21,1,3328,"Mount of a missing page",7,"/mount-of-a-missing-page",0,0,1,0,31,0,31,0,0,999,1
+,50,1,3584,"Section",1,"/section",0,0,1,0,31,0,31,0,0,0,0
+,51,50,256,"Folder of the section",254,"/section/folder",0,0,1,0,31,0,31,0,0,0,0
+,52,50,512,"First page of the section",1,"/section/first-page",0,0,1,0,31,0,31,0,0,0,0
+,55,50,768,"Shortcut out of the section",4,"/section/shortcut-out",0,0,1,0,31,0,31,1,0,0,0
+,56,50,1024,"Mount point out of the section",7,"/section/mount-point-out",0,0,1,0,31,0,31,0,0,1,1
+,23,1,3840,"Shortcut to the first subpage of the section",4,"/shortcut-to-the-first-subpage-of-the-section",0,0,1,0,31,0,31,50,1,0,0
+,24,1,4096,"Shortcut to the parent page of a page of the section",4,"/shortcut-to-the-parent-of-a-section-page",0,0,1,0,31,0,31,52,3,0,0
+,25,1,4352,"Shortcut to a shortcut",4,"/shortcut-to-a-shortcut",0,0,1,0,31,0,31,13,0,0,0
+,26,1,4608,"Shortcut in a loop",4,"/shortcut-in-a-loop",0,0,1,0,31,0,31,27,0,0,0
+,27,1,4864,"Shortcut back into the loop",4,"/shortcut-back-into-the-loop",0,0,1,0,31,0,31,26,0,0,0
+,28,1,5120,"Shortcut to the first subpage, a folder first",4,"/shortcut-to-a-folder-first",0,0,1,0,31,0,31,0,1,0,0
+,53,28,256,"Folder first",254,"/shortcut-to-a-folder-first/folder",0,0,1,0,31,0,31,0,0,0,0
+,54,28,512,"Page after the folder",1,"/shortcut-to-a-folder-first/page",0,0,1,0,31,0,31,0,0,0,0
+"sys_file_storage",,,,,,,,,,,
+,"uid","pid","name","driver","processingfolder","is_default","is_browsable","is_public","is_writable","is_online","configuration"
+,1,0,"fileadmin","Local","1:/_processed_/",1,1,1,1,1,"<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""basePath""><value index=""vDEF"">fileadmin/</value></field><field index=""pathType""><value index=""vDEF"">relative</value></field></language></sheet></data></T3FlexForms>"
+"sys_file",,,,,
+,"uid","storage","identifier","name","extension"
+,1,1,"/price-list.pdf","price-list.pdf","pdf"

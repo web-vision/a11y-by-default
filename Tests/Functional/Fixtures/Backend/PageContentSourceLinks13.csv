@@ -1,0 +1,11 @@
+"pages",,,,,,,,,,,,,
+,"uid","pid","sorting","title","doktype","slug","is_siteroot","perms_userid","perms_groupid","perms_user","perms_group","perms_everybody","url"
+,30,1,4096,"Link to a page",3,"/link-to-a-page",0,1,0,31,0,31,"t3://page?uid=1"
+,31,1,4352,"Link to a file",3,"/link-to-a-file",0,1,0,31,0,31,"t3://file?uid=1"
+,32,1,4608,"Link to an e-mail address",3,"/link-to-an-e-mail-address",0,1,0,31,0,31,"mailto:info@example.com"
+,33,1,4864,"Link to an external address",3,"/link-to-an-external-address",0,1,0,31,0,31,"https://example.com/prices?from=1&to=2"
+,34,1,5120,"Link to a telephone number",3,"/link-to-a-telephone-number",0,1,0,31,0,31,"tel:+49301234567"
+,35,1,5376,"Link without target",3,"/link-without-target",0,1,0,31,0,31,""
+,36,1,5632,"Link of an unknown kind",3,"/link-of-an-unknown-kind",0,1,0,31,0,31,"unknown:value"
+,37,1,5888,"Link to a missing page",3,"/link-to-a-missing-page",0,1,0,31,0,31,"t3://page?uid=999"
+,38,50,1280,"Link out of the section",3,"/section/link-out",0,1,0,31,0,31,"t3://page?uid=1"

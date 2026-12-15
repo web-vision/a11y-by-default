@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace FGTCLB\A11yByDefault\Controller;
 
 use FGTCLB\A11yByDefault\Backend\ModuleLanguageSelectorInterface;
+use FGTCLB\A11yByDefault\Backend\PageContent\ModuleNotice;
+use FGTCLB\A11yByDefault\Backend\PageContent\ModuleNoticeFactory;
+use FGTCLB\A11yByDefault\Backend\PageContent\PageContentSourceResolver;
 use FGTCLB\A11yByDefault\Backend\ScanPreviewUri;
 use FGTCLB\A11yByDefault\Service\ClassificationRuleTranslator;
 use FGTCLB\A11yByDefault\Service\ContentFactsService;
@@ -45,26 +48,34 @@ final class A11yController
         private readonly ModuleLanguageSelectorInterface $moduleLanguageSelector,
         private readonly ScanPreviewUri $scanPreviewUri,
         private readonly ClassificationRuleTranslator $classificationRuleTranslator,
+        private readonly PageContentSourceResolver $pageContentSourceResolver,
+        private readonly ModuleNoticeFactory $moduleNoticeFactory,
     ) {}
 
     public function index(ServerRequestInterface $request): ResponseInterface
     {
         $pageUid = (int)($request->getQueryParams()['id'] ?? 0);
-
-        $previewUri = '';
-        $contentMetadata = [];
-        $contentFacts = [];
-        $pageRecord = false;
-        $languageSelection = null;
-
-        if ($pageUid > 0) {
-            $languageSelection = $this->moduleLanguageSelector->resolve($request, $pageUid);
-            $previewUri = $this->scanPreviewUri->forPage($pageUid, $languageSelection->selectedId);
-            $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid, $languageSelection->selectedId);
-            $contentFacts = $this->contentFactsService->getContentFacts($pageUid, $languageSelection->selectedId);
-            $permsClause = $GLOBALS['BE_USER']->getPagePermsClause(Permission::PAGE_SHOW);
-            $pageRecord = BackendUtility::readPageAccess($pageUid, $permsClause);
+        if ($pageUid <= 0) {
+            return $this->renderNotice($request, 0, $this->moduleNoticeFactory->noPageSelected());
         }
+        if ($this->readPage($pageUid) === false) {
+            return $this->renderNotice($request, 0, $this->moduleNoticeFactory->noAccess());
+        }
+
+        $languageSelection = $this->moduleLanguageSelector->resolve($request, $pageUid);
+        $contentSource = $this->pageContentSourceResolver->resolve($pageUid);
+        if (!$contentSource->isScannable()) {
+            return $this->renderNotice(
+                $request,
+                $pageUid,
+                $this->moduleNoticeFactory->forPage($contentSource, $languageSelection->selectedId, $GLOBALS['BE_USER']),
+            );
+        }
+
+        $previewUri = $this->scanPreviewUri->forPage($pageUid, $languageSelection->selectedId);
+        $contentMetadata = $this->classificationService->getPageContentMetadata($pageUid, $languageSelection->selectedId);
+        $contentFacts = $this->contentFactsService->getContentFacts($pageUid, $languageSelection->selectedId);
+        $pageRecord = $this->readPage($pageUid);
 
         $languageService = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
         $scanExtensions = $this->scanExtensionCollector->collect($pageUid, $request);
@@ -86,12 +97,12 @@ final class A11yController
 
         $moduleTemplate = $this->moduleTemplateFactory->create($request);
         $this->setModuleTitleAndMetaInformation($moduleTemplate, $languageService, $pageRecord);
-        if ($languageSelection !== null && $languageSelection->hasChoice()) {
+        if ($languageSelection->hasChoice()) {
             $this->moduleLanguageSelector->addToDocHeader($moduleTemplate, $languageSelection, $pageUid, $languageService);
         }
         $moduleTemplate->assignMultiple([
             'pageUid' => $pageUid,
-            'scannedLanguage' => $languageSelection?->selected()->title ?? '',
+            'scannedLanguage' => $languageSelection->selected()->title,
             'previewUri' => $previewUri,
             'contentMetadataJson' => json_encode($contentMetadata, JSON_THROW_ON_ERROR),
             'contentFactsJson' => json_encode($contentFacts, JSON_THROW_ON_ERROR),
@@ -103,6 +114,30 @@ final class A11yController
         ]);
 
         return $moduleTemplate->renderResponse('A11y/Index');
+    }
+
+    /**
+     * Instead of the scan: no page is selected, the user may not see the page, or the page has no content of its own
+     * to check.
+     */
+    private function renderNotice(ServerRequestInterface $request, int $pageUid, ModuleNotice $notice): ResponseInterface
+    {
+        $languageService = $this->languageServiceFactory->createFromUserPreferences($GLOBALS['BE_USER']);
+        $moduleTemplate = $this->moduleTemplateFactory->create($request);
+        $this->setModuleTitleAndMetaInformation($moduleTemplate, $languageService, $pageUid > 0 ? $this->readPage($pageUid) : false);
+        $moduleTemplate->assign('notice', $notice);
+
+        return $moduleTemplate->renderResponse('A11y/Notice');
+    }
+
+    /**
+     * @return array<string, mixed>|false false without access to the page
+     */
+    private function readPage(int $pageUid): array|false
+    {
+        $permsClause = $GLOBALS['BE_USER']->getPagePermsClause(Permission::PAGE_SHOW);
+
+        return BackendUtility::readPageAccess($pageUid, $permsClause);
     }
 
     /**
