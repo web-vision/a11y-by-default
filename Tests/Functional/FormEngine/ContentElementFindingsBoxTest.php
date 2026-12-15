@@ -87,6 +87,21 @@ final class ContentElementFindingsBoxTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function namesTheImageOnceInFrontOfTheMessage(): void
+    {
+        $this->signIn(2);
+        $html = $this->createNode($this->formData('tabsContainer'))->render()['html'];
+
+        preg_match('#<ul class="list-unstyled mb-0">(.*?)</ul>#s', $html, $list);
+        $text = trim((string)preg_replace('/\s+/', ' ', strip_tags($list[1] ?? '')));
+        $imageLabel = $GLOBALS['LANG']->sL('LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_formengine.xlf:box.image');
+
+        $this->assertSame(1, substr_count($text, 'dummy.jpg'), $text);
+        $this->assertStringContainsString($imageLabel . ' dummy.jpg: ', $text);
+        $this->assertStringEndsNotWith(')', $text);
+    }
+
+    #[Test]
     #[DataProvider('containers')]
     public function rendersTheBoxWithTheFindingsAboveTheCoreContainer(string $renderType, string $coreClass): void
     {
