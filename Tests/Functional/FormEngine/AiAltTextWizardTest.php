@@ -11,6 +11,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Log\NullLogger;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
@@ -77,6 +78,24 @@ final class AiAltTextWizardTest extends FunctionalTestCase
 
         $this->assertStringContainsString('t3js-a11y-ai-generate-alt', $result['html']);
         $this->assertCount(1, $result['javaScriptModules']);
+    }
+
+    /**
+     * The messages of the button are read from TYPO3.lang, which FormEngine fills from these files.
+     */
+    #[Test]
+    public function registersLabelFilesThePageRendererCanRead(): void
+    {
+        $this->signIn(2);
+
+        $result = $this->render('sys_file_reference', ['uid' => 1, 'uid_local' => [['table' => 'sys_file', 'uid' => 1]], 'sys_language_uid' => [0]], 1);
+
+        $this->assertNotSame([], $result['additionalInlineLanguageLabelFiles']);
+        $languageService = $this->get(LanguageServiceFactory::class)->create('default');
+        foreach ($result['additionalInlineLanguageLabelFiles'] as $labelFile) {
+            $labels = $languageService->getLabelsFromResource($labelFile);
+            $this->assertArrayHasKey('aiAltText.error.generationFailed', $labels);
+        }
     }
 
     #[Test]

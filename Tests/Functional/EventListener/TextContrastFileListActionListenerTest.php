@@ -101,11 +101,11 @@ final class TextContrastFileListActionListenerTest extends FunctionalTestCase
     {
         $this->actionFor(2, '1:/g05_scrim.png');
 
-        $this->assertContains(
-            TextContrastLabels::PATH,
-            // getState(): the getter of the label files is deprecated since TYPO3 14.3.
-            array_column($this->get(PageRenderer::class)->getState()['inlineLanguageLabelFiles'] ?? [], 'fileRef'),
-        );
+        // getState(): the getter of the label files is deprecated since TYPO3 14.3.
+        $labelFiles = array_column($this->get(PageRenderer::class)->getState()['inlineLanguageLabelFiles'] ?? [], 'fileRef');
+        $this->assertContains(TextContrastLabels::PATH, $labelFiles);
+        $languageService = $this->get(LanguageServiceFactory::class)->create('default');
+        $this->assertArrayHasKey('textContrast.dialog.title', $languageService->getLabelsFromResource(TextContrastLabels::PATH));
     }
 
     #[Test]

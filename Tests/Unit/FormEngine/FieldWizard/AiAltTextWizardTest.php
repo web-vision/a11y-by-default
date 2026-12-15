@@ -102,7 +102,7 @@ final class AiAltTextWizardTest extends UnitTestCase
         $result = $this->render();
 
         $this->assertContains(
-            'LLL:EXT:a11y_by_default/Resources/Private/Language/locallang_ai.xlf',
+            'EXT:a11y_by_default/Resources/Private/Language/locallang_ai.xlf',
             $result['additionalInlineLanguageLabelFiles']
         );
     }
