@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Erişilebilirlik denetimini çalıştırmak için sayfa ağacından bir sayfa seçin.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Bu sayfa mevcut değil veya bu sayfaya erişim yetkiniz yok.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Bu sayfanın ön yüzü (frontend) olmadığından denetlenecek bir şey yok. Sayfa ağacından başka bir sayfa seçin.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Bu sayfa bir kısayoldur ve denetlenecek kendi içeriği yoktur. Bunun yerine yönlendirdiği sayfayı denetleyin:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Bu sayfa bir kısayoldur, ancak yönlendirdiği sayfa belirlenemiyor. Burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Bu sayfa rastgele bir alt sayfaya yönlendiren bir kısayoldur ve denetlenecek kendi içeriği yoktur. Bunun yerine alt sayfalarını denetleyin.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Bu sayfa başka bir sayfanın içeriğini gösterir ve denetlenecek kendi içeriği yoktur. Bunun yerine bağlanan sayfayı denetleyin:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Bu sayfa başka bir sayfanın içeriğini gösterir, ancak o sayfa belirlenemiyor. Burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Bu sayfa başka bir sayfaya bağlantı verir ve denetlenecek kendi içeriği yoktur. Bunun yerine bağlantı verilen sayfayı denetleyin:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Bu sayfa başka bir sayfaya bağlantı verir, ancak o sayfa belirlenemiyor. Burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Bu sayfa şu dosyaya bağlantı verir: %s. Bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Bu sayfa şu e-posta adresine bağlantı verir: %s. Bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Bu sayfa şu harici adrese bağlantı verir: %s. Bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Bu sayfa şu telefon numarasına bağlantı verir: %s. Bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Bu sayfanın bağlantı hedefi: %s. Bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Bu sayfa hedefi olmayan bir bağlantıdır, bu nedenle burada denetlenecek bir şey yok.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Erişilebilirlik Taramasını Çalıştır</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Taranan dil: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Erişilebilirlik taraması tamamlanamadı. Lütfen tekrar deneyin.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Bu sayfa denetlenemedi: önizlemesi bir hata sayfası gösteriyor (HTTP durumu {0}). Hatayı giderin (örneğin sayfaya ön yüzde göz attıktan sonra) ve ardından yeniden denetleyin.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Bu sayfa için önizleme URL'si bulunamadı. Sayfanın geçerli bir site yapılandırmasına sahip olduğundan emin olun.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Görüntülenen alt metin bir dosya adı; oysa kayıtlı metin dosya adı değil ya da görsel düzenlenebilir içeriğe bağlı değil. Şablonun alt özniteliği için dosya adını yedek olarak kullanıp kullanmadığını kontrol edin (geliştirici görevi).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt metin, görsel alt yazısını veya görselin yanındaki metni tekrarlıyor. Bu metni tekrarlamak yerine görsel ayarlarında görselin neyi gösterdiğini açıklayın.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Görüntülenen alt metin, görselin yanındaki bir metni tekrarlıyor ve görsel düzenlenebilir içeriğe bağlı değil. Şablonun aynı metni iki kez çıkarıp çıkarmadığını kontrol edin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Bir başlığın metni yok. İçerik öğesinin metni boş bir başlık içeriyorsa bu başlığı kaldırın veya ona bir metin verin. Başlık boş bir başlık alanından geliyorsa şablon onu çıkarmamalıdır (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Bir bağlantının, hedefini belirten bir metni yok. Bağlantıyı içerik öğesinde düzenleyin ve ona açıklayıcı bir metin verin; bir görselden oluşan bağlantı için görselin bir alt metni olmalıdır. Bağlantı şablona ait bir simgeyse şablonun bir metin eklemesi gerekir (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Bir liste, liste öğesi olmayan girdiler içeriyor. İçerik öğesinin metnini kaynak kodu görünümünde açın ve her girdiyi ayrı bir liste öğesine yerleştirin ya da listeyi paragraflara dönüştürün.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Bu liste düzenlenebilir içeriğe bağlı değil. Şablonda bir ul veya ol öğesi yalnızca li öğeleri içerebilir (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Bir liste öğesi bir listenin dışında duruyor. İçerik öğesinin metnini kaynak kodu görünümünde açın ve öğeyi madde işaretli veya numaralı bir listeye yerleştirin ya da bir paragrafa dönüştürün.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Bu liste öğesi düzenlenebilir içeriğe bağlı değil. Şablonda her li öğesini bir ul veya ol öğesinin içine yerleştirin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Bir tanım listesi, terimler ve açıklamalar dışında başka öğeler içeriyor. İçerik öğesinin metnini kaynak kodu görünümünde açın ve listeyi düzeltin ya da paragraflara dönüştürün.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Bu tanım listesi düzenlenebilir içeriğe bağlı değil. Şablonda bir dl öğesi yalnızca dt ve dd öğeleri içerebilir; bunlar gerekirse div öğeleri içinde gruplanabilir (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Bir tablonun başlık hücresinde metin yok. İçerik öğesindeki tablonun her başlık hücresine bir metin verin ya da hücreyi normal bir hücreye dönüştürün.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Bu tablo düzenlenebilir içeriğe bağlı değil. Şablondaki her başlık hücresine (th) bir metin verin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Bir tablonun özeti, tablonun başlığını tekrarlıyor. İçerik öğesinin metnini kaynak kodu görünümünde açın ve tablonun summary özniteliğini kaldırın ya da bu öznitelikte tablonun yapısını açıklayın.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Bu tablo düzenlenebilir içeriğe bağlı değil. Şablonda summary özniteliği tablonun başlığını tekrarlamamalıdır (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Metnin bir bölümü geçersiz bir dille işaretlenmiş. İçerik öğesinin metnini kaynak kodu görünümünde açın ve lang özniteliğini “en” veya “de” gibi geçerli bir dil koduyla düzeltin.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Bu öğe düzenlenebilir içeriğe bağlı değil. Şablondaki lang özniteliğinde geçerli bir BCP 47 dil etiketi kullanın (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Gömülü bir videonun başlığı yok. İçerik öğesinin medya ayarlarında video için neyi gösterdiğini belirten bir başlık girin.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Bir video veya ses dosyası otomatik olarak ses çalıyor. İçerik öğesinin medya ayarlarında bu dosya için “Autoplay” seçeneğini kapatın.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Bu medya öğesi düzenlenebilir içeriğe bağlı değil. Şablonda sesi otomatik olarak başlatmayın ya da ziyaretçilerin sesi durdurabilmesini sağlayın (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Bu HTML kodu “Plain HTML” içerik öğesinden geliyor. Kodu orada düzeltin ya da bir geliştiriciden yardım isteyin.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Roller, ARIA öznitelikleri ve tabindex, bir içerik öğesinin metni kaydedilirken kaldırılır; dolayısıyla bu kod bir şablondan veya bir uzantıdan geliyor. Orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Form alanları ve düğmeler bir şablondan veya bir form uzantısından gelir; bir içerik öğesinin metni bunları içeremez. Alanı veya düğmeyi orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Bir içerik öğesinin metni bu öğeyi içeremez; dolayısıyla öğe bir şablondan veya bir uzantıdan geliyor. Orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Medya altyazı olmadan görüntüleniyor. Şablonun bunun için bir altyazı parçası sunması gerekir (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Sorunun nedeni sitenin CSS kodunda. Stilleri düzenleyin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Hücrelerin headers ve scope özniteliklerini tablo şablonu belirler. Bunları orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Bunu sayfa şablonu veya site yapılandırması belirler. Orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmark bölgeleri ve atlama bağlantıları sayfa şablonundan gelir. Yapıyı orada düzenleyin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Sorunun nedeni şablonda. Orada düzeltin (geliştirici görevi).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>İçerik öğesini düzenleyin ve başlık düzeylerinin bir adım atlamaması için Başlık Düzenini değiştirin.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Bu başlık, bir içerik öğesi tarafından değil sayfa şablonu tarafından oluşturuluyor. Başlık yapısını Fluid şablonunda düzenleyin (geliştirici görevi).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Sayfanın ana başlığı (H1) yok. Sayfayı başlatan içerik öğesini düzenleyin ve Başlık Düzenini, başlığı H1 olacak şekilde ayarlayın. Sayfadaki hiçbir içerik öğesi H1 gösteremiyorsa, sayfa şablonunun bir H1 başlığı oluşturması gerekir (geliştirici görevi).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

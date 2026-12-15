@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Selectați o pagină din arborele de pagini pentru a rula verificarea de accesibilitate.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Această pagină nu există sau nu aveți acces la ea.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Această pagină nu are frontend, deci nu există nimic de verificat. Selectați o altă pagină din arborele de pagini.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Această pagină este o scurtătură și nu are conținut propriu de verificat. Verificați în schimb pagina către care duce:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Această pagină este o scurtătură, dar pagina către care duce nu poate fi determinată. Aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Această pagină este o scurtătură către o subpagină aleatorie și nu are conținut propriu de verificat. Verificați în schimb subpaginile ei.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Această pagină afișează conținutul altei pagini și nu are conținut propriu de verificat. Verificați în schimb pagina montată:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Această pagină afișează conținutul altei pagini, dar pagina respectivă nu poate fi determinată. Aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Această pagină are un link către o altă pagină și nu are conținut propriu de verificat. Verificați în schimb pagina legată:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Această pagină are un link către o altă pagină, dar pagina respectivă nu poate fi determinată. Aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Această pagină are un link către fișierul %s, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Această pagină are un link către adresa de e-mail %s, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Această pagină are un link către adresa externă %s, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Această pagină are un link către numărul de telefon %s, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Această pagină are un link către %s, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Această pagină este un link fără destinație, deci aici nu există nimic de verificat.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Rulează scanarea de accesibilitate</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Limba scanată: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Scanarea de accesibilitate nu a putut fi finalizată. Vă rugăm încercați din nou.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Această pagină nu a putut fi verificată: previzualizarea ei afișează o pagină de eroare (cod de stare HTTP {0}). Remediați eroarea, de exemplu după ce vă uitați la pagină în frontend, apoi verificați din nou.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Nu există o adresă URL de previzualizare disponibilă pentru această pagină. Asigurați-vă că pagina are o configurație de site validă.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Textul alternativ afișat este un nume de fișier, deși textul stocat nu este, sau imaginea nu este legată de conținut editabil. Verificați dacă șablonul folosește numele fișierului drept valoare de rezervă pentru atributul alt (sarcină pentru dezvoltatori).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Textul alternativ repetă legenda sau textul de lângă imagine. În setările imaginii, descrieți ce arată imaginea în loc să repetați acel text.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Textul alternativ afișat repetă un text de lângă imagine, iar imaginea nu este legată de conținut editabil. Verificați dacă șablonul afișează același text de două ori (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Un titlu nu are text. Dacă textul elementului de conținut conține un titlu gol, eliminați-l sau adăugați-i un text. Dacă titlul provine dintr-un câmp de antet gol, șablonul nu trebuie să îl afișeze (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Un link nu are un text care să îi numească destinația. Editați linkul în elementul de conținut și dați-i un text descriptiv; dacă linkul este o imagine, imaginea are nevoie de un text alternativ. Dacă linkul este o pictogramă din șablon, șablonul trebuie să adauge un text (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>O listă conține intrări care nu sunt elemente de listă. Deschideți textul elementului de conținut în vizualizarea codului sursă și puneți fiecare intrare într-un element de listă separat, sau transformați lista în paragrafe.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Această listă nu este legată de conținut editabil. În șablon, un element ul sau ol poate conține doar elemente li (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Un element de listă se află în afara unei liste. Deschideți textul elementului de conținut în vizualizarea codului sursă și puneți elementul într-o listă cu marcatori sau numerotată, sau transformați-l într-un paragraf.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Acest element de listă nu este legat de conținut editabil. În șablon, puneți fiecare element li într-un element ul sau ol (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>O listă de definiții conține alte elemente decât termeni și descrieri. Deschideți textul elementului de conținut în vizualizarea codului sursă și corectați lista, sau transformați-o în paragrafe.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Această listă de definiții nu este legată de conținut editabil. În șablon, un element dl poate conține doar elemente dt și dd, grupate la nevoie în elemente div (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>O celulă de antet a unui tabel nu are text. În elementul de conținut, dați un text fiecărei celule de antet a tabelului, sau transformați-o într-o celulă obișnuită.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Acest tabel nu este legat de conținut editabil. Dați un text fiecărei celule de antet (th) din șablon (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Rezumatul unui tabel îi repetă legenda. Deschideți textul elementului de conținut în vizualizarea codului sursă și eliminați atributul summary al tabelului, sau folosiți-l pentru a descrie structura tabelului.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Acest tabel nu este legat de conținut editabil. În șablon, atributul summary nu trebuie să repete legenda (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>O parte a textului este marcată cu o limbă nevalidă. Deschideți textul elementului de conținut în vizualizarea codului sursă și corectați atributul lang la un cod de limbă valid, cum ar fi „en” sau „de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Acest element nu este legat de conținut editabil. Folosiți o etichetă de limbă BCP 47 validă în atributul lang din șablon (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Un videoclip încorporat nu are titlu. În setările media ale elementului de conținut, introduceți pentru videoclip un titlu care spune ce arată acesta.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Un videoclip sau un fișier audio redă sunet automat. În setările media ale elementului de conținut, dezactivați „Autoplay” pentru acest fișier.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Acest element media nu este legat de conținut editabil. Nu porniți sunetul automat în șablon, sau permiteți vizitatorilor să îl oprească (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Marcajul provine din elementul de conținut „Plain HTML”. Corectați-l acolo sau cereți ajutorul unui dezvoltator.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Rolurile, atributele ARIA și tabindex sunt eliminate la salvarea textului unui element de conținut, deci acest marcaj provine dintr-un șablon sau dintr-o extensie. Corectați-l acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Câmpurile de formular și butoanele provin dintr-un șablon sau dintr-o extensie de formulare; textul unui element de conținut nu le poate conține. Corectați câmpul sau butonul acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Textul unui element de conținut nu poate conține acest element, deci acesta provine dintr-un șablon sau dintr-o extensie. Corectați-l acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Conținutul media este afișat fără subtitrări. Șablonul trebuie să ofere o pistă de subtitrări pentru acesta (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Cauza se află în CSS-ul site-ului. Ajustați stilurile (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Șablonul tabelului setează atributele headers și scope ale celulelor. Corectați-le acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Acest lucru este setat de șablonul paginii sau de configurația site-ului. Corectați-l acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Regiunile de referință (landmarks) și linkurile de omitere provin din șablonul paginii. Ajustați structura acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Cauza se află în șablon. Corectați-o acolo (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Editați elementul de conținut și modificați aranjamentul antetului astfel încât nivelurile de titlu să nu sară o etapă.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Acest titlu este afișat de șablonul paginii, nu de un element de conținut. Ajustați structura titlurilor în șablonul Fluid (sarcină pentru dezvoltatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Pagina nu are un titlu principal (H1). Editați elementul de conținut cu care începe pagina și setați aranjamentul antetului astfel încât titlul său să devină H1. Dacă niciun element de conținut al paginii nu poate afișa un H1, șablonul paginii trebuie să genereze unul (sarcină pentru dezvoltatori).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

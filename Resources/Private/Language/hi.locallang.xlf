@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>सुगम्यता जाँच चलाने के लिए कृपया पेज ट्री से एक पेज चुनें।</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>यह पेज मौजूद नहीं है, या आपके पास इसकी पहुँच नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>इस पेज का कोई फ़्रंटएंड नहीं है, इसलिए जाँचने के लिए कुछ नहीं है। पेज ट्री में कोई दूसरा पेज चुनें।</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>यह पेज एक शॉर्टकट है और इसकी अपनी कोई सामग्री नहीं है जिसकी जाँच की जा सके। इसके बजाय उस पेज की जाँच करें जिस पर यह ले जाता है:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>यह पेज एक शॉर्टकट है, लेकिन यह किस पेज पर ले जाता है, यह निर्धारित नहीं किया जा सकता। यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>यह पेज किसी यादृच्छिक सबपेज का शॉर्टकट है और इसकी अपनी कोई सामग्री नहीं है जिसकी जाँच की जा सके। इसके बजाय इसके सबपेजों की जाँच करें।</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>यह पेज किसी दूसरे पेज की सामग्री दिखाता है और इसकी अपनी कोई सामग्री नहीं है जिसकी जाँच की जा सके। इसके बजाय माउंट किए गए पेज की जाँच करें:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>यह पेज किसी दूसरे पेज की सामग्री दिखाता है, लेकिन वह पेज निर्धारित नहीं किया जा सकता। यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>यह पेज किसी दूसरे पेज से लिंक करता है और इसकी अपनी कोई सामग्री नहीं है जिसकी जाँच की जा सके। इसके बजाय लिंक किए गए पेज की जाँच करें:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>यह पेज किसी दूसरे पेज से लिंक करता है, लेकिन वह पेज निर्धारित नहीं किया जा सकता। यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>यह पेज फ़ाइल %s से लिंक करता है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>यह पेज ई-मेल पते %s से लिंक करता है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>यह पेज बाहरी पते %s से लिंक करता है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>यह पेज टेलीफ़ोन नंबर %s से लिंक करता है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>यह पेज %s से लिंक करता है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>यह पेज बिना लक्ष्य वाला लिंक है, इसलिए यहाँ जाँचने के लिए कुछ नहीं है।</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>सुगम्यता स्कैन चलाएँ</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>जाँची गई भाषा: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>सुगम्यता स्कैन पूरा नहीं हो सका। कृपया पुनः प्रयास करें।</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>इस पेज की जाँच नहीं की जा सकी: इसका पूर्वावलोकन एक त्रुटि पेज दिखाता है (HTTP स्टेटस {0})। त्रुटि ठीक करें, उदाहरण के लिए फ़्रंटएंड में पेज देखकर, फिर दोबारा जाँच करें।</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>इस पेज के लिए कोई पूर्वावलोकन URL उपलब्ध नहीं है। सुनिश्चित करें कि पेज में वैध साइट कॉन्फ़िगरेशन है।</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>रेंडर किया गया alt टेक्स्ट एक फ़ाइल नाम है, हालाँकि संग्रहीत टेक्स्ट ऐसा नहीं है या इमेज संपादन योग्य सामग्री से जुड़ी नहीं है। जाँच करें कि क्या टेम्पलेट alt विशेषता के लिए फ़ाइल नाम को विकल्प के रूप में उपयोग करता है (डेवलपर कार्य)।</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>alt टेक्स्ट कैप्शन या इमेज के पास वाले टेक्स्ट को दोहराता है। उस टेक्स्ट को दोहराने के बजाय इमेज सेटिंग्स में बताएँ कि इमेज क्या दिखाती है।</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>रेंडर किया गया alt टेक्स्ट इमेज के पास के किसी टेक्स्ट को दोहराता है, और इमेज संपादन योग्य सामग्री से जुड़ी नहीं है। जाँच करें कि क्या टेम्पलेट एक ही टेक्स्ट दो बार आउटपुट करता है (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>एक हेडिंग में कोई टेक्स्ट नहीं है। यदि कंटेंट एलिमेंट के टेक्स्ट में कोई खाली हेडिंग है, तो उसे हटाएँ या उसमें टेक्स्ट लिखें। यदि हेडिंग किसी खाली हेडर फ़ील्ड से आती है, तो टेम्पलेट को उसे आउटपुट नहीं करना चाहिए (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>एक लिंक में ऐसा कोई टेक्स्ट नहीं है जो उसके लक्ष्य को बताए। कंटेंट एलिमेंट में लिंक को संपादित करें और उसे एक वर्णनात्मक टेक्स्ट दें; जो लिंक एक इमेज से बना है, उस इमेज के लिए alt टेक्स्ट आवश्यक है। यदि लिंक टेम्पलेट का कोई आइकन है, तो टेम्पलेट को एक टेक्स्ट जोड़ना होगा (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>एक सूची में ऐसी प्रविष्टियाँ हैं जो सूची आइटम नहीं हैं। कंटेंट एलिमेंट के टेक्स्ट को सोर्स व्यू में खोलें और हर प्रविष्टि को उसके अपने सूची आइटम में रखें, या सूची को अनुच्छेदों में बदलें।</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>यह सूची संपादन योग्य सामग्री से जुड़ी नहीं है। टेम्पलेट में किसी ul या ol एलिमेंट में केवल li एलिमेंट हो सकते हैं (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>एक सूची आइटम किसी सूची के बाहर है। कंटेंट एलिमेंट के टेक्स्ट को सोर्स व्यू में खोलें और आइटम को बुलेट वाली या क्रमांकित सूची में रखें, या उसे एक अनुच्छेद में बदलें।</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>यह सूची आइटम संपादन योग्य सामग्री से जुड़ा नहीं है। टेम्पलेट में हर li एलिमेंट को किसी ul या ol एलिमेंट के भीतर रखें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>एक परिभाषा सूची में शब्दों और विवरणों के अलावा अन्य एलिमेंट भी हैं। कंटेंट एलिमेंट के टेक्स्ट को सोर्स व्यू में खोलें और सूची को ठीक करें, या उसे अनुच्छेदों में बदलें।</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>यह परिभाषा सूची संपादन योग्य सामग्री से जुड़ी नहीं है। टेम्पलेट में किसी dl एलिमेंट में केवल dt और dd एलिमेंट हो सकते हैं, आवश्यकता होने पर div एलिमेंट में समूहित (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>किसी टेबल के एक हेडर सेल में कोई टेक्स्ट नहीं है। कंटेंट एलिमेंट में टेबल के हर हेडर सेल में टेक्स्ट लिखें, या उसे सामान्य सेल बना दें।</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>यह टेबल संपादन योग्य सामग्री से जुड़ी नहीं है। टेम्पलेट में हर हेडर सेल (th) में टेक्स्ट दें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>किसी टेबल का सारांश उसके कैप्शन को दोहराता है। कंटेंट एलिमेंट के टेक्स्ट को सोर्स व्यू में खोलें और टेबल का summary एट्रिब्यूट हटाएँ, या उसमें टेबल की संरचना का वर्णन करें।</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>यह टेबल संपादन योग्य सामग्री से जुड़ी नहीं है। टेम्पलेट में summary एट्रिब्यूट को कैप्शन नहीं दोहराना चाहिए (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>टेक्स्ट का एक हिस्सा किसी अमान्य भाषा से चिह्नित है। कंटेंट एलिमेंट के टेक्स्ट को सोर्स व्यू में खोलें और lang एट्रिब्यूट को “en” या “de” जैसे किसी मान्य भाषा कोड में सुधारें।</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>यह एलिमेंट संपादन योग्य सामग्री से जुड़ा नहीं है। टेम्पलेट के lang एट्रिब्यूट में एक मान्य BCP 47 भाषा टैग का उपयोग करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>एक एम्बेड किए गए वीडियो का कोई शीर्षक नहीं है। कंटेंट एलिमेंट की मीडिया सेटिंग्स में वीडियो के लिए ऐसा शीर्षक दर्ज करें जो बताए कि उसमें क्या दिखाया गया है।</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>एक वीडियो या ऑडियो फ़ाइल अपने आप ध्वनि चलाती है। कंटेंट एलिमेंट की मीडिया सेटिंग्स में इस फ़ाइल के लिए “Autoplay” बंद करें।</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>यह मीडिया एलिमेंट संपादन योग्य सामग्री से जुड़ा नहीं है। टेम्पलेट में ध्वनि अपने आप शुरू न करें, या विज़िटर्स को उसे रोकने दें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>यह मार्कअप “Plain HTML” कंटेंट एलिमेंट से आता है। इसे वहीं ठीक करें, या किसी डेवलपर से मदद लें।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>कंटेंट एलिमेंट का टेक्स्ट सहेजते समय रोल, ARIA एट्रिब्यूट और tabindex हटा दिए जाते हैं, इसलिए यह मार्कअप किसी टेम्पलेट या एक्सटेंशन से आता है। इसे वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>फ़ॉर्म फ़ील्ड और बटन किसी टेम्पलेट या फ़ॉर्म एक्सटेंशन से आते हैं; कंटेंट एलिमेंट के टेक्स्ट में ये नहीं हो सकते। फ़ील्ड या बटन को वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>कंटेंट एलिमेंट के टेक्स्ट में यह एलिमेंट नहीं हो सकता, इसलिए यह किसी टेम्पलेट या एक्सटेंशन से आता है। इसे वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>मीडिया बिना उपशीर्षक के आउटपुट होता है। टेम्पलेट को इसके लिए एक उपशीर्षक ट्रैक देना होगा (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>कारण साइट के CSS में है। स्टाइल समायोजित करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>टेबल टेम्पलेट सेल के headers और scope एट्रिब्यूट सेट करता है। उन्हें वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>इसे पेज टेम्पलेट या साइट कॉन्फ़िगरेशन सेट करता है। इसे वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>लैंडमार्क और स्किप लिंक पेज टेम्पलेट से आते हैं। संरचना को वहीं समायोजित करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>कारण टेम्पलेट में है। इसे वहीं ठीक करें (डेवलपर कार्य)।</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>कंटेंट एलिमेंट को संपादित करें और उसका हेडर लेआउट बदलें ताकि हेडिंग स्तर कोई चरण न छोड़ें।</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>यह हेडिंग किसी कंटेंट एलिमेंट के बजाय पेज टेम्पलेट द्वारा प्रदर्शित की जाती है। Fluid टेम्पलेट में हेडिंग संरचना को समायोजित करें (डेवलपर कार्य)।</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>पेज में कोई मुख्य हेडिंग (H1) नहीं है। उस कंटेंट एलिमेंट को संपादित करें जिससे पेज शुरू होता है, और उसका हेडर लेआउट इस तरह सेट करें कि उसकी हेडिंग H1 बन जाए। यदि पेज का कोई भी कंटेंट एलिमेंट H1 नहीं दिखा सकता, तो पेज टेम्पलेट को एक H1 आउटपुट करना होगा (डेवलपर कार्य)।</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

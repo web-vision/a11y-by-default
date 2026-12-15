@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>សូមជ្រើសរើសទំព័រមួយពីមែកធាងទំព័រ ដើម្បីដំណើរការការត្រួតពិនិត្យភាពងាយស្រួលប្រើប្រាស់។</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>ទំព័រនេះមិនមានទេ ឬអ្នកគ្មានសិទ្ធិចូលប្រើវា។</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>ទំព័រនេះគ្មានផ្នែកខាងមុខ (frontend) ទេ ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យឡើយ។ សូមជ្រើសរើសទំព័រផ្សេងទៀតនៅក្នុងមែកធាងទំព័រ។</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>ទំព័រនេះជាផ្លូវកាត់ ហើយគ្មានមាតិកាផ្ទាល់ខ្លួនសម្រាប់ត្រួតពិនិត្យទេ។ សូមត្រួតពិនិត្យទំព័រដែលវានាំទៅជំនួសវិញ៖</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>ទំព័រនេះជាផ្លូវកាត់ ប៉ុន្តែមិនអាចកំណត់ទំព័រដែលវានាំទៅបានទេ។ គ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>ទំព័រនេះជាផ្លូវកាត់ទៅកាន់ទំព័ររងចៃដន្យមួយ ហើយគ្មានមាតិកាផ្ទាល់ខ្លួនសម្រាប់ត្រួតពិនិត្យទេ។ សូមត្រួតពិនិត្យទំព័ររងរបស់វាជំនួសវិញ។</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>ទំព័រនេះបង្ហាញមាតិការបស់ទំព័រផ្សេងទៀត ហើយគ្មានមាតិកាផ្ទាល់ខ្លួនសម្រាប់ត្រួតពិនិត្យទេ។ សូមត្រួតពិនិត្យទំព័រដែលត្រូវបានភ្ជាប់បញ្ចូល (mount) ជំនួសវិញ៖</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>ទំព័រនេះបង្ហាញមាតិការបស់ទំព័រផ្សេងទៀត ប៉ុន្តែមិនអាចកំណត់ទំព័រនោះបានទេ។ គ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅទំព័រផ្សេងទៀត ហើយគ្មានមាតិកាផ្ទាល់ខ្លួនសម្រាប់ត្រួតពិនិត្យទេ។ សូមត្រួតពិនិត្យទំព័រដែលបានភ្ជាប់តំណជំនួសវិញ៖</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅទំព័រផ្សេងទៀត ប៉ុន្តែមិនអាចកំណត់ទំព័រនោះបានទេ។ គ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅឯកសារ %s ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅអាសយដ្ឋានអ៊ីមែល %s ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅអាសយដ្ឋានខាងក្រៅ %s ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅលេខទូរស័ព្ទ %s ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>ទំព័រនេះភ្ជាប់តំណទៅ %s ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>ទំព័រនេះជាតំណដែលគ្មានគោលដៅ ដូច្នេះគ្មានអ្វីត្រូវត្រួតពិនិត្យនៅទីនេះទេ។</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>ដំណើរការស្កេនភាពងាយស្រួលប្រើប្រាស់</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>ភាសាដែលបានស្កេន៖ %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>ការស្កេនភាពងាយស្រួលប្រើប្រាស់មិនអាចបញ្ចប់បានទេ។ សូមព្យាយាមម្តងទៀត។</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>មិនអាចត្រួតពិនិត្យទំព័រនេះបានទេ៖ ការមើលជាមុនរបស់វាបង្ហាញទំព័រកំហុស (ស្ថានភាព HTTP {0})។ សូមដោះស្រាយកំហុសនោះ ឧទាហរណ៍ បន្ទាប់ពីមើលទំព័រនៅផ្នែកខាងមុខ (frontend) រួច បន្ទាប់មកត្រួតពិនិត្យម្តងទៀត។</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>មិនមាន URL មើលជាមុនសម្រាប់ទំព័រនេះទេ។ សូមប្រាកដថាទំព័រនេះមានការកំណត់រចនាសម្ព័ន្ធតំបន់បណ្តាញត្រឹមត្រូវ។</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>អត្ថបទ altដែលបង្ហាញគឺជាឈ្មោះឯកសារ ទោះបីអត្ថបទដែលបានរក្សាទុកមិនមែនជាឈ្មោះឯកសារ ឬរូបភាពមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានក៏ដោយ។ សូមពិនិត្យថាតើtemplate ប្រើឈ្មោះឯកសារជាជម្រើសបម្រុងសម្រាប់គុណលក្ខណៈ alt ឬទេ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>អត្ថបទ alt ធ្វើម្តងទៀតនូវពាក្យពន្យល់រូបភាព (caption) ឬអត្ថបទនៅជាប់រូបភាព។ នៅក្នុងការកំណត់រូបភាព សូមពិពណ៌នាអំពីអ្វីដែលរូបភាពបង្ហាញ ជំនួសឲ្យការធ្វើម្តងទៀតនូវអត្ថបទនោះ។</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>អត្ថបទ alt ដែលបង្ហាញធ្វើម្តងទៀតនូវអត្ថបទមួយនៅជាប់រូបភាព ហើយរូបភាពមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ សូមពិនិត្យថាតើ template បង្ហាញអត្ថបទដដែលពីរដងឬទេ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>ក្បាលអត្ថបទមួយគ្មានអត្ថបទទេ។ ប្រសិនបើអត្ថបទនៃធាតុមាតិកាមានក្បាលអត្ថបទទទេ សូមលុបវាចេញ ឬបញ្ចូលអត្ថបទឲ្យវា។ ប្រសិនបើក្បាលអត្ថបទមកពីវាលក្បាលអត្ថបទ (header) ដែលទទេ template មិនត្រូវបង្ហាញវាទេ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>តំណមួយគ្មានអត្ថបទដែលប្រាប់ពីគោលដៅរបស់វាទេ។ សូមកែសម្រួលតំណនៅក្នុងធាតុមាតិកា ហើយផ្តល់អត្ថបទពិពណ៌នាច្បាស់លាស់ឲ្យវា។ តំណដែលជារូបភាព ត្រូវការអត្ថបទ alt សម្រាប់រូបភាពនោះ។ ប្រសិនបើតំណជារូបតំណាង (icon) របស់ template នោះ template ត្រូវតែបន្ថែមអត្ថបទ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>បញ្ជីមួយមានខ្លឹមសារដែលមិនមែនជាចំណុចបញ្ជី។ សូមបើកអត្ថបទនៃធាតុមាតិកានៅក្នុងទិដ្ឋភាពកូដប្រភព ហើយដាក់ខ្លឹមសារនីមួយៗក្នុងចំណុចបញ្ជីដាច់ដោយឡែករបស់វា ឬប្តូរបញ្ជីទៅជាកថាខណ្ឌ។</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>បញ្ជីនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ នៅក្នុង template ធាតុ ul ឬ ol អាចមានតែធាតុ li ប៉ុណ្ណោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>ចំណុចបញ្ជីមួយស្ថិតនៅក្រៅបញ្ជី។ សូមបើកអត្ថបទនៃធាតុមាតិកានៅក្នុងទិដ្ឋភាពកូដប្រភព ហើយដាក់ចំណុចនោះនៅក្នុងបញ្ជីចំណុច ឬបញ្ជីលេខរៀង ឬប្តូរវាទៅជាកថាខណ្ឌ។</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>ចំណុចបញ្ជីនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ នៅក្នុង template សូមដាក់ធាតុ li នីមួយៗនៅក្នុងធាតុ ul ឬ ol (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>បញ្ជីនិយមន័យមួយមានធាតុផ្សេងក្រៅពីពាក្យ និងការពិពណ៌នា។ សូមបើកអត្ថបទនៃធាតុមាតិកានៅក្នុងទិដ្ឋភាពកូដប្រភព ហើយកែបញ្ជីឲ្យត្រឹមត្រូវ ឬប្តូរវាទៅជាកថាខណ្ឌ។</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>បញ្ជីនិយមន័យនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ នៅក្នុង template ធាតុ dl អាចមានតែធាតុ dt និង dd ប៉ុណ្ណោះ ដែលអាចដាក់ជាក្រុមក្នុងធាតុ div បើចាំបាច់ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>ក្រឡាក្បាលតារាងមួយគ្មានអត្ថបទទេ។ សូមផ្តល់អត្ថបទឲ្យក្រឡាក្បាលតារាងនីមួយៗនៅក្នុងធាតុមាតិកា ឬប្តូរវាទៅជាក្រឡាធម្មតា។</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>តារាងនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ សូមផ្តល់អត្ថបទឲ្យក្រឡាក្បាលតារាង (th) នីមួយៗនៅក្នុង template (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>សេចក្តីសង្ខេបនៃតារាងមួយធ្វើម្តងទៀតនូវចំណងជើងតារាង។ សូមបើកអត្ថបទនៃធាតុមាតិកានៅក្នុងទិដ្ឋភាពកូដប្រភព ហើយលុបគុណលក្ខណៈ summary នៃតារាងចេញ ឬប្រើវាដើម្បីពិពណ៌នារចនាសម្ព័ន្ធតារាង។</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>តារាងនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ នៅក្នុង template គុណលក្ខណៈ summary មិនត្រូវធ្វើម្តងទៀតនូវចំណងជើងតារាងទេ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>ផ្នែកមួយនៃអត្ថបទត្រូវបានសម្គាល់ដោយភាសាមិនត្រឹមត្រូវ។ សូមបើកអត្ថបទនៃធាតុមាតិកានៅក្នុងទិដ្ឋភាពកូដប្រភព ហើយកែគុណលក្ខណៈ lang ទៅជាលេខកូដភាសាត្រឹមត្រូវ ដូចជា «en» ឬ «de»។</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>ធាតុនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ សូមប្រើស្លាកភាសា BCP 47 ដែលត្រឹមត្រូវនៅក្នុងគុណលក្ខណៈ lang នៃ template (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>វីដេអូដែលបានបង្កប់មួយគ្មានចំណងជើងទេ។ នៅក្នុងការកំណត់មេឌៀនៃធាតុមាតិកា សូមបញ្ចូលចំណងជើងសម្រាប់វីដេអូ ដែលប្រាប់ថាវាបង្ហាញអ្វី។</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>វីដេអូ ឬឯកសារសំឡេងមួយចាក់សំឡេងដោយស្វ័យប្រវត្តិ។ នៅក្នុងការកំណត់មេឌៀនៃធាតុមាតិកា សូមបិទ «Autoplay» សម្រាប់ឯកសារនេះ។</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>ធាតុមេឌៀនេះមិនបានភ្ជាប់ជាមួយមាតិកាដែលអាចកែសម្រួលបានទេ។ កុំចាប់ផ្តើមសំឡេងដោយស្វ័យប្រវត្តិនៅក្នុង template ឬអនុញ្ញាតឲ្យអ្នកទស្សនាបញ្ឈប់វាបាន (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>កូដ markup នេះមកពីធាតុមាតិកា «Plain HTML»។ សូមកែវានៅទីនោះ ឬសុំជំនួយពីអ្នកអភិវឌ្ឍន៍។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>តួនាទី (role) គុណលក្ខណៈ ARIA និង tabindex ត្រូវបានលុបចេញនៅពេលរក្សាទុកអត្ថបទនៃធាតុមាតិកា ដូច្នេះកូដ markup នេះមកពី template ឬផ្នែកបន្ថែម (extension)។ សូមកែវានៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>វាលទម្រង់ និងប៊ូតុងមកពី template ឬផ្នែកបន្ថែមទម្រង់ (form extension)។ អត្ថបទនៃធាតុមាតិកាមិនអាចមានវាបានទេ។ សូមកែវាល ឬប៊ូតុងនោះនៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>អត្ថបទនៃធាតុមាតិកាមិនអាចមានធាតុនេះបានទេ ដូច្នេះវាមកពី template ឬផ្នែកបន្ថែម (extension)។ សូមកែវានៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>មេឌៀត្រូវបានបង្ហាញដោយគ្មានអក្សររត់ពីក្រោម (caption) ទេ។ template ត្រូវតែផ្តល់ track អក្សររត់ពីក្រោមសម្រាប់វា (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>មូលហេតុស្ថិតនៅក្នុង CSS នៃតំបន់បណ្តាញ។ សូមកែសម្រួលរចនាប័ទ្ម (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>template តារាងកំណត់គុណលក្ខណៈ headers និង scope នៃក្រឡា។ សូមកែវានៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>template របស់ទំព័រ ឬការកំណត់រចនាសម្ព័ន្ធតំបន់បណ្តាញ កំណត់ចំណុចនេះ។ សូមកែវានៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>landmark និងតំណរំលង (skip link) មកពី template របស់ទំព័រ។ សូមកែសម្រួលរចនាសម្ព័ន្ធនៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>មូលហេតុស្ថិតនៅក្នុង template។ សូមកែវានៅទីនោះ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>កែសម្រួលធាតុមាតិកា និងផ្លាស់ប្តូររបស់ Header Layout របស់វា ដើម្បីកុំឲ្យកម្រិតក្បាលអត្ថបទលោតជំហាន។</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>ក្បាលអត្ថបទនេះត្រូវបានបង្ហាញដោយ template របស់ទំព័រ មិនមែនដោយធាតុមាតិកាទេ។ សូមកែសម្រួលរចនាសម្ព័ន្ធក្បាលអត្ថបទនៅក្នុង template Fluid (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>ទំព័រនេះគ្មានក្បាលអត្ថបទចម្បង (H1) ទេ។ សូមកែសម្រួលធាតុមាតិកាដែលចាប់ផ្តើមទំព័រ ហើយកំណត់ Header Layout របស់វា ដើម្បីឲ្យក្បាលអត្ថបទរបស់វាក្លាយជា H1។ ប្រសិនបើគ្មានធាតុមាតិកាណាមួយនៅលើទំព័រអាចបង្ហាញ H1 បានទេ template របស់ទំព័រត្រូវតែបង្ហាញ H1 មួយ (ភារកិច្ចអ្នកអភិវឌ្ឍន៍)។</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

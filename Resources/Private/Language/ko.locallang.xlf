@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>접근성 검사를 실행하려면 페이지 트리에서 페이지를 선택하세요.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>이 페이지가 존재하지 않거나 이 페이지에 대한 접근 권한이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>이 페이지에는 프런트엔드가 없으므로 검사할 내용이 없습니다. 페이지 트리에서 다른 페이지를 선택하세요.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>이 페이지는 바로 가기이며 검사할 자체 콘텐츠가 없습니다. 대신 연결된 대상 페이지를 검사하세요:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>이 페이지는 바로 가기이지만 연결된 대상 페이지를 확인할 수 없습니다. 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>이 페이지는 임의의 하위 페이지로 연결되는 바로 가기이며 검사할 자체 콘텐츠가 없습니다. 대신 하위 페이지를 검사하세요.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>이 페이지는 다른 페이지의 콘텐츠를 표시하며 검사할 자체 콘텐츠가 없습니다. 대신 마운트된 페이지를 검사하세요:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>이 페이지는 다른 페이지의 콘텐츠를 표시하지만 그 페이지를 확인할 수 없습니다. 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>이 페이지는 다른 페이지로 연결되는 링크이며 검사할 자체 콘텐츠가 없습니다. 대신 링크된 페이지를 검사하세요:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>이 페이지는 다른 페이지로 연결되는 링크이지만 그 페이지를 확인할 수 없습니다. 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>이 페이지는 파일 %s에 연결되는 링크이므로 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>이 페이지는 이메일 주소 %s에 연결되는 링크이므로 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>이 페이지는 외부 주소 %s에 연결되는 링크이므로 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>이 페이지는 전화번호 %s에 연결되는 링크이므로 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>이 페이지의 링크 대상: %s. 따라서 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>이 페이지는 대상이 없는 링크이므로 여기에는 검사할 내용이 없습니다.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>접근성 검사 실행</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>검사한 언어: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>접근성 검사를 완료할 수 없습니다. 다시 시도하세요.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>이 페이지를 검사할 수 없습니다. 미리 보기에 오류 페이지가 표시됩니다(HTTP 상태 {0}). 예를 들어 프런트엔드에서 페이지를 확인한 뒤 오류를 해결하고 다시 검사하세요.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>이 페이지에 사용할 수 있는 미리보기 URL이 없습니다. 페이지에 유효한 사이트 구성이 설정되어 있는지 확인하세요.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>렌더링된 alt 텍스트는 파일 이름이지만, 저장된 텍스트는 파일 이름이 아니거나 이미지가 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿이 alt 속성에서 파일 이름을 대체값으로 사용하는지 확인하세요 (개발자 작업).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>alt 텍스트가 캡션이나 이미지 옆의 텍스트를 반복합니다. 그 텍스트를 반복하는 대신 이미지 설정에서 이미지가 보여 주는 내용을 설명하세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>렌더링된 alt 텍스트가 이미지 옆의 텍스트를 반복하며, 이미지가 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿이 같은 텍스트를 두 번 출력하는지 확인하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>텍스트가 없는 제목이 있습니다. 콘텐츠 요소의 텍스트에 빈 제목이 있으면 삭제하거나 텍스트를 입력하세요. 제목이 비어 있는 헤더 필드에서 나온 경우에는 템플릿이 이를 출력하지 않아야 합니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>링크 대상을 알려 주는 텍스트가 없는 링크가 있습니다. 콘텐츠 요소에서 링크를 편집하고 내용을 알 수 있는 텍스트를 입력하세요. 이미지로만 된 링크는 이미지에 alt 텍스트가 필요합니다. 링크가 템플릿의 아이콘이라면 템플릿에서 텍스트를 추가해야 합니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>목록에 목록 항목이 아닌 내용이 들어 있습니다. 콘텐츠 요소의 텍스트를 소스 보기에서 열고 각 내용을 별도의 목록 항목에 넣거나, 목록을 단락으로 바꾸세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>이 목록은 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿에서 ul 또는 ol 요소에는 li 요소만 포함할 수 있습니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>목록 항목이 목록 밖에 있습니다. 콘텐츠 요소의 텍스트를 소스 보기에서 열고 해당 항목을 글머리 기호 목록이나 번호 매기기 목록에 넣거나, 단락으로 바꾸세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>이 목록 항목은 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿에서 모든 li 요소를 ul 또는 ol 요소 안에 넣으세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>정의 목록에 용어와 설명 외의 다른 요소가 들어 있습니다. 콘텐츠 요소의 텍스트를 소스 보기에서 열고 목록을 수정하거나, 단락으로 바꾸세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>이 정의 목록은 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿에서 dl 요소에는 dt 및 dd 요소만 포함할 수 있으며, 필요하면 div 요소로 묶을 수 있습니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>표의 헤더 셀에 텍스트가 없습니다. 콘텐츠 요소에 있는 표의 모든 헤더 셀에 텍스트를 입력하거나, 일반 셀로 바꾸세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>이 표는 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿의 모든 헤더 셀(th)에 텍스트를 넣으세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>표의 요약이 캡션을 반복합니다. 콘텐츠 요소의 텍스트를 소스 보기에서 열고 표의 summary 속성을 삭제하거나, 표의 구조를 설명하는 내용으로 바꾸세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>이 표는 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿에서 summary 속성이 캡션을 반복하지 않아야 합니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>텍스트 일부에 유효하지 않은 언어가 지정되어 있습니다. 콘텐츠 요소의 텍스트를 소스 보기에서 열고 lang 속성을 “en”이나 “de” 같은 유효한 언어 코드로 수정하세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>이 요소는 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿의 lang 속성에 유효한 BCP 47 언어 태그를 사용하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>삽입된 동영상에 제목이 없습니다. 콘텐츠 요소의 미디어 설정에서 동영상의 내용을 알려 주는 제목을 입력하세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>동영상이나 오디오 파일이 소리를 자동으로 재생합니다. 콘텐츠 요소의 미디어 설정에서 이 파일의 “Autoplay”를 끄세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>이 미디어 요소는 편집 가능한 콘텐츠에 연결되어 있지 않습니다. 템플릿에서 소리를 자동으로 재생하지 않거나, 방문자가 소리를 멈출 수 있도록 하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>이 마크업은 “Plain HTML” 콘텐츠 요소에서 나온 것입니다. 그곳에서 수정하거나 개발자에게 도움을 요청하세요.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>역할(role), ARIA 속성, tabindex는 콘텐츠 요소의 텍스트를 저장할 때 제거되므로, 이 마크업은 템플릿이나 확장 기능에서 나온 것입니다. 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>양식 필드와 버튼은 템플릿이나 양식 확장 기능에서 나오며, 콘텐츠 요소의 텍스트에는 포함될 수 없습니다. 해당 필드나 버튼을 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>콘텐츠 요소의 텍스트에는 이 요소가 포함될 수 없으므로, 이 요소는 템플릿이나 확장 기능에서 나온 것입니다. 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>미디어가 자막 없이 출력됩니다. 템플릿에서 자막 트랙을 제공해야 합니다 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>원인은 사이트의 CSS에 있습니다. 스타일을 조정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>셀의 headers 및 scope 속성은 표 템플릿에서 설정됩니다. 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>이 설정은 페이지 템플릿이나 사이트 구성에서 지정됩니다. 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>랜드마크와 건너뛰기 링크는 페이지 템플릿에서 나옵니다. 그곳에서 구조를 조정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>원인은 템플릿에 있습니다. 그곳에서 수정하세요 (개발자 작업).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>콘텐츠 요소를 편집하여 제목 레벨이 단계를 건너뛰지 않도록 헤더 레이아웃을 변경하세요.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>이 제목은 콘텐츠 요소가 아니라 페이지 템플릿에 의해 렌더링됩니다. Fluid 템플릿에서 제목 구조를 조정하세요 (개발자 작업).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>페이지에 주 제목(H1)이 없습니다. 페이지를 시작하는 콘텐츠 요소를 편집하고, 그 제목이 H1이 되도록 헤더 레이아웃을 설정하세요. 페이지의 어떤 콘텐츠 요소도 H1을 표시할 수 없다면 페이지 템플릿에서 H1을 출력해야 합니다 (개발자 작업).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

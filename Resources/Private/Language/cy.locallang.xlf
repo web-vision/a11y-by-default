@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Dewiswch dudalen o'r goeden dudalennau i redeg y gwiriad hygyrchedd.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Nid yw'r dudalen hon yn bodoli, neu nid oes gennych fynediad iddi.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Nid oes gan y dudalen hon ben blaen (frontend), felly nid oes dim i'w wirio. Dewiswch dudalen arall yn y goeden dudalennau.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Llwybr byr yw'r dudalen hon, ac nid oes ganddi gynnwys ei hun i'w wirio. Gwiriwch y dudalen y mae'n arwain ati yn lle hynny:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Llwybr byr yw'r dudalen hon, ond nid oes modd pennu'r dudalen y mae'n arwain ati. Nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Llwybr byr i is-dudalen ar hap yw'r dudalen hon, ac nid oes ganddi gynnwys ei hun i'w wirio. Gwiriwch ei his-dudalennau yn lle hynny.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Mae'r dudalen hon yn dangos cynnwys tudalen arall, ac nid oes ganddi gynnwys ei hun i'w wirio. Gwiriwch y dudalen sydd wedi'i mowntio yn lle hynny:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn dangos cynnwys tudalen arall, ond nid oes modd pennu'r dudalen honno. Nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Mae'r dudalen hon yn cysylltu â thudalen arall, ac nid oes ganddi gynnwys ei hun i'w wirio. Gwiriwch y dudalen gysylltiedig yn lle hynny:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn cysylltu â thudalen arall, ond nid oes modd pennu'r dudalen honno. Nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn cysylltu â'r ffeil %s, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn cysylltu â'r cyfeiriad e-bost %s, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn cysylltu â'r cyfeiriad allanol %s, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn cysylltu â'r rhif ffôn %s, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Mae'r dudalen hon yn ddolen i %s, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Dolen heb darged yw'r dudalen hon, felly nid oes dim i'w wirio yma.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Rhedeg Sgan Hygyrchedd</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Iaith a sganiwyd: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Ni allwyd cwblhau'r sgan hygyrchedd. Ceisiwch eto.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Nid oedd modd gwirio'r dudalen hon: mae ei rhagolwg yn dangos tudalen wall (statws HTTP {0}). Datryswch y gwall, er enghraifft ar ôl edrych ar y dudalen yn y pen blaen, ac yna gwiriwch eto.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Nid oes URL rhagolwg ar gael ar gyfer y dudalen hon. Sicrhewch fod gan y dudalen gyfluniad gwefan dilys.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Enw ffeil yw'r testun alt a ddangosir, er nad enw ffeil yw'r testun a gadwyd, neu nad yw'r ddelwedd wedi'i chysylltu â chynnwys y gellir ei olygu. Gwiriwch a yw'r templed yn troi at enw'r ffeil ar gyfer y priodoledd alt (tasg ddatblygwr).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Mae'r testun alt yn ailadrodd y capsiwn neu'r testun wrth ymyl y ddelwedd. Yng ngosodiadau'r ddelwedd, disgrifiwch yr hyn y mae'r ddelwedd yn ei ddangos yn hytrach nag ailadrodd y testun hwnnw.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Mae'r testun alt a ddangosir yn ailadrodd testun wrth ymyl y ddelwedd, ac nid yw'r ddelwedd wedi'i chysylltu â chynnwys y gellir ei olygu. Gwiriwch a yw'r templed yn allbynnu'r un testun ddwywaith (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Nid oes testun gan bennawd. Os yw testun yr elfen gynnwys yn cynnwys pennawd gwag, dilëwch ef neu rhowch destun iddo. Os daw'r pennawd o faes pennawd gwag, ni ddylai'r templed ei allbynnu (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Nid oes gan ddolen destun sy'n enwi ei tharged. Golygwch y ddolen yn yr elfen gynnwys a rhowch destun disgrifiadol iddi; os delwedd yw'r ddolen, mae angen testun alt ar y ddelwedd. Os eicon o'r templed yw'r ddolen, rhaid i'r templed ychwanegu testun (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Mae rhestr yn cynnwys cofnodion nad ydynt yn eitemau rhestr. Agorwch destun yr elfen gynnwys yn y golwg cod ffynhonnell a rhowch bob cofnod yn ei eitem rhestr ei hun, neu trowch y rhestr yn baragraffau.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Nid yw'r rhestr hon wedi'i chysylltu â chynnwys y gellir ei olygu. Yn y templed, dim ond elfennau li y caiff elfen ul neu ol eu cynnwys (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Mae eitem rhestr y tu allan i restr. Agorwch destun yr elfen gynnwys yn y golwg cod ffynhonnell a rhowch yr eitem mewn rhestr fwled neu restr wedi'i rhifo, neu trowch hi'n baragraff.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Nid yw'r eitem rhestr hon wedi'i chysylltu â chynnwys y gellir ei olygu. Yn y templed, rhowch bob elfen li mewn elfen ul neu ol (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Mae rhestr ddiffiniadau yn cynnwys elfennau eraill heblaw termau a disgrifiadau. Agorwch destun yr elfen gynnwys yn y golwg cod ffynhonnell a chywirwch y rhestr, neu trowch hi'n baragraffau.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Nid yw'r rhestr ddiffiniadau hon wedi'i chysylltu â chynnwys y gellir ei olygu. Yn y templed, dim ond elfennau dt a dd y caiff elfen dl eu cynnwys, wedi'u grwpio mewn elfennau div os oes angen (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Nid oes testun gan un o gelloedd pennawd tabl. Rhowch destun i bob cell bennawd yn y tabl yn yr elfen gynnwys, neu gwnewch hi'n gell arferol.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Nid yw'r tabl hwn wedi'i gysylltu â chynnwys y gellir ei olygu. Rhowch destun i bob cell bennawd (th) yn y templed (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Mae crynodeb tabl yn ailadrodd ei gapsiwn. Agorwch destun yr elfen gynnwys yn y golwg cod ffynhonnell a dilëwch briodoledd summary y tabl, neu gadewch iddo ddisgrifio strwythur y tabl.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Nid yw'r tabl hwn wedi'i gysylltu â chynnwys y gellir ei olygu. Yn y templed, ni chaiff y priodoledd summary ailadrodd y capsiwn (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Mae rhan o'r testun wedi'i marcio ag iaith annilys. Agorwch destun yr elfen gynnwys yn y golwg cod ffynhonnell a chywirwch y priodoledd lang i god iaith dilys fel ‘en’ neu ‘de’.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Nid yw'r elfen hon wedi'i chysylltu â chynnwys y gellir ei olygu. Defnyddiwch dag iaith BCP 47 dilys ym mhriodoledd lang y templed (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Nid oes teitl gan fideo wedi'i fewnosod. Yng ngosodiadau cyfryngau'r elfen gynnwys, rhowch deitl i'r fideo sy'n dweud beth mae'n ei ddangos.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Mae fideo neu ffeil sain yn chwarae sain yn awtomatig. Yng ngosodiadau cyfryngau'r elfen gynnwys, diffoddwch ‘Autoplay’ ar gyfer y ffeil hon.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Nid yw'r elfen gyfryngau hon wedi'i chysylltu â chynnwys y gellir ei olygu. Peidiwch â dechrau sain yn awtomatig yn y templed, neu gadewch i ymwelwyr ei atal (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Daw'r marcio o'r elfen gynnwys ‘Plain HTML’. Cywirwch ef yno, neu gofynnwch i ddatblygwr am help.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Caiff rolau, priodoleddau ARIA a tabindex eu dileu pan gaiff testun elfen gynnwys ei gadw, felly daw'r marcio hwn o dempled neu estyniad. Cywirwch ef yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Daw meysydd ffurflen a botymau o dempled neu estyniad ffurflenni; ni all testun elfen gynnwys eu cynnwys. Cywirwch y maes neu'r botwm yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Ni all testun elfen gynnwys gynnwys yr elfen hon, felly daw o dempled neu estyniad. Cywirwch hi yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Caiff y cyfryngau eu hallbynnu heb gapsiynau. Rhaid i'r templed gynnig trac capsiynau ar eu cyfer (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Mae'r achos yn CSS y wefan. Addaswch yr arddulliau (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Mae templed y tabl yn gosod priodoleddau headers a scope y celloedd. Cywirwch nhw yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Templed y dudalen neu gyfluniad y wefan sy'n gosod hyn. Cywirwch ef yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Daw tirnodau a dolenni sgipio o dempled y dudalen. Addaswch y strwythur yno (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Mae'r achos yn y templed. Cywirwch ef yno (tasg ddatblygwr).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Golygwch yr elfen gynnwys a newidiwch ei Chynllun Pennawd fel nad yw lefelau'r penawdau yn sgipio cam.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Mae'r pennawd hwn yn cael ei rendro gan dempled y dudalen yn hytrach nag elfen gynnwys. Addaswch strwythur y penawdau yn y templed Fluid (tasg ddatblygwr).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Nid oes gan y dudalen brif bennawd (H1). Golygwch yr elfen gynnwys sy'n cyflwyno'r dudalen a gosodwch ei Chynllun Pennawd fel bod ei phennawd yn dod yn H1. Os na all unrhyw elfen gynnwys ar y dudalen ddangos H1, rhaid i dempled y dudalen rendro un (tasg ddatblygwr).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

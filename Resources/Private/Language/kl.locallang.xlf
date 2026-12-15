@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Atuisinnaassusermik nalilersuinissamut qupperluutit qeqertaanit qupperluut ilaa toqqarniarlugu.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Qupperluut manna peqanngilaq, imaluunniit iserfigisinnaatitaanngilat.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Qupperluut manna frontend-eqanngilaq, taamaattumik misissugassaqanngilaq. Qupperluutit qeqertaanni qupperluut alla toqqaruk.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Qupperluut manna shortcut-iuvoq, nammineerlunilu imaqanngilaq misissugassamik. Taarsiullugu qupperluut tikitassaa misissoruk:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Qupperluut manna shortcut-iuvoq, kisianni qupperluut tikitassaa paasineqarsinnaanngilaq. Maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Qupperluut manna qupperluummut ataaniittumut nalaatsornerinnakkut toqqarneqartumut shortcut-iuvoq, nammineerlunilu imaqanngilaq misissugassamik. Taarsiullugu qupperluutaa ataaniittut misissukkit.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Qupperluut manna qupperluummi allami imaanik takutitsivoq, nammineerlunilu imaqanngilaq misissugassamik. Taarsiullugu qupperluut ilanngunneqartoq misissoruk:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Qupperluut manna qupperluummi allami imaanik takutitsivoq, kisianni qupperluut taanna paasineqarsinnaanngilaq. Maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Qupperluut manna qupperluummut allamut attaveqarpoq, nammineerlunilu imaqanngilaq misissugassamik. Taarsiullugu qupperluut attavigisaa misissoruk:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Qupperluut manna qupperluummut allamut attaveqarpoq, kisianni qupperluut taanna paasineqarsinnaanngilaq. Maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Qupperluut manna fiilimut %s attaveqarpoq, taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Qupperluut manna e-mail-imut %s attaveqarpoq, taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Qupperluut manna avataani adressimut %s attaveqarpoq, taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Qupperluut manna oqarasuaatip normuanut %s attaveqarpoq, taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Qupperluut manna uunga attaveqarpoq: %s. Taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Qupperluut manna attaviuvoq tikitassaqanngitsoq, taamaattumik maani misissugassaqanngilaq.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Atuisinnaassusermik misissuineq aallartipparaa</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Oqaatsit misissorneqartut: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Atuisinnaassusermik misissuineq naammassisinnaanngilaq. Ilaa uterlugu misiliniarlugu.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Qupperluut manna misissorneqarsinnaanngilaq: takussutissiaa kukkunermik qupperluummik takutitsivoq (HTTP-status {0}). Kukkuneq iluarsiguk, soorlu qupperluut frontend-imi takunereerlugu, taava misissoqqiguk.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Qupperluut manna sioqqullugu takussutissaanut URL-ip peqanngilaq. Qupperluut nittartakkamut aaqqissuussamik atuuttumik peqarnersoq qulakkeerniarlugu.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Takutinneqartoq alt-allagaa fiilinimi, kisianni allaffigineqartoq taamaattoq ilanngunngilaq imaluunniit assiliaq allanngortinneqarsinnaasumik ilisimatitsissutit ilaatinneqarsimanngitsoq. Iliuuseqarneq fiilinimi alt-attributip ersersinneqarnermut atorneqartoq misissuiffigisassaavoq (ineriartortitsisumut suliassaq).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt-allagaq assiliap ataani allagaq imaluunniit assiliap saniani allagaq uteqqiivaa. Assiliap aaqqissuusaani assiliap takutitaa allaaseriuk, allagaq taanna uteqqiinnagu.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Alt-allagaq takutinneqartoq assiliap saniani allagaq uteqqiivaa, assiliarlu aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutip allagaq assigiinnaq marloriarlugu saqqummiunneraa misissoruk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Qullersaaq allagaqanngilaq. Immikkoortup allagaani qullersaaq imaqanngitsoq peqarpat, peeruk imaluunniit allagartaliiguk. Qullersaaq qullersaap immikkoortuanit imaqanngitsumit pisuuppat, naqinnersiutip saqqummiussanngilaa (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Attavik allagaqanngilaq tikitassaminik taaguisumik. Immikkoortumi attavik aaqqissoruk allagamillu nassuiaatilimmik ilanngussiffigiuk; attavik assiliamik tunngaveqartoq assiliamut alt-allagaqartariaqarpoq. Attavik naqinnersiutip ikoniuppat, naqinnersiutip allagaq ilannguttariaqarpaa (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Allattuiffik imaqarpoq allattuiffiup immikkoortuinik pinngitsunik. Immikkoortup allagaa kildekode-mik takussutissiami ammaruk, allattukkallu tamaasa allattuiffiup immikkoortuanut nammineq ikkukkit, imaluunniit allattuiffik allagaatinngortiguk.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Allattuiffik una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi ul- imaluunniit ol-immikkoortoq li-immikkoortunik kisimik imaqarsinnaavoq (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Allattuiffiup immikkoortua allattuiffiup avataaniippoq. Immikkoortup allagaa kildekode-mik takussutissiami ammaruk, immikkoortorlu allattuiffimmut normulikkamut imaluunniit normuliunngitsumut ikkuguk, imaluunniit allagaatinngortiguk.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Allattuiffiup immikkoortua una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi li-immikkoortut tamaasa ul- imaluunniit ol-immikkoortumut ikkukkit (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Nassuiaatit allattuiffiat oqaatsinit nassuiaatinillu allanik immikkoortoqarpoq. Immikkoortup allagaa kildekode-mik takussutissiami ammaruk, allattuiffillu iluarsiguk, imaluunniit allagaatinngortiguk.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Nassuiaatit allattuiffiat una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi dl-immikkoortoq dt- aamma dd-immikkoortunik kisimik imaqarsinnaavoq, pisariaqarpat div-immikkoortuni katersorneqarsinnaapput (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Tabelimi qullersaanik immikkoortoq allagaqanngilaq. Immikkoortumi tabelip qullersaanik immikkoortui tamarmik allagartaliikkit, imaluunniit immikkoortunngortiguk nalinginnaasoq.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Tabeli una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi qullersaanik immikkoortut (th) tamarmik allagartaliikkit (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Tabelip eqikkaanera qulequtaanik uteqqiivoq. Immikkoortup allagaa kildekode-mik takussutissiami ammaruk, tabelillu summary-attributia peeruk, imaluunniit tabelip aaqqissuussaa nassuiartiguk.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Tabeli una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi summary-attributip qulequtaa uteqqissanngilaa (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Allagaatip ilaa oqaatsinik atuuttuunngitsunik nalunaaqutsersugaavoq. Immikkoortup allagaa kildekode-mik takussutissiami ammaruk, lang-attributilu oqaatsit naqinnertaannut atuuttumut iluarsiguk, soorlu „en“ imaluunniit „de“.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Immikkoortoq una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutip lang-attributiani BCP 47-imi atuuttumik oqaatsit nalunaaqutaannik atoruk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Video ilanngunneqartoq qulequtaqanngilaq. Immikkoortup mediani aaqqissuusaani videomut qulequtamik takutitaanik oqaasertalimmik allaguk.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Video imaluunniit nipimik fiili nammineerluni nipiliorpoq. Immikkoortup mediani aaqqissuusaani fiilimut matumunnga „Autoplay“ qamittuk.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Mediamut immikkoortoq una aaqqissorneqarsinnaasumut attavigineqanngilaq. Naqinnersiutimi nipi nammineerluni aallartinnagu, imaluunniit tikeraat unitsitsisinnaatillugit (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Markup immikkoortumit „Plain HTML“-imeersuuvoq. Tassani iluarsiguk, imaluunniit ineriartortitsisumut ikiortissarsiorit.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Immikkoortup allagaa toqqorneqarnerani roller, ARIA-attributit tabindex-ilu peerneqartarput, taamaattumik markup una naqinnersiummeersuuvoq imaluunniit extension-imeersuuvoq. Tassani iluarsiguk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Immersugassami immikkoortut naqitsissutillu naqinnersiummeersuupput imaluunniit immersugassamut extension-imeersuupput; immikkoortup allagaa taakkuninnga imaqarsinnaanngilaq. Tassani immikkoortoq imaluunniit naqitsissut iluarsiguk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Immikkoortup allagaa immikkoortumik matuminnga imaqarsinnaanngilaq, taamaattumik naqinnersiummeersuuvoq imaluunniit extension-imeersuuvoq. Tassani iluarsiguk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Media ataani allagaqanngitsumik saqqummiunneqarpoq. Naqinnersiutip ataani allagaasa aqqutissaat neqeroorutigisariaqarpaa (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Pissutaa nittartakkap CSS-iani nalaavoq. Styles naleqqussakkit (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Tabelip naqinnersiutaata immikkoortut headers- aamma scope-attributii aalajangersarpai. Tassani iluarsikkit (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Qupperluup naqinnersiutaata imaluunniit nittartakkamut aaqqissuussap tamanna aalajangersarpaa. Tassani iluarsiguk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Landmarks skip-attavillu qupperluup naqinnersiutaaneersuupput. Tassani aaqqissuussaq naleqqussaruk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Pissutaa naqinnersiummiippoq. Tassani iluarsiguk (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Immikkoortoq aaqqissuilugu qullersaap immikkoortiviinilu allanngortilluutit, taavalu qullersaasa qutsanngortinneri kingullimmut apeqqutaannginniassammat.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Qullersaaq una immikkoortumit takutinneqarani qupperluup naqinnersiutaanit takutinneqarpoq. Qullersaasa aqutsinerini Fluid-imi naqinnersiutimi allanngortilaarlugu (ineriartortitsisumut suliassaq).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Qupperluut qullersaaqanngilaq pingaarnermik (H1). Immikkoortoq qupperluup aallarniutaa aaqqissoruk, qullersaatalu immikkoortiviinik allanngortiguk, qullersaa H1-ngortinniassammat. Qupperluummi immikkoortoq H1-mik takutitsisinnaanngippat, qupperluup naqinnersiutaata H1 saqqummiuttariaqarpaa (ineriartortitsisumut suliassaq).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

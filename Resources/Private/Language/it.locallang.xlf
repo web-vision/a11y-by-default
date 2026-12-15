@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Seleziona una pagina dall'albero delle pagine per eseguire il controllo di accessibilità.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Questa pagina non esiste oppure non hai accesso a essa.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Questa pagina non ha un frontend, quindi non c'è nulla da controllare. Seleziona un'altra pagina nell'albero delle pagine.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Questa pagina è una scorciatoia e non ha contenuti propri da controllare. Controlla invece la pagina a cui rimanda:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Questa pagina è una scorciatoia, ma non è possibile determinare la pagina a cui rimanda. Qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Questa pagina è una scorciatoia verso una sottopagina casuale e non ha contenuti propri da controllare. Controlla invece le sue sottopagine.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Questa pagina mostra i contenuti di un'altra pagina e non ha contenuti propri da controllare. Controlla invece la pagina montata:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Questa pagina mostra i contenuti di un'altra pagina, ma non è possibile determinare quale. Qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Questa pagina rimanda a un'altra pagina e non ha contenuti propri da controllare. Controlla invece la pagina collegata:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Questa pagina rimanda a un'altra pagina, ma non è possibile determinare quale. Qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Questa pagina rimanda al file %s, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Questa pagina rimanda all'indirizzo e-mail %s, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Questa pagina rimanda all'indirizzo esterno %s, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Questa pagina rimanda al numero di telefono %s, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Questa pagina rimanda a %s, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Questa pagina è un collegamento senza destinazione, quindi qui non c'è nulla da controllare.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Esegui scansione di accessibilità</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Lingua analizzata: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Non è stato possibile completare la scansione di accessibilità. Riprova.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Non è stato possibile controllare questa pagina: la sua anteprima mostra una pagina di errore (stato HTTP {0}). Correggi l'errore, ad esempio dopo aver dato un'occhiata alla pagina nel frontend, quindi ripeti il controllo.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Nessun URL di anteprima disponibile per questa pagina. Assicurati che la pagina abbia una configurazione del sito valida.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Il testo alternativo visualizzato è un nome di file, anche se il testo memorizzato non lo è, o l'immagine non è collegata a contenuto modificabile. Verifica se il template usa il nome di file come ripiego per l'attributo alt (attività per sviluppatori).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Il testo alternativo ripete la didascalia o il testo accanto all'immagine. Nelle impostazioni dell'immagine, descrivi cosa mostra l'immagine invece di ripetere quel testo.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Il testo alternativo generato ripete un testo accanto all'immagine, e l'immagine non è collegata a un contenuto modificabile. Controlla se il template genera due volte lo stesso testo (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Un'intestazione non ha testo. Se il testo dell'elemento di contenuto contiene un'intestazione vuota, rimuovila o assegnale un testo. Se l'intestazione proviene da un campo intestazione vuoto, il template non deve generarla (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Un collegamento non ha un testo che ne indichi la destinazione. Modifica il collegamento nell'elemento di contenuto e assegnagli un testo descrittivo; se il collegamento è costituito da un'immagine, l'immagine ha bisogno di un testo alternativo. Se il collegamento è un'icona del template, deve essere il template ad aggiungere un testo (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Un elenco contiene voci che non sono elementi dell'elenco. Apri il testo dell'elemento di contenuto nella vista del codice sorgente e inserisci ogni voce in un proprio elemento dell'elenco, oppure trasforma l'elenco in paragrafi.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Questo elenco non è collegato a un contenuto modificabile. Nel template, un elemento ul o ol può contenere solo elementi li (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Un elemento di elenco si trova al di fuori di un elenco. Apri il testo dell'elemento di contenuto nella vista del codice sorgente e inserisci la voce in un elenco puntato o numerato, oppure trasformala in un paragrafo.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Questo elemento di elenco non è collegato a un contenuto modificabile. Nel template, inserisci ogni elemento li in un elemento ul o ol (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Un elenco di definizioni contiene elementi diversi da termini e descrizioni. Apri il testo dell'elemento di contenuto nella vista del codice sorgente e correggi l'elenco, oppure trasformalo in paragrafi.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Questo elenco di definizioni non è collegato a un contenuto modificabile. Nel template, un elemento dl può contenere solo elementi dt e dd, raggruppati in elementi div se necessario (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Una cella di intestazione di una tabella non ha testo. Nell'elemento di contenuto, assegna un testo a ogni cella di intestazione della tabella, oppure trasformala in una cella normale.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Questa tabella non è collegata a un contenuto modificabile. Nel template, assegna un testo a ogni cella di intestazione (th) (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Il riepilogo di una tabella ripete la sua didascalia. Apri il testo dell'elemento di contenuto nella vista del codice sorgente e rimuovi l'attributo summary della tabella, oppure usalo per descrivere la struttura della tabella.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Questa tabella non è collegata a un contenuto modificabile. Nel template, l'attributo summary non deve ripetere la didascalia (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Una parte del testo è contrassegnata con una lingua non valida. Apri il testo dell'elemento di contenuto nella vista del codice sorgente e correggi l'attributo lang con un codice lingua valido, come “en” o “de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Questo elemento non è collegato a un contenuto modificabile. Usa un tag di lingua BCP 47 valido nell'attributo lang del template (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Un video incorporato non ha un titolo. Nelle impostazioni dei media dell'elemento di contenuto, inserisci per il video un titolo che dica cosa mostra.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Un video o un file audio riproduce automaticamente dell'audio. Nelle impostazioni dei media dell'elemento di contenuto, disattiva “Autoplay” per questo file.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Questo elemento multimediale non è collegato a un contenuto modificabile. Nel template, non avviare l'audio automaticamente, oppure consenti ai visitatori di fermarlo (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Il markup proviene dall'elemento di contenuto “Plain HTML”. Correggilo lì, oppure chiedi aiuto a uno sviluppatore.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Ruoli, attributi ARIA e tabindex vengono rimossi quando si salva il testo di un elemento di contenuto, quindi questo markup proviene da un template o da un'estensione. Correggilo lì (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>I campi dei moduli e i pulsanti provengono da un template o da un'estensione per moduli; il testo di un elemento di contenuto non può contenerli. Correggi lì il campo o il pulsante (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Il testo di un elemento di contenuto non può contenere questo elemento, quindi proviene da un template o da un'estensione. Correggilo lì (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Il contenuto multimediale viene riprodotto senza sottotitoli. Il template deve fornire una traccia di sottotitoli (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>La causa si trova nel CSS del sito. Correggi gli stili (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Il template della tabella imposta gli attributi headers e scope delle celle. Correggili lì (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Questa impostazione è definita dal template di pagina o dalla configurazione del sito. Correggila lì (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>I landmark e i collegamenti per saltare la navigazione provengono dal template di pagina. Correggi lì la struttura (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>La causa si trova nel template. Correggila lì (attività per sviluppatori).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Modifica l'elemento di contenuto e cambia il suo layout di intestazione affinché i livelli di intestazione non saltino un passaggio.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Questa intestazione viene generata dal template di pagina e non da un elemento di contenuto. Correggi la struttura delle intestazioni nel template Fluid (attività per sviluppatori).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>La pagina non ha un titolo principale (H1). Modifica l'elemento di contenuto con cui inizia la pagina e imposta il suo layout di intestazione in modo che la sua intestazione diventi l'H1. Se nessun elemento di contenuto della pagina può mostrare un H1, deve generarlo il template di pagina (attività per sviluppatori).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

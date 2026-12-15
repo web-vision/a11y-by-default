@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Ju lutemi zgjidhni një faqe nga struktura e faqeve për të kryer kontrollin e aksesueshmërisë.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Kjo faqe nuk ekziston, ose nuk keni qasje në të.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Kjo faqe nuk ka frontend, prandaj nuk ka asgjë për të kontrolluar. Zgjidhni një faqe tjetër në strukturën e faqeve.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Kjo faqe është një shkurtore dhe nuk ka përmbajtje të vetën për t'u kontrolluar. Kontrolloni në vend të saj faqen ku çon ajo:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Kjo faqe është një shkurtore, por faqja ku çon ajo nuk mund të përcaktohet. Këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Kjo faqe është një shkurtore drejt një nënfaqeje të rastësishme dhe nuk ka përmbajtje të vetën për t'u kontrolluar. Kontrolloni në vend të saj nënfaqet e saj.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Kjo faqe shfaq përmbajtjen e një faqeje tjetër dhe nuk ka përmbajtje të vetën për t'u kontrolluar. Kontrolloni në vend të saj faqen e përfshirë:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Kjo faqe shfaq përmbajtjen e një faqeje tjetër, por ajo faqe nuk mund të përcaktohet. Këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Kjo faqe lidhet me një faqe tjetër dhe nuk ka përmbajtje të vetën për t'u kontrolluar. Kontrolloni në vend të saj faqen e lidhur:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Kjo faqe lidhet me një faqe tjetër, por ajo faqe nuk mund të përcaktohet. Këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Kjo faqe lidhet me skedarin %s, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Kjo faqe lidhet me adresën e e-mailit %s, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Kjo faqe lidhet me adresën e jashtme %s, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Kjo faqe lidhet me numrin e telefonit %s, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Kjo faqe çon te %s, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Kjo faqe është një lidhje pa destinacion, prandaj këtu nuk ka asgjë për të kontrolluar.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Nis Skanimin e Aksesueshmërisë</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Gjuha e kontrolluar: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Skanimi i aksesueshmërisë nuk mundi të përfundojë. Ju lutemi provoni përsëri.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Kjo faqe nuk mund të kontrollohej: pamja e saj paraprake shfaq një faqe gabimi (statusi HTTP {0}). Rregulloni gabimin, për shembull pasi ta keni parë faqen në frontend, dhe pastaj kontrolloni përsëri.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Nuk ka URL parashikimi të disponueshme për këtë faqe. Sigurohuni që faqja të ketë një konfigurim të vlefshëm të sajtit.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Teksti alt i shfaqur është emër skedari, megjithëse teksti i ruajtur nuk është, ose imazhi nuk është i lidhur me përmbajtje të redaktueshme. Kontrolloni nëse shablloni e përdor emrin e skedarit si rezervë për atributin alt (detyrë për zhvilluesin).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Teksti alt përsërit mbishkrimin ose tekstin pranë imazhit. Te cilësimet e imazhit, përshkruani çfarë shfaq imazhi në vend që ta përsërisni atë tekst.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Teksti alt i shfaqur përsërit një tekst pranë imazhit, dhe imazhi nuk është i lidhur me përmbajtje të redaktueshme. Kontrolloni nëse shablloni e nxjerr të njëjtin tekst dy herë (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Një titull nuk ka tekst. Nëse teksti i elementit të përmbajtjes përmban një titull bosh, hiqeni ose jepini një tekst. Nëse titulli vjen nga një fushë titulli bosh, shablloni nuk duhet ta shfaqë (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Një lidhje nuk ka tekst që emërton destinacionin e saj. Redaktoni lidhjen në elementin e përmbajtjes dhe jepini një tekst përshkrues; një lidhje që përbëhet nga një imazh ka nevojë për tekst alt për imazhin. Nëse lidhja është një ikonë e shabllonit, shablloni duhet të shtojë një tekst (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Një listë përmban hyrje që nuk janë elemente liste. Hapni tekstin e elementit të përmbajtjes në pamjen e kodit burimor dhe vendoseni çdo hyrje në një element liste më vete, ose shndërrojeni listën në paragrafë.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Kjo listë nuk është e lidhur me përmbajtje të redaktueshme. Në shabllon, një element ul ose ol mund të përmbajë vetëm elemente li (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Një element liste ndodhet jashtë një liste. Hapni tekstin e elementit të përmbajtjes në pamjen e kodit burimor dhe vendoseni elementin në një listë me pika ose të numërtuar, ose shndërrojeni në paragraf.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Ky element liste nuk është i lidhur me përmbajtje të redaktueshme. Në shabllon, vendoseni çdo element li brenda një elementi ul ose ol (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Një listë përkufizimesh përmban elemente të tjera përveç termave dhe përshkrimeve. Hapni tekstin e elementit të përmbajtjes në pamjen e kodit burimor dhe korrigjoni listën, ose shndërrojeni në paragrafë.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Kjo listë përkufizimesh nuk është e lidhur me përmbajtje të redaktueshme. Në shabllon, një element dl mund të përmbajë vetëm elemente dt dhe dd, të grupuara sipas nevojës në elemente div (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Një qelizë titulli e një tabele nuk ka tekst. Jepini tekst çdo qelize titulli të tabelës në elementin e përmbajtjes, ose bëjeni atë qelizë të zakonshme.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Kjo tabelë nuk është e lidhur me përmbajtje të redaktueshme. Në shabllon, jepini tekst çdo qelize titulli (th) (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Përmbledhja e një tabele përsërit mbishkrimin e saj. Hapni tekstin e elementit të përmbajtjes në pamjen e kodit burimor dhe hiqni atributin summary të tabelës, ose përdoreni për të përshkruar strukturën e tabelës.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Kjo tabelë nuk është e lidhur me përmbajtje të redaktueshme. Në shabllon, atributi summary nuk duhet të përsërisë mbishkrimin (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Një pjesë e tekstit është shënuar me një gjuhë të pavlefshme. Hapni tekstin e elementit të përmbajtjes në pamjen e kodit burimor dhe korrigjoni atributin lang me një kod gjuhe të vlefshëm, si „en“ ose „de“.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Ky element nuk është i lidhur me përmbajtje të redaktueshme. Përdorni një etiketë gjuhe të vlefshme BCP 47 në atributin lang të shabllonit (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Një video e integruar nuk ka titull. Te cilësimet e medias të elementit të përmbajtjes, vendosni për videon një titull që tregon se çfarë shfaq ajo.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Një video ose një skedar audio luan zë automatikisht. Te cilësimet e medias të elementit të përmbajtjes, çaktivizoni „Autoplay“ për këtë skedar.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Ky element media nuk është i lidhur me përmbajtje të redaktueshme. Mos e nisni zërin automatikisht në shabllon, ose lejojini vizitorët ta ndalojnë (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Kodi vjen nga elementi i përmbajtjes „Plain HTML“. Korrigjojeni atje, ose kërkoni ndihmë nga një zhvillues.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Rolet, atributet ARIA dhe tabindex hiqen kur ruhet teksti i një elementi përmbajtjeje, prandaj ky kod vjen nga një shabllon ose nga një shtesë. Korrigjojeni atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Fushat e formularit dhe butonat vijnë nga një shabllon ose nga një shtesë formularësh; teksti i një elementi përmbajtjeje nuk mund t'i përmbajë ato. Korrigjoni fushën ose butonin atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Teksti i një elementi përmbajtjeje nuk mund ta përmbajë këtë element, prandaj ai vjen nga një shabllon ose nga një shtesë. Korrigjojeni atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Media shfaqet pa titra. Shablloni duhet të ofrojë një pistë titrash për të (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Shkaku ndodhet në CSS-në e sajtit. Përshtatni stilet (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Shablloni i tabelës vendos atributet headers dhe scope të qelizave. Korrigjojini atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Këtë e përcakton shablloni i faqes ose konfigurimi i sajtit. Korrigjojeni atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Rajonet landmark dhe lidhjet për anashkalimin e navigimit vijnë nga shablloni i faqes. Përshtatni strukturën atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Shkaku ndodhet në shabllon. Korrigjojeni atje (detyrë për zhvilluesin).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Redaktoni elementin e përmbajtjes dhe ndryshoni Strukturën e Titullit të tij që nivelet e titujve të mos kërcejnë një hap.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Ky titull shfaqet nga shablloni i faqes dhe jo nga një element përmbajtjeje. Rregulloni strukturën e titujve në shabllonin Fluid (detyrë për zhvilluesin).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Faqja nuk ka titull kryesor (H1). Redaktoni elementin e përmbajtjes me të cilin nis faqja dhe vendosni Strukturën e Titullit të tij në mënyrë që titulli i tij të bëhet H1. Nëse asnjë element përmbajtjeje në faqe nuk mund të shfaqë një H1, shablloni i faqes duhet të gjenerojë një të tillë (detyrë për zhvilluesin).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

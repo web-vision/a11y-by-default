@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Izberite stran v drevesu strani, da zaženete preverjanje dostopnosti.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Ta stran ne obstaja ali pa do nje nimate dostopa.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Ta stran nima frontenda, zato ni ničesar za preverjanje. V drevesu strani izberite drugo stran.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Ta stran je bližnjica in nima lastne vsebine za preverjanje. Namesto nje preverite stran, na katero vodi:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Ta stran je bližnjica, vendar strani, na katero vodi, ni mogoče določiti. Tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Ta stran je bližnjica do naključne podstrani in nima lastne vsebine za preverjanje. Namesto nje preverite njene podstrani.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Ta stran prikazuje vsebino druge strani in nima lastne vsebine za preverjanje. Namesto nje preverite vpeto stran:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ta stran prikazuje vsebino druge strani, vendar te strani ni mogoče določiti. Tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Ta stran se povezuje na drugo stran in nima lastne vsebine za preverjanje. Namesto nje preverite povezano stran:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ta stran se povezuje na drugo stran, vendar te strani ni mogoče določiti. Tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Ta stran se povezuje na datoteko %s, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Ta stran se povezuje na e-poštni naslov %s, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Ta stran se povezuje na zunanji naslov %s, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Ta stran se povezuje na telefonsko številko %s, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Ta stran se povezuje na %s, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Ta stran je povezava brez cilja, zato tu ni ničesar za preverjanje.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Zaženi preverjanje dostopnosti</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Preverjeni jezik: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Preverjanja dostopnosti ni bilo mogoče dokončati. Poskusite znova.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Te strani ni bilo mogoče preveriti: njen predogled prikazuje stran z napako (status HTTP {0}). Odpravite napako, na primer po ogledu strani v frontendu, nato jo znova preverite.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Za to stran ni na voljo URL-ja za predogled. Preverite, ali ima stran veljavno konfiguracijo spletnega mesta.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>Prikazano alt besedilo je ime datoteke, čeprav shranjeno besedilo ni, ali slika ni povezana z urejljivo vsebino. Preverite, ali predloga za atribut alt kot nadomestilo uporablja ime datoteke (naloga za razvijalca).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Alt besedilo ponavlja napis ali besedilo ob sliki. Namesto da ponavljate to besedilo, v nastavitvah slike opišite, kaj slika prikazuje.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>Izpisano alt besedilo ponavlja besedilo ob sliki, slika pa ni povezana z urejljivo vsebino. Preverite, ali predloga isto besedilo izpiše dvakrat (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Naslov nima besedila. Če besedilo vsebinskega elementa vsebuje prazen naslov, ga odstranite ali mu dodajte besedilo. Če naslov izhaja iz praznega polja naslova, ga predloga ne sme izpisati (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Povezava nima besedila, ki bi poimenovalo njen cilj. Uredite povezavo v vsebinskem elementu in ji dodajte opisno besedilo; povezava, ki jo sestavlja slika, potrebuje alt besedilo za sliko. Če je povezava ikona iz predloge, mora besedilo dodati predloga (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Seznam vsebuje vnose, ki niso elementi seznama. Odprite besedilo vsebinskega elementa v pogledu izvorne kode in vsak vnos postavite v svoj element seznama ali pa seznam pretvorite v odstavke.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Ta seznam ni povezan z urejljivo vsebino. V predlogi sme element ul ali ol vsebovati samo elemente li (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Element seznama stoji zunaj seznama. Odprite besedilo vsebinskega elementa v pogledu izvorne kode in element postavite v označeni ali oštevilčeni seznam ali pa ga pretvorite v odstavek.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Ta element seznama ni povezan z urejljivo vsebino. V predlogi postavite vsak element li v element ul ali ol (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Seznam definicij vsebuje druge elemente kot izraze in opise. Odprite besedilo vsebinskega elementa v pogledu izvorne kode in popravite seznam ali pa ga pretvorite v odstavke.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Ta seznam definicij ni povezan z urejljivo vsebino. V predlogi sme element dl vsebovati samo elemente dt in dd, po potrebi združene v elemente div (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Glavna celica tabele nima besedila. Vsaki glavni celici tabele v vsebinskem elementu dodajte besedilo ali pa jo spremenite v navadno celico.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Ta tabela ni povezana z urejljivo vsebino. V predlogi dodajte besedilo vsaki glavni celici (th) (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Povzetek tabele ponavlja njen napis. Odprite besedilo vsebinskega elementa v pogledu izvorne kode in odstranite atribut summary tabele ali pa v njem opišite zgradbo tabele.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Ta tabela ni povezana z urejljivo vsebino. V predlogi atribut summary ne sme ponavljati napisa tabele (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>Del besedila je označen z neveljavnim jezikom. Odprite besedilo vsebinskega elementa v pogledu izvorne kode in popravite atribut lang na veljavno kodo jezika, na primer »en« ali »de«.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Ta element ni povezan z urejljivo vsebino. V atributu lang v predlogi uporabite veljavno jezikovno oznako BCP 47 (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Vdelani videoposnetek nima naslova. V nastavitvah medijev vsebinskega elementa vnesite naslov videoposnetka, ki pove, kaj prikazuje.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Videoposnetek ali zvočna datoteka samodejno predvaja zvok. V nastavitvah medijev vsebinskega elementa za to datoteko izklopite možnost »Autoplay«.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Ta medijski element ni povezan z urejljivo vsebino. V predlogi zvoka ne zaženite samodejno ali pa obiskovalcem omogočite, da ga ustavijo (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Ta koda izvira iz vsebinskega elementa »Plain HTML«. Popravite jo tam ali pa za pomoč prosite razvijalca.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Vloge, atributi ARIA in tabindex se ob shranjevanju besedila vsebinskega elementa odstranijo, zato ta koda izvira iz predloge ali razširitve. Popravite jo tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Polja obrazcev in gumbi izvirajo iz predloge ali razširitve za obrazce; besedilo vsebinskega elementa jih ne more vsebovati. Polje ali gumb popravite tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Besedilo vsebinskega elementa tega elementa ne more vsebovati, zato izvira iz predloge ali razširitve. Popravite ga tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>Medij je izpisan brez podnapisov. Predloga mora zanj ponuditi sled s podnapisi (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Vzrok je v CSS spletnega mesta. Prilagodite sloge (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>Atributa headers in scope celic nastavlja predloga tabele. Popravite ju tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>To nastavlja predloga strani ali konfiguracija spletnega mesta. Popravite to tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>Orientacijske regije in povezave za preskok izvirajo iz predloge strani. Prilagodite strukturo tam (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Vzrok je v predlogi. Popravite ga tam (naloga za razvijalca).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Uredite vsebinski element in spremenite postavitev naslova, tako da ravni naslovov ne izpustijo koraka.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Ta naslov izriše predloga strani in ne vsebinski element. Prilagodite strukturo naslovov v predlogi Fluid (naloga za razvijalca).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Stran nima glavnega naslova (H1). Uredite vsebinski element, s katerim se stran začne, in nastavite njegovo postavitev naslova tako, da njegov naslov postane H1. Če noben vsebinski element na strani ne more prikazati H1, ga mora izpisati predloga strani (naloga za razvijalca).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>

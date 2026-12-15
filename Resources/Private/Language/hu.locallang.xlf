@@ -6,9 +6,73 @@
                 <source>Please select a page from the page tree to run the accessibility check.</source>
                 <target>Válasszon egy oldalt az oldalfából az akadálymentességi ellenőrzés futtatásához.</target>
             </trans-unit>
+            <trans-unit id="module.noAccess">
+                <source>This page does not exist, or you have no access to it.</source>
+                <target>Ez az oldal nem létezik, vagy nincs hozzá hozzáférése.</target>
+            </trans-unit>
+            <trans-unit id="module.noFrontend">
+                <source>This page has no frontend, so there is nothing to check. Select another page in the page tree.</source>
+                <target>Ennek az oldalnak nincs frontend nézete, így nincs mit ellenőrizni. Válasszon egy másik oldalt az oldalfában.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut">
+                <source>This page is a shortcut and has no content of its own to check. Check the page it leads to instead:</source>
+                <target>Ez az oldal egy parancsikon, és nincs saját ellenőrizhető tartalma. Ellenőrizze helyette azt az oldalt, amelyre mutat:</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.withoutTarget">
+                <source>This page is a shortcut, but the page it leads to cannot be determined. There is nothing to check here.</source>
+                <target>Ez az oldal egy parancsikon, de nem állapítható meg, melyik oldalra mutat. Itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.shortcut.randomSubpage">
+                <source>This page is a shortcut to a random subpage and has no content of its own to check. Check its subpages instead.</source>
+                <target>Ez az oldal egy véletlenszerű aloldalra mutató parancsikon, és nincs saját ellenőrizhető tartalma. Ellenőrizze helyette az aloldalait.</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint">
+                <source>This page shows the content of another page and has no content of its own to check. Check the mounted page instead:</source>
+                <target>Ez az oldal egy másik oldal tartalmát jeleníti meg, és nincs saját ellenőrizhető tartalma. Ellenőrizze helyette a csatolt oldalt:</target>
+            </trans-unit>
+            <trans-unit id="module.mountPoint.withoutTarget">
+                <source>This page shows the content of another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ez az oldal egy másik oldal tartalmát jeleníti meg, de az az oldal nem állapítható meg. Itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.page">
+                <source>This page links to another page and has no content of its own to check. Check the linked page instead:</source>
+                <target>Ez az oldal egy másik oldalra hivatkozik, és nincs saját ellenőrizhető tartalma. Ellenőrizze helyette a hivatkozott oldalt:</target>
+            </trans-unit>
+            <trans-unit id="module.link.page.withoutTarget">
+                <source>This page links to another page, but that page cannot be determined. There is nothing to check here.</source>
+                <target>Ez az oldal egy másik oldalra hivatkozik, de az az oldal nem állapítható meg. Itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.file">
+                <source>This page links to the file %s, so there is nothing to check here.</source>
+                <target>Ez az oldal egy fájlra hivatkozik (%s), így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.email">
+                <source>This page links to the e-mail address %s, so there is nothing to check here.</source>
+                <target>Ez az oldal egy e-mail-címre hivatkozik (%s), így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.url">
+                <source>This page links to the external address %s, so there is nothing to check here.</source>
+                <target>Ez az oldal egy külső címre hivatkozik (%s), így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.telephone">
+                <source>This page links to the telephone number %s, so there is nothing to check here.</source>
+                <target>Ez az oldal egy telefonszámra hivatkozik (%s), így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.other">
+                <source>This page links to %s, so there is nothing to check here.</source>
+                <target>Ez az oldal egy hivatkozás (cél: %s), így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
+            <trans-unit id="module.link.none">
+                <source>This page is a link without a target, so there is nothing to check here.</source>
+                <target>Ez az oldal cél nélküli hivatkozás, így itt nincs mit ellenőrizni.</target>
+            </trans-unit>
             <trans-unit id="module.scanButton">
                 <source>Run Accessibility Scan</source>
                 <target>Akadálymentességi vizsgálat futtatása</target>
+            </trans-unit>
+            <trans-unit id="module.scannedLanguage">
+                <source>Scanned language: %s</source>
+                <target>Vizsgált nyelv: %s</target>
             </trans-unit>
             <trans-unit id="module.scanPreviewTitle">
                 <source>Accessibility scan preview</source>
@@ -118,6 +182,10 @@
                 <source>The accessibility scan could not be completed. Please try again.</source>
                 <target>Az akadálymentességi vizsgálatot nem sikerült befejezni. Kérjük, próbálja újra.</target>
             </trans-unit>
+            <trans-unit id="module.error.previewStatus">
+                <source>This page could not be checked: its preview shows an error page (HTTP status {0}). Fix the error, for example after a look at the page in the frontend, then check again.</source>
+                <target>Ezt az oldalt nem sikerült ellenőrizni: az előnézete hibaoldalt mutat (HTTP-állapotkód: {0}). Javítsa ki a hibát – például miután megnézte az oldalt a frontenden –, majd ellenőrizze újra.</target>
+            </trans-unit>
             <trans-unit id="module.error.noPreview">
                 <source>No preview URL available for this page. Ensure the page has a valid site configuration.</source>
                 <target>Ehhez az oldalhoz nem áll rendelkezésre előnézeti URL. Ellenőrizze, hogy az oldalnak van-e érvényes webhelykonfigurációja.</target>
@@ -210,6 +278,122 @@
                 <source>The rendered alternative text is a file name, although the stored text is not or the image is not linked to editable content. Check whether the template falls back to the file name for the alt attribute (developer task).</source>
                 <target>A megjelenített alt szöveg fájlnév, bár a tárolt szöveg nem az, vagy a kép nincs szerkeszthető tartalomhoz kapcsolva. Ellenőrizze, hogy a sablon a fájlnevet használja-e tartalék értékként az alt attribútumhoz (fejlesztői feladat).</target>
             </trans-unit>
+            <trans-unit id="hint.image-redundant-alt">
+                <source>The alternative text repeats the caption or the text next to the image. Describe in the image settings what the image shows instead of repeating that text.</source>
+                <target>Az alt szöveg megismétli a képaláírást vagy a kép melletti szöveget. A képbeállításokban írja le, mit mutat a kép, ahelyett hogy megismételné ezt a szöveget.</target>
+            </trans-unit>
+            <trans-unit id="hint.image-redundant-alt.developer">
+                <source>The rendered alternative text repeats a text next to the image, and the image is not linked to editable content. Check whether the template outputs the same text twice (developer task).</source>
+                <target>A megjelenített alt szöveg megismétel egy, a kép melletti szöveget, és a kép nincs szerkeszthető tartalomhoz kapcsolva. Ellenőrizze, hogy a sablon nem adja-e ki kétszer ugyanazt a szöveget (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-heading.editor">
+                <source>A heading has no text. If the text of the content element contains an empty heading, remove it or give it a text. If the heading comes from an empty header field, the template must not output it (developer task).</source>
+                <target>Egy fejlécnek nincs szövege. Ha a tartalmi elem szövege üres fejlécet tartalmaz, távolítsa el, vagy adjon neki szöveget. Ha a fejléc egy üres fejlécmezőből származik, a sablon nem adhatja ki (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.link-name.editor">
+                <source>A link has no text that names its target. Edit the link in the content element and give it a descriptive text; a link that consists of an image needs an alternative text for the image. If the link is an icon of the template, the template has to add a text (developer task).</source>
+                <target>Egy linknek nincs olyan szövege, amely megnevezné a célját. Szerkessze a linket a tartalmi elemben, és adjon neki beszédes szöveget; ha a link egy képből áll, a képnek alt szövegre van szüksége. Ha a link a sablon egyik ikonja, a sablonnak kell szöveget hozzáadnia (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.list">
+                <source>A list contains entries that are not list items. Open the text of the content element in the source view and put every entry into a list item of its own, or turn the list into paragraphs.</source>
+                <target>Egy lista olyan bejegyzéseket tartalmaz, amelyek nem listaelemek. Nyissa meg a tartalmi elem szövegét forráskód nézetben, és tegyen minden bejegyzést külön listaelembe, vagy alakítsa a listát bekezdésekké.</target>
+            </trans-unit>
+            <trans-unit id="hint.list.developer">
+                <source>This list is not linked to editable content. In the template, a ul or ol element may only contain li elements (developer task).</source>
+                <target>Ez a lista nincs szerkeszthető tartalomhoz kapcsolva. A sablonban egy ul vagy ol elem csak li elemeket tartalmazhat (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem">
+                <source>A list item stands outside a list. Open the text of the content element in the source view and put the item into a bulleted or numbered list, or turn it into a paragraph.</source>
+                <target>Egy listaelem listán kívül áll. Nyissa meg a tartalmi elem szövegét forráskód nézetben, és tegye az elemet felsorolásba vagy számozott listába, vagy alakítsa bekezdéssé.</target>
+            </trans-unit>
+            <trans-unit id="hint.listitem.developer">
+                <source>This list item is not linked to editable content. In the template, put every li element into a ul or ol element (developer task).</source>
+                <target>Ez a listaelem nincs szerkeszthető tartalomhoz kapcsolva. A sablonban tegyen minden li elemet egy ul vagy ol elembe (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list">
+                <source>A definition list contains other elements than terms and descriptions. Open the text of the content element in the source view and correct the list, or turn it into paragraphs.</source>
+                <target>Egy definíciós lista a fogalmakon és leírásokon kívül más elemeket is tartalmaz. Nyissa meg a tartalmi elem szövegét forráskód nézetben, és javítsa a listát, vagy alakítsa bekezdésekké.</target>
+            </trans-unit>
+            <trans-unit id="hint.definition-list.developer">
+                <source>This definition list is not linked to editable content. In the template, a dl element may only contain dt and dd elements, grouped in div elements if needed (developer task).</source>
+                <target>Ez a definíciós lista nincs szerkeszthető tartalomhoz kapcsolva. A sablonban egy dl elem csak dt és dd elemeket tartalmazhat, szükség esetén div elemekbe csoportosítva (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header">
+                <source>A header cell of a table has no text. Give every header cell of the table in the content element a text, or make it a normal cell.</source>
+                <target>Egy táblázat fejlécellájának nincs szövege. A tartalmi elemben adjon szöveget a táblázat minden fejlécellájának, vagy alakítsa normál cellává.</target>
+            </trans-unit>
+            <trans-unit id="hint.empty-table-header.developer">
+                <source>This table is not linked to editable content. Give every header cell (th) in the template a text (developer task).</source>
+                <target>Ez a táblázat nincs szerkeszthető tartalomhoz kapcsolva. A sablonban adjon szöveget minden fejlécellának (th) (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name">
+                <source>The summary of a table repeats its caption. Open the text of the content element in the source view and remove the summary attribute of the table, or let it describe the structure of the table.</source>
+                <target>Egy táblázat összefoglalója megismétli a táblázat feliratát. Nyissa meg a tartalmi elem szövegét forráskód nézetben, és távolítsa el a táblázat summary attribútumát, vagy írja le benne a táblázat felépítését.</target>
+            </trans-unit>
+            <trans-unit id="hint.table-duplicate-name.developer">
+                <source>This table is not linked to editable content. In the template, the summary attribute must not repeat the caption (developer task).</source>
+                <target>Ez a táblázat nincs szerkeszthető tartalomhoz kapcsolva. A sablonban a summary attribútum nem ismételheti meg a táblázat feliratát (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang">
+                <source>A part of the text is marked with an invalid language. Open the text of the content element in the source view and correct the lang attribute to a valid language code such as "en" or "de".</source>
+                <target>A szöveg egy része érvénytelen nyelvvel van megjelölve. Nyissa meg a tartalmi elem szövegét forráskód nézetben, és javítsa a lang attribútumot érvényes nyelvkódra, például „en” vagy „de”.</target>
+            </trans-unit>
+            <trans-unit id="hint.valid-lang.developer">
+                <source>This element is not linked to editable content. Use a valid BCP 47 language tag in the lang attribute of the template (developer task).</source>
+                <target>Ez az elem nincs szerkeszthető tartalomhoz kapcsolva. Használjon érvényes BCP 47 nyelvi kódot a sablon lang attribútumában (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.frame-title.editor">
+                <source>An embedded video has no title. In the media settings of the content element, enter a title for the video that says what it shows.</source>
+                <target>Egy beágyazott videónak nincs címe. A tartalmi elem médiabeállításaiban adjon meg a videónak olyan címet, amely elárulja, mit mutat.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio">
+                <source>A video or an audio file plays sound automatically. In the media settings of the content element, switch off "Autoplay" for this file.</source>
+                <target>Egy videó vagy hangfájl automatikusan hangot játszik le. A tartalmi elem médiabeállításaiban kapcsolja ki ennél a fájlnál az „Autoplay” beállítást.</target>
+            </trans-unit>
+            <trans-unit id="hint.no-autoplay-audio.developer">
+                <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
+                <target>Ez a médiaelem nincs szerkeszthető tartalomhoz kapcsolva. Ne indítson automatikusan hangot a sablonban, vagy tegye lehetővé, hogy a látogatók leállítsák (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>A jelölés a „Plain HTML” tartalmi elemből származik. Javítsa ki ott, vagy kérjen segítséget egy fejlesztőtől.</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.aria">
+                <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
+                <target>A szerepköröket, az ARIA attribútumokat és a tabindex attribútumot a rendszer eltávolítja, amikor egy tartalmi elem szövegét menti, így ez a jelölés egy sablonból vagy bővítményből származik. Javítsa ki ott (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.form">
+                <source>Form fields and buttons come from a template or a form extension; the text of a content element cannot contain them. Correct the field or button there (developer task).</source>
+                <target>Az űrlapmezők és gombok egy sablonból vagy egy űrlapbővítményből származnak; egy tartalmi elem szövege nem tartalmazhatja őket. Javítsa ki ott a mezőt vagy a gombot (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.element">
+                <source>The text of a content element cannot contain this element, so it comes from a template or an extension. Correct it there (developer task).</source>
+                <target>Egy tartalmi elem szövege nem tartalmazhatja ezt az elemet, így az egy sablonból vagy bővítményből származik. Javítsa ki ott (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.media-caption">
+                <source>The media is output without captions. The template has to offer a caption track for it (developer task).</source>
+                <target>A média felirat nélkül jelenik meg. A sablonnak feliratsávot kell biztosítania hozzá (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.css">
+                <source>The cause lies in the CSS of the site. Adjust the styles (developer task).</source>
+                <target>Az ok a webhely CSS-ében van. Módosítsa a stílusokat (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.table-template">
+                <source>The table template sets the headers and scope attributes of the cells. Correct them there (developer task).</source>
+                <target>A táblázatsablon állítja be a cellák headers és scope attribútumát. Javítsa ki ott (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.page-template">
+                <source>The page template or the site configuration sets this. Correct it there (developer task).</source>
+                <target>Ezt az oldalsablon vagy a webhelykonfiguráció határozza meg. Javítsa ki ott (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.landmarks">
+                <source>Landmarks and skip links come from the page template. Adjust the structure there (developer task).</source>
+                <target>A jelölő régiók (landmarkok) és az ugrólinkek az oldalsablonból származnak. Módosítsa ott a szerkezetet (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.developer.template">
+                <source>The cause lies in the template. Correct it there (developer task).</source>
+                <target>Az ok a sablonban van. Javítsa ki ott (fejlesztői feladat).</target>
+            </trans-unit>
             <trans-unit id="hint.heading-order">
                 <source>Edit the content element and change its Header Layout so heading levels don't skip a step.</source>
                 <target>Szerkessze a tartalmi elemet, és módosítsa a fejléc elrendezését úgy, hogy a fejlécszintek ne hagyjanak ki lépést.</target>
@@ -217,6 +401,10 @@
             <trans-unit id="hint.heading-order.developer">
                 <source>This heading is rendered by the page template rather than a content element. Adjust the heading structure in the Fluid template (developer task).</source>
                 <target>Ezt a fejlécet az oldalsablon jeleníti meg, nem egy tartalmi elem. Módosítsa a fejlécszerkezetet a Fluid sablonban (fejlesztői feladat).</target>
+            </trans-unit>
+            <trans-unit id="hint.page-has-heading-one">
+                <source>The page has no main heading (H1). Edit the content element that introduces the page and set its Header Layout so its heading becomes the H1. If no content element on the page can show an H1, the page template has to render one (developer task).</source>
+                <target>Az oldalnak nincs főcíme (H1). Szerkessze azt a tartalmi elemet, amellyel az oldal kezdődik, és állítsa be a fejléc elrendezését úgy, hogy a fejléce H1 legyen. Ha az oldal egyik tartalmi eleme sem tud H1 fejlécet megjeleníteni, az oldalsablonnak kell egyet kiadnia (fejlesztői feladat).</target>
             </trans-unit>
             <trans-unit id="hint.empty-heading">
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
