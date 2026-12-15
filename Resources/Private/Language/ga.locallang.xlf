@@ -116,7 +116,7 @@
             </trans-unit>
             <trans-unit id="module.results.incomplete.info">
                 <source>Automated scanning could not determine whether these items pass or fail. Each one needs to be checked manually.</source>
-                <target>Níorbh fhéidir leis an scanadh uathoibrithe a chinneadh ar éirigh nó ar theip ar na míreanna seo. Ní gá gach ceann a sheiceáil de láimh.</target>
+                <target>Níorbh fhéidir leis an scanadh uathoibrithe a chinneadh ar éirigh nó ar theip ar na míreanna seo. Caithfear gach ceann a sheiceáil de láimh.</target>
             </trans-unit>
             <trans-unit id="module.results.passes">
                 <source>Passes</source>

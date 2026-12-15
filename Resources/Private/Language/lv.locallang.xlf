@@ -196,7 +196,7 @@
             </trans-unit>
             <trans-unit id="hint.image-alt.developer">
                 <source>This image is not linked to editable content, or its alt text is set but not rendered. Check the template's image rendering (developer task).</source>
-                <target>Šis attēls nav saistīts ar redigējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes attēlu atveidošanu (izstrādātāja uzdevums).</target>
+                <target>Šis attēls nav saistīts ar rediģējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes attēlu atveidošanu (izstrādātāja uzdevums).</target>
             </trans-unit>
             <trans-unit id="hint.input-image-alt">
                 <source>Add an alt text to the image input element in the content editor.</source>
@@ -204,7 +204,7 @@
             </trans-unit>
             <trans-unit id="hint.input-image-alt.developer">
                 <source>This image input is not linked to editable content, or its alt text is set but not rendered. Check the template's rendering (developer task).</source>
-                <target>Šis attēla ievades elements nav saistīts ar redigējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes atveidošanu (izstrādātāja uzdevums).</target>
+                <target>Šis attēla ievades elements nav saistīts ar rediģējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes atveidošanu (izstrādātāja uzdevums).</target>
             </trans-unit>
             <trans-unit id="hint.area-alt">
                 <source>Add alt text to the image map area in the content editor.</source>
@@ -212,7 +212,7 @@
             </trans-unit>
             <trans-unit id="hint.area-alt.developer">
                 <source>This image map area is not linked to editable content, or its alt text is set but not rendered. Check the template's rendering (developer task).</source>
-                <target>Šis attēla kartes apgabals nav saistīts ar redigējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes atveidošanu (izstrādātāja uzdevums).</target>
+                <target>Šis attēla kartes apgabals nav saistīts ar rediģējamu saturu, vai tā alt teksts ir iestatīts, bet netiek atveidots. Pārbaudiet veidnes atveidošanu (izstrādātāja uzdevums).</target>
             </trans-unit>
             <trans-unit id="rule.a11y-redundant-img-title.help">
                 <source>Image title must not repeat the alternative text</source>
@@ -412,7 +412,7 @@
             </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
-                <target>Šo saiti atveido lapas veidne bez saites teksta, un tā nav saistīta ar redigējamu saturu. Pievienojiet redzamu tekstu vai aria-label atribūtu Fluid veidnē (izstrādātāja uzdevums).</target>
+                <target>Šo saiti atveido lapas veidne bez saites teksta, un tā nav saistīta ar rediģējamu saturu. Pievienojiet redzamu tekstu vai aria-label atribūtu Fluid veidnē (izstrādātāja uzdevums).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>
@@ -420,7 +420,7 @@
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells.developer">
                 <source>This table is not linked to editable content. Update the table structure in the template so header cells have associated data cells (developer task).</source>
-                <target>Šī tabula nav saistīta ar redigējamu saturu. Atjauniniet tabulas struktūru veidnē, lai galvenes šūnām būtu saistītas datu šūnas (izstrādātāja uzdevums).</target>
+                <target>Šī tabula nav saistīta ar rediģējamu saturu. Atjauniniet tabulas struktūru veidnē, lai galvenes šūnām būtu saistītas datu šūnas (izstrādātāja uzdevums).</target>
             </trans-unit>
             <trans-unit id="hint.landmark-one-main">
                 <source>Add a main landmark element to the page template (developer task).</source>
