@@ -27,16 +27,16 @@
                 <target>Das Bild ist als dekorativ markiert, die Seite gibt es aber mit einem alternativen Text oder ohne alt-Attribut aus. Das Template berücksichtigt die Markierung nicht (Entwickleraufgabe). Fügen Sie der Site das Site-Set „A11y by default“ hinzu oder geben Sie im Bild-Partial für Bilder mit der Eigenschaft tx_a11ybydefault_decorative alt="" aus.</target>
             </trans-unit>
             <trans-unit id="rule.a11y-img-alt-empty-not-decorative.help">
-                <source>Images with an empty alt attribute must be marked as decorative</source>
-                <target>Bilder mit leerem alt-Attribut müssen als dekorativ markiert sein</target>
+                <source>Images need an alternative text</source>
+                <target>Bilder brauchen einen Alternativtext</target>
             </trans-unit>
             <trans-unit id="rule.a11y-img-alt-empty-not-decorative.description">
                 <source>Ensures an image rendered with an empty alt attribute is intentionally decorative. axe-core and HTML CodeSniffer treat alt="" as decorative, so they stay silent on an image where the alternative text is simply missing.</source>
                 <target>Stellt sicher, dass ein Bild, das mit leerem alt-Attribut ausgegeben wird, absichtlich dekorativ ist. axe-core und HTML CodeSniffer behandeln alt="" als dekorativ und melden deshalb nichts, wenn der alternative Text schlicht fehlt.</target>
             </trans-unit>
             <trans-unit id="hint.a11y-img-alt-empty-not-decorative">
-                <source>This image has no alternative text. In the image settings of the content element, describe what the image shows, or switch on "Decorative image" if it only decorates.</source>
-                <target>Dieses Bild hat keinen alternativen Text. Beschreiben Sie in den Bildeinstellungen des Inhaltselements, was das Bild zeigt, oder schalten Sie „Dekoratives Bild“ ein, wenn es nur der Gestaltung dient.</target>
+                <source>Describe in the image settings what the image shows and what it means on this page. Only an image that carries no information at all, such as an ornament or a background pattern, may be marked as "Decorative image" instead.</source>
+                <target>Beschreiben Sie in den Bildeinstellungen, was das Bild zeigt und was es auf dieser Seite bedeutet. Nur ein Bild ganz ohne Information, etwa ein Ornament oder ein Hintergrundmuster, darf stattdessen als „Dekoratives Bild“ markiert werden.</target>
             </trans-unit>
             <trans-unit id="hint.a11y-img-alt-empty-not-decorative.developer">
                 <source>The image has an alternative text in the content element, but the page renders an empty alt attribute, or the same file is used several times with different "Decorative image" settings. Check whether the template discards the alternative text (developer task).</source>

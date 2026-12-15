@@ -7,8 +7,8 @@
                 <target>Dekoratives Bild</target>
             </trans-unit>
             <trans-unit id="sys_file_reference.tx_a11ybydefault_decorative.description">
-                <source>The image only decorates and carries no information. Screen readers skip it, so no alternative text is needed.</source>
-                <target>Das Bild dient nur der Gestaltung und enthält keine Information. Screenreader überspringen es, deshalb ist kein alternativer Text nötig.</target>
+                <source>Only for images without any information, such as ornaments or background patterns. Photos, charts, logos and images containing text always need an alternative text. Screen readers skip decorative images.</source>
+                <target>Nur für Bilder ganz ohne Information, etwa Ornamente oder Hintergrundmuster. Fotos, Diagramme, Logos und Bilder mit Text brauchen immer einen Alternativtext. Screenreader überspringen dekorative Bilder.</target>
             </trans-unit>
         </body>
     </file>

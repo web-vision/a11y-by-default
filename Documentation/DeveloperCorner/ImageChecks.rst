@@ -283,7 +283,7 @@ finding:
        "id": "image-check/missing-alt-text",
        "impact": "serious",
        "description": "Alt text is missing",
-       "help": "Image needs an alternative text or must be marked decorative",
+       "help": "Image needs an alternative text",
        "helpUrl": "https://www.w3.org/WAI/tutorials/images/",
        "tags": ["image-check"],
        "nodes": [

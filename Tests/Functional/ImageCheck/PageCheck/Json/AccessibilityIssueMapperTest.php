@@ -107,7 +107,7 @@ YAML, true);
         $this->assertSame('serious', $issues[0]['impact']);
         $this->assertSame('https://www.w3.org/WAI/tutorials/images/', $issues[0]['helpUrl']);
         $this->assertSame(['image-check'], $issues[0]['tags']);
-        $this->assertSame('Image needs an alternative text or must be marked decorative', $issues[0]['help']);
+        $this->assertSame('Image needs an alternative text', $issues[0]['help']);
     }
 
     #[Test]
