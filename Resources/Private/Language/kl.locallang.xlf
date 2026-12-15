@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Qullersaap immikkoortoq allagaqanngitsumik takutinneqarpoq. Naqinnersiutip qullersaanik takutinneri misissuiniarlugu; allagaqanngippat qullersaap nalunaaquttaa saqqummiunneqassanngilaq (ineriartortitsisumut suliassaq).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Immikkoortumi aaqqissuiffiani attavik aaqqissuilugu, allaaserisamik attavimmut allagamik pilersillugu.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Attavik una qupperluup naqinnersiutaanit attavimmut allagaqanderlugu takutinneqarpoq, aaqqissorneqarsinnaasumullu allattukkanut attavigineqanngilaq. Fluid-imi naqinnersiutimi takuneqarsinnaasumik allagamik imaluunniit aria-label-imik ilanngussa (ineriartortitsisumut suliassaq).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Immikkoortumi aaqqissuiffiani tabelip aqutsineri nutaatigilugit, paasissutissanik immikkoortut qullersaanut attavigalugit.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Tabeli una aaqqissorneqarsinnaasumut allattukkanut attavigineqanngilaq. Naqinnersiutimi tabelip aqutsineri nutaatigilugit, paasissutissanik immikkoortut qullersaannut attaveqartinneqarnissaannut (ineriartortitsisumut suliassaq).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Antraštės elementas atvaizduojamas be teksto. Patikrinkite šablono antraščių atvaizdavimą; jis neturėtų generuoti antraštės žymos, kai šaltinio tekstas tuščias (kūrėjo užduotis).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Redaguokite nuorodą turinio redaktoriuje ir įrašykite aprašomąjį nuorodos tekstą.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Šią nuorodą atvaizduoja puslapio šablonas be nuorodos teksto, ir ji nesusieta su redaguojamu turiniu. Pridėkite matomą tekstą arba aria-label atributą Fluid šablone (kūrėjo užduotis).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Atnaujinkite lentelės struktūrą turinio redaktoriuje, kad duomenų langeliai būtų susieti su antraštėmis.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Šia lentelė nesusieta su redaguojamu turiniu. Atnaujinkite lentelės struktūrą šablone taip, kad duomenų langeliai nurodytų savo antraštes (kūrėjo užduotis).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Rindreáiltear eilimint ceanntásc gan téacs. Seiceáil rindreáil ceanntásc an teimpléid; níor cheart di clib ceanntásc a aschur nuair a bhíonn an téacs foinseach folamh (tasc forbróra).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Cuir an nasc in eagar san eagarthóir ábhair agus soláthair téacs nasc tuairisciúil.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Rindreáiltear an nasc seo ag teimpléad an leathanaigh gan téacs nasc agus níl sé nasctha le ábhar ineagarthóireachta. Cuir téacs infheicthe nó aria-label leis sa teimpléad Fluid (tasc forbróra).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Nuashonraigh struchtúr an tábla san eagarthóir ábhair chun cealla sonraí a nascadh le ceanntásca.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Níl an tábla seo nasctha le ábhar ineagarthóireachta. Nuashonraigh struchtúr an tábla sa teimpléad ionas go dtagraíonn cealla sonraí do na ceanntásca (tasc forbróra).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

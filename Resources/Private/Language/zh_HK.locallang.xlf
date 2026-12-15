@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>有一個標題元素被輸出時並無任何文字內容。請檢查範本嘅標題輸出邏輯；當來源文字為空白時，範本唔應該輸出標題標籤（開發人員任務）。</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>請於內容編輯器入面編輯該連結，並提供具描述性嘅連結文字。</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>呢個連結係由頁面範本輸出，並無連結文字，亦無連結至可編輯內容。請於 Fluid 範本入面加上可見文字或 aria-label（開發人員任務）。</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>請於內容編輯器入面調整表格結構，將資料格與相應嘅標題格建立關聯。</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>呢個表格並無連結至可編輯內容。請於範本入面調整表格結構，令資料格能夠參照相應嘅標題格（開發人員任務）。</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

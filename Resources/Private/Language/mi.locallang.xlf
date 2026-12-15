@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Kua whakaahuahia tētahi huānga pane me te kore kuputuhi. Tirohia te whakaahuahanga pane o te momo tīkanga; kaua ia e tuku i tētahi tūtohu pane ina kore he kuputuhi mātāpuna (mahi mā te kaiwhakawhanake).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Whakatikahia te hononga i te ētita ihirangi, whakaritea he kuputuhi hononga whakaahuatanga.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Ka whakaahuahia tēnei hononga e te momo tīkanga whārangi me te kore kuputuhi hononga, kāore anō hoki i hono ki te ihirangi taea te whakatika. Tāpirihia he kuputuhi kitea, he aria-label rānei ki te momo tīkanga Fluid (mahi mā te kaiwhakawhanake).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Whakahoutia te hanganga ripanga i te ētita ihirangi kia hono ai ngā pūkoro raraunga ki ō rātou pane.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Kāore tēnei ripanga i hono ki te ihirangi taea te whakatika. Whakahoutia te hanganga ripanga i te momo tīkanga kia tohu ai ngā pūkoro raraunga ki ō rātou pane (mahi mā te kaiwhakawhanake).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

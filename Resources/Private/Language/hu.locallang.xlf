@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Egy fejléc elem szöveg nélkül jelenik meg. Ellenőrizze a sablon fejlécmegjelenítését; nem szabadna fejléc taget kiadnia, ha a forrásszöveg üres (fejlesztői feladat).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Szerkessze a linket a tartalomszerkesztőben, és adjon meg egy leíró jellegű linkszöveget.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Ezt a linket az oldalsablon jeleníti meg linkszöveg nélkül, és nincs szerkeszthető tartalomhoz kötve. Adjon meg látható szöveget vagy aria-label attribútumot a Fluid sablonban (fejlesztői feladat).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Frissítse a táblázat szerkezetét a tartalomszerkesztőben, hogy az adatcellák a fejlécekhez legyenek társítva.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Ez a táblázat nincs szerkeszthető tartalomhoz kötve. Frissítse a táblázat szerkezetét a sablonban úgy, hogy az adatcellák hivatkozzanak a fejléceikre (fejlesztői feladat).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

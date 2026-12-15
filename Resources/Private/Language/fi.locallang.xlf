@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Otsikkoelementti renderöidään tyhjänä. Tarkista mallipohjan otsikon renderöinti; otsikkotagia ei pitäisi tulostaa, kun lähdeteksti on tyhjä (kehittäjän tehtävä).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Muokkaa linkkiä sisällön muokkaimessa ja anna sille kuvaava linkkiteksti.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Tämän linkin renderöi sivun mallipohja ilman linkkitekstiä, eikä sitä ole yhdistetty muokattavaan sisältöön. Lisää näkyvä teksti tai aria-label Fluid-mallipohjaan (kehittäjän tehtävä).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Päivitä taulukon rakenne sisällön muokkaimessa niin, että datasolut liittyvät otsikoihin.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Tätä taulukkoa ei ole yhdistetty muokattavaan sisältöön. Päivitä taulukon rakenne mallipohjassa niin, että datasolut viittaavat omiin otsikoihinsa (kehittäjän tehtävä).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

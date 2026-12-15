@@ -162,25 +162,44 @@ markup actually correlates with content stored in the ``pages`` or
 ``tt_content`` tables. See :ref:`developer-corner-classification` for the
 technical details.
 
-*   **Typically editor-fixable:** missing image alternative text
-    (``image-alt``, ``input-image-alt``, ``area-alt``), non-descriptive link
-    text (``link-name``), or a heading level that skips a step
-    (``heading-order``), as long as the heading or link comes from a content
-    element rather than the page template. Images whose alternative text
-    is too short, starts with "Photo of", is a file name or is repeated in
-    the title (see :ref:`users-manual-image-checks`) belong here too when
-    the stored texts show the problem.
+*   **Typically editor-fixable,** as long as the finding lies in a content
+    element rather than in the page template:
+
+    *   images: a missing alternative text (``image-alt``,
+        ``input-image-alt``, ``area-alt``) or one that repeats the caption
+        (``image-redundant-alt``). Images whose alternative text is too short,
+        starts with "Photo of", is a file name or is repeated in the title
+        (see :ref:`users-manual-image-checks`) belong here too when the stored
+        texts show the problem;
+    *   headings: a level that skips a step (``heading-order``) or a heading
+        without text (``empty-heading``);
+    *   links without a text that names their target (``link-name``);
+    *   the text of a content element: a broken list (``list``, ``listitem``,
+        ``definition-list``), a header cell without text
+        (``empty-table-header``), a table header without data cells
+        (``th-has-data-cells``), a table summary that repeats the caption
+        (``table-duplicate-name``) or an invalid language mark
+        (``valid-lang``);
+    *   media: a video without a title (``frame-title``) or sound that plays
+        automatically (``no-autoplay-audio``).
+
+    The hint of such a finding also names the case in which the template
+    causes it.
 *   **Always editor-fixable:** a page without a main heading
     (``page-has-heading-one``). Edit the content element that introduces the
     page and set its header layout so its heading becomes the H1. The finding
     has no edit link, because it concerns the page as a whole. If no content
     element can show an H1, ask a developer to have the page template render
     one.
-*   **Always developer-fixable:** missing page landmarks
-    (``landmark-one-main``, ``region``), a missing skip-navigation link
-    (``bypass``), missing or invalid ``lang`` attributes (``html-has-lang``,
-    ``html-lang-valid``), insufficient color contrast (``color-contrast``),
-    and similar template-level or CSS-level issues.
+*   **Always developer-fixable:** everything the text of a content element
+    cannot contain, because the rich text editor removes or masks it when the
+    text is saved: roles, ARIA attributes and ``tabindex``, form fields and
+    buttons, embedded objects and graphics. Further the structure of the page
+    template, such as landmarks (``landmark-one-main``, ``region``), a skip
+    link (``bypass``), the title and the language of the page
+    (``document-title``, ``html-has-lang``, ``html-lang-valid``), the
+    ``headers`` and ``scope`` attributes the table template sets, captions of
+    media, and the CSS, such as the color contrast (``color-contrast``).
 
 This classification is shown for every finding regardless of your
 permissions; the optional Developer Corner, described next, only changes how

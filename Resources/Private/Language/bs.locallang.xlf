@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Element naslova se prikazuje bez teksta. Provjerite prikaz naslova u šablonu; ne bi trebao ispisivati oznaku naslova kada je izvorni tekst prazan (zadatak za programere).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Uredite link u uređivaču sadržaja i unesite opisni tekst linka.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Ovaj link se prikazuje putem šablona stranice bez teksta linka i nije povezan s uredivim sadržajem. Dodajte vidljiv tekst ili aria-label u Fluid šablonu (zadatak za programere).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Ažurirajte strukturu tabele u uređivaču sadržaja da biste povezali ćelije podataka sa zaglavljima.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Ova tabela nije povezana s uredivim sadržajem. Ažurirajte strukturu tabele u šablonu tako da ćelije podataka referenciraju svoja zaglavlja (zadatak za programere).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>

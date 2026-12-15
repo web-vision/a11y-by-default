@@ -222,21 +222,9 @@
                 <source>A heading element is rendered with no text. Check the template's heading rendering; it should not output a heading tag when the source text is empty (developer task).</source>
                 <target>Un elemento di intestazione viene generato senza testo. Controlla il rendering delle intestazioni nel template; non dovrebbe generare un tag di intestazione quando il testo di origine è vuoto (attività per sviluppatori).</target>
             </trans-unit>
-            <trans-unit id="hint.link-name">
-                <source>Edit the link in the content editor and provide a descriptive link text.</source>
-                <target>Modifica il collegamento nell'editor di contenuto e fornisci un testo del collegamento descrittivo.</target>
-            </trans-unit>
             <trans-unit id="hint.link-name.developer">
                 <source>This link is rendered by the page template without link text and isn't linked to editable content. Add visible text or an aria-label in the Fluid template (developer task).</source>
                 <target>Questo collegamento viene generato dal template di pagina senza testo del collegamento e non è collegato a un contenuto modificabile. Aggiungi un testo visibile o un aria-label nel template Fluid (attività per sviluppatori).</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr">
-                <source>Update the table structure in the content editor to associate data cells with headers.</source>
-                <target>Aggiorna la struttura della tabella nell'editor di contenuto per associare le celle di dati alle intestazioni.</target>
-            </trans-unit>
-            <trans-unit id="hint.td-headers-attr.developer">
-                <source>This table is not linked to editable content. Update the table structure in the template so data cells reference their headers (developer task).</source>
-                <target>Questa tabella non è collegata a un contenuto modificabile. Aggiorna la struttura della tabella nel template affinché le celle di dati facciano riferimento alle rispettive intestazioni (attività per sviluppatori).</target>
             </trans-unit>
             <trans-unit id="hint.th-has-data-cells">
                 <source>Update the table in the content editor so header cells have associated data cells.</source>
