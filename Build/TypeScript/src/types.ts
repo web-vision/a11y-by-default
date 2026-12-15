@@ -25,6 +25,8 @@ export interface IssueNode {
   dataAvailable?: boolean;
   /** The stored file name of the content element image an image rule matched the node to. */
   fileName?: string;
+  /** The node belongs to a content element whose markup the editor writes as raw HTML. */
+  rawMarkup?: boolean;
   record?: { table: string; uid: number };
 }
 
@@ -58,6 +60,8 @@ export interface ContentElementFacts {
   tables: TableFact[];
   /** The stored values of the text fields the type of the content element shows. */
   markup?: string[];
+  /** The content element outputs raw HTML, the element "Plain HTML". */
+  rawMarkup?: boolean;
 }
 
 export type ContentFacts = Record<number, ContentElementFacts>;

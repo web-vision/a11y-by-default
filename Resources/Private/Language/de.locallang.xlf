@@ -418,6 +418,10 @@
                 <source>This media element is not linked to editable content. Do not start sound automatically in the template, or let visitors stop it (developer task).</source>
                 <target>Dieses Medienelement gehört zu keinem bearbeitbaren Inhalt. Starten Sie im Template keinen Ton automatisch, oder lassen Sie ihn von Besucher:innen stoppen (Entwickleraufgabe).</target>
             </trans-unit>
+            <trans-unit id="hint.raw-html">
+                <source>The markup comes from the content element "Plain HTML". Correct it there, or ask a developer for help.</source>
+                <target>Das Markup stammt aus dem Inhaltselement „Reines HTML“. Korrigieren Sie es dort, oder lassen Sie sich von Entwickler:innen helfen.</target>
+            </trans-unit>
             <trans-unit id="hint.developer.aria">
                 <source>Roles, ARIA attributes and tabindex are removed when the text of a content element is saved, so this markup comes from a template or an extension. Correct it there (developer task).</source>
                 <target>Rollen, ARIA-Attribute und tabindex werden beim Speichern des Texts eines Inhaltselements entfernt; dieses Markup stammt also aus einem Template oder einer Extension. Korrigieren Sie es dort (Entwickleraufgabe).</target>

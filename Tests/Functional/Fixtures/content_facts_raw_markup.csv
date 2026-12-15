@@ -1,0 +1,7 @@
+"pages",,,,,,
+,"uid","pid","sorting","deleted","hidden","title"
+,1,0,256,0,0,"Home"
+"tt_content",,,,,
+,"uid","pid","CType","header","bodytext"
+,61,1,"html","","<div role=""note"">Raw markup</div>"
+,62,1,"text","Text","<p>Rich text</p>"

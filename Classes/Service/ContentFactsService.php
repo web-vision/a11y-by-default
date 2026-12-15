@@ -34,7 +34,7 @@ final class ContentFactsService
     ) {}
 
     /**
-     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>, markup: list<string>}>
+     * @return array<int, array{headings: list<array{text: string, level: int|null}>, links: list<array{text: string, href: string}>, images: list<array{hasAltData: bool, alternative: string, title: string, fileName: string, matchers: list<string>, isDecorative: bool}>, tables: list<array{cellTexts: list<string>}>, markup: list<string>, rawMarkup: bool}>
      */
     public function getContentFacts(int $pageUid, int $language): array
     {
@@ -51,6 +51,8 @@ final class ContentFactsService
                 'images' => $imagesByUid[$uid] ?? [],
                 'tables' => $this->buildTableFacts((string)$row['bodytext']),
                 'markup' => $this->buildMarkupFacts($row),
+                // The element "Plain HTML" outputs its markup without the processing of the rich text editor.
+                'rawMarkup' => $row['CType'] === 'html',
             ];
         }
 

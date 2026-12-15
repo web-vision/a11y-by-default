@@ -55,6 +55,7 @@ describe('buildContentFactsIndex', () => {
       tables: [],
       contentElementUids: new Set(),
       storedMarkup: new Map(),
+      rawMarkupUids: new Set(),
     });
   });
 
@@ -72,5 +73,16 @@ describe('buildContentFactsIndex', () => {
       52: { headings: [], links: [], images: [], tables: [] },
     });
     expect(index.contentElementUids).toEqual(new Set([51, 52]));
+  });
+});
+
+describe('buildContentFactsIndex with raw markup', () => {
+  it('collects the content elements whose markup the editor writes as raw HTML', () => {
+    const index = buildContentFactsIndex({
+      61: { headings: [], links: [], images: [], tables: [], rawMarkup: true },
+      62: { headings: [], links: [], images: [], tables: [], rawMarkup: false },
+      63: { headings: [], links: [], images: [], tables: [] },
+    });
+    expect([...(index.rawMarkupUids ?? [])]).toEqual([61]);
   });
 });
