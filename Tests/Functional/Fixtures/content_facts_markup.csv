@@ -1,0 +1,7 @@
+"pages",,,,,,,,
+,"uid","pid","sorting","deleted","hidden","title",,
+,1,0,256,0,0,"Home",,
+"tt_content",,,,,,,,
+,"uid","pid","CType","header","subheader","bodytext","rowDescription","colPos"
+,70,1,"text","A text","A subheader","<p lang=""xx"">Text</p>","An internal note",0
+,71,1,"header","Only a header","","<ul><li>Left from a text element</li></ul>","",0

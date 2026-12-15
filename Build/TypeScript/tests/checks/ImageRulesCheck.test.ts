@@ -12,7 +12,7 @@ const resolveLabel = (key: string): string => `label:${key}`;
 type ImageEntry = ContentFactsIndex['images'][number];
 
 function makeIndex(images: ContentFactsIndex['images'] = []): ContentFactsIndex {
-  return { headings: [], links: [], images, tables: [] };
+  return { headings: [], links: [], images, tables: [], contentElementUids: new Set(), storedMarkup: new Map() };
 }
 
 function makeFact(overrides: Partial<ImageEntry> = {}): ImageEntry {

@@ -366,6 +366,8 @@ describe('mergeScanSources with the own image rules', () => {
         contentElementUid: 7,
       },
     ],
+    contentElementUids: new Set([7]),
+    storedMarkup: new Map(),
   });
   const ownIssues = (alternative: string): AccessibilityIssue[] =>
     new ImageRulesCheck((key) => key).run(

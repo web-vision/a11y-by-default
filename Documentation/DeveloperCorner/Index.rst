@@ -48,6 +48,48 @@ never correlates with a content element. Such a rule carries ``pageLevel``
 in ``IssueClassificationService`` and keeps its own responsibility. This is
 how ``page-has-heading-one`` stays with the editor.
 
+A finding that no stored content matches, for example an empty heading in the
+text of a content element, belongs to the content element it is rendered in.
+For this, the frontend wraps every content element in HTML comments while it
+renders the page for the scan, ``<!--a11y-ce:123-->`` before and
+``<!--/a11y-ce:123-->`` after it. Of nested content elements, for example one
+shown through **Insert records**, the innermost one counts, and only if it is a
+content element of the scanned page. The element of the finding must also be
+part of the stored texts of the content element: the values of the text fields
+its type shows, compared by tag, text and the attributes the rendering keeps
+(link targets, image sources, classes and ids are left out). Markup the template
+adds inside a content element, such as an icon, a "read more" link or a heading
+of an empty header field, belongs to no content element and stays a developer
+finding. The rule of the finding still decides who fixes it: a contrast problem
+inside a content element stays a developer finding.
+
+The markers are only rendered for the scan of a logged in backend user:
+
+*   The address of the scan carries the query parameter
+    ``tx_a11ybydefault_scan``, signed for the backend user and the page. Without
+    a logged in backend user, or with a signature of another user or page, the
+    page is rendered as usual. The parameter is excluded from the cHash.
+*   A request with markers is not cached: it neither reads nor writes the page
+    cache, gets a page cache entry of its own should another extension enable
+    caching again, and removes the markers from content cached through
+    ``stdWrap.cache``.
+*   The extension adds ``tt_content.stdWrap.a11yByDefaultContentElementMarkers = 1``
+    to the global TypoScript. Every content element rendered through the
+    ``tt_content`` TypoScript object passes this ``stdWrap``: ``CONTENT`` and
+    ``RECORDS``, ``fluid_styled_content``, the ``page-content`` data processor
+    with ``f:cObject`` and, on TYPO3 14, ``f:render.contentArea``.
+
+Limits of the markers:
+
+*   Content that is rendered without the ``tt_content`` TypoScript object, for
+    example records an Extbase plugin renders in its own template, has no
+    markers.
+*   A site that removes ``tt_content.stdWrap`` (``tt_content >`` or
+    ``tt_content.stdWrap >``) or an extension that removes HTML comments from
+    the output switches the markers off.
+*   On TYPO3 13 the content inside an object cached through ``stdWrap.cache``
+    has no markers.
+
 The image text checks (``a11y-img-alt-*``, ``a11y-redundant-img-title``) are
 part of the extension itself rather than of a scanning engine. They run on
 the rendered preview after the selected engine has finished and check

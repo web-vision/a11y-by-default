@@ -2,7 +2,15 @@ import type { ContentFactsIndex } from '../../src/ContentFacts';
 import { matchLink } from '../../src/matchers/LinkMatcher';
 
 function makeIndex(overrides: Partial<ContentFactsIndex> = {}): ContentFactsIndex {
-  return { headings: [], links: [], images: [], tables: [], ...overrides };
+  return {
+    headings: [],
+    links: [],
+    images: [],
+    tables: [],
+    contentElementUids: new Set(),
+    storedMarkup: new Map(),
+    ...overrides,
+  };
 }
 
 function anchor(html: string): HTMLAnchorElement {

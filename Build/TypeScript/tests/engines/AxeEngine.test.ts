@@ -22,7 +22,15 @@ function setupIframeWithAxe(bodyHtml: string, axeRun: jest.Mock): HTMLIFrameElem
 }
 
 function makeIndex(overrides: Partial<ContentFactsIndex> = {}): ContentFactsIndex {
-  return { headings: [], links: [], images: [], tables: [], ...overrides };
+  return {
+    headings: [],
+    links: [],
+    images: [],
+    tables: [],
+    contentElementUids: new Set(),
+    storedMarkup: new Map(),
+    ...overrides,
+  };
 }
 
 afterEach(() => {

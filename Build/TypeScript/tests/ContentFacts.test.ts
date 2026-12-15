@@ -48,6 +48,29 @@ describe('buildContentFactsIndex', () => {
 
   it('returns empty arrays for an empty facts object', () => {
     const index = buildContentFactsIndex({});
-    expect(index).toEqual({ headings: [], links: [], images: [], tables: [] });
+    expect(index).toEqual({
+      headings: [],
+      links: [],
+      images: [],
+      tables: [],
+      contentElementUids: new Set(),
+      storedMarkup: new Map(),
+    });
+  });
+
+  it('keeps the stored texts of each content element', () => {
+    const index = buildContentFactsIndex({
+      51: { headings: [], links: [], images: [], tables: [] },
+      52: { headings: [], links: [], images: [], tables: [], markup: ['A header', '<p>Text</p>'] },
+    });
+    expect(index.storedMarkup).toEqual(new Map([[52, ['A header', '<p>Text</p>']]]));
+  });
+
+  it('knows every content element of the page, also one without facts', () => {
+    const index = buildContentFactsIndex({
+      51: { headings: [{ text: 'Tset', level: 1 }], links: [], images: [], tables: [] },
+      52: { headings: [], links: [], images: [], tables: [] },
+    });
+    expect(index.contentElementUids).toEqual(new Set([51, 52]));
   });
 });

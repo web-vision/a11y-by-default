@@ -32,7 +32,7 @@ function makeFact(overrides: Partial<ImageEntry> = {}): ImageEntry {
 }
 
 function makeIndex(...images: ImageEntry[]): ContentFactsIndex {
-  return { headings: [], links: [], images, tables: [] };
+  return { headings: [], links: [], images, tables: [], contentElementUids: new Set(), storedMarkup: new Map() };
 }
 
 function makeDocument(body: string): Document {

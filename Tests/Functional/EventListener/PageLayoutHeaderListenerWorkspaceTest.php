@@ -6,6 +6,7 @@ namespace FGTCLB\A11yByDefault\Tests\Functional\EventListener;
 
 use Composer\InstalledVersions;
 use FGTCLB\A11yByDefault\EventListener\PageLayoutHeaderListener;
+use FGTCLB\A11yByDefault\Frontend\ScanSignature;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Context\PageContextFactory;
@@ -18,6 +19,7 @@ use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Context\WorkspaceAspect;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Http\NormalizedParams;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
@@ -103,7 +105,11 @@ YAML, true);
 
         $content = $this->renderHeader($this->withBackendAttributes($request));
 
-        $this->assertSame('http://localhost/translated?ADMCMD_prev=IGNORE', $this->attribute($content, 'data-preview-uri'));
+        $this->assertSame(
+            'http://localhost/translated?ADMCMD_prev=IGNORE&tx_a11ybydefault_scan='
+                . (new ScanSignature(new HashService()))->forPage(1, 2),
+            $this->attribute($content, 'data-preview-uri'),
+        );
     }
 
     /**

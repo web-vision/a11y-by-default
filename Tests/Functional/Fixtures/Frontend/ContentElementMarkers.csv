@@ -1,0 +1,14 @@
+"pages",,,,,,,,
+,"uid","pid","title","doktype","slug","is_siteroot","sys_language_uid","l10n_parent"
+,1,0,"Root",1,"/",1,0,0
+,2,1,"Storage",254,"/storage",0,0,0
+,3,0,"Wurzel",1,"/",1,1,1
+,4,1,"Second",1,"/second",0,0,0
+"tt_content",,,,,,,,,,
+,"uid","pid","sorting","CType","header","bodytext","colPos","sys_language_uid","l18n_parent","records"
+,1,1,256,"text","First","<p>Body of the first element</p>",0,0,0,""
+,2,1,512,"shortcut","Shortcut","",0,0,0,"tt_content_3"
+,3,2,256,"text","Referenced","<p>Body of the referenced element</p>",0,0,0,""
+,4,1,768,"text","Cached","<p>Body of the cached element</p>",1,0,0,""
+,5,4,256,"text","Second","<p>Body of the second page</p>",0,0,0,""
+,10,1,256,"text","Erstes","<p>Inhalt des ersten Elements</p>",0,1,1,""

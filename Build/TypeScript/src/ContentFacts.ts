@@ -24,19 +24,43 @@ export interface ContentFactsIndex {
   links: LinkIndexEntry[];
   images: ImageIndexEntry[];
   tables: TableIndexEntry[];
+  /** Every content element of the scanned page, also those without any of the facts above. */
+  contentElementUids: ReadonlySet<number>;
+  /** The stored texts per content element, for those that have any. */
+  storedMarkup: ReadonlyMap<number, readonly string[]>;
 }
 
-export const EMPTY_CONTENT_FACTS_INDEX: ContentFactsIndex = { headings: [], links: [], images: [], tables: [] };
+export const EMPTY_CONTENT_FACTS_INDEX: ContentFactsIndex = {
+  headings: [],
+  links: [],
+  images: [],
+  tables: [],
+  contentElementUids: new Set(),
+  storedMarkup: new Map(),
+};
 
 export function buildContentFactsIndex(facts: ContentFacts): ContentFactsIndex {
-  const index: ContentFactsIndex = { headings: [], links: [], images: [], tables: [] };
+  const contentElementUids = new Set<number>();
+  const storedMarkup = new Map<number, readonly string[]>();
+  const index: ContentFactsIndex = {
+    headings: [],
+    links: [],
+    images: [],
+    tables: [],
+    contentElementUids,
+    storedMarkup,
+  };
 
   for (const [uidKey, elementFacts] of Object.entries(facts)) {
     const contentElementUid = Number(uidKey);
+    contentElementUids.add(contentElementUid);
     elementFacts.headings.forEach((heading) => index.headings.push({ text: heading.text, contentElementUid }));
     elementFacts.links.forEach((link) => index.links.push({ text: link.text, href: link.href, contentElementUid }));
     elementFacts.images.forEach((image) => index.images.push({ ...image, contentElementUid }));
     elementFacts.tables.forEach((table) => index.tables.push({ ...table, contentElementUid }));
+    if (elementFacts.markup !== undefined && elementFacts.markup.length > 0) {
+      storedMarkup.set(contentElementUid, elementFacts.markup);
+    }
   }
 
   return index;

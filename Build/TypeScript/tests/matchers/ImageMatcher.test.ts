@@ -2,7 +2,7 @@ import type { ContentFactsIndex } from '../../src/ContentFacts';
 import { matchImageSource } from '../../src/matchers/ImageMatcher';
 
 function makeIndex(images: ContentFactsIndex['images']): ContentFactsIndex {
-  return { headings: [], links: [], images, tables: [] };
+  return { headings: [], links: [], images, tables: [], contentElementUids: new Set(), storedMarkup: new Map() };
 }
 
 describe('matchImageSource', () => {
